@@ -82,6 +82,8 @@
 |---|---|
 | ![手机聊天](docs/screenshots/mobile-chat-light.png) | ![手机对比](docs/screenshots/mobile-compare-dark.png) |
 
+界面配色取自仓库的设计系统 [`design-system`](../design-system/README.md)（暖灰底、橙色点缀，深浅两套，色值在 `css/app.css` 开头）。主色同时用于文字和按钮，所以取设计系统里白底文字那一档橙色，白字对比度 5.3:1。
+
 ## 快速开始（10 分钟）
 
 ### 1. 打开（1 分钟）
