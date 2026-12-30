@@ -1,5 +1,6 @@
 // 主题解析与应用
-const BG = { light: '#FFF7EE', dark: '#15110E' };
+// 页面底色，和 styles/theme.wxss 的 --bg 一致（design-system 的 --c-bg-page）
+const BG = { light: '#F6F4F1', dark: '#121010' };
 
 function resolve(pref, systemTheme) {
   if (pref === 'light' || pref === 'dark') return pref;

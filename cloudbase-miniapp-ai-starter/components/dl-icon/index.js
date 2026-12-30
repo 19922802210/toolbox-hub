@@ -1,24 +1,25 @@
 // 内联 SVG 图标
 const { iconUri } = require('../../utils/icons');
 
+// 色值和 styles/theme.wxss 一致，取自 design-system/tokens.js / Same colors as styles/theme.wxss (design-system tokens)
 const COLORS = {
   light: {
-    text: '#2A2118',
-    'text-2': '#6F5F50',
-    'text-3': '#A6978A',
-    primary: '#FF7A1A',
-    danger: '#E5484D',
-    success: '#2EA36B',
-    'on-primary': '#2A1500'
+    text: '#1E1A16',
+    'text-2': '#5A524B',
+    'text-3': '#776E66',
+    primary: '#F2620D',
+    danger: '#E2383E',
+    success: '#1F9D5B',
+    'on-primary': '#FFFFFF'
   },
   dark: {
-    text: '#F6EEE6',
-    'text-2': '#B7A99A',
-    'text-3': '#7C6F63',
-    primary: '#FF8A33',
-    danger: '#FF6B70',
-    success: '#4CC38A',
-    'on-primary': '#2A1500'
+    text: '#F3EEE8',
+    'text-2': '#BBB1A7',
+    'text-3': '#8E847B',
+    primary: '#F56A16',
+    danger: '#F2555A',
+    success: '#3FCB82',
+    'on-primary': '#FFFFFF'
   }
 };
 
