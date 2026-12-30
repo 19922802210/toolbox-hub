@@ -2,6 +2,10 @@
  * AI 聊天工作台样式
  * 结构：设计 token（颜色 / 圆角 / 阴影 / 间距 / 字号）→ 基础 → 部件 → 视图 → 响应式 → 动效偏好。
  * 颜色全部走 CSS 变量，深浅主题只切换变量；不使用内联样式（CSP 不允许）。
+ * 色值取自仓库的设计系统 design-system（暖灰底、橙色点缀）。--primary 同时用作文字和填充色，所以取设计系统里
+ * 白底文字那一档橙色（primary-text #BA4603，白字 5.3:1）；深色主题沿用浅色主色配深色字。
+ * Colors come from the repository design system (warm grey, orange accents). --primary is used for both text and fills,
+ * so it is the design system's text-safe orange (primary-text #BA4603, 5.3:1 with white); dark mode keeps a light primary with dark text.
  */
 
 /* ---------- 设计 token ---------- */
@@ -41,77 +45,77 @@
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #f4f5f8;
+  --bg: #f6f4f1;
   --surface: #ffffff;
-  --surface-2: #f1f3f7;
-  --surface-3: #e7ebf1;
-  --border: #e2e6ed;
-  --border-strong: #cdd4de;
-  --text: #161a20;
-  --text-2: #4b5462;
-  --text-3: #858f9e;
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-weak: #eef0ff;
+  --surface-2: #f7f5f2;
+  --surface-3: #eae6e1;
+  --border: #e2ddd6;
+  --border-strong: #cfc8bf;
+  --text: #1e1a16;
+  --text-2: #5a524b;
+  --text-3: #776e66;
+  --primary: #ba4603;
+  --primary-hover: #9c3d08;
+  --primary-weak: #fff1e7;
   --primary-text: #ffffff;
-  --accent: #0891b2;
-  --ring: rgba(79, 70, 229, 0.3);
-  --success: #15803d;
-  --success-weak: #e7f6ec;
-  --warn: #b45309;
-  --warn-weak: #fff5e2;
-  --danger: #dc2626;
-  --danger-weak: #fdeded;
-  --gold: #d97706;
-  --gold-weak: #fef3c7;
-  --user-bubble: #eceefe;
-  --user-text: #1e1b4b;
-  --code-bg: #0f172a;
-  --code-head: #1b2537;
-  --code-text: #e2e8f0;
-  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.07);
-  --shadow-2: 0 4px 14px rgba(16, 24, 40, 0.07), 0 2px 4px rgba(16, 24, 40, 0.04);
-  --shadow-3: 0 18px 44px rgba(16, 24, 40, 0.18);
-  --scrim: rgba(15, 18, 25, 0.38);
-  --demo-grad: linear-gradient(90deg, #eef0ff, #e3f6fa);
-  --brand-grad: linear-gradient(135deg, #6366f1, #06b6d4);
+  --accent: #0e9f92;
+  --ring: rgba(242, 98, 13, 0.24);
+  --success: #167a46;
+  --success-weak: #e6f6ec;
+  --warn: #8c6000;
+  --warn-weak: #fff5d9;
+  --danger: #bc2328;
+  --danger-weak: #fdecec;
+  --gold: #8c6000;
+  --gold-weak: #fff6da;
+  --user-bubble: #fff1e7;
+  --user-text: #1e1a16;
+  --code-bg: #221e1b;
+  --code-head: #2d2824;
+  --code-text: #f3ece4;
+  --shadow-1: 0 1px 3px rgba(48, 30, 14, 0.06), 0 1px 2px rgba(48, 30, 14, 0.04);
+  --shadow-2: 0 6px 16px -4px rgba(48, 30, 14, 0.08), 0 2px 6px -2px rgba(48, 30, 14, 0.05);
+  --shadow-3: 0 16px 32px -8px rgba(48, 30, 14, 0.12), 0 4px 10px -4px rgba(48, 30, 14, 0.06);
+  --scrim: rgba(20, 16, 12, 0.45);
+  --demo-grad: linear-gradient(90deg, #fff1e7, #fff6da);
+  --brand-grad: linear-gradient(135deg, #ff9548 0%, #f66a12 52%, #e5560a 100%);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0c0f14;
-  --surface: #14181f;
-  --surface-2: #1a1f28;
-  --surface-3: #232a35;
-  --border: #252c37;
-  --border-strong: #353e4c;
-  --text: #e7eaf0;
-  --text-2: #a8b1be;
-  --text-3: #707a89;
-  --primary: #8e8ffc;
-  --primary-hover: #a5a6ff;
-  --primary-weak: #23264a;
-  --primary-text: #0c0f14;
-  --accent: #22d3ee;
-  --ring: rgba(142, 143, 252, 0.4);
-  --success: #4ade80;
-  --success-weak: #12281b;
-  --warn: #fbbf24;
-  --warn-weak: #2b220f;
-  --danger: #f87171;
-  --danger-weak: #2d1517;
-  --gold: #fbbf24;
-  --gold-weak: #34290d;
-  --user-bubble: #262a52;
-  --user-text: #e3e5ff;
-  --code-bg: #090d15;
-  --code-head: #141b27;
-  --code-text: #e2e8f0;
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --shadow-2: 0 6px 18px rgba(0, 0, 0, 0.38);
-  --shadow-3: 0 22px 52px rgba(0, 0, 0, 0.6);
-  --scrim: rgba(0, 0, 0, 0.55);
-  --demo-grad: linear-gradient(90deg, #1d2046, #10303a);
+  --bg: #121010;
+  --surface: #1c1917;
+  --surface-2: #221e1b;
+  --surface-3: #2a2622;
+  --border: #36302b;
+  --border-strong: #4a433d;
+  --text: #f3eee8;
+  --text-2: #bbb1a7;
+  --text-3: #8e847b;
+  --primary: #ff9c57;
+  --primary-hover: #ffb585;
+  --primary-weak: #33231a;
+  --primary-text: #1e1a16;
+  --accent: #2cc5b6;
+  --ring: rgba(255, 138, 61, 0.32);
+  --success: #5ed898;
+  --success-weak: #17301f;
+  --warn: #f5c462;
+  --warn-weak: #33290f;
+  --danger: #ff8589;
+  --danger-weak: #3a1d1e;
+  --gold: #f4b93e;
+  --gold-weak: #33290f;
+  --user-bubble: #33231a;
+  --user-text: #f3eee8;
+  --code-bg: #0c0a09;
+  --code-head: #1a1714;
+  --code-text: #e9e0d6;
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-2: 0 6px 16px -4px rgba(0, 0, 0, 0.55);
+  --shadow-3: 0 16px 32px -8px rgba(0, 0, 0, 0.6);
+  --scrim: rgba(0, 0, 0, 0.62);
+  --demo-grad: linear-gradient(90deg, #33231a, #33290f);
 }
 
 /* ---------- 基础 ---------- */
@@ -1544,7 +1548,7 @@ fieldset.field {
   border-radius: var(--r-md);
   overflow: hidden;
   background: var(--code-bg);
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(173, 164, 154, 0.14);
 }
 .md-code-head {
   display: flex;
@@ -1552,7 +1556,7 @@ fieldset.field {
   justify-content: space-between;
   padding: 4px 6px 4px 14px;
   background: var(--code-head);
-  color: #94a3b8;
+  color: #ada49a;
   font: 12px var(--font-mono);
 }
 .md-code-copy {
@@ -1561,7 +1565,7 @@ fieldset.field {
   gap: 5px;
   border: 0;
   background: transparent;
-  color: #cbd5e1;
+  color: #cfc8bf;
   font: 12px var(--font-sans);
   cursor: pointer;
   padding: 5px 8px;
@@ -1575,7 +1579,7 @@ fieldset.field {
   background: rgba(255, 255, 255, 0.08);
 }
 .md-code-copy.is-done {
-  color: #86efac;
+  color: #5ed898;
 }
 .md pre {
   margin: 0;
@@ -2506,10 +2510,10 @@ fieldset.field {
   height: 16px;
 }
 .toast-success .icon {
-  color: #4ade80;
+  color: #5ed898;
 }
 [data-theme='dark'] .toast-success .icon {
-  color: #15803d;
+  color: #167a46;
 }
 .toast-error {
   background: var(--danger);
