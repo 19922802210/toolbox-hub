@@ -18,17 +18,24 @@ Every module ships a Chinese / English interface and bilingual documentation.
 
 | Module | Folder | Type | What it does | Status |
 |---|---|---|---|---|
-| All-in-One Toolbox | [`miniapp-toolbox/`](miniapp-toolbox/) | WeChat Mini Program | AI chat, image generation and copywriting, 19 local tools, optional industry template packs, home personalization | In review |
-| CloudBase AI Mini Program Starter | [`cloudbase-miniapp-ai-starter/`](cloudbase-miniapp-ai-starter/) | Mini Program template | Clone it, fill in your CloudBase environment ID, and you have a working AI mini program; ready to split into its own repository | In review |
-| Property Office Desk | [`property-office-desk/`](property-office-desk/) | Offline web app | Rosters, attendance, archive-box ledger and night checks, Excel export, A4 landscape printing, 4 presets, zh / en UI | In review |
-| Shift Scheduler | [`shift-scheduler/`](shift-scheduler/) | Offline web app + CLI | Constraint-based rostering with minimal conflict sets and one-click relaxations when no roster exists; Excel export | In review |
-| Brand Studio | [`brand-studio/`](brand-studio/) | Offline web app | Logo SVG editor (60 icons, 10 templates, 6 generated designs), brand palette (5 schemes, 50–900 shades, WCAG contrast with nearest passing color), SVG / PNG / icon ZIP / brand kit export | In review |
-| AI Chat Workbench | [`ai-chat-workbench/`](ai-chat-workbench/) | Offline web app | Bring your own endpoint and key (stored locally, optionally session-only), compare 2–4 models side by side, demo mode, Markdown export | In review |
-| Patrol PWA | [`patrol-pwa/`](patrol-pwa/) | PWA | Offline patrol check-ins (QR / code / list), photo issues to work orders, SVG statistics, QR labels; data in IndexedDB | In review |
-| Knowledge Base | [`knowledge-base/`](knowledge-base/) | Offline web app | Markdown notes, `[[wiki links]]` with backlinks, link graph, full-text search, version history, Obsidian-compatible import / export | In review |
-| Mall Tycoon | [`mall-tycoon/`](mall-tycoon/) | Web game | Month-by-month mall management sim: leasing and renewals, footfall model, staff and equipment, marketing with diminishing returns, fire inspections and major accidents, P&L with SVG charts, 27 random events, 3 save slots plus autosave, all formulas public | In review |
+| All-in-One Toolbox | [`miniapp-toolbox/`](miniapp-toolbox/) | WeChat Mini Program | AI chat, image generation and copywriting, 19 local tools, optional industry template packs, home personalization; phase-2 cloud sync (experimental, off by default, cloud functions deployed by hand after you confirm) | Available |
+| CloudBase AI Mini Program Starter | [`cloudbase-miniapp-ai-starter/`](cloudbase-miniapp-ai-starter/) | Mini Program template | Clone it, fill in your CloudBase environment ID, and you have a working AI mini program; ready to split into its own repository | Available |
+| Property Office Desk | [`property-office-desk/`](property-office-desk/) | Offline web app | Rosters, attendance, archive-box ledger and night checks, Excel export, A4 landscape printing, 4 presets, zh / en UI | Available |
+| Shift Scheduler | [`shift-scheduler/`](shift-scheduler/) | Offline web app + CLI | Constraint-based rostering with minimal conflict sets and one-click relaxations when no roster exists; Excel export | Available |
+| Brand Studio | [`brand-studio/`](brand-studio/) | Offline web app | Logo SVG editor (60 icons, 10 templates, 6 generated designs), brand palette (5 schemes, 50–900 shades, WCAG contrast with nearest passing color), SVG / PNG / icon ZIP / brand kit export | Available |
+| AI Chat Workbench | [`ai-chat-workbench/`](ai-chat-workbench/) | Offline web app | Bring your own endpoint and key (stored locally, optionally session-only), compare 2–4 models side by side, demo mode, Markdown export | Available |
+| Patrol PWA | [`patrol-pwa/`](patrol-pwa/) | PWA | Offline patrol check-ins (QR / code / list), photo issues to work orders, SVG statistics, QR labels; data in IndexedDB | Available |
+| Knowledge Base | [`knowledge-base/`](knowledge-base/) | Offline web app | Markdown notes, `[[wiki links]]` with backlinks, link graph, full-text search, version history, Obsidian-compatible import / export | Available |
+| Mall Tycoon | [`mall-tycoon/`](mall-tycoon/) | Web game | Month-by-month mall management sim: leasing and renewals, footfall model, staff and equipment, marketing with diminishing returns, fire inspections and major accidents, P&L with SVG charts, 27 random events, 3 save slots plus autosave, all formulas public | Available |
 
-Status: **Available** = merged into `main` and self-tested; **In review** = a pull request is open; **Planned** = not started. Progress and test notes live in [PROGRESS.md](PROGRESS.md).
+Status: **Available** = merged into `main` and self-tested; **In review** = a pull request is open; **Planned** = not started. Progress and test notes live in [PROGRESS.md](PROGRESS.md); the wrap-up acceptance report (what is done, test results, unfinished or degraded items, what you need to do) is [docs/ACCEPTANCE.en.md](docs/ACCEPTANCE.en.md).
+
+**Supporting tools** (for module developers, not standalone products):
+
+| Name | Folder | Purpose |
+|---|---|---|
+| Toolbox Hub Design System | [`design-system/`](design-system/) | Shared color, type, spacing and radius tokens, web and mini program components, light and dark themes; every module's palette comes from here |
+| Mini program previewer | [`tools/wx-preview/`](tools/wx-preview/) | Renders mini program pages approximately in a browser and takes screenshots when WeChat DevTools is not available (all mini program README screenshots come from it; real devices have the final say) |
 
 ## Quick start (about 10 minutes)
 
@@ -92,8 +99,8 @@ The quality bar is in [docs/QUALITY.md](docs/QUALITY.md); check failures, saniti
 
 ## Roadmap
 
-- **v0.1.0 (in progress):** first usable version of every module above, with shared lint, formatting, sanitization scan and CI.
-- **v0.2.0:** mini program phase 2 (optional cloud database sync and usage statistics, off by default, deployed only after you confirm); more templates.
+- **v0.1.0 (to be released):** first usable version of every module above, with shared lint, formatting, sanitization scan, module checks and CI; the All-in-One Toolbox ships an experimental phase-2 cloud sync (off by default; its cloud functions are not deployed). The draft release notes are in [docs/RELEASE-v0.1.0.md](docs/RELEASE-v0.1.0.md); the repository owner publishes them by hand after review.
+- **v0.2.0:** deploy and verify mini program phase 2 in a real CloudBase environment (item by item per `miniapp-toolbox/docs/phase2/test-plan.en.md`) and add countdown sync; walk through both mini programs in WeChat DevTools and on devices; more templates and industry packs.
 - **Later:** driven by issues. Feature requests are welcome in [Issues](../../issues).
 
 ## Contributing

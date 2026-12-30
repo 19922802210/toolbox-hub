@@ -18,17 +18,24 @@
 
 | 模块 | 文件夹 | 类型 | 一句话介绍 | 状态 |
 |---|---|---|---|---|
-| 综合工具箱 | [`miniapp-toolbox/`](miniapp-toolbox/) | 微信小程序 | AI 对话、生图、文案工坊，19 个纯本地小工具，可选的行业模板包，首页个性化 | 评审中 |
-| CloudBase AI 小程序模板 | [`cloudbase-miniapp-ai-starter/`](cloudbase-miniapp-ai-starter/) | 微信小程序模板 | 给领了成长计划额度的开发者：克隆、填环境 ID，就有一个能用的 AI 小程序；可单独拆成仓库 | 评审中 |
-| 物业办公工具台 | [`property-office-desk/`](property-office-desk/) | 本地网页 | 排班、考勤、档案盒台账、夜间抽查，导出 Excel、A4 横向打印，4 套场景预设，中英界面 | 评审中 |
-| 智能排班求解器 | [`shift-scheduler/`](shift-scheduler/) | 本地网页 + 命令行 | 按约束自动排班，排不出来时给出极小冲突集和可一键应用的放宽建议，导出 Excel | 评审中 |
-| 品牌设计生成器 | [`brand-studio/`](brand-studio/) | 本地网页 | Logo SVG 编辑器（60 个自绘图标、10 个模板、一键生成 6 个方案）、品牌色卡（5 种配色方案、50~900 梯度、WCAG 对比度与最近合格色）、导出 SVG / PNG / 图标 ZIP / 品牌包 | 评审中 |
-| 多模型 AI 聊天工作台 | [`ai-chat-workbench/`](ai-chat-workbench/) | 本地网页 | 自己填接口和 Key（只存本机，可选只本次有效），2~4 个模型并排对比，演示模式，导出 Markdown | 评审中 |
-| 物业安全巡检 PWA | [`patrol-pwa/`](patrol-pwa/) | PWA | 离线巡检打卡（扫码 / 编码 / 列表）、异常拍照转工单、SVG 统计图表、二维码标签，数据存 IndexedDB | 评审中 |
-| 个人知识库 | [`knowledge-base/`](knowledge-base/) | 本地网页 | Markdown 笔记、`[[双向链接]]` 与反向链接、关系图谱、全文搜索、历史版本、导入导出（兼容 Obsidian） | 评审中 |
-| 商场物业经营模拟 | [`mall-tycoon/`](mall-tycoon/) | 网页游戏 | 按月推进的商场物业经营小游戏：招商谈判与续约、客流模型、人员与设备、营销边际递减、消防检查与重大事故、损益表与 SVG 曲线、27 种随机事件、3 个存档位 + 自动存档，所有公式公开 | 评审中 |
+| 综合工具箱 | [`miniapp-toolbox/`](miniapp-toolbox/) | 微信小程序 | AI 对话、生图、文案工坊，19 个纯本地小工具，可选的行业模板包，首页个性化；二期云同步（实验，默认关闭，云函数需你确认后手动部署） | 可用 |
+| CloudBase AI 小程序模板 | [`cloudbase-miniapp-ai-starter/`](cloudbase-miniapp-ai-starter/) | 微信小程序模板 | 给领了成长计划额度的开发者：克隆、填环境 ID，就有一个能用的 AI 小程序；可单独拆成仓库 | 可用 |
+| 物业办公工具台 | [`property-office-desk/`](property-office-desk/) | 本地网页 | 排班、考勤、档案盒台账、夜间抽查，导出 Excel、A4 横向打印，4 套场景预设，中英界面 | 可用 |
+| 智能排班求解器 | [`shift-scheduler/`](shift-scheduler/) | 本地网页 + 命令行 | 按约束自动排班，排不出来时给出极小冲突集和可一键应用的放宽建议，导出 Excel | 可用 |
+| 品牌设计生成器 | [`brand-studio/`](brand-studio/) | 本地网页 | Logo SVG 编辑器（60 个自绘图标、10 个模板、一键生成 6 个方案）、品牌色卡（5 种配色方案、50~900 梯度、WCAG 对比度与最近合格色）、导出 SVG / PNG / 图标 ZIP / 品牌包 | 可用 |
+| 多模型 AI 聊天工作台 | [`ai-chat-workbench/`](ai-chat-workbench/) | 本地网页 | 自己填接口和 Key（只存本机，可选只本次有效），2~4 个模型并排对比，演示模式，导出 Markdown | 可用 |
+| 物业安全巡检 PWA | [`patrol-pwa/`](patrol-pwa/) | PWA | 离线巡检打卡（扫码 / 编码 / 列表）、异常拍照转工单、SVG 统计图表、二维码标签，数据存 IndexedDB | 可用 |
+| 个人知识库 | [`knowledge-base/`](knowledge-base/) | 本地网页 | Markdown 笔记、`[[双向链接]]` 与反向链接、关系图谱、全文搜索、历史版本、导入导出（兼容 Obsidian） | 可用 |
+| 商场物业经营模拟 | [`mall-tycoon/`](mall-tycoon/) | 网页游戏 | 按月推进的商场物业经营小游戏：招商谈判与续约、客流模型、人员与设备、营销边际递减、消防检查与重大事故、损益表与 SVG 曲线、27 种随机事件、3 个存档位 + 自动存档，所有公式公开 | 可用 |
 
-状态说明：**可用** = 已合并进 `main` 且自测通过；**评审中** = 已有对应的 Pull Request；**规划中** = 还没开始。各模块的进度和自测记录见 [PROGRESS.md](PROGRESS.md)。
+状态说明：**可用** = 已合并进 `main` 且自测通过；**评审中** = 已有对应的 Pull Request；**规划中** = 还没开始。各模块的进度和自测记录见 [PROGRESS.md](PROGRESS.md)，收尾验收清单（完成项、测试结果、未完成 / 降级项、需要你做的事）见 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)。
+
+**配套工具**（给模块开发者用，不是独立产品）：
+
+| 名称 | 文件夹 | 用途 |
+|---|---|---|
+| 工具箱中枢设计系统 | [`design-system/`](design-system/) | 统一的颜色、字号、间距、圆角令牌，网页与小程序两套组件，深浅主题；各模块的界面配色来自这里 |
+| 小程序预览器 | [`tools/wx-preview/`](tools/wx-preview/) | 没有微信开发者工具时，在浏览器里近似渲染小程序页面并截图（小程序 README 的截图都由它生成，以真机为准） |
 
 ## 快速开始（10 分钟）
 
@@ -106,8 +113,8 @@ npm run check   # lint + 格式检查 + 脱敏扫描 + 模块规范检查 + 全�
 
 ## 路线图
 
-- **v0.1.0（进行中）**：上表全部模块的首个可用版本，统一的 lint、格式、脱敏扫描与 CI。
-- **v0.2.0**：小程序二期（可选的云数据库同步与用量统计，默认关闭，部署前需你确认）；更多文案模板与行业模板包。
+- **v0.1.0（待发布）**：上表全部模块的首个可用版本，统一的 lint、格式、脱敏扫描、模块规范检查与 CI；综合工具箱附带二期云同步的实验版（默认关闭，云函数没有部署）。发布说明草稿见 [docs/RELEASE-v0.1.0.md](docs/RELEASE-v0.1.0.md)，由仓库所有者确认后手动发布。
+- **v0.2.0**：在真实云开发环境部署并验证小程序二期（按 `miniapp-toolbox/docs/phase2/test-plan.md` 逐项确认），补上倒数日同步；在微信开发者工具和真机上走一遍两个小程序；更多文案模板与行业模板包。
 - **以后**：根据 Issue 反馈决定。欢迎在 [Issues](../../issues) 里提需求。
 
 ## 参与贡献

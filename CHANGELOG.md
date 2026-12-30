@@ -6,6 +6,7 @@
 
 ### 新增 / Added
 
+- 收尾验收报告 `docs/ACCEPTANCE.md` / `docs/ACCEPTANCE.en.md`：完成清单、测试结果（单测合计 2003 项、8 套浏览器端到端）、脱敏终查、未完成与降级项、所有者待办与改名建议；发布说明草稿 `docs/RELEASE-v0.1.0.md` 补全；README 增加「配套工具」一节。/ Wrap-up acceptance report (done list, test results, final sanitization check, unfinished items, owner to-dos and rename suggestions), completed release-notes draft, and a "Supporting tools" section in the READMEs.
 - 商场物业经营模拟 `mall-tycoon/`：36 个月回合制经营游戏（招商谈判、合同续约、客流连乘模型、四部门编制与培训、设备劣化与保养、营销边际递减与疲劳、季度消防检查、重大事故、贷款与损益表、27 种随机事件），可设种子可复现，存档带版本号与校验和，帮助页与 docs/game-design 的表格同源生成，`node tools/balance.js` 4 策略 × 200 局平衡模拟；107 项单测 + 19 步端到端测试。/ Mall Tycoon: a 36-month turn-based mall management sim (leasing, renewals, footfall model, staffing, equipment, marketing with diminishing returns, fire inspections, major accidents, loans and P&L, 27 random events), seedable and reproducible, versioned saves with checksums, help page and design-doc tables generated from the same data, a 4-strategy × 200-game balance tool; 107 unit tests and a 19-step e2e.
 - 品牌设计生成器 `brand-studio/`：Logo SVG 编辑器（文字 / 图形 / 60 个自绘图标 / 组合，8 向手柄、旋转、对齐分布、图层、200 步撤销）、10 个起步模板与一键生成 6 个候选（本地规则 + 种子，不调用 AI）、OKLCH 品牌色卡（5 种方案、50~900 梯度、锁定后重新生成）、WCAG 对比度检查与最近合格色、导出 SVG / PNG 1×·2×·4× / 图标 ZIP / 品牌包 ZIP（含 brand-guide.html，自写仅存储 ZIP + CRC32）、多项目本地存储与 JSON 导入导出；136 项单测 + 32 步端到端测试。/ Brand Studio: logo SVG editor, 10 templates and 6 locally generated designs, OKLCH brand palette with 50–900 shades, WCAG contrast with nearest passing colors, SVG / PNG / icon ZIP / brand kit export, local projects with JSON import / export; 136 unit tests and a 32-step e2e.
 - 综合工具箱二期云同步（实验，默认关闭）`miniapp-toolbox/`：云函数 `hub-sync` / `hub-usage` / `hub-ai`（`wx-server-sdk` ^4.0.3，以调用者的用户身份调用 AI，只允许小程序调用、没有 HTTP 访问），数据库安全规则全部禁止客户端直连，多设备同步、按天用量、导出 / 删除我的云端数据、演示模式本机模拟云端；中英文方案设计、资源点估算、部署步骤与测试计划；99 项新单测。**未部署**，部署需所有者确认。/ Toolbox phase-2 cloud sync (experimental, off by default): three cloud functions that only the mini program can call (AI as the calling user), security rules with no direct client access, multi-device sync, daily usage, export / delete, demo-mode simulation; bilingual design, estimate, deployment and test docs; 99 new tests. **Not deployed**; deployment needs the owner's confirmation.
@@ -34,6 +35,7 @@
 
 ### 修复 / Fixed
 
+- 合规说明：成长计划三期（2027-01-01 起）的生图模型按官方页面更正为只有 `hy-image-v3.5`（之前误写为同时包含 `hy-image-v3.5-preview`），并说明小程序当前调用 `-preview`、需要所有者在三期前核对。/ Compliance notes: the phase-3 image model now matches the official page (`hy-image-v3.5` only), with a note that the mini programs still call `-preview` and the owner must check before phase 3.
 - 脱敏扫描：参数拼错、`--deny-file` 漏写路径、放过清单写错时不再「什么都没查就显示通过」，改为报错退出（退出码 2）；`**/` 不再匹配半个目录名；`+86` 前缀和带分隔符的手机号、带符号的密码不再漏报；私有词表命中不再露出词的头尾字符。
 - `run-tests.js --only` 写错文件夹名时报错，不再显示通过。
 - `npm run lint` 有警告时也会失败。

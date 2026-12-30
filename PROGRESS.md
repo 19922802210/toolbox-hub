@@ -8,17 +8,17 @@ Rules: updated after every step. **Verified** = actually run; **simulated** = ru
 | 编号 / # | 工作项 / Item | 文件夹 / Folder | 分支 / Branch | PR | 状态 / Status |
 |---|---|---|---|---|---|
 | 0 | 仓库开源底座 / Open-source foundation | 根目录 / root | `hub/00-foundation` | #1 | 已合并 / Merged |
-| A1 | 小程序综合工具箱（成熟版）/ All-in-One Toolbox mini program | `miniapp-toolbox/` | `hub/a1-miniapp-toolbox` | #7 | 评审中 / In review |
-| A2 | 开源模板 / CloudBase AI Starter | `cloudbase-miniapp-ai-starter/` | `hub/a2-miniapp-ai-starter` | #10 | 评审中 / In review |
-| A3 | 物业办公工具台 / Property Office Desk | `property-office-desk/` | `hub/a3-property-office-desk` | #11 | 评审中 / In review |
-| B8 | 智能排班求解器 / Shift Scheduler | `shift-scheduler/` | `hub/b08-shift-scheduler` | #13 | 评审中 / In review |
-| B10 | 品牌设计生成器 / Brand Studio | `brand-studio/` | `hub/b10-brand-studio` | 见日志 / see log | 评审中 / In review |
-| B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | #12 | 评审中 / In review |
-| B12 | 物业安全巡检 PWA / Patrol PWA | `patrol-pwa/` | `hub/b12-patrol-pwa` | #15 | 评审中 / In review |
+| A1 | 小程序综合工具箱（成熟版）/ All-in-One Toolbox mini program | `miniapp-toolbox/` | `hub/a1-miniapp-toolbox` | #7 | 已合并 / Merged |
+| A2 | 开源模板 / CloudBase AI Starter | `cloudbase-miniapp-ai-starter/` | `hub/a2-miniapp-ai-starter` | #10 | 已合并 / Merged |
+| A3 | 物业办公工具台 / Property Office Desk | `property-office-desk/` | `hub/a3-property-office-desk` | #11 | 已合并 / Merged |
+| B8 | 智能排班求解器 / Shift Scheduler | `shift-scheduler/` | `hub/b08-shift-scheduler` | #13 | 已合并 / Merged |
+| B10 | 品牌设计生成器 / Brand Studio | `brand-studio/` | `hub/b10-brand-studio` | #30 | 评审中 / In review |
+| B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | #12 | 已合并 / Merged |
+| B12 | 物业安全巡检 PWA / Patrol PWA | `patrol-pwa/` | `hub/b12-patrol-pwa` | #15 | 已合并 / Merged |
 | B13 | 个人知识库 / Knowledge Base | `knowledge-base/` | `hub/b13-knowledge-base` | #22 | 评审中 / In review |
-| B14 | 商场物业经营模拟游戏 / Mall Tycoon | `mall-tycoon/` | `hub/b14-mall-tycoon` | 见日志 / see log | 评审中 / In review |
-| C | 小程序二期方案（设计 + 云函数）/ Mini program phase 2 | `miniapp-toolbox/cloudfunctions/` 等 | `hub/c-miniapp-phase2` | 见日志 / see log | 评审中 / In review（未部署 / not deployed） |
-| D | 收尾：总览、风格统一、验收报告 / Wrap-up | 根目录 / root | `hub/d-wrap-up` | — | 未开始 / Not started |
+| B14 | 商场物业经营模拟游戏 / Mall Tycoon | `mall-tycoon/` | `hub/b14-mall-tycoon` | #31 | 评审中 / In review |
+| C | 小程序二期方案（设计 + 云函数）/ Mini program phase 2 | `miniapp-toolbox/cloudfunctions/` 等 | `hub/c-miniapp-phase2` | #27 | 评审中 / In review（未部署 / not deployed） |
+| D | 收尾：总览、风格统一、验收报告 / Wrap-up | 根目录 / root | `hub/d-wrap-up` | 见日志 / see log | 评审中 / In review |
 
 不在本清单内：任务 3~7 由另一个会话负责，本会话不做、不改它的分支；任务 9 未分配给本会话。
 Out of scope: tasks 3–7 belong to another session (their branches are never touched here); task 9 was not assigned to this session.
@@ -27,6 +27,8 @@ Out of scope: tasks 3–7 belong to another session (their branches are never to
 
 分支按上表顺序叠加：每个分支都从上一个分支切出，所有 PR 都指向 `main`。**请按编号顺序合并**；先合并后面的 PR 会把前面的提交一起带进 `main`。只看某个 PR 自己的改动，用 PR 描述里给出的对比链接。
 Branches are stacked in the order above and every PR targets `main`. **Merge in order**; merging a later PR first also brings in the earlier commits. Each PR description links to a compare view that shows only its own changes.
+
+收尾时建议的完整顺序（含其他两条线，已模拟合并并跑过全部检查）/ Suggested full order at wrap-up, including the other lines (simulated and fully checked): #21 → #22 → #23 → #24 → #25 → #27 → #28 → #29 → #30 → #31 → 收尾 PR / wrap-up PR。
 
 ## 决策记录 / Decisions
 
@@ -46,6 +48,8 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
 | D-12 | 自研的小程序预览器只用于内部审查，不提交；截图和界面检查统一用界面线已合并的 `tools/wx-preview` / My previewer stays internal; screenshots use the merged `tools/wx-preview` | 避免两个功能重复的工具 / Avoid duplicate tools |
 | D-13 | 模块接入设计系统由界面线负责（另开 `ui/<模块>` 分支）；本线只修功能性 bug 和明显的布局故障，色板与整体视觉不动 / The UI line integrates the design system; this line fixes functional bugs and broken layout only | 与界面线分工，不重复 / Division of work between lines |
 | D-15 | B 组按完成先后入栈（B11 先于 B8），合并仍按 PR 编号顺序 / B modules are stacked in the order they finish; merge by PR number | 已完成的先交付，不等慢的 / Ship what is ready |
+| D-16 | 改名由内核质量线的 #25 统一完成；本线不重复改，只让自己的分支不引入旧名，并在收尾分支合并 #25，使状态表与改名后的文字一致 / The rename is done once in #25; this line keeps its branches clean and merges #25 into the wrap-up branch | 避免三条线重复改同一批文件产生冲突 / Avoid three lines editing the same files |
+| D-17 | 二期生图模型维持 `hy-image-v3.5-preview`，只更正合规说明并列为所有者待核对项 / Keep `hy-image-v3.5-preview` for now; correct the compliance doc and flag it | 官方尚未给出 `hy-image-v3.5` 的小程序调用方式，凭猜测改代码风险更大 / No official client call documented yet for `hy-image-v3.5` |
 | D-14 | 12-31 收尾冻结：不再加新功能，只做收尾、双语、测试、脱敏终查、截图、PR；做不完的列为未完成项，不留半成品分支 / Feature freeze on 12-31 | 所有者要求 12-31 完成 / Owner's deadline |
 
 ## 工作日志 / Log
@@ -85,3 +89,7 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
   B10 Brand Studio: resumed after throttling; fixed double-click editing, garbled Chinese ZIP names on Linux, hidden zoom buttons and missing thumbnails; e2e, 9 screenshots, bilingual README and design docs. 136 unit tests and a 32-step e2e pass.
 - B14 商场物业经营模拟：前一位子代理写好核心逻辑后被限流中断，由新的子代理在其基础上补完界面、存档、语言包、平衡脚本、测试与文档，并修了核心里的问题（事件按错的月份触发、所有事件共用一个随机流、现金不足时重大事故两个选项都付不起导致无法结束本月、激进营销没有代价、开局几乎没有意向商户、主力店必亏）。107 项单测、19 步 e2e，`node tools/balance.js` 4 种策略各 200 局：均衡 99% 过关、只省钱 1% 过关且 47% 破产。
   B14 Mall Tycoon: UI, saves, i18n, balance tool, tests and docs built on the earlier core; six core bugs fixed. 107 unit tests, a 19-step e2e; balance: balanced 99% pass, cost-cutting 1% pass and 47% bankrupt.
+- 12-30 晚：所有者要求改名（工具箱中枢 / Toolbox Hub、综合工具箱 / All-in-One Toolbox、物业办公工具台）。内核质量线已在 #25 统一替换并加防回退测试；本线让 C 避开 #25 改动的行，B13 的备份标识改为中性的 `knowledge-base`（#22 补充提交），B10、B14 直接用新名字。
+  Evening: rename requested by the owner. #25 (quality line) does the replacement with a regression test; this line keeps its branches clear of #25's lines and renamed B13's backup id.
+- D 收尾：合并 #25；README 中英总览的状态改为合并后的实际状态，补「配套工具」（设计系统、小程序预览器）与验收报告入口；合规说明更正三期生图模型（官方只列 `hy-image-v3.5`）并列为待核对；发布说明草稿补全；脱敏终查（文件 + 全部分支历史 + 私有词表）；新增中英验收报告 `docs/ACCEPTANCE.md`。把全部未合并 PR 按编号顺序模拟合并：无冲突，`npm run check` 通过，8 套浏览器 e2e 全部通过，单测合计 2003 项。
+  D wrap-up: merged #25; README statuses, supporting tools and acceptance link; compliance correction for the phase-3 image model; release notes draft; final sanitization scan; bilingual acceptance report. Simulated merging every open PR in number order: no conflicts, full check and all 8 e2e suites pass, 2003 unit tests in total.

@@ -30,9 +30,11 @@ Other sources (for example HTTP API calls with an API key, or the OpenAI SDK poi
 | Phase | Dates | Text models | Image models |
 |---|---|---|---|
 | Phase 2 | 2026-07-01 to 2026-12-31 | hy4-flash, hy4, deepseek-v4.1-flash, deepseek-v4.1-flash-1017 | hy-image-v3.5-preview |
-| Phase 3 | 2027-01-01 to 2027-06-30 | hy4-flash, hy4, deepseek-v4.1-flash-1214 | hy-image-v3.5, hy-image-v3.5-preview |
+| Phase 3 | 2027-01-01 to 2027-06-30 | hy4-flash, hy4, deepseek-v4.1-flash-1214 | hy-image-v3.5 |
 
 Also: deepseek-v4.1-flash and deepseek-v4.1-flash-1017 are scheduled to retire on 2027-01-22, and a single text request must stay under 50k input tokens or the platform pauses usage. The mini program modules keep the model list as dated configuration that switches automatically; see their READMEs.
+
+> **The image model needs the repository owner's check before 2027-01-01.** The official Growth Plan page (checked on 2026-12-30) lists only `hy-image-v3.5` as the phase-3 image model; phase 2 is `hy-image-v3.5-preview`. This file used to list both for phase 3, which is now corrected. The usage guide still only documents how to call `hy-image-v3.5-preview` (`modelPath` and response shape), both mini programs and the phase-2 cloud functions still call it, and the image model is not part of the dated configuration. Whether `-preview` keeps using the free image quota in phase 3, and how to call `hy-image-v3.5`, can only be confirmed once the official docs are updated; when the image quota runs out, the CloudBase plan cannot cover image generation and calls fail. After confirming, change together: `services/ai-core.js` (`IMAGE_MODEL`) and `scripts/check.js` (allow-list) in both mini programs, and `miniapp-toolbox/scripts/cloud-shared/models.js` (then run `node scripts/sync-cloud-shared.js`).
 
 ## 4. How each module calls AI
 
