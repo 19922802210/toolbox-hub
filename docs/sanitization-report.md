@@ -49,3 +49,10 @@ Outside the file contents (owner's decision): the first commit, created on the G
 | 规则扫描（`cloudbase-miniapp-ai-starter/`）/ Rule scan | 0 命中 / 0 hits |
 | 私有词表 / Private word list | 0 命中 / 0 hits |
 | 说明 / Notes | 详见模块内 `docs/脱敏自查.md`。/ See the module's `docs/脱敏自查.md`. |
+
+### 2026-12-30 · A3 办公工具台 / Property Office Desk（`hub/a3-property-office-desk`）
+
+| 项 / Item | 结果 / Result |
+|---|---|
+| 规则扫描 / Rule scan | 0 命中 / 0 hits（`lib/xlsx.full.min.js` 为第三方原文，只查私有词表 / vendored, word list only） |
+| 私有词表 / Private word list | 0 命中 / 0 hits |

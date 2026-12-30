@@ -6,6 +6,7 @@
 
 ### 新增 / Added
 
+- 商场物业办公工具台 `property-office-desk/` v2：排班 / 考勤 / 档案盒 / 夜间抽查，可配置单位与班次、4 套预设、首次向导、轮换填充、借还记录、中英界面；SheetJS 升级到 0.20.3；四类 Excel 导出与 A4 打印在 Chromium 里验证，106 项单测 + 25 步端到端测试。/ Property Office Desk v2 with configurable organization, presets, wizard, rotation fill, borrow history, zh / en UI, SheetJS 0.20.3, exports and printing verified in Chromium.
 - 开源模板 `cloudbase-miniapp-ai-starter/` 0.2.0：带日期的模型清单（成长计划二期 / 三期）、单次输入长度保护、游客模式演示、预览审查回归修复，341 项单测；目录自带 LICENSE、CI、Issue / PR 模板，可单独拆仓。/ CloudBase AI Starter 0.2.0: dated model catalog, input guard, tourist-mode demo, regression fixes, 341 tests, ready to split into its own repository.
 - 综合工具箱 `miniapp-toolbox/`：AI 对话 / 生图 / 文案工坊 + 19 个本地工具（新增人民币大写、房贷、倒数日、文本对比、进制、颜色、正则、随机），物业安保 / 电商 / 自媒体模板包，首页个性化，演示模式，中英双语，442 项单测。/ All-in-one Toolbox mini program with 19 local tools, industry template packs, home personalization, demo mode, zh / en UI and 442 unit tests.
 - 仓库开源底座：MIT 许可证、中英文 README、贡献指南、行为准则、安全策略、Issue / PR 模板、CI（lint、格式检查、脱敏扫描、单测）、工程约定与合规说明。
