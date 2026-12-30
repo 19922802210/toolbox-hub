@@ -285,3 +285,13 @@
 #demo-slot:not(:empty) {
   margin-bottom: var(--sp-4);
 }
+@media (max-width: 480px) {
+  .g-type__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .g-type__tag {
+    width: auto;
+  }
+}

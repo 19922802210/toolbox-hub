@@ -1511,6 +1511,31 @@ button.dl-list-item:hover {
   white-space: nowrap;
 }
 
+/* 断网提示条（DlUI.offlineBanner） */
+.dl-offline {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--sp-3) + env(safe-area-inset-top));
+  z-index: var(--z-toast);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  max-width: calc(100% - var(--sp-8));
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-full);
+  background: var(--c-warning-soft);
+  color: var(--c-warning-text);
+  font-size: var(--fs-footnote);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--shadow-md);
+  animation: dl-toast-in var(--dur-base) var(--ease-spring);
+}
+.dl-segmented--block {
+  display: flex;
+  width: 100%;
+}
+
 /* 提示块 */
 .dl-callout {
   display: flex;

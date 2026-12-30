@@ -13,6 +13,8 @@
  *   await DlUI.busy(button, async () => { … })                防重复点击：处理中禁用并转圈
  *   DlUI.icon('home')                    → <i class="dl-icon i-home" aria-hidden="true">
  *   DlUI.demoBanner(el, { text, actionText, onAction })
+ *   DlUI.themeSwitcher(el)               跟随系统 / 浅色 / 深色分段控件（设置页用）
+ *   DlUI.offlineBanner()                 断网时顶部提示「修改先保存在本机」，恢复后提示一次
  *   DlUI.reveal(listEl)                  子元素依次淡入
  *   DlUI.countUp(el, 1280)               数字滚动到目标值
  *   DlUI.tabs(el, onChange) / DlUI.segmented(el, onChange)   键盘可操作的选项卡 / 分段控件
@@ -47,7 +49,9 @@
       demoAction: '如何配置',
       themeSystem: '跟随系统',
       themeLight: '浅色',
-      themeDark: '深色'
+      themeDark: '深色',
+      offlineBanner: '网络已断开，修改先保存在本机',
+      onlineAgain: '网络已恢复'
     },
     en: {
       ok: 'OK',
@@ -66,7 +70,9 @@
       demoAction: 'How to set up',
       themeSystem: 'System',
       themeLight: 'Light',
-      themeDark: 'Dark'
+      themeDark: 'Dark',
+      offlineBanner: 'You are offline. Changes are saved on this device.',
+      onlineAgain: 'Back online'
     }
   };
   let locale = 'zh';
@@ -470,6 +476,79 @@
     return bar;
   }
 
+  /* ---------------- 主题切换控件 ---------------- */
+  /**
+   * 在容器里放一个「跟随系统 / 浅色 / 深色」分段控件，和 DlUI.theme 双向同步。各模块的设置页直接用它，保证体验一致。
+   * @returns {HTMLElement|null}
+   */
+  function themeSwitcher(container, opts) {
+    if (!hasDom || !container) return null;
+    const o = opts || {};
+    const seg = el('div', 'dl-segmented' + (o.block ? ' dl-segmented--block' : ''));
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', o.label || t('themeSystem') + ' / ' + t('themeLight') + ' / ' + t('themeDark'));
+    const items = [
+      ['system', 'monitor', 'themeSystem'],
+      ['light', 'sun', 'themeLight'],
+      ['dark', 'moon', 'themeDark']
+    ];
+    for (const [value, ic, key] of items) {
+      const b = el('button');
+      b.type = 'button';
+      b.dataset.value = value;
+      b.appendChild(icon(ic));
+      b.appendChild(el('span', '', t(key)));
+      seg.appendChild(b);
+    }
+    const sync = () =>
+      seg
+        .querySelectorAll('button')
+        .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === theme.get())));
+    segmented(seg, (value) => {
+      theme.set(value);
+      if (typeof o.onChange === 'function') o.onChange(value);
+    });
+    theme.onChange(sync);
+    container.appendChild(seg);
+    sync();
+    return seg;
+  }
+
+  /* ---------------- 断网提示 ---------------- */
+  /**
+   * 监听网络状态：断网时在页面顶部显示提示条，恢复后自动消失并提示一次。返回取消监听的函数。
+   * 离线可用的模块（PWA）用它告诉用户「现在的修改只保存在本机」。
+   */
+  function offlineBanner(opts) {
+    if (!hasDom || !root.addEventListener) return () => {};
+    const o = opts || {};
+    let bar = null;
+    const show = () => {
+      if (bar) return;
+      bar = el('div', 'dl-offline');
+      bar.setAttribute('role', 'status');
+      bar.appendChild(icon('wifi-off'));
+      bar.appendChild(el('span', '', o.text || t('offlineBanner')));
+      document.body.appendChild(bar);
+    };
+    const hide = (announce) => {
+      if (!bar) return;
+      bar.remove();
+      bar = null;
+      if (announce) toast(o.backText || t('onlineAgain'), { type: 'success' });
+    };
+    const onOff = () => show();
+    const onOn = () => hide(true);
+    root.addEventListener('offline', onOff);
+    root.addEventListener('online', onOn);
+    if (root.navigator && root.navigator.onLine === false) show();
+    return () => {
+      root.removeEventListener('offline', onOff);
+      root.removeEventListener('online', onOn);
+      hide(false);
+    };
+  }
+
   /* ---------------- 动效 ---------------- */
   const reducedMotion = () =>
     !!(hasDom && root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -556,6 +635,8 @@
     busy,
     icon: (name) => (hasDom ? icon(name) : null),
     demoBanner,
+    themeSwitcher,
+    offlineBanner,
     reveal,
     countUp,
     tabs,

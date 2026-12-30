@@ -97,13 +97,13 @@
       node.textContent = tr(key, zhCache[key]);
     });
     $$('#lang-seg > button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === lang)));
+    renderThemeSwitcher();
+    renderDemoBanner();
     renderDynamic();
   }
 
   /* ---------- 主题 ---------- */
   function syncThemeButtons() {
-    const pref = UI.theme.get();
-    $$('#theme-seg > button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === pref)));
     const top = $('#theme-toggle-top .dl-icon');
     if (top) top.className = 'dl-icon ' + (UI.theme.resolved() === 'dark' ? 'i-sun' : 'i-moon');
   }
@@ -112,10 +112,15 @@
     renderSwatches();
   });
   UI.theme.init();
-  UI.segmented($('#theme-seg'), (value) => {
-    UI.theme.set(value);
-    UI.toast((lang === 'en' ? 'Theme: ' : '主题：') + UI.theme.label(value), { type: 'info', duration: 1200 });
-  });
+  // 主题分段控件随语言重建（控件里的文字来自 DlUI 内置文案）
+  function renderThemeSwitcher() {
+    const slot = $('#theme-slot');
+    UI._clear(slot);
+    UI.themeSwitcher(slot, {
+      onChange: (value) =>
+        UI.toast((lang === 'en' ? 'Theme: ' : '主题：') + UI.theme.label(value), { type: 'info', duration: 1200 })
+    });
+  }
   $('#theme-toggle-top').addEventListener('click', () => UI.theme.toggle());
   UI.segmented($('#lang-seg'), (value) => {
     lang = value === 'en' ? 'en' : 'zh';
@@ -308,6 +313,22 @@
     });
   }
 
+  /* ---------- 演示模式提示条（随语言重建） ---------- */
+  function renderDemoBanner() {
+    const slot = $('#demo-slot');
+    UI._clear(slot);
+    UI.demoBanner(slot, {
+      onAction: () =>
+        UI.alert({
+          title: lang === 'en' ? 'About demo mode' : '关于演示模式',
+          message:
+            lang === 'en'
+              ? 'Modules start in demo mode when no config is filled in: sample data only, no network. Each module README explains how to switch to real mode.'
+              : '模块没有填写配置时自动进入演示模式：只用示例数据，不联网。切换到真实模式的方法见各模块 README。'
+        })
+    });
+  }
+
   /* ---------- 按钮演示 ---------- */
   $$('[data-demo-buttons] > button').forEach((btn) => {
     btn.addEventListener('click', () =>
@@ -440,16 +461,6 @@
   $('#icon-filter').addEventListener('input', (e) => renderIcons(e.target.value));
 
   /* ---------- 演示模式提示条、数字滚动、进度 ---------- */
-  UI.demoBanner($('#demo-slot'), {
-    onAction: () =>
-      UI.alert({
-        title: lang === 'en' ? 'About demo mode' : '关于演示模式',
-        message:
-          lang === 'en'
-            ? 'Modules start in demo mode when no config is filled in: sample data only, no network. Each module README explains how to switch to real mode.'
-            : '模块没有填写配置时自动进入演示模式：只用示例数据，不联网。切换到真实模式的方法见各模块 README。'
-      })
-  });
   $$('[data-count]').forEach((node) => UI.countUp(node, Number(node.getAttribute('data-count'))));
   requestAnimationFrame(() => {
     const bar = $('#patrol-progress > span');
@@ -460,4 +471,5 @@
   renderIcons('');
   applyLang();
   syncThemeButtons();
+  UI.offlineBanner();
 })();

@@ -35,6 +35,8 @@ test('中英文案 key 一一对应', () => {
 });
 
 test('没有 DOM 时界面函数不抛错', () => {
+  assert.equal(UI.themeSwitcher(null), null);
+  assert.equal(typeof UI.offlineBanner(), 'function');
   assert.equal(UI.toast('x'), null);
   assert.equal(UI.state(null, { status: 'empty' }), null);
   assert.equal(UI.icon('home'), null);
