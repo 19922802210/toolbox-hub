@@ -2,7 +2,7 @@
 
 本目录既是**组件库**（`components/`、`styles/`、`utils/`、`behaviors/`），也是一个**能直接导入微信开发者工具的示例小程序**（`app.json`、`pages/`、`custom-tab-bar/`）。示例里全部是本地示例数据，不连云开发。
 
-示例页面同时是常见页面的模板：首页（问候、头图指标、功能宫格、待办）、AI 对话（打字机输出、停止、复制 / 重新生成 / 收藏、快捷提问、模型切换）、列表三态、设置、透明导航栏详情页。
+示例页面同时是常见页面的模板：首页（问候、头图指标与趋势线、功能宫格、待办）、AI 对话（打字机输出、停止、复制 / 重新生成 / 收藏、快捷提问、模型切换）、列表三态、设置、透明导航栏详情页。
 
 > English: a WeChat mini program component kit plus a runnable demo app. Import this folder in WeChat DevTools (AppID `touristappid` works for a test account). Components are API-compatible with the dinglaoban-toolbox components (`dl-empty`, `dl-error`, `dl-loading`, `dl-toast`, `dl-skeleton`, `dl-menu`, `dl-icon`).
 
@@ -30,6 +30,7 @@ styles/dl-tokens.wxss   设计令牌（构建生成）
 styles/dl-base.wxss     页面基础样式与常用类（.dl-page、.dl-card、.dl-tile、.dl-tag、.dl-list …）
 utils/dl-tokens.js      令牌的 JS 版（构建生成）
 utils/dl-ui.js          主题、内置文案、toast / confirm 封装、selectTab
+utils/dl-chart.js       趋势图（生成 SVG 的 data URI，给 <image> 用；纯函数，可选）
 behaviors/dl-theme.js   页面 / 组件的主题行为
 components/dl-*/        组件
 theme.json              原生导航栏、窗口、tabBar 的深浅色（构建生成）
@@ -86,6 +87,38 @@ theme.json              原生导航栏、窗口、tabBar 的深浅色（构建�
 
 `dl-empty`、`dl-error`、`dl-loading`、`dl-toast`、`dl-skeleton`、`dl-menu`、`dl-icon` 的属性、方法和事件名与 dinglaoban-toolbox 系列一致，可以直接替换。
 
+## 趋势图
+
+`utils/dl-chart.js` 把一组数字画成平滑趋势线，输出 SVG 的 data URI，放进 `<image>` 就能显示，不用 canvas，也不需要图表库：
+
+```js
+const chart = require('../../utils/dl-chart');
+const ui = require('../../utils/dl-ui');
+
+Page({
+  behaviors: [dlTheme],
+  // 颜色只能传色值。dl-theme 行为第一次同步和每次换主题都会调用这个方法
+  onDlThemeChange(theme) {
+    this.setData({ spark: chart.sparklineUri([38, 42, 40, 47, 51, 49, 59], { color: ui.color('primary', theme), stretch: true }) });
+  }
+});
+```
+
+```xml
+<image class="spark" src="{{spark}}" mode="scaleToFill" aria-hidden="true" />
+```
+
+| 选项 | 默认 | 说明 |
+|---|---|---|
+| `width` / `height` | 120 / 36 | 画布尺寸，和 `<image>` 的显示尺寸一致时最清晰 |
+| `color` | `#FF7A24` | 只收 `#rgb`、`#rrggbb`、`rgb()`、`rgba()`，别的字符串回落到默认色 |
+| `strokeWidth` | 2 | 线宽 |
+| `fill` | `true` | 线下渐变填充 |
+| `dot` | `true`（`stretch` 时 `false`） | 末端圆点 |
+| `stretch` | `false` | 图片宽度不固定（`width: 100%`）时打开：横向铺满，线宽不变 |
+
+总览页头图和组件页「数据卡片」是两个现成例子。
+
 ## 注意
 
 - 组件样式是隔离的，组件 WXSS 里只用类选择器（微信不支持在组件里用标签选择器）；颜色全部来自页面上的 CSS 变量，所以组件不需要 `theme` 属性（保留只为兼容）。
@@ -96,4 +129,4 @@ theme.json              原生导航栏、窗口、tabBar 的深浅色（构建�
 
 | 已验证 | 模拟验证 | 未验证 |
 |---|---|---|
-| `npm test`：6 个页面与组件文件齐全、`usingComponents` 路径存在、WXML 里每个事件绑定都有对应方法、组件事件都有 `triggerEvent`、组件 WXSS 没有标签选择器、旧组件接口兼容 | wx-preview 渲染全部 6 个页面的浅色 / 深色截图；巡检全部可点元素 0 缺方法 0 报错；三态切换、toast、确认框、菜单、底部面板、遮罩加载、tab 切换动画在预览器里手动点过 | 微信开发者工具与真机渲染；`page-meta` 注入变量在 Skyline 渲染引擎下的表现；`backdrop-filter` 在低版本安卓上的效果 |
+| `npm test`：6 个页面与组件文件齐全、`usingComponents` 路径存在、WXML 里每个事件绑定都有对应方法、组件事件都有 `triggerEvent`、组件 WXSS 没有标签选择器、旧组件接口兼容、主题行为按时调用 `onDlThemeChange`、趋势图的坐标 / base64 / 颜色与尺寸过滤 | wx-preview 渲染全部 6 个页面的浅色 / 深色截图；巡检全部可点元素 0 缺方法 0 报错；三态切换、toast、确认框、菜单、底部面板、遮罩加载、tab 切换动画在预览器里手动点过；运行中切换深色后，数据卡片的趋势线和开关颜色跟着换 | 微信开发者工具与真机渲染；`<image>` 显示 SVG data URI（含渐变、`vector-effect`）在真机上的表现；`page-meta` 注入变量在 Skyline 渲染引擎下的表现；`backdrop-filter` 在低版本安卓上的效果 |

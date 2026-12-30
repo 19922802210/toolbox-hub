@@ -156,4 +156,37 @@ const PEOPLE = [
   }
 ];
 
-module.exports = { MODULES, TODOS, STATS, PEOPLE, REVENUE: 128460 };
+// 近 7 个月营收（元），最后一个就是本月；上月 114,288，环比 +12.4%
+const REVENUE_TREND = [86200, 92400, 88900, 101300, 97600, 114288, 128460];
+
+// 组件页的数据卡片：趋势按周，tone 对应颜色令牌
+const KPIS = [
+  {
+    key: 'orders',
+    label: '本周订单',
+    value: '326',
+    delta: '+8.2%',
+    up: true,
+    tone: 'primary',
+    trend: [38, 42, 40, 47, 51, 49, 59]
+  },
+  {
+    key: 'patrol',
+    label: '巡检完成率',
+    value: '96%',
+    delta: '+3.1%',
+    up: true,
+    tone: 'success',
+    trend: [88, 91, 90, 93, 92, 95, 96]
+  }
+];
+
+module.exports = {
+  MODULES,
+  TODOS,
+  STATS,
+  PEOPLE,
+  KPIS,
+  REVENUE: REVENUE_TREND[REVENUE_TREND.length - 1],
+  REVENUE_TREND
+};

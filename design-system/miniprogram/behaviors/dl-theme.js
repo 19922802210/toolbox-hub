@@ -11,6 +11,8 @@
  *            dlThemeStyle（整套 CSS 变量，给 page-meta）、dlt（组件内置文案，随 setLocale 切换）。
  * 页面显示时会重新同步一次，并按主题设置导航栏颜色（也决定状态栏文字黑白）和窗口背景。
  * 页面要自定义状态栏颜色时，在 onShow 里自己再调一次 wx.setNavigationBarColor 即可。
+ * 页面或组件定义了 onDlThemeChange(theme) 时，第一次同步和之后每次换主题都会调用它，
+ * 用来重画只认色值、不认 CSS 变量的东西（趋势图、canvas、switch 的 color 属性）。
  * 基础库 2.9.2 起 Page 支持 behaviors。
  */
 const ui = require('../utils/dl-ui');
@@ -44,6 +46,7 @@ module.exports = Behavior({
       const theme = ui.currentTheme();
       if (theme !== this.data.dlTheme || !this.data.dlThemeStyle) {
         this.setData({ dlTheme: theme, dlThemeClass: 'theme-' + theme, dlThemeStyle: ui.themeStyle(theme) });
+        if (typeof this.onDlThemeChange === 'function') this.onDlThemeChange(theme);
       }
       if (applyWindow && this.route) ui.applyWindow(theme);
       return theme;

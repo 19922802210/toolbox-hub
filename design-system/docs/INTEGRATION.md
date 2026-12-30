@@ -4,7 +4,7 @@
 
 ## 小程序模块（以 dinglaoban-toolbox 系列为例）
 
-在 dinglaoban-toolbox 开源模板的副本上完整走过一遍（见下方「验证记录」）。
+在 dinglaoban-toolbox 小程序模板的本地副本上完整走过一遍（见下方「验证记录」）。
 
 1. **同步组件库**
 
@@ -12,7 +12,7 @@
    node design-system/scripts/sync.js mp <小程序根目录>
    ```
 
-   会覆盖同名的 `components/dl-empty`、`dl-error`、`dl-icon`、`dl-loading`、`dl-menu`、`dl-skeleton`、`dl-toast`（接口兼容，页面不用改），新增其余 `dl-*` 组件、`styles/dl-*.wxss`、`utils/dl-ui.js`、`utils/dl-tokens.js`、`behaviors/dl-theme.js`。模块自己的 `dl-markdown`、`demo-banner` 等不动。
+   会覆盖同名的 `components/dl-empty`、`dl-error`、`dl-icon`、`dl-loading`、`dl-menu`、`dl-skeleton`、`dl-toast`（接口兼容，页面不用改），新增其余 `dl-*` 组件、`styles/dl-*.wxss`、`utils/dl-ui.js`、`utils/dl-tokens.js`、`utils/dl-chart.js`、`behaviors/dl-theme.js`。模块自己的 `dl-markdown`、`demo-banner` 等不动。
 
 2. **换色板**：把模块原来的主题文件（例如 `styles/theme.wxss`）整个换成一行：
 
@@ -40,7 +40,7 @@
 
 ### 验证记录
 
-在 dinglaoban-toolbox 开源模板（`cloudbase-miniapp-ai-starter`）的本地副本上做了第 1、2 步：首页、对话、工具箱、我的四个页面在 wx-preview 里渲染正常，浅色 / 深色都换成了新色板，聊天气泡、代码块、演示提示条通过旧变量别名生效，页面代码没有改动。副本不进仓库。
+在 dinglaoban-toolbox 的小程序模板（`cloudbase-miniapp-ai-starter`）本地副本上做了第 1、2 步：首页、对话、工具箱、我的四个页面在 wx-preview 里渲染正常，浅色 / 深色都换成了新色板，聊天气泡、代码块、演示提示条通过旧变量别名生效，页面代码没有改动。副本不进仓库。
 
 ## 网页模块
 

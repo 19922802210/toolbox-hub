@@ -174,25 +174,32 @@ test('与 dinglaoban-toolbox 组件接口兼容（属性、方法、事件名）
   }
 });
 
-test('dl-ui.js：主题解析、内置文案中英 key 一致、throttle', () => {
-  const store = {};
-  const listeners = [];
-  const sandbox = {
-    wx: {
-      getAppBaseInfo: () => ({ theme: 'dark' }),
-      getStorageSync: (k) => store[k] || '',
-      setStorageSync: (k, v) => (store[k] = v),
-      onThemeChange: (fn) => listeners.push(fn)
-    },
-    getCurrentPages: () => []
-  };
+// 在沙箱里加载一个小程序模块（CommonJS），require 只认 deps 里给出的路径
+function loadModule(file, sandbox, deps) {
   const mod = { exports: {} };
   const req = (p) => {
-    if (p === './dl-tokens') return require(path.join(MP, 'utils', 'dl-tokens.js'));
+    if (p in deps) return deps[p];
     throw new Error('意外的 require：' + p);
   };
-  vm.runInNewContext(`(function(require,module,exports){${read('utils/dl-ui.js')}\n})`, sandbox)(req, mod, mod.exports);
-  const ui = mod.exports;
+  vm.runInNewContext(`(function(require,module,exports){${read(file)}\n})`, sandbox)(req, mod, mod.exports);
+  return mod.exports;
+}
+
+// 模拟 wx：系统主题深色，存储放在 store 里
+function fakeWx(store) {
+  return {
+    getAppBaseInfo: () => ({ theme: 'dark' }),
+    getStorageSync: (k) => store[k] || '',
+    setStorageSync: (k, v) => (store[k] = v),
+    onThemeChange: () => {}
+  };
+}
+const loadUi = (sandbox) =>
+  loadModule('utils/dl-ui.js', sandbox, { './dl-tokens': require(path.join(MP, 'utils', 'dl-tokens.js')) });
+
+test('dl-ui.js：主题解析、内置文案中英 key 一致、throttle', () => {
+  const store = {};
+  const ui = loadUi({ wx: fakeWx(store), getCurrentPages: () => [] });
   assert.equal(ui.resolveTheme('system', 'dark'), 'dark');
   assert.equal(ui.resolveTheme('light', 'dark'), 'light');
   assert.equal(ui.currentTheme(), 'dark');
@@ -207,4 +214,50 @@ test('dl-ui.js：主题解析、内置文案中英 key 一致、throttle', () =>
   f();
   f();
   assert.equal(n, 1);
+});
+
+test('dl-theme 行为：第一次同步和每次换主题调用 onDlThemeChange，主题没变不调用，卸载后不再调用', () => {
+  const sandbox = { wx: fakeWx({}), getCurrentPages: () => [] };
+  const ui = loadUi(sandbox);
+  const def = loadModule('behaviors/dl-theme.js', Object.assign({ Behavior: (d) => d }, sandbox), {
+    '../utils/dl-ui': ui
+  });
+  const calls = [];
+  const page = {
+    route: 'pages/demo/index',
+    data: JSON.parse(JSON.stringify(def.data)),
+    setData(d) {
+      Object.assign(this.data, d);
+    },
+    onDlThemeChange(theme) {
+      calls.push(theme);
+    }
+  };
+  Object.assign(page, def.methods);
+  def.lifetimes.attached.call(page);
+  assert.deepEqual(calls, ['dark'], '系统是深色，第一次同步就调用');
+  assert.equal(page.data.dlThemeClass, 'theme-dark');
+  def.pageLifetimes.show.call(page);
+  assert.deepEqual(calls, ['dark'], '回到页面但主题没变，不重画');
+  ui.setThemePref('light');
+  assert.deepEqual(calls, ['dark', 'light']);
+  assert.match(page.data.dlThemeStyle, /color-scheme:light/);
+  def.lifetimes.detached.call(page);
+  ui.setThemePref('dark');
+  assert.deepEqual(calls, ['dark', 'light'], '页面卸载后不再收到通知');
+});
+
+test('趋势图：示例页用到的颜色令牌在两个主题里都存在', () => {
+  const tokens = require(path.join(MP, 'utils', 'dl-tokens.js'));
+  const demo = require(path.join(MP, 'data', 'demo.js'));
+  for (const k of demo.KPIS) {
+    for (const theme of ['light', 'dark']) {
+      assert.match(
+        tokens.color[theme][k.tone] || '',
+        /^#[0-9A-F]{6}$/i,
+        `${k.key} 的 ${k.tone} 在 ${theme} 主题缺色值`
+      );
+    }
+  }
+  assert.equal(demo.REVENUE, demo.REVENUE_TREND[demo.REVENUE_TREND.length - 1]);
 });

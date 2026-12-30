@@ -7,7 +7,7 @@
  *     → <模块>/vendor/dl-ui/：dl-tokens.css、dl-ui.css、dl-icons.css、dl-ui.js、LICENSE-phosphor.txt、VERSION
  *       --adapter 另外复制 dl-adapter.css（把 .btn .card .topbar 等常见旧类名映射到设计系统，旧页面不改代码换外观）
  *   小程序：  node design-system/scripts/sync.js mp <小程序根目录> [--components dl-icon,dl-empty …]
- *     → styles/dl-tokens.wxss、styles/dl-base.wxss、utils/dl-tokens.js、utils/dl-ui.js、
+ *     → styles/dl-tokens.wxss、styles/dl-base.wxss、utils/dl-tokens.js、utils/dl-ui.js、utils/dl-chart.js、
  *       behaviors/dl-theme.js、components/dl-*（默认全部）、licenses/phosphor-icons.txt、dl-ui.VERSION
  *     theme.json 只在加了 --theme-json 时覆盖（项目自己可能有别的变量）。
  *   检查：    加 --check 只比对不写入，有过期文件时退出码 1（模块的 npm test 可以调用）。
@@ -64,6 +64,7 @@ function plan(kind, opts) {
   files.push([path.join(MP, 'styles', 'dl-base.wxss'), 'styles/dl-base.wxss']);
   files.push([path.join(MP, 'utils', 'dl-tokens.js'), 'utils/dl-tokens.js']);
   files.push([path.join(MP, 'utils', 'dl-ui.js'), 'utils/dl-ui.js']);
+  files.push([path.join(MP, 'utils', 'dl-chart.js'), 'utils/dl-chart.js']);
   files.push([path.join(MP, 'behaviors', 'dl-theme.js'), 'behaviors/dl-theme.js']);
   files.push([path.join(DS, 'licenses', 'phosphor-icons.txt'), 'licenses/phosphor-icons.txt']);
   if (opts.themeJson) files.push([path.join(MP, 'theme.json'), 'theme.json']);

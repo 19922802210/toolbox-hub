@@ -1,6 +1,7 @@
 /* global Page */
-// 组件：按钮、分段控件、搜索、列表行、标签、头像、表单
+// 组件：按钮、分段控件、数据卡片、搜索、列表行、标签、头像、表单
 const ui = require('../../utils/dl-ui');
+const chart = require('../../utils/dl-chart');
 const dlTheme = require('../../behaviors/dl-theme');
 const demo = require('../../data/demo');
 
@@ -14,10 +15,12 @@ Page({
       { text: '大', value: 'lg' }
     ],
     saving: false,
+    kpis: [],
     keyword: '',
     people: demo.PEOPLE,
     shown: demo.PEOPLE,
     remind: true,
+    switchColor: ui.color('primary', 'light'),
     form: { name: '', area: 0 },
     areas: ['A 区 · 一楼', 'B 区 · 二楼', 'C 区 · 地下车库'],
     nameError: ''
@@ -25,6 +28,19 @@ Page({
 
   onShow() {
     ui.selectTab(this, 1);
+  },
+
+  // 趋势图和 switch 只认色值，主题变了重新取色（dl-theme 行为会调用）
+  onDlThemeChange(theme) {
+    this.setData({
+      switchColor: ui.color('primary', theme),
+      kpis: demo.KPIS.map((k) =>
+        Object.assign({}, k, {
+          // 卡片宽度随屏幕变，stretch 让线条横向铺满且线宽不变
+          spark: chart.sparklineUri(k.trend, { width: 140, height: 36, color: ui.color(k.tone, theme), stretch: true })
+        })
+      )
+    });
   },
 
   onSize(e) {

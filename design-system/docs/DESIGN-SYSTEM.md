@@ -8,7 +8,7 @@
 2. **一眼看懂层级。** 页面标题 24 → 分组标题 17 → 正文 15 → 辅助 12；同一层级只用一种字号和字重。
 3. **每个状态都有样子。** 列表和异步区域必须同时设计「有数据 / 空 / 加载 / 出错」四种样子，加载用骨架屏，出错给原因、错误码和重试。
 4. **能点的一定有反应。** 按下有缩放或底色变化，处理中按钮转圈并禁用，结果用 toast 告知。没有功能的入口不放（见 §12）。
-5. **动效短而轻。** 160–360ms，只用位移、透明度、缩放；尊重系统的「减少动态效果」。
+5. **动效短而轻。** 160–360ms，只用位移、透明度、缩放（趋势图例外：从左到右展开）；尊重系统的「减少动态效果」。
 
 ## 2. 主题
 
@@ -17,7 +17,7 @@
 | 网页 | `:root` 浅色变量 | `@media (prefers-color-scheme: dark)` | `<html data-theme="light\|dark">`，由 `DlUI.theme.set()` 写入并存进 `localStorage['dl-theme']` |
 | 小程序 | `page` 浅色变量 | `app.json` 开 `"darkmode": true` 后媒体查询生效 | 页面首个节点 `<page-meta page-style="{{dlThemeStyle}}">` 注入整套变量；或在节点上挂 `.theme-light` / `.theme-dark` |
 
-- 页面和组件只写语义变量（`var(--c-text-2)`），**不写色值**。图表、canvas、导航栏这类只能传色值的地方，从 `utils/dl-tokens.js`（小程序）或 `getComputedStyle`（网页）读取。
+- 页面和组件只写语义变量（`var(--c-text-2)`），**不写色值**。图表、canvas、导航栏这类只能传色值的地方，小程序用 `utils/dl-ui.js` 的 `color(名称, theme)` 取色，并在页面的 `onDlThemeChange(theme)` 里重新生成（趋势图见 `utils/dl-chart.js`）；网页用 `getComputedStyle` 读取。
 - 深色不是简单反色：卡片比底色亮一级（`--c-bg-card`），弹层再亮一级（`--c-bg-elevated`），阴影换成细描边高光（`--shadow-edge`）。
 - 二维码、证件照这类内容在深色下保持白底。
 
@@ -68,6 +68,7 @@
 | toast | 240ms | spring | 从上方弹入 |
 | 骨架屏 | 1.4s 循环 | standard | 流光从左到右 |
 | tabBar 选中 | 240ms | spring | 图标换实心并轻微放大，底色胶囊弹出 |
+| 趋势图出现 | 520ms | out | 用 `clip-path` 从左到右展开，延迟 240ms，等所在卡片先进场 |
 
 `prefers-reduced-motion: reduce` 时，所有动画缩短到 1ms，骨架屏流光关闭。
 

@@ -1,8 +1,12 @@
 /* global Page, wx */
 // 总览：首页模板（问候、头图指标、常用功能宫格、今日待办）
 const ui = require('../../utils/dl-ui');
+const chart = require('../../utils/dl-chart');
 const dlTheme = require('../../behaviors/dl-theme');
 const demo = require('../../data/demo');
+
+// 头图是橙色渐变，深浅主题都用白色趋势线
+const SPARK = chart.sparklineUri(demo.REVENUE_TREND, { width: 104, height: 40, color: '#FFFFFF' });
 
 const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
 
@@ -25,6 +29,7 @@ Page({
     greeting: '你好',
     dateText: '',
     revenueText: '0',
+    sparkUri: SPARK,
     stats: demo.STATS,
     modules: demo.MODULES.slice(0, 8),
     allModules: demo.MODULES,

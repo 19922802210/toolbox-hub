@@ -63,6 +63,7 @@ test('小程序：复制样式、工具、行为和组件，不碰其他文件�
     for (const f of [
       'styles/dl-tokens.wxss',
       'utils/dl-ui.js',
+      'utils/dl-chart.js',
       'behaviors/dl-theme.js',
       'components/dl-toast/index.js',
       'components/dl-icon/icons.wxss',

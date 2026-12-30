@@ -519,6 +519,20 @@ navigator {
     opacity: 1;
   }
 }
+/* 趋势图从左到右展开（utils/dl-chart.js 生成的 <image> 用），等所在卡片先进场 */
+.dl-draw-in {
+  animation: dl-draw-in var(--dur-slower) var(--ease-out) 240ms both;
+}
+@keyframes dl-draw-in {
+  from {
+    -webkit-clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    -webkit-clip-path: inset(0 0 0 0);
+    clip-path: inset(0 0 0 0);
+  }
+}
 
 /* ---------- 分隔 ---------- */
 .dl-divider {

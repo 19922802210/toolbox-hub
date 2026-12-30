@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|
 | 1 | `view.dl-avatar.avatar` | 丁 | `tap:onAvatar` | ✓ | switchTab、setData、navigate |
 | 2 | `view.action` | 说明 | `tap:onAction` | ✓ | setData |
-| 3 | `view.dl-card.dl-card--hero.hero` | 本月营收（元） 12.4% 128,460 32 | `tap:onHero` | ✓ | setData、navigate |
+| 3 | `view.dl-card.dl-card--hero.hero` | 本月营收（元） 12.4% 128,460 近  | `tap:onHero` | ✓ | setData、navigate |
 | 4 | `view.more` | 全部 | `tap:onMore` | ✓ | setData |
 | 5 | `view.dl-grid-item.module.dl-fade-up` | 智能排班 | `tap:onModule` | ✓ | setData、navigate |
 | 6 | `view.dl-grid-item.module.dl-fade-up` | 安全巡检 | `tap:onModule` | ✓ | setData、navigate |

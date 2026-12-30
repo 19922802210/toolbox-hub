@@ -18,7 +18,13 @@
       <text class="hero-label">本月营收（元）</text>
       <view class="hero-trend"><dl-icon name="trend-up" size="14px" /><text>12.4%</text></view>
     </view>
-    <view class="hero-value dl-num">{{revenueText}}</view>
+    <view class="hero-main">
+      <view class="hero-value dl-num">{{revenueText}}</view>
+      <view class="hero-spark-box" aria-label="近 7 个月营收趋势，总体上升">
+        <image class="hero-spark dl-draw-in" src="{{sparkUri}}" mode="scaleToFill" aria-hidden="true" />
+        <text class="hero-spark-caption">近 7 个月</text>
+      </view>
+    </view>
     <view class="hero-stats">
       <view wx:for="{{stats}}" wx:key="label" class="hero-stat">
         <view class="hero-stat-value dl-num">{{item.value}}</view>
