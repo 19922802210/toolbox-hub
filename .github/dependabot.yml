@@ -1,0 +1,24 @@
+# 依赖升级：只涉及开发工具（ESLint、Prettier）和 CI 里固定到 SHA 的 Action。
+# 每月一次、合并成一个 PR，尽量少占用私有仓库的 Actions 分钟数。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      dev-tools:
+        patterns: ['*']
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: build
