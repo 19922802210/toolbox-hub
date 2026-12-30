@@ -1,10 +1,12 @@
 # 小程序组件库与示例小程序
 
+[English](README.en.md)
+
 本目录既是**组件库**（`components/`、`styles/`、`utils/`、`behaviors/`），也是一个**能直接导入微信开发者工具的示例小程序**（`app.json`、`pages/`、`custom-tab-bar/`）。示例里全部是本地示例数据，不连云开发。
 
 示例页面同时是常见页面的模板：首页（问候、头图指标与趋势线、功能宫格、待办）、AI 对话（打字机输出、停止、复制 / 重新生成 / 收藏、快捷提问、模型切换）、列表三态与下拉刷新、设置、透明导航栏详情页。
 
-> English: a WeChat mini program component kit plus a runnable demo app. Import this folder in WeChat DevTools (AppID `touristappid` works for a test account). Components are API-compatible with the dinglaoban-toolbox components (`dl-empty`, `dl-error`, `dl-loading`, `dl-toast`, `dl-skeleton`, `dl-menu`, `dl-icon`).
+示例全部页面中英双语：「我的 → 语言」切换页面文案和组件内置按钮文字并记住选择，没选过时跟随微信语言。页面文案集中在 `data/i18n.js`，示例数据的英文版在 `data/demo.js`。
 
 ## 截图
 
@@ -19,7 +21,7 @@
 
 1. 微信开发者工具 → 导入项目 → 选择 `design-system/miniprogram/`；AppID 用自己的，或选「测试号」。
 2. 基础库选 3.x（`project.config.json` 写的是 3.7.0，最低需要 2.9.2：Page 的 behaviors 与 `page-meta`）。
-3. 编译后底部是自定义 tabBar：总览 / 组件 / 状态 / 我的。「我的 → 外观」可以切跟随系统 / 浅色 / 深色。
+3. 编译后底部是自定义 tabBar：总览 / 组件 / 状态 / 我的。「我的 → 外观」可以切跟随系统 / 浅色 / 深色，「我的 → 语言」切中文 / English。
 
 ## 接入到自己的小程序
 
@@ -35,6 +37,8 @@ behaviors/dl-theme.js   页面 / 组件的主题行为
 components/dl-*/        组件
 theme.json              原生导航栏、窗口、tabBar 的深浅色（构建生成）
 ```
+
+也可以直接运行 `node design-system/scripts/sync.js mp <小程序根目录>`（见[接入指南](../docs/INTEGRATION.md)）。`behaviors/demo-lang.js` 和 `data/` 是示例自己的，不会被复制。
 
 然后：
 
@@ -85,7 +89,7 @@ theme.json              原生导航栏、窗口、tabBar 的深浅色（构建�
 | `dl-tabbar` | 浮动底部 tab（给 `custom-tab-bar` 用） | `list`、`selected` | `change`、`reselect` |
 | `dl-demo-banner` | 演示模式提示条 | `show`（默认读 `globalData.demo`）、`text`、`url`、`action-text` | `action` |
 
-`dl-empty`、`dl-error`、`dl-loading`、`dl-toast`、`dl-skeleton`、`dl-menu`、`dl-icon` 的属性、方法和事件名与 dinglaoban-toolbox 系列一致，可以直接替换。
+`dl-empty`、`dl-error`、`dl-loading`、`dl-toast`、`dl-skeleton`、`dl-menu`、`dl-icon` 的属性、方法和事件名与 dinglaoban-toolbox 系列一致，可以直接替换。组件内置文案（确定 / 取消 / 重试 …）用 `require('utils/dl-ui').setLocale('en' | 'zh')` 切换语言。
 
 ## 趋势图
 
@@ -130,4 +134,4 @@ Page({
 
 | 已验证 | 模拟验证 | 未验证 |
 |---|---|---|
-| `npm test`：6 个页面与组件文件齐全、`usingComponents` 路径存在、WXML 里每个事件绑定都有对应方法、组件事件都有 `triggerEvent`、组件 WXSS 没有标签选择器、每个组件动画都有「减少动态效果」覆盖、旧组件接口兼容、主题行为按时调用 `onDlThemeChange`、趋势图的坐标 / base64 / 颜色与尺寸过滤 | wx-preview 渲染全部 6 个页面的浅色 / 深色截图；巡检全部可点元素 0 缺方法 0 报错；三态切换、toast、确认框、菜单、底部面板、遮罩加载、tab 切换动画在预览器里手动点过；运行中切换深色后，数据卡片的趋势线和开关颜色跟着换；模拟「减少动态效果」后，页面错峰进场和组件过渡都缩到 1ms | 微信开发者工具与真机渲染；`<image>` 显示 SVG data URI（含渐变、`vector-effect`）在真机上的表现；`page-meta` 注入变量在 Skyline 渲染引擎下的表现；`backdrop-filter` 在低版本安卓上的效果；真机上 `prefers-reduced-motion` 是否生效（逐项清单见 [DEVICE-CHECKLIST.md](../docs/DEVICE-CHECKLIST.md)） |
+| `npm test`：6 个页面与组件文件齐全、页面文案中英 key 一一对应且英文里没有漏翻的中文、WXML 不写死中文、`usingComponents` 路径存在、WXML 里每个事件绑定都有对应方法、组件事件都有 `triggerEvent`、组件 WXSS 没有标签选择器、每个组件动画都有「减少动态效果」覆盖、旧组件接口兼容、主题行为按时调用 `onDlThemeChange`、趋势图的坐标 / base64 / 颜色与尺寸过滤 | wx-preview 渲染全部 6 个页面的浅色 / 深色截图；巡检全部可点元素 0 缺方法 0 报错；三态切换、toast、确认框、菜单、底部面板、遮罩加载、tab 切换动画在预览器里手动点过；运行中切换深色后，数据卡片的趋势线和开关颜色跟着换；模拟「减少动态效果」后，页面错峰进场和组件过渡都缩到 1ms；模拟英文微信（`lang=en`）截了英文版，页面、tabBar、原生弹窗都是英文 | 微信开发者工具与真机渲染；`<image>` 显示 SVG data URI（含渐变、`vector-effect`）在真机上的表现；`page-meta` 注入变量在 Skyline 渲染引擎下的表现；`backdrop-filter` 在低版本安卓上的效果；真机上 `prefers-reduced-motion` 是否生效（逐项清单见 [DEVICE-CHECKLIST.md](../docs/DEVICE-CHECKLIST.md)） |

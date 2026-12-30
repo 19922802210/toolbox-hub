@@ -8,9 +8,9 @@
 
 - **设计令牌**：`tokens.js` 是唯一来源，构建时自动校验 36 组文字对比度（正文 AAA、辅助文字和标签 AA、主按钮白字 ≥3:1）。
 - **网页组件**（经典脚本，双击 `index.html` 就能用，不加载任何外链）：应用外壳（侧栏 / 顶栏 / 手机底部 tab）、按钮、表单、卡片、指标与趋势线、列表、表格、标签、选项卡、空 / 加载 / 错误三态、骨架屏、toast、确认框、底部面板、演示模式提示条、主题切换、中英文内置文案。
-- **小程序组件库**：19 个 `dl-*` 组件（按钮、列表行、分段控件、搜索、三态容器、骨架屏、toast、确认框、操作菜单、底部面板、自定义导航栏、浮动 tabBar、演示模式提示条等）和不用 canvas 的趋势图工具，主题行为与 `page-meta` 注入，接口兼容 dinglaoban-toolbox 系列；附一个能直接导入开发者工具的示例小程序，见 [`miniprogram/README.md`](miniprogram/README.md)。
+- **小程序组件库**：19 个 `dl-*` 组件（按钮、列表行、分段控件、搜索、三态容器、骨架屏、toast、确认框、操作菜单、底部面板、自定义导航栏、浮动 tabBar、演示模式提示条等）和不用 canvas 的趋势图工具，主题行为与 `page-meta` 注入，接口兼容 dinglaoban-toolbox 系列；附一个能直接导入开发者工具、中英双语的示例小程序，见 [`miniprogram/README.md`](miniprogram/README.md)。
 - **图标**：230 个 Phosphor 图标（线性 / 实心 / 双色），CSS 遮罩实现，颜色跟随文字色。
-- **组件展示页**：[`gallery/index.html`](gallery/index.html)，双击打开；每个按钮都有真实效果。
+- **组件展示页**：[`gallery/index.html`](gallery/index.html)，双击打开；中文 / English 一键切换（没选过时跟随浏览器语言），每个按钮都有真实效果。
 
 ## 截图
 
@@ -68,7 +68,7 @@
 ### 接入体检
 
 ```bash
-node design-system/scripts/doctor.js <模块目录>   # 列出模块接入设计系统还差哪几步，只读
+node design-system/scripts/doctor.js <模块目录>   # 列出模块接入设计系统还差哪几步，只读；--lang en 输出英文
 ```
 
 规则和每一步的做法见[接入指南](docs/INTEGRATION.md)。
@@ -94,7 +94,7 @@ npm --prefix design-system run test:e2e
 ### 改令牌
 
 ```bash
-node design-system/scripts/build.js          # 生成 web/、miniprogram/ 下的产物和 docs/tokens.md
+node design-system/scripts/build.js          # 生成 web/、miniprogram/ 下的产物和 docs/tokens.md / tokens.en.md
 node design-system/scripts/build.js --check  # 只检查产物是否过期、对比度是否达标（npm test 会跑）
 ```
 
@@ -114,22 +114,26 @@ npm --prefix design-system run shots   # 展示页 4 张、示例小程序 12 �
 design-system/
 ├── tokens.js            设计令牌（唯一来源）
 ├── icons.js             图标源（Phosphor 子集，scripts/icons-pick.js 生成）
-├── scripts/             build.js 构建、sync.js 同步进模块、icons-pick.js 挑图标
-├── web/                 网页产物：dl-tokens.css、dl-icons.css（生成），dl-ui.css、dl-ui.js（手写）
+├── scripts/             build.js 构建、sync.js 同步进模块、doctor.js 接入体检、shots.js 截图、icons-pick.js 挑图标
+├── web/                 网页产物：dl-tokens.css、dl-icons.css（生成），dl-ui.css、dl-ui.js、dl-adapter.css（手写）
 ├── miniprogram/         小程序组件库 + 示例小程序（可直接导入开发者工具）
 ├── gallery/             组件展示页
 ├── social/              社交预览图源文件
-├── docs/                规范 DESIGN-SYSTEM.md、令牌表 tokens.md、决策 DECISIONS.md、截图
+├── docs/                规范、令牌表、决策、接入指南、真机验证清单（都有中英两份），截图
 ├── licenses/            第三方许可证原文
 └── test/                node:test 单测
 ```
 
 ## 文档
 
+每份文档都有中文版（`X.md`）和英文版（`X.en.md`）。
+
 - [规范](docs/DESIGN-SYSTEM.md)：颜色、文字、间距、动效、图标、三态、tabBar、适配、无假按钮、演示模式、可访问性。
+- [接入指南](docs/INTEGRATION.md)：模块怎么接入设计系统，界面线怎么开分支和 PR。
 - [令牌表与对比度报告](docs/tokens.md)（自动生成）。
 - [决策记录](docs/DECISIONS.md)。
 - [真机与开发者工具验证清单](docs/DEVICE-CHECKLIST.md)（待办，不阻塞合并）。
+- [小程序组件库与示例小程序](miniprogram/README.md)。
 
 ## 常见问题
 
@@ -140,6 +144,8 @@ design-system/
 **图标为什么是 CSS 遮罩？** 不需要字体文件和 JS，颜色跟着 `color` 走，深色模式自动适配。需要 `img-src` 允许 `data:`（工程约定里已放开）。
 
 **`file://` 下复制失败？** 浏览器在 `file://` 下不开放剪贴板接口；展示页会退回 `execCommand('copy')`，再不行就把内容显示在 toast 里。
+
+**界面文案怎么做中英双语？** 组件内置文案（确定 / 取消 / 重试 …）调用 `DlUI.setLocale('en')`（网页）或 `require('utils/dl-ui').setLocale('en')`（小程序）就切换；页面自己的文案参考示例小程序的 `data/i18n.js` 和展示页的文案表，两种语言的 key 一一对应，并用测试检查。
 
 ## 路线图
 
@@ -154,7 +160,7 @@ design-system/
 
 | 已验证 | 模拟验证 | 未验证 |
 |---|---|---|
-| `npm test` 52 项：令牌产物与源一致、36 组对比度全部达标、图标路径结构正确、代码里引用的图标名都存在、`dl-ui.js` 纯函数、小程序页面与组件文件齐全、事件绑定都有方法、组件事件都有 `triggerEvent`、组件样式只用类选择器、组件动画都有「减少动态效果」覆盖、旧组件接口兼容、tabBar 缺实心图标时用线性、主题行为的 `onDlThemeChange` 调用时机、趋势图（坐标、base64、颜色与尺寸过滤）、同步脚本（复制、`--check`、依赖自动带上、组件名校验、参数错误退出码 2）、网页和小程序趋势线画出同一条线、展示页文案都有英文、截图脚本覆盖 README 引用的截图、接入体检（没接入 / 接入完 / 适配层模式 / 参数错误）；ESLint、Prettier、脱敏扫描通过；Chromium 无头浏览器以 `file://` 打开展示页，1280 / 390 宽、浅色 / 深色截图，控制台无报错 | `npm run test:e2e`：展示页 1280 / 360 宽各点 55 个按钮（200 多个图标格子行为相同，抽前 6 个）0 个无反应 0 个错误；示例小程序 6 个页面 116 个可点元素巡检 0 缺方法 0 报错；wx-preview 截图浅色 / 深色 | 微信开发者工具与真机；Safari、Firefox 与真机浏览器的外观；屏幕阅读器朗读效果（逐项清单见 [DEVICE-CHECKLIST.md](docs/DEVICE-CHECKLIST.md)） |
+| `npm test` 59 项：令牌产物与源一致、36 组对比度全部达标、图标路径结构正确、代码里引用的图标名都存在、`dl-ui.js` 纯函数、小程序页面与组件文件齐全、页面文案中英 key 一一对应且英文里没有漏翻的中文、WXML 不写死中文、每份文档都有互相链接的英文版、事件绑定都有方法、组件事件都有 `triggerEvent`、组件样式只用类选择器、组件动画都有「减少动态效果」覆盖、旧组件接口兼容、tabBar 缺实心图标时用线性、主题行为的 `onDlThemeChange` 调用时机、趋势图（坐标、base64、颜色与尺寸过滤）、同步脚本（复制、`--check`、依赖自动带上、组件名校验、参数错误退出码 2）、网页和小程序趋势线画出同一条线、展示页文案都有英文、截图脚本覆盖 README 引用的截图、接入体检（没接入 / 接入完 / 适配层模式 / 参数错误 / 英文输出）；ESLint、Prettier、脱敏扫描通过；Chromium 无头浏览器以 `file://` 打开展示页，1280 / 390 宽、浅色 / 深色截图，控制台无报错 | `npm run test:e2e`：展示页 1280 / 360 宽各点 55 个按钮（200 多个图标格子行为相同，抽前 6 个）0 个无反应 0 个错误；示例小程序 6 个页面 116 个可点元素巡检 0 缺方法 0 报错；wx-preview 截图浅色 / 深色、中文 / 英文 | 微信开发者工具与真机；Safari、Firefox 与真机浏览器的外观；屏幕阅读器朗读效果（逐项清单见 [DEVICE-CHECKLIST.md](docs/DEVICE-CHECKLIST.md)） |
 
 ## 第三方
 

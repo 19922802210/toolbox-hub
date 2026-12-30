@@ -172,3 +172,33 @@ test('参数写错或认不出模块类型时退出码 2', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('英文输出：每一项都有英文说明和修复办法，--lang en 的输出里没有中文', () => {
+  const dir = tmpdir();
+  try {
+    legacyMiniprogram(dir);
+    const lines = [];
+    const log = console.log;
+    console.log = (s) => lines.push(String(s));
+    let code;
+    try {
+      code = main([dir, '--lang', 'en']);
+    } finally {
+      console.log = log;
+    }
+    assert.equal(code, 1);
+    const out = lines.join('\n');
+    assert.match(out, /Integration doctor/);
+    assert.doesNotMatch(out, /[\u4e00-\u9fff]/);
+    for (const it of doctor(dir).items) {
+      assert.ok(it.textEn, it.text);
+      if (it.fix && it.level !== 'ok') assert.ok(it.fixEn, it.text);
+    }
+    assert.equal(
+      quiet(() => main([dir, '--lang', 'fr'])),
+      2
+    );
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

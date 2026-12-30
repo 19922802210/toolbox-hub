@@ -2,6 +2,8 @@
 
 # 设计令牌表
 
+[English](tokens.en.md)
+
 页面和组件只写语义变量（例如 `var(--c-text-2)`），不写色值。改色只改 `design-system/tokens.js`。
 
 ## 颜色
