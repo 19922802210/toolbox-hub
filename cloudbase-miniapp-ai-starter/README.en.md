@@ -41,6 +41,8 @@ Models: `hy4-flash` (default, fast), `hy4` (stronger), and the DeepSeek V4.1 Fla
 |---|---|---|---|
 | ![Copy studio](docs/screenshots/copy-light.png) | ![Tools](docs/screenshots/tools-dark.png) | ![JSON tool](docs/screenshots/tool-json-light.png) | ![English settings](docs/screenshots/settings-en-light.png) |
 
+The colors come from the repository design system, [`design-system`](../design-system/README.en.md) (warm grey background with orange accents, light and dark). The values are written straight into `styles/theme.wxss`, so the template does not depend on it after you split it out. The dead-button audit of all 24 pages is in [`docs/ui-audit.md`](docs/ui-audit.md): 205 tappable elements, 0 missing handlers, 0 errors, and 6 ⚠ items checked by hand.
+
 ## Quick start
 
 ### Step 1: Download

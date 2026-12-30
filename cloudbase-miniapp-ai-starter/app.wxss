@@ -1,7 +1,7 @@
 @import './styles/theme.wxss';
 
 page {
-  background: #fff7ee;
+  background: #f6f4f1;
   font-size: 30rpx;
   line-height: 1.6;
   --t-fast: 120ms;
