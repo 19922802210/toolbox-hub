@@ -25,6 +25,8 @@
 
 更多：[欢迎页](docs/screenshots/desktop-welcome-light.png) · [手动修改时标红](docs/screenshots/desktop-violation-light.png) · [人员（深色）](docs/screenshots/desktop-people-dark.png) · [每日需求（英文）](docs/screenshots/desktop-demand-light-en.png) · [规则（深色英文）](docs/screenshots/desktop-rules-dark-en.png)。截图由无头 Chromium 生成。
 
+界面配色取自仓库的设计系统 [`design-system`](../design-system/README.md)（暖灰底、橙色点缀，深浅两套，色值在 `css/style.css` 开头）。按钮和文字的对比度都在 4.5:1 以上。
+
 ## 快速开始
 
 1. 下载仓库，进入 `shift-scheduler/`，**双击 `index.html`**（新版 Chrome、Edge、Firefox、Safari）。

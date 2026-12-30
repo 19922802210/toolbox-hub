@@ -25,6 +25,8 @@ A local web page plus command-line tool for teams that work in shifts (property,
 
 More: [welcome](docs/screenshots/desktop-welcome-light.png) · [violation highlight](docs/screenshots/desktop-violation-light.png) · [people (dark)](docs/screenshots/desktop-people-dark.png) · [daily demand (English)](docs/screenshots/desktop-demand-light-en.png) · [rules (dark, English)](docs/screenshots/desktop-rules-dark-en.png). Screenshots come from headless Chromium.
 
+The colors come from the repository design system, [`design-system`](../design-system/README.en.md) (warm grey background with orange accents, light and dark; values at the top of `css/style.css`). Text and button labels all have at least 4.5:1 contrast.
+
 ## Quick start
 
 1. Download the repository, open `shift-scheduler/` and **double-click `index.html`** (recent Chrome, Edge, Firefox or Safari).
