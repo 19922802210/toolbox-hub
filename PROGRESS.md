@@ -14,8 +14,8 @@ Rules: updated after every step. **Verified** = actually run; **simulated** = ru
 | B8 | 智能排班求解器 / Shift Scheduler | `shift-scheduler/` | `hub/b08-shift-scheduler` | #13 | 评审中 / In review |
 | B10 | 品牌设计生成器 / Brand Studio | `brand-studio/` | `hub/b10-brand-studio` | — | 开发中 / In progress |
 | B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | #12 | 评审中 / In review |
-| B12 | 物业安全巡检 PWA / Patrol PWA | `patrol-pwa/` | `hub/b12-patrol-pwa` | 见日志 / see log | 评审中 / In review |
-| B13 | 个人知识库 / Knowledge Base | `knowledge-base/` | `hub/b13-knowledge-base` | — | 开发中 / In progress |
+| B12 | 物业安全巡检 PWA / Patrol PWA | `patrol-pwa/` | `hub/b12-patrol-pwa` | #15 | 评审中 / In review |
+| B13 | 个人知识库 / Knowledge Base | `knowledge-base/` | `hub/b13-knowledge-base` | 见日志 / see log | 评审中 / In review |
 | B14 | 商场物业经营模拟游戏 / Mall Tycoon | `mall-tycoon/` | `hub/b14-mall-tycoon` | — | 开发中 / In progress |
 | C | 小程序二期方案（设计 + 云函数）/ Mini program phase 2 | `miniapp-toolbox/cloudfunctions/` 等 | `hub/c-miniapp-phase2` | — | 开发中 / In progress |
 | D | 收尾：总览、风格统一、验收报告 / Wrap-up | 根目录 / root | `hub/d-wrap-up` | — | 未开始 / Not started |
@@ -77,3 +77,5 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
   B8 scheduler: solver, diagnosis, UI, CLI and e2e by a sub-agent; bilingual README (algorithm + test cases) and algorithm docs plus lint fixes here; 122 unit tests and 56 e2e checks pass.
 - B12 巡检 PWA：子代理完成功能与测试；本会话修复真实 bug（防抖保存的 flush 丢掉待保存的回调，离开页面时未保存的文字会丢，并导致「一键转工单」卡住），修 e2e 两处（Blob 不能序列化回 Node、无头 Chromium 刷新后重置 navigator.onLine），补中英 README 与设计文档、许可证文件命名；129 项单测、20 步 e2e 通过。
   B12 patrol PWA: fixed a real debounced-save data-loss bug and two e2e issues; bilingual README and design docs; 129 unit tests and the 20-step e2e pass.
+- B13 知识库：子代理完成功能与测试；本会话补中英 README 与设计文档、修 ESLint 新规则、调整 e2e（本环境无头 Chromium 同一页面连续操作约 5 分钟后渲染进程崩溃，改为分段在新页面继续，写进已知问题）；92 项单测、31 项 e2e 通过。
+  B13 knowledge base: bilingual docs, lint fixes and an e2e split (a headless-Chromium renderer crash after ~5 minutes on one page, documented as a known issue); 92 unit tests and 31 e2e checks pass.

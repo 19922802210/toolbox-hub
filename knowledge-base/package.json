@@ -1,0 +1,11 @@
+{
+  "name": "knowledge-base",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "个人知识库：Markdown 笔记、[[双向链接]]、关系图谱、全文搜索，数据只存本机，可导出为普通 .md / ZIP（兼容 Obsidian）。Personal knowledge base with wiki links, graph view and full-text search, fully offline.",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:e2e": "node test/e2e/smoke.js"
+  }
+}
