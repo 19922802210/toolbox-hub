@@ -30,9 +30,11 @@
 | 期次 | 时间 | 文本模型 | 生图模型 |
 |---|---|---|---|
 | 二期 | 2026-07-01 ~ 2026-12-31 | hy4-flash、hy4、deepseek-v4.1-flash、deepseek-v4.1-flash-1017 | hy-image-v3.5-preview |
-| 三期 | 2027-01-01 ~ 2027-06-30 | hy4-flash、hy4、deepseek-v4.1-flash-1214 | hy-image-v3.5、hy-image-v3.5-preview |
+| 三期 | 2027-01-01 ~ 2027-06-30 | hy4-flash、hy4、deepseek-v4.1-flash-1214 | hy-image-v3.5 |
 
 另外：deepseek-v4.1-flash 与 deepseek-v4.1-flash-1017 计划于 2027-01-22 下线；生文模型单次输入不能超过 50k Token，否则会触发风控暂停使用。小程序模块把模型清单做成了带日期的配置，到期自动提示并切换，具体见模块 README。
+
+> **生图模型需要仓库所有者在 2027-01-01 前核对。** 官方成长计划页（核对日期 2026-12-30）三期的生图模型只列了 `hy-image-v3.5`，二期是 `hy-image-v3.5-preview`；本文件之前把两者都写成三期可用，已更正。使用指南目前只给出 `hy-image-v3.5-preview` 的调用方式（`modelPath`、返回结构），两个小程序和二期云函数都还在调用它，生图模型也没有做成带日期的配置。三期开始后 `-preview` 是否还能使用赠送的生图额度、`hy-image-v3.5` 怎么调用，要等官方文档更新后确认；生图额度用完后云开发套餐暂不支持抵扣，调用会失败。确认后一起改：两个小程序的 `services/ai-core.js`（`IMAGE_MODEL`）与 `scripts/check.js`（白名单），以及 `miniapp-toolbox/scripts/cloud-shared/models.js`（改完运行 `node scripts/sync-cloud-shared.js`）。
 
 ## 4. 各模块的调用方式
 
