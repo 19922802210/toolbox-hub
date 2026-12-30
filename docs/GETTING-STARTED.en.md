@@ -1,0 +1,56 @@
+# Getting started and acceptance
+
+[简体中文](GETTING-STARTED.md)
+
+Follow these three steps the first time you use the repository and, within ten minutes, you will have seen every project and run the whole acceptance suite. You need Node 22.13 or later; previewing mini programs on a real device also needs [WeChat DevTools](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html).
+
+## 1. Take a look (web preview)
+
+```bash
+git clone <repository URL> && cd <directory>
+bash scripts/preview.sh          # then open http://127.0.0.1:8080/
+```
+
+The home page lists every project. Web tools open and work right away, and their data stays in this computer's browser. Mini programs are approximately rendered in the browser by `tools/wx-preview` (run `cd tools/wx-preview && npm install` first); that is not a device. On a remote machine use SSH port forwarding instead of exposing the port.
+
+## 2. Acceptance in one command
+
+```bash
+bash scripts/accept.sh                       # every project
+bash scripts/accept.sh --only patrol-pwa     # just one
+bash scripts/accept.sh --quick               # unit tests only, no browser
+bash scripts/accept.sh --dry-run             # list what would run, run nothing
+bash scripts/accept.sh --no-install          # if something is missing, say how to install it instead of downloading
+```
+
+The first run installs `playwright-core`, downloads Chromium (about 150 MB) if there is no browser, and fetches Noto Sans SC if there is no CJK font. To stay in control add `--no-install`, or set `WXP_CHROMIUM=/path/to/chrome`. Results go to `acceptance-report.md`; exit code 0 means everything passed.
+
+| Project type | What is checked |
+|---|---|
+| Web tools (7) | Unit tests; browser end-to-end (opens, operates, imports and exports, every button has a click handler); light / dark / system theme at 390×844 phone and 1280×800 desktop, and the choice survives a reload |
+| Mini programs (3) | Unit tests; every tappable element is clicked in `tools/wx-preview`, and a missing handler or error fails |
+| Repository | Module rules, sanitize scan |
+
+To run one kind only: a web tool's end-to-end test is `npm run test:e2e` in its own folder; the theme check is `npm --prefix design-system run test:theme`.
+
+## 3. Import a mini program
+
+1. Open WeChat DevTools → Import project → choose `miniapp-toolbox/` (or `cloudbase-miniapp-ai-starter/`).
+2. Pick the "test account" AppID (`touristappid`) and it runs. **Demo mode is the default**: all data is local sample data and CloudBase is never called.
+3. To connect your own CloudBase: copy `config.example.js` to `config.js` and fill in your environment ID. `config.js` is in `.gitignore` and is never committed.
+4. The modules have no npm dependencies, so "Build npm" is not needed.
+
+## Theme
+
+Every web tool and the mini program demo follow the same rule: light / dark / system, **system by default**, the choice saved on this device; while on system, switching the OS between light and dark updates the page immediately. The theme button cycles through the three, with a monitor, sun and moon icon.
+
+## What we borrowed
+
+Methods only, no code copied. These projects are MIT-licensed (`awesome-cloudbase-examples` has no license file, so we only looked at how its docs are organized and took nothing from it).
+
+| Project | Practice borrowed | How we use it |
+|---|---|---|
+| [tdesign-miniprogram](https://github.com/Tencent/tdesign-miniprogram) (MIT) | A three-step quick start in the README (install → declare → use), one table of develop / build / test commands, an example mini program that imports straight into DevTools with its AppID and plugin prerequisites stated, dark mode and theming documented on their own | The three-step structure and the checks table in this document; the import steps state the test account and demo mode; the theme rules get their own section |
+| [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT) | The CLI offers `--dry-run` to preview before acting; it does not install software for the user and says what is missing; design data is managed in tables with a status (active / supplemental / deprecated) | The acceptance script gained `--dry-run` and `--no-install`; it says how big a download is before fetching; design tokens stay generated from one place, `design-system/tokens.js` |
+
+Not studied in depth yet: `vant-weapp` (project configuration) and `weapp-vite` (auto-import and tooling). Our mini programs have no npm dependencies and no build step, so neither applies right now; they are left for when we need them.

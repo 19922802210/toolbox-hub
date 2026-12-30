@@ -4,7 +4,9 @@
  *
  *   bash scripts/accept.sh                 # 全部项目（推荐：新环境第一次就跑这个）
  *   bash scripts/accept.sh --only patrol-pwa,miniapp-toolbox
- *   bash scripts/accept.sh --quick         # 只跑单测和主题检查，不开浏览器端到端
+ *   bash scripts/accept.sh --quick         # 只跑单测，不开浏览器
+ *   bash scripts/accept.sh --dry-run       # 只列出会跑什么，不执行（借鉴 uipro 的 --dry-run）
+ *   bash scripts/accept.sh --no-install    # 缺依赖时只提示怎么装，不自己下载
  *
  * 每个项目按「新人第一次使用」的标准过关：
  *   网页工具：单元测试 → 浏览器端到端（能打开、能操作、导入导出顺畅、每个按钮都有点击处理）→ 浅色 / 深色 / 跟随系统三档主题，
@@ -45,6 +47,8 @@ const MINI = [
 
 const args = process.argv.slice(2);
 const quick = args.includes('--quick');
+const dryRun = args.includes('--dry-run');
+const noInstall = args.includes('--no-install');
 const onlyIdx = args.indexOf('--only');
 const only =
   onlyIdx >= 0
@@ -96,6 +100,12 @@ function preflight() {
   }
   const needBrowser = !quick;
   const pwPath = path.join(WXP, 'node_modules', 'playwright-core');
+  if (!fs.existsSync(pwPath) && noInstall) {
+    console.error(
+      '缺少 playwright-core：cd tools/wx-preview && npm install / missing playwright-core: run npm install in tools/wx-preview'
+    );
+    process.exit(2);
+  }
   if (!fs.existsSync(pwPath)) {
     console.log('安装 playwright-core（只用于测试）/ installing playwright-core (test-only)…');
     const r = run('npm', ['install', '--no-audit', '--no-fund'], { cwd: WXP, stdio: 'inherit' });
@@ -110,7 +120,12 @@ function preflight() {
   if (needBrowser) {
     const found = findChromium(pwPath);
     if (found.executable) env.WXP_CHROMIUM = found.executable;
-    else if (!found.ok) {
+    else if (!found.ok && noInstall) {
+      console.error(
+        '缺少 Chromium：node tools/wx-preview/node_modules/playwright-core/cli.js install chromium，或设置 WXP_CHROMIUM / missing Chromium: install it or set WXP_CHROMIUM'
+      );
+      process.exit(2);
+    } else if (!found.ok) {
       console.log('下载 Chromium（约 150MB，只需一次）/ downloading Chromium (~150 MB, once)…');
       const r = run('node', [path.join(pwPath, 'cli.js'), 'install', 'chromium'], { stdio: 'inherit' });
       if (r.status !== 0) {
@@ -159,7 +174,23 @@ function unitTests(project, dir) {
   });
 }
 
+function plan() {
+  const rows = [];
+  if (!only) rows.push(['仓库 repo', '模块规范、脱敏扫描 module rules, sanitize scan']);
+  for (const m of WEB.filter((m) => want(m.dir))) rows.push([m.dir, quick ? '单元测试' : '单元测试 → 浏览器端到端']);
+  if (!quick && WEB.some((m) => want(m.dir)))
+    rows.push(['网页工具 web tools', '主题三档 × 手机 390×844 / 电脑 1280×800']);
+  for (const m of MINI.filter((m) => want(m.dir) || (m.unit && want(m.unit))))
+    rows.push([m.dir, quick ? '单元测试' : '单元测试 → 无假按钮巡检']);
+  rows.forEach((r) => console.log(`  ${r[0].padEnd(34)} ${r[1]}`));
+}
+
 function main() {
+  if (dryRun) {
+    console.log('将要执行 / would run:');
+    plan();
+    return;
+  }
   console.log(
     `一键验收 / acceptance — Node ${process.version}, ${os.platform()} ${os.arch()}${quick ? ', quick' : ''}\n`
   );

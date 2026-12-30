@@ -2,6 +2,8 @@
 
 [English](README.en.md) | 简体中文
 
+> **第一次用？** 看[新手上手与验收](docs/GETTING-STARTED.md)：`bash scripts/preview.sh` 预览，`bash scripts/accept.sh` 一条命令验收。
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
