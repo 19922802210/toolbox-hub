@@ -106,12 +106,37 @@
     return systemDark ? 'dark' : 'light';
   }
 
-  /** 数字格式化：千分位，可指定小数位 */
+  /**
+   * 十进制四舍五入（远离 0）：按十进制字符串移位，不受二进制误差影响（1.005 → 1.01，toFixed 会给 1.00）。
+   * Decimal half-away-from-zero rounding via exponent shifting (1.005 → 1.01; toFixed gives 1.00).
+   */
+  function roundDecimal(n, d) {
+    const s = String(Math.abs(n));
+    // 本身就是指数写法（≥1e21 或极小的数）时不能再拼 e：极大值原样返回，极小值按 toFixed（误差可以忽略）
+    if (s.includes('e')) return Math.abs(n) >= 1 ? n : Number(n.toFixed(d));
+    const shifted = Math.round(Number(s + 'e' + d));
+    // 移位后超出精确范围时退回 toFixed
+    if (!isFinite(shifted) || String(shifted).includes('e')) return Number(n.toFixed(d));
+    return Math.sign(n) * Number(shifted + 'e-' + d);
+  }
+
+  /**
+   * 数字格式化：千分位，可指定小数位（0～20，超出范围按最近的边界）。
+   * 缺失值（null、undefined、空字符串、布尔值、非数字）显示 --，不显示成 0；-0.0 这样的结果显示成 0.0。
+   * Missing values show "--" instead of "0"; negative zero shows without the minus sign.
+   */
   function formatNumber(value, decimals) {
+    if (value === null || value === undefined || typeof value === 'boolean') return '--';
+    if (typeof value === 'string' && !value.trim()) return '--';
     const n = Number(value);
     if (!isFinite(n)) return '--';
-    const d = decimals == null ? (Number.isInteger(n) ? 0 : 1) : decimals;
-    const fixed = n.toFixed(d);
+    const raw = decimals == null ? (Number.isInteger(n) ? 0 : 1) : Math.round(Number(decimals));
+    const d = isFinite(raw) ? Math.min(20, Math.max(0, raw)) : 0;
+    const rounded = roundDecimal(n, d);
+    // 超过 1e21 时 toFixed 返回科学计数法，没有千分位可加，原样显示
+    if (Math.abs(rounded) >= 1e21) return String(rounded);
+    let fixed = (rounded === 0 ? 0 : rounded).toFixed(d);
+    if (/^-0(?:\.0+)?$/.test(fixed)) fixed = fixed.slice(1);
     const [int, frac] = fixed.split('.');
     const withSep = int.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     return frac ? withSep + '.' + frac : withSep;
@@ -587,11 +612,31 @@
 
   /* ---------------- 趋势线 ---------------- */
   // 坐标与曲线的算法和小程序 utils/dl-chart.js 一致（test/chart.test.js 对照两边的结果）
+  // 只取真正的数：null、空字符串、布尔值在 Number() 里会变成 0 / 1，图上会多出一个假的「跌到 0」，这里当成缺失值去掉
+  // Only real numbers: Number(null) / Number('') / Number(true) would turn missing values into 0 or 1.
+  function chartNumbers(values) {
+    const out = [];
+    for (const v of values || []) {
+      if (v === null || v === '' || typeof v === 'boolean' || (typeof v === 'string' && !v.trim())) continue;
+      const n = Number(v);
+      if (isFinite(n)) out.push(n);
+    }
+    return out;
+  }
+  // 用循环求最小最大：Math.min.apply 在十几万个点时会超出调用栈
+  function chartRange(list) {
+    let min = Infinity;
+    let max = -Infinity;
+    for (const v of list) {
+      if (v < min) min = v;
+      if (v > max) max = v;
+    }
+    return { min, max };
+  }
   function sparkPoints(values, width, height, pad) {
-    const list = (values || []).map(Number).filter((v) => isFinite(v));
+    const list = chartNumbers(values);
     if (list.length < 2) return [];
-    const min = Math.min.apply(null, list);
-    const max = Math.max.apply(null, list);
+    const { min, max } = chartRange(list);
     const span = max - min;
     const step = width / (list.length - 1);
     return list.map((v, i) => ({

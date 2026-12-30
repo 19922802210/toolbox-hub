@@ -226,7 +226,15 @@ async function main() {
   }
   const server = await start(root, 0);
   const port = server.address().port;
-  const browser = await launch();
+  // 浏览器启动失败（没装 Chromium 等）时也要关掉预览服务，否则它让进程一直挂着、CI 卡到超时
+  // If the browser fails to launch, close the preview server too; otherwise it keeps the process alive.
+  let browser;
+  try {
+    browser = await launch();
+  } catch (e) {
+    server.close();
+    throw e;
+  }
   const report = [];
   try {
     for (const route of pages) {
