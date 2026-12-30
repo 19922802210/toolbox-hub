@@ -329,13 +329,27 @@
   }
 
   // 模板代码里的 __h
+  const reported = new Set();
   const H = {
     x(fn) {
       try {
         return fn();
       } catch (e) {
+        // 成员访问已在编译期可选链化；走到这里的是真错误（多半在 WXS 函数里），报一次
+        const msg = '表达式求值出错 / expression evaluation error: ' + (e && e.message);
+        if (!reported.has(msg)) {
+          reported.add(msg);
+          W.reportError('WXML 表达式 / WXML expression', e);
+        }
         return undefined;
       }
+    },
+    k(id, nodes) {
+      const list = flatten([nodes]);
+      list.forEach((v, j) => {
+        if (v.k === 'e' && v.key === undefined) v.key = '\u0002' + id + (list.length > 1 ? '#' + j : '');
+      });
+      return list;
     },
     cat(parts) {
       let s = '';
@@ -358,6 +372,7 @@
         else if (keyName) key = isObj(item) && item[keyName] != null ? String(item[keyName]) : undefined;
         res.forEach((v, j) => {
           if (v.k === 'e' && key !== undefined) v.key = res.length > 1 ? key + '#' + j : key;
+          else if (v.k === 'e' && typeof v.key === 'string' && v.key[0] === '\u0002') v.key += '@' + index; // 隐式 key 按项区分
           out.push(v);
         });
       };
@@ -418,15 +433,24 @@
   };
 
   /* ---------------- 样式表 ---------------- */
+  // 只换数值记号：跳过字符串和 url(...)，数字前不能紧挨标识符字符（.mt-20rpx、.h-100vh 是类名）
+  // 数字写成 \d+(?:\.\d+)?|\.\d+，避免 \d*\.?\d+ 在长数字串上的多项式回溯
+  const UNIT_RE =
+    /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|url\([^)]*\))|(?<![\w.-])(-?(?:\d+(?:\.\d+)?|\.\d+))(rpx|vh)\b/g;
   W.convertCss = function (css) {
     const d = W.device;
     return css
-      .replace(/(-?\d*\.?\d+)rpx/g, (m, n) => +((parseFloat(n) * d.width) / 750).toFixed(3) + 'px')
+      .replace(UNIT_RE, (m, skip, n, unit) =>
+        skip
+          ? m
+          : unit === 'rpx'
+            ? +((parseFloat(n) * d.width) / 750).toFixed(3) + 'px'
+            : `calc(${n} * var(--wxp-vh, 1vh))`
+      )
       .replace(
         /(?:env|constant)\(\s*safe-area-inset-(top|bottom|left|right)\s*(?:,[^)]*)?\)/g,
         (m, side) => (d.safe[side] || 0) + 'px'
       )
-      .replace(/(-?\d*\.?\d+)vh\b/g, (m, n) => `calc(${n} * var(--wxp-vh, 1vh))`)
       .replace(/\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/g, (m, s) =>
         s === W.theme ? '(min-width: 0px)' : '(max-width: 0px)'
       );
@@ -650,12 +674,14 @@
       const changedPaths = [];
       for (const k of Object.keys(changes)) {
         const prop = this.def.properties[k];
-        const v = coerce(prop, changes[k]);
+        // 属性按值传递（glass-easel propertyPassingDeepCopy 默认 Simple）：子组件改不到父级的 data
+        const v = clone(coerce(prop, changes[k]));
         const old = data[k];
         if (!initial && old === v && !isObj(v)) continue;
         data[k] = v;
         changedPaths.push([k]);
-        if (prop && prop.observer && !initial) {
+        // 初始值与默认值不同也算“变化”，observer 要触发
+        if (prop && prop.observer && old !== v) {
           const fn = typeof prop.observer === 'function' ? prop.observer : this.instance[prop.observer];
           if (typeof fn === 'function') {
             try {
@@ -678,12 +704,27 @@
       if (!isObj(obj)) return;
       const data = this.instance.data;
       const changed = [];
+      const propCalls = [];
       for (const key of Object.keys(obj)) {
         const segs = parsePath(key);
         if (!segs.length) continue;
         const v = obj[key];
-        setPath(data, segs, v === undefined ? undefined : v);
+        const prop = this.def.properties[segs[0]];
+        const old = prop && prop.observer ? getPath(data, segs) : undefined;
+        setPath(data, segs, v);
         changed.push(segs);
+        // 自身 setData 改属性（含子字段）也触发属性 observer（见 component-framework/properties.html）
+        if (prop && prop.observer && (segs.length > 1 || old !== data[segs[0]]))
+          propCalls.push([prop, getPath(data, segs), old, segs]);
+      }
+      for (const [prop, nv, ov, segs] of propCalls) {
+        const fn = typeof prop.observer === 'function' ? prop.observer : this.instance[prop.observer];
+        if (typeof fn !== 'function') continue;
+        try {
+          fn.call(this.instance, nv, ov, segs);
+        } catch (e) {
+          W.reportError(`${this.def.path} 属性 observer ${segs[0]}`, e);
+        }
       }
       W.record('setData', { path: this.def.path, keys: Object.keys(obj) });
       this.runObservers(changed);
@@ -703,6 +744,8 @@
           const deep = f.endsWith('.**');
           const fsegs = parsePath(deep ? f.slice(0, -3) : f);
           for (const c of changed) {
+            // 设置的路径是监听路径的前缀（或相等）才触发；更深的子字段只触发带 .** 的监听
+            if (!deep && c.length > fsegs.length) continue;
             const n = Math.min(c.length, fsegs.length);
             let same = true;
             for (let i = 0; i < n; i += 1) if (String(c[i]) !== String(fsegs[i])) same = false;
@@ -927,7 +970,11 @@
       }
       const name = camel(k);
       if (!hasOwn(def.properties, name)) continue;
-      if (initial || newP[k] !== oldP[k] || isObj(newP[k])) changes[name] = newP[k];
+      // 对象 / 数组按内容比较：父级无关的 setData 不应该重新设置子组件属性
+      const snap = isObj(newP[k]) ? JSON.stringify(newP[k]) : undefined;
+      const snaps = ctl.propSnap || (ctl.propSnap = {});
+      if (initial || (snap !== undefined ? snap !== snaps[name] : newP[k] !== oldP[k])) changes[name] = newP[k];
+      snaps[name] = snap;
     }
     ctl.instance.id = newP.id == null ? '' : String(newP.id);
     ctl.instance.dataset = host.__wxData ? host.__wxData.dataset : {};
@@ -1031,6 +1078,11 @@
         mut: flag === 4
       };
       const fnName = handler == null ? '' : String(handler);
+      // mut-bind 互斥：同一次事件只触发第一个 mut-bind（bind / catch 不受影响）
+      if (flag === 4) {
+        if (domEv.__wxMutDone) continue;
+        domEv.__wxMutDone = true;
+      }
       if (!fnName) {
         W.record('emptyHandler', { path: owner && owner.def.path, event: name });
       } else if (!owner || typeof owner.instance[fnName] !== 'function') {
@@ -1049,13 +1101,15 @@
     }
   }
 
-  function collectMarks(domEv, stopAt) {
+  // event.mark：合并目标节点到根的整条冒泡路径上的 mark（同一棵 shadow 树内），不在 currentTarget 处截断
+  function collectMarks(domEv, el) {
     const out = {};
     const path = domEv.composedPath ? domEv.composedPath() : [];
+    const root = el.getRootNode ? el.getRootNode() : null;
     for (const n of path) {
+      if (root && n.getRootNode && n.getRootNode() !== root) continue;
       if (n.__wxData && n.__wxData.mark)
         for (const k of Object.keys(n.__wxData.mark)) if (!hasOwn(out, k)) out[k] = n.__wxData.mark[k];
-      if (n === stopAt) break;
     }
     return out;
   }

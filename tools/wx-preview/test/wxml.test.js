@@ -58,6 +58,7 @@ function makeH(templates) {
       ),
     tpl: (file, name, data) => (templates.current[name] ? templates.current[name](scope(data || {})) : []),
     slot: (name) => ({ tag: 'slot', props: name ? { name } : {}, events: [], children: [] }),
+    k: (id, nodes) => flat([nodes]),
     warn: () => []
   };
   return { H, scope, flat };
