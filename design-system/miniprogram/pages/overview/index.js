@@ -1,49 +1,38 @@
 /* global Page, wx */
 // 总览：首页模板（问候、头图指标、常用功能宫格、今日待办）
+// Overview: home page template (greeting, hero metrics, shortcut grid, to-dos)
 const ui = require('../../utils/dl-ui');
 const chart = require('../../utils/dl-chart');
 const dlTheme = require('../../behaviors/dl-theme');
+const demoLang = require('../../behaviors/demo-lang');
+const i18n = require('../../data/i18n');
 const demo = require('../../data/demo');
 
 // 头图是橙色渐变，深浅主题都用白色趋势线
 const SPARK = chart.sparklineUri(demo.REVENUE_TREND, { width: 104, height: 40, color: '#FFFFFF' });
-
-const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
-
-function greetingOf(h) {
-  if (h < 6) return '夜深了';
-  if (h < 11) return '早上好';
-  if (h < 13) return '中午好';
-  if (h < 18) return '下午好';
-  return '晚上好';
-}
 
 function money(n) {
   return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
 Page({
-  behaviors: [dlTheme],
+  behaviors: [dlTheme, demoLang],
   data: {
+    i18n: 'overview',
     scrollTop: 0,
-    greeting: '你好',
+    hello: '',
     dateText: '',
+    todosDesc: '',
     revenueText: '0',
     sparkUri: SPARK,
     stats: demo.STATS,
     modules: demo.MODULES.slice(0, 8),
     allModules: demo.MODULES,
     todos: demo.TODOS,
-    doneCount: demo.TODOS.filter((t) => t.done).length,
     sheetOpen: false
   },
 
   onLoad() {
-    const now = new Date();
-    this.setData({
-      greeting: greetingOf(now.getHours()),
-      dateText: `${now.getMonth() + 1}月${now.getDate()}日 星期${WEEK[now.getDay()]}`
-    });
     this.countUp(demo.REVENUE);
   },
 
@@ -53,6 +42,31 @@ Page({
 
   onUnload() {
     clearInterval(this._count);
+  },
+
+  // 语言变了：问候语、日期和示例数据换成对应语言，待办的完成状态保留（demo-lang 行为会调用）
+  onLangChange(lang, L) {
+    const now = new Date();
+    const data = demo.localized(lang);
+    const done = {};
+    (this.data.todos || []).forEach((t) => (done[t.id] = t.done));
+    const todos = data.TODOS.map((t) => Object.assign({}, t, { done: t.id in done ? done[t.id] : t.done }));
+    this.setData({
+      hello: i18n.fmt(L.hello, { greeting: i18n.greeting(lang, now.getHours()), name: L.common.boss }),
+      dateText: i18n.dateText(lang, now),
+      stats: data.STATS,
+      modules: data.MODULES.slice(0, 8),
+      allModules: data.MODULES,
+      todos
+    });
+    this.updateTodosDesc();
+  },
+
+  updateTodosDesc() {
+    const todos = this.data.todos;
+    this.setData({
+      todosDesc: i18n.fmt(this.data.L.todosDesc, { done: todos.filter((t) => t.done).length, total: todos.length })
+    });
   },
 
   // 金额从 0 滚动到目标值（约 0.6 秒）
@@ -79,12 +93,8 @@ Page({
   },
 
   onDemoInfo() {
-    ui.confirm(this, {
-      title: '演示模式',
-      content: '这是设计系统的示例小程序：所有数据都是本地示例，不调用云开发，也不会保存到任何服务器。',
-      confirmText: '知道了',
-      alert: true
-    });
+    const C = this.data.L.common;
+    ui.confirm(this, { title: C.demoTitle, content: C.demoContent, confirmText: C.gotIt, alert: true });
   },
 
   onHero() {
@@ -115,9 +125,15 @@ Page({
     const id = e.currentTarget.dataset.id;
     const todos = this.data.todos.map((t) => (t.id === id ? Object.assign({}, t, { done: !t.done }) : t));
     const item = todos.find((t) => t.id === id);
-    this.setData({ todos, doneCount: todos.filter((t) => t.done).length });
+    const L = this.data.L;
+    this.setData({ todos });
+    this.updateTodosDesc();
     ui.haptic();
-    ui.toast(this, item.done ? '已完成：' + item.title : '已恢复为待办', item.done ? 'success' : 'info');
+    ui.toast(
+      this,
+      item.done ? i18n.fmt(L.doneToast, { title: item.title }) : L.undoneToast,
+      item.done ? 'success' : 'info'
+    );
   },
 
   onAllTodos() {
@@ -125,6 +141,6 @@ Page({
   },
 
   onShareAppMessage() {
-    return { title: '丁老板设计系统 · 小程序示例', path: '/pages/overview/index' };
+    return { title: this.data.L.common.shareTitle, path: '/pages/overview/index' };
   }
 });

@@ -32,7 +32,7 @@ function download(url, dest, redirects = 5) {
   return new Promise((resolve, reject) => {
     const host = new URL(url).hostname;
     if (!ALLOWED_HOSTS.has(host)) {
-      reject(new Error('拒绝跳转到非 GitHub 域名：' + host));
+      reject(new Error('拒绝跳转到非 GitHub 域名 / refusing to follow a redirect off GitHub: ' + host));
       return;
     }
     https
@@ -44,7 +44,7 @@ function download(url, dest, redirects = 5) {
         }
         if (res.statusCode !== 200) {
           res.resume();
-          reject(new Error('下载失败：HTTP ' + res.statusCode));
+          reject(new Error('下载失败 / download failed: HTTP ' + res.statusCode));
           return;
         }
         const tmp = dest + '.part';
@@ -60,21 +60,23 @@ function download(url, dest, redirects = 5) {
 async function main() {
   if (fs.existsSync(FILE) && !process.argv.includes('--force')) {
     if (sha256(FILE) === SHA256) {
-      console.log('字体已存在且校验通过：' + path.relative(process.cwd(), FILE));
+      console.log('字体已存在且校验通过 / font present and verified: ' + path.relative(process.cwd(), FILE));
       return;
     }
-    console.log('已有字体校验不通过，重新下载');
+    console.log('已有字体校验不通过，重新下载 / existing font failed the check, downloading again');
   }
   fs.mkdirSync(DIR, { recursive: true });
-  console.log('下载 Noto Sans SC …');
+  console.log('下载 / downloading Noto Sans SC …');
   await download(URL_FONT, FILE);
   const actual = sha256(FILE);
   if (actual !== SHA256) {
     fs.rmSync(FILE, { force: true });
-    throw new Error(`字体 SHA-256 不匹配，已删除。期望 ${SHA256}，实际 ${actual}`);
+    throw new Error(
+      `字体 SHA-256 不匹配，已删除 / font SHA-256 mismatch, file deleted. 期望 expected ${SHA256}，实际 actual ${actual}`
+    );
   }
   console.log(
-    `✓ ${path.relative(process.cwd(), FILE)}（${(fs.statSync(FILE).size / 1024 / 1024).toFixed(1)} MB，SHA-256 校验通过）`
+    `✓ ${path.relative(process.cwd(), FILE)}（${(fs.statSync(FILE).size / 1024 / 1024).toFixed(1)} MB，SHA-256 校验通过 verified）`
   );
 }
 

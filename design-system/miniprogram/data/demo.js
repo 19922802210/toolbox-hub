@@ -1,4 +1,5 @@
 // 示例数据（只用于设计系统示例小程序）。人名、公司均为化名，遵守 docs/CONVENTIONS.md §7。
+// Sample data for the demo app only. Names and companies are placeholders (docs/CONVENTIONS.md §7); English overrides are in EN below.
 const MODULES = [
   {
     key: 'shift',
@@ -181,12 +182,99 @@ const KPIS = [
   }
 ];
 
+// 英文版：按 key / id 覆盖中文数据里的文字，结构和数值不变（人名用拼音，单位用 Example Co.）
+const EN = {
+  modules: {
+    shift: {
+      name: 'Smart shifts',
+      desc: "Generate this month's shifts in one tap, with no back-to-back nights",
+      features: ['Assign by post and skill', 'Shift swap requests and approval', 'Export to Excel for printing']
+    },
+    patrol: {
+      name: 'Safety patrol',
+      desc: 'Offline check-ins, photo reports, automatic daily summary',
+      features: ['Works offline', 'Dispatch issues in one tap', 'Completion rate by zone']
+    },
+    ai: {
+      name: 'AI assistant',
+      desc: 'Draft notices, polish reports, translate',
+      features: ['Several models to choose from', 'Saved prompts', 'Chat history stays on this device']
+    },
+    kb: {
+      name: 'Knowledge',
+      desc: 'Notes, tags and full-text search',
+      features: ['Markdown notes', 'Tags and favorites', 'Full-text search on this device']
+    },
+    crm: {
+      name: 'Customers',
+      desc: 'Customer profiles and follow-ups',
+      features: ['Follow-up reminders', 'Groups by tag', 'Tap to call']
+    },
+    finance: {
+      name: 'Finance',
+      desc: 'Track property fees, rent and daily expenses',
+      features: ['Monthly totals', 'Charts by category', 'Export details']
+    },
+    office: {
+      name: 'Office',
+      desc: 'Attendance, file boxes, night spot checks',
+      features: ['Attendance summary', 'Print file box labels', 'Night spot-check log']
+    },
+    tools: {
+      name: 'Toolbox',
+      desc: 'Timestamps, JSON, QR codes and more',
+      features: ['Runs on the device', 'Copy results in one tap', 'Recently used']
+    },
+    notice: {
+      name: 'Notices',
+      desc: 'Draft and publish internal notices',
+      features: ['Fill-in templates', 'Copy to a group chat in one tap']
+    },
+    contract: {
+      name: 'Contracts',
+      desc: 'Contract expiry reminders',
+      features: ['Reminder 30 days before expiry', 'Attachment archive']
+    },
+    stock: { name: 'Supplies', desc: 'Supply requests and stock', features: ['Request log', 'Low-stock alerts'] },
+    data: { name: 'Data', desc: 'Business dashboard', features: ['Revenue trend', 'Patrol completion'] }
+  },
+  todos: {
+    t1: { title: 'Review December shifts', desc: 'Due 18:00 · from Zhang San', tag: 'Today' },
+    t2: { title: 'Night patrol · Zone B', desc: 'Li Si · 22:00', tag: 'In progress' },
+    t3: { title: 'Confirm property fee', desc: '¥ 12,800 · Wang Wu', tag: 'Received' },
+    t4: { title: 'Basement lights repair', desc: 'Unassigned · from Zhao Liu', tag: 'Urgent' }
+  },
+  stats: ['Orders', 'Customers', 'Patrol done'],
+  people: {
+    p1: { name: 'Zhang San', role: 'Security lead · Zone A', initial: 'Z', status: 'On duty' },
+    p2: { name: 'Li Si', role: 'Patrol officer · Zone B', initial: 'L', status: 'Night shift' },
+    p3: { name: 'Wang Wu', role: 'Finance · Example Co.', initial: 'W', status: 'Day off' },
+    p4: { name: 'Zhao Liu', role: 'Technician · Basement parking', initial: 'Z', status: 'Out' }
+  },
+  kpis: { orders: { label: 'Orders this week' }, patrol: { label: 'Patrol completion' } }
+};
+
+/** 某种语言的示例数据（返回新数组，不改原数据）；lang 不是 'en' 时就是中文原样 */
+function localized(lang) {
+  if (lang !== 'en') return { MODULES, TODOS, STATS, PEOPLE, KPIS };
+  const over = (list, map, key) => list.map((it) => Object.assign({}, it, map[it[key]]));
+  return {
+    MODULES: over(MODULES, EN.modules, 'key'),
+    TODOS: over(TODOS, EN.todos, 'id'),
+    STATS: STATS.map((it, i) => Object.assign({}, it, { label: EN.stats[i] })),
+    PEOPLE: over(PEOPLE, EN.people, 'id'),
+    KPIS: over(KPIS, EN.kpis, 'key')
+  };
+}
+
 module.exports = {
   MODULES,
   TODOS,
   STATS,
   PEOPLE,
   KPIS,
+  EN,
+  localized,
   REVENUE: REVENUE_TREND[REVENUE_TREND.length - 1],
   REVENUE_TREND
 };

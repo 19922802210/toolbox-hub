@@ -5,6 +5,8 @@
  * 兼容 dinglaoban-toolbox 的 dl-skeleton：rows / image / ratio / theme。
  * 骨架要和真实布局一致，避免加载完成时跳动。
  */
+const ui = require('../../utils/dl-ui');
+
 Component({
   properties: {
     preset: { type: String, value: 'text' },
@@ -15,7 +17,15 @@ Component({
     animated: { type: Boolean, value: true },
     theme: { type: String, value: '' }
   },
-  data: { rowList: [0, 1, 2], items: [0, 1, 2], pad: 56.25 },
+  data: { rowList: [0, 1, 2], items: [0, 1, 2], pad: 56.25, dlt: ui.messages() },
+  lifetimes: {
+    attached() {
+      this._offLocale = ui.onLocaleChange(() => this.setData({ dlt: ui.messages() }));
+    },
+    detached() {
+      if (this._offLocale) this._offLocale();
+    }
+  },
   observers: {
     'rows, count, ratio': function (rows, count, ratio) {
       const [w, h] = String(ratio).split(':').map(Number);

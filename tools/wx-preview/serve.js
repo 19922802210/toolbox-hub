@@ -42,6 +42,7 @@ const INDEX = `<!doctype html>
 <div id="wxp-toolbar"></div>
 <script src="/__wxp/core.js"></script>
 <script src="/__wxp/safe-url.js"></script>
+<script src="/__wxp/storage.js"></script>
 <script src="/__wxp/builtins.js"></script>
 <script src="/__wxp/styles.js"></script>
 <script src="/__bundle.js"></script>
@@ -162,7 +163,9 @@ if (require.main === module) {
   const root = args.find((a) => !a.startsWith('--')) || path.join(__dirname, '../../miniprogram');
   const pi = args.indexOf('--port');
   const port = pi >= 0 ? +args[pi + 1] : 5178;
-  start(root, port).then(() => console.log(`wx-preview: http://127.0.0.1:${port}/  （根目录 ${path.resolve(root)}）`));
+  start(root, port).then(() =>
+    console.log(`wx-preview: http://127.0.0.1:${port}/  （根目录 root: ${path.resolve(root)}）`)
+  );
 }
 
 module.exports = { start, createServer, safeJoin, isLocalHost };

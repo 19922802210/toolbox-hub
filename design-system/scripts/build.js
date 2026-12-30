@@ -10,7 +10,7 @@
  *   miniprogram/components/dl-icon/icons.wxss  小程序图标类
  *   miniprogram/utils/dl-tokens.js         同一份数值的 JS 版（导航栏取色、canvas、page-meta 注入）
  *   miniprogram/theme.json                 原生导航栏、窗口背景、tabBar 的深浅色（app.json 用 @变量 引用）
- *   docs/tokens.md                         令牌表与对比度报告
+ *   docs/tokens.md / docs/tokens.en.md     令牌表与对比度报告（中文 / 英文）
  *   gallery/icon-names.js                  组件展示页用的图标清单
  *
  * --check：不写文件，只比对；产物过期或对比度不达标时退出码 1（npm test 会跑）。
@@ -87,7 +87,7 @@ function contrast(a, b) {
 function checkContrast() {
   const rows = [];
   const failures = [];
-  for (const [fgName, bgName, min, note] of tokens.contrastRules) {
+  for (const [fgName, bgName, min, note, noteEn] of tokens.contrastRules) {
     for (const [ti, theme] of [
       [0, '浅色'],
       [1, '深色']
@@ -103,7 +103,7 @@ function checkContrast() {
       const fg = flatten(tokenColor(fgName, ti), bg);
       const ratio = contrast(fg, bg);
       const ok = ratio + 1e-9 >= min;
-      rows.push({ fgName, bgName, theme, ratio, min, ok, note });
+      rows.push({ fgName, bgName, theme, themeEn: ti ? 'dark' : 'light', ratio, min, ok, note, noteEn });
       if (!ok) failures.push(`${theme} ${fgName} 在 ${bgName} 上对比度 ${ratio.toFixed(2)}，低于 ${min}（${note}）`);
     }
   }
@@ -280,7 +280,7 @@ const code = (v) => '`' + v + '`';
 function buildDoc(report) {
   let md = '<!-- 自动生成，请勿手改。来源：design-system/tokens.js，命令：node design-system/scripts/build.js -->\n\n';
   md +=
-    '# 设计令牌表\n\n页面和组件只写语义变量（例如 `var(--c-text-2)`），不写色值。改色只改 `design-system/tokens.js`。\n\n';
+    '# 设计令牌表\n\n[English](tokens.en.md)\n\n页面和组件只写语义变量（例如 `var(--c-text-2)`），不写色值。改色只改 `design-system/tokens.js`。\n\n';
   md += '## 颜色\n\n| 变量 | 浅色 | 深色 |\n|---|---|---|\n';
   for (const [name, [l, d]] of Object.entries(tokens.color)) md += `| \`--c-${name}\` | ${code(l)} | ${code(d)} |\n`;
   md += '\n## 渐变与阴影\n\n| 变量 | 浅色 | 深色 |\n|---|---|---|\n';
@@ -319,6 +319,52 @@ function buildDoc(report) {
   return md;
 }
 
+/** 英文令牌表：结构和 tokens.md 相同 */
+function buildDocEn(report) {
+  let md =
+    '<!-- Generated, do not edit. Source: design-system/tokens.js, command: node design-system/scripts/build.js -->\n\n';
+  md +=
+    '# Design tokens\n\n[中文](tokens.md)\n\nPages and components use semantic variables only (for example `var(--c-text-2)`), never raw color values. To change a color, edit `design-system/tokens.js`.\n\n';
+  md += '## Colors\n\n| Variable | Light | Dark |\n|---|---|---|\n';
+  for (const [name, [l, d]] of Object.entries(tokens.color)) md += `| \`--c-${name}\` | ${code(l)} | ${code(d)} |\n`;
+  md += '\n## Gradients and shadows\n\n| Variable | Light | Dark |\n|---|---|---|\n';
+  for (const [name, [l, d]] of Object.entries(tokens.gradient)) md += `| \`--g-${name}\` | ${code(l)} | ${code(d)} |\n`;
+  for (const [name, [l, d]] of Object.entries(tokens.shadow))
+    md += `| \`--shadow-${name}\` | ${code(l)} | ${code(d)} |\n`;
+  md += '\n## Spacing (4px grid)\n\n| Variable | Value |\n|---|---|\n';
+  for (const [k, v] of Object.entries(tokens.space)) md += `| \`--sp-${spaceKey(k)}\` | ${px(v)} |\n`;
+  md += '\n## Radius\n\n| Variable | Value | Used for |\n|---|---|---|\n';
+  for (const [k, v] of Object.entries(tokens.radius))
+    md += `| \`--r-${k}\` | ${px(v)} | ${tokens.radiusUsageEn[k] || ''} |\n`;
+  md += '\n## Type sizes\n\n| Variable | Size / line height |\n|---|---|\n';
+  for (const [k, [s, l]] of Object.entries(tokens.type)) md += `| \`--fs-${k}\` / \`--lh-${k}\` | ${s}px / ${l}px |\n`;
+  md += '\n## Motion\n\n| Variable | Value |\n|---|---|\n';
+  for (const [k, v] of Object.entries(tokens.motion.duration)) md += `| \`--dur-${k}\` | ${v}ms |\n`;
+  for (const [k, v] of Object.entries(tokens.motion.easing)) md += `| \`--ease-${k}\` | \`${v}\` |\n`;
+  md += '\n## Layers\n\n| Variable | Value |\n|---|---|\n';
+  for (const [k, v] of Object.entries(tokens.zIndex)) md += `| \`--z-${k}\` | ${v} |\n`;
+  md += '\n## Layout\n\n| Variable | Value |\n|---|---|\n';
+  for (const [k, v] of Object.entries(tokens.layout)) md += `| \`--${k}\` | ${px(v)} |\n`;
+  md += '| `--tabbar-space` (mini program only) | tab bar height + gaps above and below + bottom safe area |\n';
+  md +=
+    '\n## Legacy variable aliases (mini program only)\n\nKeep the variable names of the dinglaoban-toolbox projects working, so old pages get the new palette without code changes.\n\n';
+  md += '| Legacy variable | Points to |\n|---|---|\n';
+  for (const [k, v] of Object.entries(tokens.legacyAlias)) md += `| \`${k}\` | \`${v}\` |\n`;
+  md +=
+    '\n## Contrast report\n\nComputed with the WCAG 2.1 relative luminance formula; translucent colors are first composited onto their background. The build fails if any rule is not met.\n\n';
+  md += '| Foreground | Background | Theme | Ratio | Minimum | Result | Note |\n|---|---|---|---|---|---|---|\n';
+  for (const r of report.rows) {
+    md += `| \`${r.fgName}\` | \`${r.bgName}\` | ${r.themeEn} | ${r.ratio.toFixed(2)} | ${r.min} | ${r.ok ? 'pass' : '**fail**'} | ${r.noteEn || r.note} |\n`;
+  }
+  md += `\n## Icons\n\n${Object.keys(icons.svgs).length} icons from ${icons.source.name} ${icons.source.version} (${icons.source.license}). `;
+  md += 'No suffix means outline, `-fill` is filled (selected states), `-duo` is two-tone (module grids).\n\n';
+  md += Object.keys(icons.svgs)
+    .map((n) => '`' + n + '`')
+    .join(' ');
+  md += '\n';
+  return md;
+}
+
 /* ---------------- 格式化 / 写出 / 比对 ---------------- */
 
 function loadPrettier() {
@@ -344,11 +390,34 @@ function outputs(report) {
     [path.join(ROOT, 'miniprogram/utils/dl-tokens.js'), buildMpTokensJs()],
     [path.join(ROOT, 'miniprogram/theme.json'), buildThemeJson()],
     [path.join(ROOT, 'docs/tokens.md'), buildDoc(report)],
+    [path.join(ROOT, 'docs/tokens.en.md'), buildDocEn(report)],
     [
       path.join(ROOT, 'gallery/icon-names.js'),
       '// 自动生成：组件展示页的图标清单\nwindow.DL_ICON_NAMES = ' + JSON.stringify(Object.keys(icons.svgs)) + ';\n'
     ]
   ];
+}
+
+/**
+ * 没有 Prettier 时的比对：去掉空白、统一引号，只比内容不比排版。
+ * 单独复制 design-system 文件夹运行 npm test 时（约定 §8：单测只依赖 Node 内置模块）找不到仓库根目录的 Prettier，
+ * 按字节比对会把每个产物都报成「不一致」。令牌值、选择器、图标数据有任何改动，归一化后仍然不同
+ * （只改大小写的改动除外）。
+ * Without Prettier, compare content only (whitespace removed, quotes unified), so a standalone copy can run its tests.
+ */
+function normalizeForCompare(text) {
+  // Prettier 会：改空白和换行、统一引号、去掉对象键的引号、去掉末尾逗号和右花括号前的分号、去掉小数末尾的 0、把 CSS 里的十六进制颜色改成小写
+  return (
+    String(text)
+      .replace(/\s+/g, '')
+      .replace(/"/g, "'")
+      .replace(/'([A-Za-z_$][\w$]*)':/g, '$1:')
+      .replace(/,([}\])])/g, '$1')
+      .replace(/;}/g, '}')
+      // 小数末尾的 0：0.20 → 0.2，1.0 → 1
+      .replace(/(\d)\.(\d*?)0+(?!\d)/g, (m, a, b) => a + (b ? '.' + b : ''))
+      .toLowerCase()
+  );
 }
 
 async function main() {
@@ -361,9 +430,11 @@ async function main() {
     const rel = path.relative(ROOT, file);
     if (check) {
       const cur = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
-      if (cur !== content) {
+      const same =
+        prettier || cur === null ? cur === content : normalizeForCompare(cur) === normalizeForCompare(content);
+      if (!same) {
         stale += 1;
-        console.error(`✗ ${rel} 与令牌不一致，请运行 node design-system/scripts/build.js`);
+        console.error(`✗ ${rel} 与令牌不一致 / out of date, run: node design-system/scripts/build.js`);
       }
     } else {
       fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -371,9 +442,14 @@ async function main() {
       console.log(`✓ ${rel}（${Buffer.byteLength(content)} 字节）`);
     }
   }
-  if (check && !prettier) console.log('提示：没找到 Prettier，比对结果可能受格式影响（先在仓库根目录 npm ci）');
-  for (const f of report.failures) console.error('✗ 对比度：' + f);
-  console.log(`对比度：${report.rows.filter((r) => r.ok).length}/${report.rows.length} 项通过`);
+  if (check && !prettier) {
+    console.log(
+      '提示：没找到 Prettier，只比对了内容、没有比对排版（在仓库根目录 npm ci 后可以完整比对） / ' +
+        'Prettier not found: compared content only, not formatting (run npm ci at the repository root for a full check)'
+    );
+  }
+  for (const f of report.failures) console.error('✗ 对比度 / contrast: ' + f);
+  console.log(`对比度 / contrast: ${report.rows.filter((r) => r.ok).length}/${report.rows.length} 项通过 passed`);
   return report.failures.length || stale ? 1 : 0;
 }
 
@@ -387,4 +463,14 @@ if (require.main === module) {
   );
 }
 
-module.exports = { parseColor, tokenColor, contrast, luminance, flatten, checkContrast, svgToDataUri, outputs };
+module.exports = {
+  parseColor,
+  tokenColor,
+  contrast,
+  luminance,
+  flatten,
+  checkContrast,
+  svgToDataUri,
+  outputs,
+  normalizeForCompare
+};

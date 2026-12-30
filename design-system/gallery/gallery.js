@@ -33,7 +33,7 @@
       'hero.s3': 'To-dos',
       'colors.more': 'Click a swatch to copy its variable',
       'type.t1': 'Page title: Operations overview',
-      'type.t2': 'Section title: This week’s shifts',
+      'type.t2': "Section title: This week's shifts",
       'type.t3': 'Card title: Night patrol',
       'type.body': 'Body: Zhang San covers zone A, Li Si covers zone B. Check keys and radios at handover.',
       'type.sub': 'Secondary: last updated 09:41',
@@ -77,17 +77,34 @@
       'ov.sheet': 'Bottom sheet',
       'sheet.title': 'Quick create',
       'tab.home': 'Home',
+      'doc.title': 'Dinglaoban Design · Component gallery',
+      'aria.nav': 'Component index',
+      'aria.themeToggle': 'Toggle light / dark',
+      'aria.lang': 'Language',
+      'aria.share': 'Share',
+      'ph.name': 'e.g. Zhang San',
+      'ph.note': 'Anything to note at handover',
+      'aria.shiftView': 'Shift view',
+      'aria.newMsg': 'New messages',
+      'ph.iconSearch': 'Search icons, e.g. chart',
+      'aria.iconSearch': 'Search icons',
+      'aria.quickNav': 'Quick links',
+      'aria.close': 'Close',
       'tab.kit': 'Kit',
       'tab.states': 'States'
     }
   };
   const zhCache = {};
+  // 语言：用户选过就用保存的；没选过时浏览器是中文就用中文，其他语言一律英文
   let lang = 'zh';
   try {
-    lang = localStorage.getItem('dl-gallery-lang') === 'en' ? 'en' : 'zh';
+    const saved = localStorage.getItem('dl-gallery-lang');
+    lang = saved === 'en' || saved === 'zh' ? saved : /^zh/i.test(navigator.language || 'zh') ? 'zh' : 'en';
   } catch (e) {
-    lang = 'zh';
+    lang = /^zh/i.test(navigator.language || 'zh') ? 'zh' : 'en';
   }
+  const zhTitle = document.title;
+  const zhAttrs = new WeakMap();
   const tr = (key, zh) => (lang === 'en' && TEXT.en[key] !== undefined ? TEXT.en[key] : zh);
 
   function applyLang() {
@@ -98,6 +115,18 @@
       if (!(key in zhCache)) zhCache[key] = node.textContent;
       node.textContent = tr(key, zhCache[key]);
     });
+    // 属性文案：data-i18n-attr="aria-label=aria.nav; placeholder=ph.name"
+    $$('[data-i18n-attr]').forEach((node) => {
+      if (!zhAttrs.has(node)) zhAttrs.set(node, {});
+      const orig = zhAttrs.get(node);
+      for (const pair of node.getAttribute('data-i18n-attr').split(';')) {
+        const [attr, key] = pair.split('=').map((x) => x.trim());
+        if (!attr || !key) continue;
+        if (!(attr in orig)) orig[attr] = node.getAttribute(attr) || '';
+        node.setAttribute(attr, tr(key, orig[attr]));
+      }
+    });
+    document.title = tr('doc.title', zhTitle);
     $$('#lang-seg > button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === lang)));
     renderThemeSwitcher();
     renderDemoBanner();
@@ -287,7 +316,7 @@
       status: 'empty',
       icon: 'calendar-duo',
       title: lang === 'en' ? 'No shifts yet' : '还没有排班',
-      desc: lang === 'en' ? 'Create the first one, or import last month’s.' : '新建第一张排班表，或者导入上个月的。',
+      desc: lang === 'en' ? "Create the first one, or import last month's." : '新建第一张排班表，或者导入上个月的。',
       actionText: lang === 'en' ? 'New shift' : '新建排班',
       onAction: () => UI.toast(lang === 'en' ? 'Creating…' : '已打开新建', { type: 'success' })
     });
@@ -301,7 +330,7 @@
   function renderError() {
     UI.state($('#state-error'), {
       status: 'error',
-      title: lang === 'en' ? 'Couldn’t load the patrol log' : '巡检记录加载失败',
+      title: lang === 'en' ? "Couldn't load the patrol log" : '巡检记录加载失败',
       desc:
         lang === 'en'
           ? 'Storage is full. Export a backup, then clear old photos.'

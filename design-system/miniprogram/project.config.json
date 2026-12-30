@@ -1,5 +1,5 @@
 {
-  "description": "丁老板设计系统 · 小程序组件示例（导入时把 appid 换成自己的，或用测试号 touristappid）",
+  "description": "丁老板设计系统 · 小程序组件示例（导入时把 appid 换成自己的，或用测试号 touristappid） / Dinglaoban Design mini program demo (replace the appid with your own, or use the touristappid test account)",
   "appid": "touristappid",
   "projectname": "dinglaoban-design-system",
   "compileType": "miniprogram",

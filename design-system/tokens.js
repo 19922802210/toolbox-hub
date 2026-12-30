@@ -194,6 +194,17 @@ const radiusUsage = {
   '3xl': '底部面板上沿',
   full: '胶囊、头像、圆点'
 };
+// 英文令牌表 docs/tokens.en.md 用
+const radiusUsageEn = {
+  xs: 'Badges, small tags',
+  sm: 'Small blocks inside inputs, code',
+  md: 'Buttons, inputs, small cards',
+  lg: 'Cards',
+  xl: 'Large cards, grid containers',
+  '2xl': 'Hero card, floating tab bar',
+  '3xl': 'Top edge of bottom sheets',
+  full: 'Pills, avatars, dots'
+};
 
 /** 字体族 */
 const font = {
@@ -274,32 +285,45 @@ const legacyAlias = {
 
 /**
  * 对比度门槛：构建时逐项校验，不达标直接报错。
- * [前景, 背景, 最低对比度, 说明]
+ * [前景, 背景, 最低对比度, 说明, 英文说明]
  */
 const contrastRules = [
-  ['text-1', 'bg-page', 7, '正文 AAA'],
-  ['text-1', 'bg-card', 7, '正文 AAA'],
-  ['text-2', 'bg-card', 4.5, '次要文字 AA'],
-  ['text-2', 'bg-page', 4.5, '次要文字 AA'],
-  ['text-3', 'bg-card', 4.5, '辅助文字 AA'],
-  ['text-3', 'bg-page', 4.2, '辅助文字（页面底，略放宽，仅用于 ≥13px）'],
-  ['primary-text', 'bg-card', 4.5, '橙色文字 AA'],
-  ['primary-text', 'bg-page', 4.3, '橙色文字（页面底）'],
-  ['primary-text', 'primary-soft', 4.5, '浅橙底上的橙字 AA'],
+  ['text-1', 'bg-page', 7, '正文 AAA', 'Body text AAA'],
+  ['text-1', 'bg-card', 7, '正文 AAA', 'Body text AAA'],
+  ['text-2', 'bg-card', 4.5, '次要文字 AA', 'Secondary text AA'],
+  ['text-2', 'bg-page', 4.5, '次要文字 AA', 'Secondary text AA'],
+  ['text-3', 'bg-card', 4.5, '辅助文字 AA', 'Caption text AA'],
+  [
+    'text-3',
+    'bg-page',
+    4.2,
+    '辅助文字（页面底，略放宽，仅用于 ≥13px）',
+    'Caption text on the page background (slightly relaxed, ≥13px only)'
+  ],
+  ['primary-text', 'bg-card', 4.5, '橙色文字 AA', 'Orange text AA'],
+  ['primary-text', 'bg-page', 4.3, '橙色文字（页面底）', 'Orange text on the page background'],
+  ['primary-text', 'primary-soft', 4.5, '浅橙底上的橙字 AA', 'Orange text on light orange AA'],
   [
     'text-on-primary',
     'primary',
     3,
-    '主按钮白字：达到界面元素 / 大号文字的 3:1，未达正文 4.5:1（取舍见 docs/DECISIONS.md D-02）'
+    '主按钮白字：达到界面元素 / 大号文字的 3:1，未达正文 4.5:1（取舍见 docs/DECISIONS.md D-02）',
+    'White text on the primary button: meets 3:1 for UI components and large text, not the 4.5:1 body bar (trade-off in docs/DECISIONS.en.md D-02)'
   ],
-  ['success-text', 'success-soft', 4.5, '成功标签 AA'],
-  ['warning-text', 'warning-soft', 4.5, '警告标签 AA'],
-  ['danger-text', 'danger-soft', 4.5, '错误标签 AA'],
-  ['info-text', 'info-soft', 4.5, '信息标签 AA'],
-  ['danger', 'bg-card', 3, '危险图标 / 描边'],
-  ['text-on-primary', 'danger', 3, '危险按钮白字（同主按钮标准）'],
-  ['text-inverse', 'bg-inverse', 7, 'toast 文字'],
-  ['code-text', 'code-bg', 7, '代码块文字 AAA']
+  ['success-text', 'success-soft', 4.5, '成功标签 AA', 'Success tag AA'],
+  ['warning-text', 'warning-soft', 4.5, '警告标签 AA', 'Warning tag AA'],
+  ['danger-text', 'danger-soft', 4.5, '错误标签 AA', 'Error tag AA'],
+  ['info-text', 'info-soft', 4.5, '信息标签 AA', 'Info tag AA'],
+  ['danger', 'bg-card', 3, '危险图标 / 描边', 'Danger icons / borders'],
+  [
+    'text-on-primary',
+    'danger',
+    3,
+    '危险按钮白字（同主按钮标准）',
+    'White text on danger buttons (same bar as the primary button)'
+  ],
+  ['text-inverse', 'bg-inverse', 7, 'toast 文字', 'Toast text'],
+  ['code-text', 'code-bg', 7, '代码块文字 AAA', 'Code block text AAA']
 ];
 
 module.exports = {
@@ -311,6 +335,7 @@ module.exports = {
   space,
   radius,
   radiusUsage,
+  radiusUsageEn,
   font,
   type,
   weight,
