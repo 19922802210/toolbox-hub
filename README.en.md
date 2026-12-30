@@ -26,7 +26,7 @@ Every module ships a Chinese / English interface and bilingual documentation.
 | AI Chat Workbench | [`ai-chat-workbench/`](ai-chat-workbench/) | Offline web app | Bring your own endpoint and key (stored locally, optionally session-only), compare 2–4 models side by side, demo mode, Markdown export | In review |
 | Patrol PWA | [`patrol-pwa/`](patrol-pwa/) | PWA | Offline patrol check-ins (QR / code / list), photo issues to work orders, SVG statistics, QR labels; data in IndexedDB | In review |
 | Knowledge Base | [`knowledge-base/`](knowledge-base/) | Offline web app | Markdown notes, `[[wiki links]]` with backlinks, link graph, full-text search, version history, Obsidian-compatible import / export | In review |
-| Mall Tycoon | `mall-tycoon/` | Web game | Leasing, pricing, maintenance and security management loop, save slots, documented formulas | Planned |
+| Mall Tycoon | [`mall-tycoon/`](mall-tycoon/) | Web game | Month-by-month mall management sim: leasing and renewals, footfall model, staff and equipment, marketing with diminishing returns, fire inspections and major accidents, P&L with SVG charts, 27 random events, 3 save slots plus autosave, all formulas public | In review |
 
 Status: **Available** = merged into `main` and self-tested; **In review** = a pull request is open; **Planned** = not started. Progress and test notes live in [PROGRESS.md](PROGRESS.md).
 

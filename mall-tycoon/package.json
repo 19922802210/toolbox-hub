@@ -1,0 +1,12 @@
+{
+  "name": "mall-tycoon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "商场物业经营模拟：按月推进的回合制经营小游戏，所有公式和数值公开，双击 index.html 即可玩。Mall Tycoon: a turn-based mall property management sim with open formulas; runs offline from index.html, zh/en UI.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:e2e": "node test/e2e/smoke.js",
+    "balance": "node tools/balance.js"
+  }
+}
