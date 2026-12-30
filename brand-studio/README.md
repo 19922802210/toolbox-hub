@@ -156,6 +156,8 @@
 cd brand-studio
 npm test                 # 单测，零依赖
 npm run test:e2e         # 浏览器冒烟测试，并重新生成 docs/screenshots/
+
+界面配色取自仓库的设计系统 [`design-system`](../design-system/README.md)（暖灰底、橙色点缀，深浅两套，色值在 `css/app.css` 开头），图标也换成了设计系统的品牌橙。文字和按钮的对比度都在 4.5:1 以上。
 ```
 
 `test:e2e` 需要 Chromium 和 Playwright（只用于测试，不写进依赖）：按环境变量 `PLAYWRIGHT_CORE_PATH` → `playwright-core` → `playwright` 的顺序查找，都找不到时打印安装说明并跳过（`npm install --no-save playwright-core && npx playwright-core install chromium`）。`E2E_HEADFUL=1` 显示浏览器窗口，`E2E_NO_SCREENSHOTS=1` 不写截图。下载的文件放在系统临时目录，测试结束后删除；有 `python3` 和 `unzip` 时会用它们交叉检查 ZIP。

@@ -2,6 +2,10 @@
  * 结构：设计 token（浅色 / 深色）→ 基础元素 → 通用组件（按钮、输入、分段、开关、卡片、弹窗、提示）
  * → 顶栏 → 编辑器（工具栏、画布、左右面板）→ 色卡 → 项目 → 引导 → 响应式 → 减少动效。
  * 只用系统字体，不加载任何外部资源。
+  * 色值取自仓库的设计系统 design-system（暖灰底、橙色点缀）。主色按钮用设计系统里白底文字那一档橙色（primary-text #BA4603，白字 5.3:1），
+ * 深色主题用浅橙配深色字（决策 D-29、D-30）。
+ * Colors come from the repository design system (warm grey, orange accents). Primary fills use the text-safe orange (primary-text #BA4603,
+ * 5.3:1 with white); dark mode uses light orange with dark text (decisions D-29, D-30).
  */
 
 :root {
@@ -32,114 +36,114 @@
   --topbar-h: 56px;
   --control-h: 32px;
 
-  --bg: #f3f4f7;
+  --bg: #f6f4f1;
   --surface: #ffffff;
-  --surface-2: #f7f8fa;
-  --surface-3: #eceef3;
-  --border: #e2e5eb;
-  --border-strong: #c9ced8;
-  --text: #151a24;
-  --text-2: #475062;
-  --text-3: #7a8394;
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: #eef0ff;
-  --accent-soft-2: #dfe2ff;
+  --surface-2: #fbfaf8;
+  --surface-3: #f2efeb;
+  --border: #e2ddd6;
+  --border-strong: #cfc8bf;
+  --text: #1e1a16;
+  --text-2: #5a524b;
+  --text-3: #776e66;
+  --accent: #ba4603;
+  --accent-hover: #9c3d08;
+  --accent-soft: #fff1e7;
+  --accent-soft-2: #ffe2cc;
   --on-accent: #ffffff;
-  --danger: #dc2626;
+  --danger: #bc2328;
   --danger-soft: #fdecec;
-  --success: #15803d;
-  --success-soft: #e7f6ec;
-  --warning: #b45309;
-  --warning-soft: #fff4e0;
-  --focus-ring: 0 0 0 3px rgb(79 70 229 / 0.35);
-  --shadow-sm: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.06);
-  --shadow-md: 0 6px 16px rgb(16 24 40 / 0.08), 0 2px 4px rgb(16 24 40 / 0.04);
-  --shadow-lg: 0 24px 48px rgb(16 24 40 / 0.18), 0 8px 16px rgb(16 24 40 / 0.08);
-  --canvas-bg: #e6e8ee;
+  --success: #167a46;
+  --success-soft: #e6f6ec;
+  --warning: #8c6000;
+  --warning-soft: #fff5d9;
+  --focus-ring: 0 0 0 3px rgb(242 98 13 / 0.35);
+  --shadow-sm: 0 1px 3px rgb(48 30 14 / 0.06), 0 1px 2px rgb(48 30 14 / 0.04);
+  --shadow-md: 0 6px 16px -4px rgb(48 30 14 / 0.08), 0 2px 6px -2px rgb(48 30 14 / 0.05);
+  --shadow-lg: 0 16px 32px -8px rgb(48 30 14 / 0.12), 0 4px 10px -4px rgb(48 30 14 / 0.06);
+  --canvas-bg: #eae6e1;
   --checker-a: #ffffff;
-  --checker-b: #e7e9ee;
-  --sel: #4f46e5;
+  --checker-b: #ece7e1;
+  --sel: #2f7bf5;
   --guide: #e11d74;
-  --grid-line: rgb(79 70 229 / 0.16);
+  --grid-line: rgb(47 123 245 / 0.16);
   --safe-line: rgb(225 29 116 / 0.55);
-  --crop-mask: rgb(15 18 28 / 0.42);
-  --backdrop: rgb(15 18 28 / 0.45);
+  --crop-mask: rgb(20 16 12 / 0.42);
+  --backdrop: rgb(20 16 12 / 0.45);
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --bg: #0f1218;
-  --surface: #171b23;
-  --surface-2: #1d222c;
-  --surface-3: #262c38;
-  --border: #2b3240;
-  --border-strong: #3b4454;
-  --text: #e8ebf1;
-  --text-2: #b0b8c6;
-  --text-3: #8790a0;
-  --accent: #818cf8;
-  --accent-hover: #a5b4fc;
-  --accent-soft: #23264a;
-  --accent-soft-2: #2e3266;
-  --on-accent: #0d1020;
-  --danger: #f87171;
-  --danger-soft: #3a1d22;
-  --success: #4ade80;
-  --success-soft: #16301f;
-  --warning: #fbbf24;
-  --warning-soft: #362a12;
-  --focus-ring: 0 0 0 3px rgb(129 140 248 / 0.45);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 6px 16px rgb(0 0 0 / 0.35);
-  --shadow-lg: 0 24px 48px rgb(0 0 0 / 0.5);
-  --canvas-bg: #0b0d12;
-  --checker-a: #2a2f3a;
-  --checker-b: #222630;
-  --sel: #818cf8;
+  --bg: #121010;
+  --surface: #1c1917;
+  --surface-2: #221e1b;
+  --surface-3: #2a2622;
+  --border: #36302b;
+  --border-strong: #4a433d;
+  --text: #f3eee8;
+  --text-2: #bbb1a7;
+  --text-3: #8e847b;
+  --accent: #ff9c57;
+  --accent-hover: #ffb585;
+  --accent-soft: #33231a;
+  --accent-soft-2: #4a2e1c;
+  --on-accent: #1e1a16;
+  --danger: #ff8589;
+  --danger-soft: #3a1d1e;
+  --success: #5ed898;
+  --success-soft: #17301f;
+  --warning: #f5c462;
+  --warning-soft: #33290f;
+  --focus-ring: 0 0 0 3px rgb(255 138 61 / 0.45);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.45);
+  --shadow-md: 0 6px 16px -4px rgb(0 0 0 / 0.55);
+  --shadow-lg: 0 16px 32px -8px rgb(0 0 0 / 0.6);
+  --canvas-bg: #0c0a09;
+  --checker-a: #2a2622;
+  --checker-b: #221e1b;
+  --sel: #5a9bff;
   --guide: #f472b6;
-  --grid-line: rgb(129 140 248 / 0.18);
+  --grid-line: rgb(90 155 255 / 0.18);
   --safe-line: rgb(244 114 182 / 0.6);
   --crop-mask: rgb(0 0 0 / 0.55);
-  --backdrop: rgb(0 0 0 / 0.6);
+  --backdrop: rgb(0 0 0 / 0.62);
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #0f1218;
-    --surface: #171b23;
-    --surface-2: #1d222c;
-    --surface-3: #262c38;
-    --border: #2b3240;
-    --border-strong: #3b4454;
-    --text: #e8ebf1;
-    --text-2: #b0b8c6;
-    --text-3: #8790a0;
-    --accent: #818cf8;
-    --accent-hover: #a5b4fc;
-    --accent-soft: #23264a;
-    --accent-soft-2: #2e3266;
-    --on-accent: #0d1020;
-    --danger: #f87171;
-    --danger-soft: #3a1d22;
-    --success: #4ade80;
-    --success-soft: #16301f;
-    --warning: #fbbf24;
-    --warning-soft: #362a12;
-    --focus-ring: 0 0 0 3px rgb(129 140 248 / 0.45);
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-    --shadow-md: 0 6px 16px rgb(0 0 0 / 0.35);
-    --shadow-lg: 0 24px 48px rgb(0 0 0 / 0.5);
-    --canvas-bg: #0b0d12;
-    --checker-a: #2a2f3a;
-    --checker-b: #222630;
-    --sel: #818cf8;
+    --bg: #121010;
+    --surface: #1c1917;
+    --surface-2: #221e1b;
+    --surface-3: #2a2622;
+    --border: #36302b;
+    --border-strong: #4a433d;
+    --text: #f3eee8;
+    --text-2: #bbb1a7;
+    --text-3: #8e847b;
+    --accent: #ff9c57;
+    --accent-hover: #ffb585;
+    --accent-soft: #33231a;
+    --accent-soft-2: #4a2e1c;
+    --on-accent: #1e1a16;
+    --danger: #ff8589;
+    --danger-soft: #3a1d1e;
+    --success: #5ed898;
+    --success-soft: #17301f;
+    --warning: #f5c462;
+    --warning-soft: #33290f;
+    --focus-ring: 0 0 0 3px rgb(255 138 61 / 0.45);
+    --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.45);
+    --shadow-md: 0 6px 16px -4px rgb(0 0 0 / 0.55);
+    --shadow-lg: 0 16px 32px -8px rgb(0 0 0 / 0.6);
+    --canvas-bg: #0c0a09;
+    --checker-a: #2a2622;
+    --checker-b: #221e1b;
+    --sel: #5a9bff;
     --guide: #f472b6;
-    --grid-line: rgb(129 140 248 / 0.18);
+    --grid-line: rgb(90 155 255 / 0.18);
     --safe-line: rgb(244 114 182 / 0.6);
     --crop-mask: rgb(0 0 0 / 0.55);
-    --backdrop: rgb(0 0 0 / 0.6);
+    --backdrop: rgb(0 0 0 / 0.62);
     color-scheme: dark;
   }
 }
@@ -304,6 +308,14 @@ a {
   background: var(--danger);
   border-color: var(--danger);
   color: #fff;
+}
+:root[data-theme='dark'] .btn.danger.solid {
+  color: #1e1a16; /* 深色的危险色是浅红，配深色字 / light red in dark mode takes dark text */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .btn.danger.solid {
+    color: #1e1a16;
+  }
 }
 
 .btn.ghost {
