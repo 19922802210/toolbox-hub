@@ -10,10 +10,10 @@ Rules: updated after every step. **Verified** = actually run; **simulated** = ru
 | 0 | 仓库开源底座 / Open-source foundation | 根目录 / root | `hub/00-foundation` | #1 | 已合并 / Merged |
 | A1 | 小程序综合工具箱（成熟版）/ All-in-one Toolbox mini program | `miniapp-toolbox/` | `hub/a1-miniapp-toolbox` | #7 | 评审中 / In review |
 | A2 | 开源模板 / CloudBase AI Starter | `cloudbase-miniapp-ai-starter/` | `hub/a2-miniapp-ai-starter` | #10 | 评审中 / In review |
-| A3 | 商场物业办公工具台 / Property Office Desk | `property-office-desk/` | `hub/a3-property-office-desk` | 见日志 / see log | 评审中 / In review |
+| A3 | 商场物业办公工具台 / Property Office Desk | `property-office-desk/` | `hub/a3-property-office-desk` | #11 | 评审中 / In review |
 | B8 | 智能排班求解器 / Shift Scheduler | `shift-scheduler/` | `hub/b08-shift-scheduler` | — | 开发中 / In progress |
 | B10 | 品牌设计生成器 / Brand Studio | `brand-studio/` | `hub/b10-brand-studio` | — | 开发中 / In progress |
-| B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | — | 开发中 / In progress |
+| B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | 见日志 / see log | 评审中 / In review |
 | B12 | 物业安全巡检 PWA / Patrol PWA | `patrol-pwa/` | `hub/b12-patrol-pwa` | — | 开发中 / In progress |
 | B13 | 个人知识库 / Knowledge Base | `knowledge-base/` | `hub/b13-knowledge-base` | — | 开发中 / In progress |
 | B14 | 商场物业经营模拟游戏 / Mall Tycoon | `mall-tycoon/` | `hub/b14-mall-tycoon` | — | 开发中 / In progress |
@@ -45,6 +45,7 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
 | D-11 | 运行环境对并行子代理限流：每批最多 2~3 个，每个子代理随时写进度笔记，中断后由新的子代理接手 / Sub-agent runs are rate-limited: 2–3 per batch, progress notes allow resumption | 第一批 11 个并行全部被限流 / The first batch of 11 was throttled |
 | D-12 | 自研的小程序预览器只用于内部审查，不提交；截图和界面检查统一用界面线已合并的 `tools/wx-preview` / My previewer stays internal; screenshots use the merged `tools/wx-preview` | 避免两个功能重复的工具 / Avoid duplicate tools |
 | D-13 | 模块接入设计系统由界面线负责（另开 `ui/<模块>` 分支）；本线只修功能性 bug 和明显的布局故障，色板与整体视觉不动 / The UI line integrates the design system; this line fixes functional bugs and broken layout only | 与界面线分工，不重复 / Division of work between lines |
+| D-15 | B 组按完成先后入栈（B11 先于 B8），合并仍按 PR 编号顺序 / B modules are stacked in the order they finish; merge by PR number | 已完成的先交付，不等慢的 / Ship what is ready |
 | D-14 | 12-31 收尾冻结：不再加新功能，只做收尾、双语、测试、脱敏终查、截图、PR；做不完的列为未完成项，不留半成品分支 / Feature freeze on 12-31 | 所有者要求 12-31 完成 / Owner's deadline |
 
 ## 工作日志 / Log
@@ -70,3 +71,5 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
   A2 starter 0.2.0: core work plus the same regression fixes as the toolbox; 341 tests and all checks pass. Partial edits from an interrupted UI sub-agent were discarded; fixes were redone on the clean 0.2.0 snapshot.
 - A3 办公工具台 v2：子代理完成功能、修复与端到端测试，本会话补完中英 README 与设计 / 需求 / 任务文档、许可证文件命名、清理临时文件；106 项单测、25 步 e2e（四类导出逐格核对 + openpyxl 交叉读取、A4 横向 PDF 检查）通过。两个档案盒小问题写进已知问题。
   A3 office desk v2: features, fixes and e2e by sub-agents; bilingual docs and cleanup here; 106 unit tests and the 25-step e2e pass. Two small archive-box issues are listed as known issues.
+- B11 AI 聊天工作台：两位子代理完成功能、修复（合并导入会丢数据的 bug 等）与 31 步 e2e；本会话清理临时文件、修 ESLint 新规则；133 项单测通过。
+  B11 workbench: features, fixes and the 31-step e2e by sub-agents; cleanup and lint fixes here; 133 unit tests pass.

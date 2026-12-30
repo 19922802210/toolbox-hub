@@ -56,3 +56,11 @@ Outside the file contents (owner's decision): the first commit, created on the G
 |---|---|
 | 规则扫描 / Rule scan | 0 命中 / 0 hits（`lib/xlsx.full.min.js` 为第三方原文，只查私有词表 / vendored, word list only） |
 | 私有词表 / Private word list | 0 命中 / 0 hits |
+
+### 2026-12-30 · B11 AI 聊天工作台 / AI Chat Workbench（`hub/b11-ai-chat-workbench`）
+
+| 项 / Item | 结果 / Result |
+|---|---|
+| 规则扫描 / Rule scan | 0 命中 / 0 hits |
+| 私有词表 / Private word list | 0 命中 / 0 hits |
+| 说明 / Notes | 代码与仓库零真实 Key；接口模板不含 Key；测试用假 fetch 与本地假 SSE 服务器。/ No real keys; provider presets carry no keys; tests use fake fetch and a local fake SSE server. |

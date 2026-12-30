@@ -23,7 +23,7 @@ Every module ships a Chinese / English interface and bilingual documentation.
 | Property Office Desk | [`property-office-desk/`](property-office-desk/) | Offline web app | Rosters, attendance, archive-box ledger and night checks, Excel export, A4 landscape printing, 4 presets, zh / en UI | In review |
 | Shift Scheduler | `shift-scheduler/` | Offline web app | Constraint-based rostering that explains which constraints conflict when no schedule exists; Excel export | Planned |
 | Brand Studio | `brand-studio/` | Offline web app | SVG logo editor and brand color cards; export SVG / PNG | Planned |
-| AI Chat Workbench | `ai-chat-workbench/` | Offline web app | Bring your own endpoint and key (stored locally only), compare models side by side, export Markdown | Planned |
+| AI Chat Workbench | [`ai-chat-workbench/`](ai-chat-workbench/) | Offline web app | Bring your own endpoint and key (stored locally, optionally session-only), compare 2–4 models side by side, demo mode, Markdown export | In review |
 | Patrol PWA | `patrol-pwa/` | PWA | Offline security patrols, issue-to-work-order flow, statistics charts; data in IndexedDB | Planned |
 | Knowledge Base | `knowledge-base/` | Offline web app | Markdown notes, `[[wiki links]]` with backlinks, link graph, import / export | Planned |
 | Mall Tycoon | `mall-tycoon/` | Web game | Leasing, pricing, maintenance and security management loop, save slots, documented formulas | Planned |

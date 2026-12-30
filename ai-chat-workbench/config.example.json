@@ -1,0 +1,53 @@
+{
+  "$comment": "AI 聊天工作台示例配置（全部是占位符）。用法：复制为 config.local.json（已被 .gitignore 忽略，不会被提交），按需修改后，在页面「设置 → 接口 → 从配置文件导入」选择它。key 可以留空，导入后再在页面里填写；占位值（your-...、<...>、xxx）会被当作没填。不要把填了真实 Key 的文件提交到仓库或发给别人。English: copy to config.local.json (git-ignored), edit, then use Settings → APIs → Import config file. Placeholder keys are ignored.",
+  "kind": "ai-chat-workbench-config",
+  "version": 1,
+  "ui": {
+    "title": ""
+  },
+  "defaults": {
+    "contextLimit": 20,
+    "contextTokenLimit": 0
+  },
+  "providers": [
+    {
+      "name": "示例：OpenAI 兼容接口",
+      "type": "openai",
+      "baseUrl": "https://api.example.com/v1",
+      "key": "your-api-key-here",
+      "keyPersist": "session",
+      "models": ["model-name-1", "model-name-2"],
+      "headers": [],
+      "timeoutSec": 60,
+      "params": { "temperature": null, "topP": null, "maxTokens": null },
+      "stream": true,
+      "streamUsage": true,
+      "maxTokensField": "max_tokens"
+    },
+    {
+      "name": "示例：Anthropic Messages",
+      "type": "anthropic",
+      "baseUrl": "https://api.example.com",
+      "key": "<your-api-key>",
+      "keyPersist": "session",
+      "models": ["model-name"],
+      "anthropicVersion": "2023-06-01",
+      "authScheme": "x-api-key",
+      "enabled": false
+    },
+    {
+      "name": "示例：本机 Ollama",
+      "type": "ollama",
+      "baseUrl": "http://localhost:11434",
+      "key": "",
+      "models": [],
+      "enabled": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "示例：会议记录整理",
+      "content": "把用户提供的会议记录整理成三部分：议题、结论、待办（负责人 + 截止日期），用 Markdown 列表输出。"
+    }
+  ]
+}

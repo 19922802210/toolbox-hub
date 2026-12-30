@@ -1,0 +1,17 @@
+{
+  "name": "ai-chat-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "多模型 AI 聊天工作台：本地网页，自己填接口和 Key（只存本机），流式对话、多模型并排对比、导出 Markdown / HTML。Local multi-model AI chat workbench with side-by-side comparison.",
+  "author": "Xiaoding Studio",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:e2e": "node scripts/e2e.js",
+    "serve": "node scripts/serve.js",
+    "fake-server": "node scripts/fake-server.js"
+  }
+}
