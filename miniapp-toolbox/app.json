@@ -37,15 +37,15 @@
   ],
   "window": {
     "navigationBarTitleText": "All-in-one Toolbox",
-    "navigationBarBackgroundColor": "#FFF7EE",
+    "navigationBarBackgroundColor": "#F6F4F1",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#FFF7EE",
+    "backgroundColor": "#F6F4F1",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
     "custom": true,
-    "color": "#A6978A",
-    "selectedColor": "#FF7A1A",
+    "color": "#776E66",
+    "selectedColor": "#F2620D",
     "list": [
       { "pagePath": "pages/home/index", "text": "Home" },
       { "pagePath": "pages/chat/index", "text": "Chat" },
