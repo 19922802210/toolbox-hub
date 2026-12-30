@@ -80,3 +80,12 @@
 7. **手机底部 tab**：页面主导航在 900px 以下用 `.dl-tabbar`，以上用 `.dl-sidebar`（`.dl-app--sidebar` 布局会自动切换）。
 
 8. **检查**：`node tools/wx-preview/web-shot.js <模块>/index.html --out <模块>/docs/screenshots/<名字>.png --width 390 --height 844 --theme dark`，桌面再截一张 1280 宽。
+
+## 分支与 PR（界面线怎么接入主建设的模块）
+
+规则见 [D-25](DECISIONS.md)：
+
+1. 模块已经合入 `main`：从 `main` 切出 `ui/<模块文件夹>`（例如 `ui/miniapp-toolbox`），PR 指向 `main`。
+2. 模块还没合入：从对应的 `hub/*` 分支切出，PR 的基线设成那个 `hub/*` 分支，这样 PR 里只显示界面改动；PR 描述写明「不要合进 `hub/*`」，等模块合入 `main` 后把基线改成 `main`。
+3. 界面线不往任何 `hub/*` 分支推送提交，也不改模块的功能代码；需要改功能时在 PR 里列出来，交给主建设处理。
+4. 每个模块的 PR 带上：同步后的 `vendor/dl-ui/`（网页）或 `dl-*` 组件（小程序）、页面样式调整、`docs/screenshots/` 下的浅色 / 深色截图、`docs/ui-audit.md` 巡检报告，以及 README 截图表的更新。

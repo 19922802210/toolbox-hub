@@ -1,0 +1,11 @@
+# 构建产物：scripts/build.js、scripts/icons-pick.js、tools/wx-preview/audit.js 生成，PR 里默认折叠。
+# 改这些文件请改源（tokens.js、图标清单）再重新生成，不要手改。
+web/dl-tokens.css linguist-generated=true
+web/dl-icons.css linguist-generated=true
+miniprogram/styles/dl-tokens.wxss linguist-generated=true
+miniprogram/utils/dl-tokens.js linguist-generated=true
+miniprogram/components/dl-icon/icons.wxss linguist-generated=true
+miniprogram/theme.json linguist-generated=true
+icons.js linguist-generated=true
+docs/tokens.md linguist-generated=true
+docs/ui-audit.md linguist-generated=true
