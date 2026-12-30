@@ -16,7 +16,8 @@ function utf8Bytes(text) {
     const c = s.charCodeAt(i);
     if (c < 0x80) n += 1;
     else if (c < 0x800) n += 2;
-    else if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) {
+    else if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length && (s.charCodeAt(i + 1) & 0xfc00) === 0xdc00) {
+      // 只有后面紧跟低位代理时才是一对（4 字节）；落单的代理项按 UTF-8 编码时会换成 U+FFFD（3 字节），与 Buffer.byteLength 一致
       n += 4;
       i++;
     } else n += 3;
