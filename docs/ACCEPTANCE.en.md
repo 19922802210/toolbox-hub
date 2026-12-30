@@ -16,7 +16,7 @@ Date: 2026-12-30 (evening, UTC+8). Scope: A1–A3, B8, B10–B14, C and D, which
 | B10 | Brand Studio: logo SVG editor, brand palette, icon ZIP and brand kit | `brand-studio/` | #30 | In review |
 | B11 | AI Chat Workbench: bring-your-own endpoints, side-by-side comparison, demo mode, no proxy of any kind | `ai-chat-workbench/` | #12 | Merged |
 | B12 | Patrol PWA: offline check-ins, work orders, statistics charts, QR labels | `patrol-pwa/` | #15 | Merged |
-| B13 | Knowledge Base: Markdown, wiki links, graph, full-text search, import / export | `knowledge-base/` | #22 | In review |
+| B13 | Knowledge Base: Markdown, wiki links, graph, full-text search, import / export | `knowledge-base/` | #22 | Merged |
 | B14 | Mall Tycoon: 36-month management game, 27 events, public formulas, balance tool | `mall-tycoon/` | #31 | In review |
 | C | Mini program phase 2: design docs, three cloud functions (`wx-server-sdk` ^4.0.3, AI as the calling user), client cloud sync (experimental, off by default) | `miniapp-toolbox/` | #27 | In review (**not deployed**) |
 | D | Wrap-up: README overview and statuses, supporting tools, compliance correction, draft release notes, final sanitization scan, this report | root | #34 | In review |
@@ -27,7 +27,7 @@ Two other lines work in the same repository: the quality line (`core-quality*`: 
 
 ## 2. Test results
 
-All open PRs were merged in number order (#21 → #22 → #23 → #24 → #25 → #27 → #28 → #29 → #30 → #31 → #32 → #33 → #34 (this PR)) onto a copy of `main`: **no conflicts**, `npm run check` on the result **exits 0** (including the sanitization scan and module check as rewritten by #33), the display-name regression test passes, and the private word list scan finds 0 hits. The table shows the numbers of that combined result (this branch alone has 145 root script tests, 122 for the shift scheduler and 2003 in total; the difference comes from #32 and #33).
+On the evening of 12-30 the owner merged #21–#25, #28, #29, #32 and #33. The remaining #27 → #30 → #31 → #34 are stacked: the latest `main` was merged into each of them in turn (git reported no textual conflicts), and each branch passed its own self-test. On this PR's merge result (= `main` after every PR is merged), `npm run check` **exits 0**, the display-name regression test passes and the private word list scan finds 0 hits; the table shows that result.
 
 | Check | Result |
 |---|---|
@@ -80,7 +80,7 @@ No half-finished branch is left: every branch belongs to a self-tested PR.
 
 ## 5. What you need to do next
 
-1. **Merge the PRs in number order**: #21 → #22 → #23 → #24 → #25 → #27 → #28 → #29 → #30 → #31 → #32 → #33 → #34. This order was simulated and fully checked; merging a later PR first also brings the earlier stacked commits into `main`.
+1. **Merge the remaining 4 PRs in order**: #27 → #30 → #31 → #34. All four branches have the latest `main` merged in and pass every check; merging a later PR first also brings the earlier stacked commits into `main`. Also, #29 (UI line: knowledge-base palette and refreshed screenshots) targeted `hub/b13-knowledge-base` and was merged after #22, so those 11 files are not in `main` yet; `ui/knowledge-base` merges into `main` without conflicts, so the UI line (or you) can open one more PR from it.
 2. (If planned) the Muse review: the PR descriptions and this report can serve as review material.
 3. **Deploy phase 2**: read `miniapp-toolbox/docs/phase2/deploy.en.md` and `resource-estimate.en.md` first, then deploy by hand (Cloud Functions V1, classic document database) and check `test-plan.en.md` §4 item by item on a trial version. **Do not turn on pay-as-you-go overage, auto-renewal or plan deductions.**
 4. **Before 2027-01-01, check the phase-3 image model** (section 4 and `docs/COMPLIANCE.en.md` §3). Then change `IMAGE_MODEL` and the `check.js` allow-list in both mini programs and the phase-2 cloud function model list together.
@@ -101,5 +101,5 @@ No half-finished branch is left: every branch belongs to a self-tested PR.
 
 ## 7. PR list
 
-- This line: [#1](../../../pull/1), [#7](../../../pull/7), [#10](../../../pull/10), [#11](../../../pull/11), [#12](../../../pull/12), [#13](../../../pull/13), [#15](../../../pull/15) (merged); [#22](../../../pull/22), [#27](../../../pull/27), [#30](../../../pull/30), [#31](../../../pull/31) and [#34](../../../pull/34) (in review).
-- Other lines, not yet merged: #21, #23, #24, #28, #29 (UI line); #25 (rename), #32 (8 shift scheduler fixes) and #33 (quality-line wrap-up) (quality line).
+- This line: [#1](../../../pull/1), [#7](../../../pull/7), [#10](../../../pull/10), [#11](../../../pull/11), [#12](../../../pull/12), [#13](../../../pull/13), [#15](../../../pull/15), [#22](../../../pull/22) (merged); [#27](../../../pull/27), [#30](../../../pull/30), [#31](../../../pull/31) and [#34](../../../pull/34) (in review).
+- Other lines (merged on 12-30): #21, #23, #24, #28, #29 (UI line; #29 went into `hub/b13-knowledge-base`, see section 5 item 1), #25 (rename), #32 (8 shift scheduler fixes) and #33 (quality-line wrap-up).

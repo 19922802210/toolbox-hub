@@ -15,7 +15,7 @@ Rules: updated after every step. **Verified** = actually run; **simulated** = ru
 | B10 | 品牌设计生成器 / Brand Studio | `brand-studio/` | `hub/b10-brand-studio` | #30 | 评审中 / In review |
 | B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | #12 | 已合并 / Merged |
 | B12 | 物业安全巡检 PWA / Patrol PWA | `patrol-pwa/` | `hub/b12-patrol-pwa` | #15 | 已合并 / Merged |
-| B13 | 个人知识库 / Knowledge Base | `knowledge-base/` | `hub/b13-knowledge-base` | #22 | 评审中 / In review |
+| B13 | 个人知识库 / Knowledge Base | `knowledge-base/` | `hub/b13-knowledge-base` | #22 | 已合并 / Merged |
 | B14 | 商场物业经营模拟游戏 / Mall Tycoon | `mall-tycoon/` | `hub/b14-mall-tycoon` | #31 | 评审中 / In review |
 | C | 小程序二期方案（设计 + 云函数）/ Mini program phase 2 | `miniapp-toolbox/cloudfunctions/` 等 | `hub/c-miniapp-phase2` | #27 | 评审中 / In review（未部署 / not deployed） |
 | D | 收尾：总览、风格统一、验收报告 / Wrap-up | 根目录 / root | `hub/d-wrap-up` | #34 | 评审中 / In review |
@@ -28,7 +28,7 @@ Out of scope: tasks 3–7 belong to another session (their branches are never to
 分支按上表顺序叠加：每个分支都从上一个分支切出，所有 PR 都指向 `main`。**请按编号顺序合并**；先合并后面的 PR 会把前面的提交一起带进 `main`。只看某个 PR 自己的改动，用 PR 描述里给出的对比链接。
 Branches are stacked in the order above and every PR targets `main`. **Merge in order**; merging a later PR first also brings in the earlier commits. Each PR description links to a compare view that shows only its own changes.
 
-收尾时建议的完整顺序（含其他两条线，已模拟合并并跑过全部检查）/ Suggested full order at wrap-up, including the other lines (simulated and fully checked): #21 → #22 → #23 → #24 → #25 → #27 → #28 → #29 → #30 → #31 → #32 → #33 → #34。
+收尾时剩下的合并顺序 / Remaining merge order: #27 → #30 → #31 → #34（#21~#25、#28、#29、#32、#33 已于 12-30 合并 / merged on 12-30）。
 
 ## 决策记录 / Decisions
 
@@ -93,3 +93,5 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
   Evening: rename requested by the owner. #25 (quality line) does the replacement with a regression test; this line keeps its branches clear of #25's lines and renamed B13's backup id.
 - D 收尾：合并 #25；README 中英总览的状态改为合并后的实际状态，补「配套工具」（设计系统、小程序预览器）与验收报告入口；合规说明更正三期生图模型（官方只列 `hy-image-v3.5`）并列为待核对；发布说明草稿补全；脱敏终查（文件 + 全部分支历史 + 私有词表）；新增中英验收报告 `docs/ACCEPTANCE.md`。把全部未合并 PR（#21~#34）按编号顺序模拟合并：无冲突，`npm run check` 通过，8 套浏览器 e2e 全部通过，单测合计 2015 项。
   D wrap-up: merged #25; README statuses, supporting tools and acceptance link; compliance correction for the phase-3 image model; release notes draft; final sanitization scan; bilingual acceptance report. Simulated merging every open PR (#21–#34) in number order: no conflicts, full check and all 8 e2e suites pass, 2015 unit tests in total.
+- 12-30 晚：所有者合并 #21~#25、#28、#29、#32、#33。本线把最新 `main` 依次合并进 C → B10 → B14 → D（git 没有报文本冲突，GitHub 显示的冲突状态在推送后消失），四个分支各自自测通过。#29 合进的是 `hub/b13-knowledge-base`，没有进 `main`，已在验收报告里提示。
+  Evening: the owner merged #21–#25, #28, #29, #32 and #33. The latest `main` was merged into C → B10 → B14 → D in turn (no textual conflicts) and each branch passed its self-test. #29 went into `hub/b13-knowledge-base`, not `main`; flagged in the acceptance report.
