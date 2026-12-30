@@ -107,3 +107,19 @@ node design-system/scripts/doctor.js <模块目录>
 2. 模块还没合入：从对应的 `hub/*` 分支切出，PR 的基线设成那个 `hub/*` 分支，这样 PR 里只显示界面改动；PR 描述写明「不要合进 `hub/*`」，等模块合入 `main` 后把基线改成 `main`。
 3. 界面线不往任何 `hub/*` 分支推送提交，也不改模块的功能代码；需要改功能时在 PR 里列出来，交给主建设处理。
 4. 每个模块的 PR 带上：同步后的 `vendor/dl-ui/`（网页）或 `dl-*` 组件（小程序）、页面样式调整、`docs/screenshots/` 下的浅色 / 深色截图（模块有英文界面时再加一套英文截图给 README.en.md）、`docs/ui-audit.md` 巡检报告，以及 README / README.en 截图表的更新。PR 说明中英双语。
+5. 指向 `hub/*` 的 PR 合并前，那个 `hub/*` 已经合进 `main` 的话，改动到不了 `main`：从 `main` 新切分支、cherry-pick 同一个提交重开 PR（[D-32](DECISIONS.md)）。
+
+### 接入记录（收尾）
+
+收尾阶段按 [D-29](DECISIONS.md) 只换色板，网页模块的主色按 [D-30](DECISIONS.md) 用 `primary-text`。每个模块都跑了自己的单测、端到端测试（网页）或 `tools/wx-preview` 巡检（小程序），并重拍了 README 截图。
+
+| 模块 | PR | 改了什么 | 界面检查 |
+|---|---|---|---|
+| A1 综合工具箱 `miniapp-toolbox` | #14（随 #7 进 `main`） | `styles/theme.wxss`、`dl-icon` 颜色表、窗口与 tabBar 颜色，修了英文截图 | 34 页 310 个可点元素巡检，0 缺方法 0 报错，8 个 ⚠ 人工确认 |
+| A2 CloudBase AI Starter `cloudbase-miniapp-ai-starter` | #21（接替 #16） | 同 A1 | 24 页 205 个可点元素巡检，0 缺方法 0 报错，6 个 ⚠ 人工确认 |
+| A3 物业办公工具台 `property-office-desk` | #17 | 三个 token 块，模块自带的对比度测试全过 | 端到端 25 步，37 个界面的按钮检查 |
+| B11 AI 聊天工作台 `ai-chat-workbench` | #20 | token 块、代码块和 toast 的写死颜色、橙色图标 | 端到端 31 步，含设置页无假按钮 |
+| B8 智能排班求解器 `shift-scheduler` | #23 | token 块、7 处写死颜色、橙色图标 | 端到端 56 项 |
+| B12 物业安全巡检 `patrol-pwa` | #24 | token 块、大字号覆盖、应用图标、`theme-color`，更新 Service Worker 指纹 | 端到端 20 步 |
+
+网页模块的端到端测试在本仓库里这样跑：`PLAYWRIGHT_CORE_PATH` 指向 `tools/wx-preview/node_modules/playwright-core`，中文字体用 `FONTCONFIG_FILE=tools/wx-preview/.cache/fonts.conf`（字体由 `tools/wx-preview` 下载），否则截图里的中文是空的。

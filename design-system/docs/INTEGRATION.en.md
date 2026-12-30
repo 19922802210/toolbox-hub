@@ -107,3 +107,19 @@ The rules are in [D-25](DECISIONS.en.md):
 2. Module not merged yet: branch from the matching `hub/*` branch and set that `hub/*` branch as the PR base, so the PR shows only UI changes; the PR description says "do not merge into `hub/*`", and the base is switched to `main` once the module is merged.
 3. The UI line never pushes commits to any `hub/*` branch and does not change module features; anything that needs a feature change is listed in the PR for the main build.
 4. Each module PR includes: the synced `vendor/dl-ui/` (web) or `dl-*` components (mini program), page style adjustments, light / dark screenshots in `docs/screenshots/` (plus an English set for README.en.md when the module has an English interface), the `docs/ui-audit.md` report, and updated screenshot tables in README / README.en. PR descriptions are in Chinese and English.
+5. If the `hub/*` branch a PR targets has already been merged into `main` before the PR merges, its changes never reach `main`: branch from `main`, cherry-pick the same commit and reopen the PR ([D-32](DECISIONS.en.md)).
+
+### Integration record (wrap-up)
+
+At wrap-up every module changed its palette only, per [D-29](DECISIONS.en.md); web modules use `primary-text` as their primary, per [D-30](DECISIONS.en.md). Each module ran its own unit tests, its end-to-end test (web) or the `tools/wx-preview` audit (mini programs), and re-shot its README screenshots.
+
+| Module | PR | What changed | UI checks |
+|---|---|---|---|
+| A1 All-in-One Toolbox `miniapp-toolbox` | #14 (reached `main` with #7) | `styles/theme.wxss`, the `dl-icon` color table, window and tab bar colors; fixed the English screenshot | 34 pages, 310 tappable elements audited, 0 missing handlers, 0 errors, 8 ⚠ checked by hand |
+| A2 CloudBase AI Starter `cloudbase-miniapp-ai-starter` | #21 (follows #16) | Same as A1 | 24 pages, 205 tappable elements audited, 0 missing handlers, 0 errors, 6 ⚠ checked by hand |
+| A3 Property Office Desk (物业办公工具台) `property-office-desk` | #17 | The three token blocks; the module's own contrast test passes | 25 end-to-end steps, button check on 37 views |
+| B11 AI Chat Workbench `ai-chat-workbench` | #20 | Token blocks, hard-coded code-block and toast colors, orange logo | 31 end-to-end steps, including no dead buttons on settings pages |
+| B8 Shift Scheduler `shift-scheduler` | #23 | Token blocks, 7 hard-coded colors, orange logo | 56 end-to-end checks |
+| B12 Patrol PWA `patrol-pwa` | #24 | Token blocks, large-text overrides, app icons, `theme-color`; Service Worker fingerprint updated | 20 end-to-end steps |
+
+To run the web modules' end-to-end tests in this repository, point `PLAYWRIGHT_CORE_PATH` at `tools/wx-preview/node_modules/playwright-core` and use `FONTCONFIG_FILE=tools/wx-preview/.cache/fonts.conf` for Chinese fonts (downloaded by `tools/wx-preview`); without it, Chinese text is blank in screenshots.
