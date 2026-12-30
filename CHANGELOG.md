@@ -30,12 +30,12 @@
 
 ### 变更 / Changed
 
+- 合规说明：成长计划三期（2027-01-01 起）的生图模型按官方页面更正为只有 `hy-image-v3.5`（之前误写为同时包含 `hy-image-v3.5-preview`），并说明小程序当前调用 `-preview`、需要所有者在三期前核对。/ Compliance notes: the phase-3 image model now matches the official page (`hy-image-v3.5` only), with a note that the mini programs still call `-preview` and the owner must check before phase 3.
 - 展示名统一改为中性名，不再用人名打头：仓库总称「工具箱中枢 / Toolbox Hub」，小程序「综合工具箱 / All-in-One Toolbox」，办公台「物业办公工具台 / Property Office Desk」，设计系统「工具箱中枢设计系统 / Toolbox Hub Design System」；README、界面标题、文档、示例称呼、截图和社交预览图同步更新。仓库地址暂不变。
 - (EN) Display names are now neutral and no longer start with a personal name: "Toolbox Hub / 工具箱中枢" for the repository, "All-in-One Toolbox / 综合工具箱" for the mini program, "Property Office Desk / 物业办公工具台" and "Toolbox Hub Design System / 工具箱中枢设计系统". READMEs, UI titles, docs, demo greetings, screenshots and the social preview are updated. The repository URL is unchanged for now.
 
 ### 修复 / Fixed
 
-- 合规说明：成长计划三期（2027-01-01 起）的生图模型按官方页面更正为只有 `hy-image-v3.5`（之前误写为同时包含 `hy-image-v3.5-preview`），并说明小程序当前调用 `-preview`、需要所有者在三期前核对。/ Compliance notes: the phase-3 image model now matches the official page (`hy-image-v3.5` only), with a note that the mini programs still call `-preview` and the owner must check before phase 3.
 - 脱敏扫描：参数拼错、`--deny-file` 漏写路径、放过清单写错时不再「什么都没查就显示通过」，改为报错退出（退出码 2）；`**/` 不再匹配半个目录名；`+86` 前缀和带分隔符的手机号、带符号的密码不再漏报；私有词表命中不再露出词的头尾字符。
 - `run-tests.js --only` 写错文件夹名时报错，不再显示通过。
 - `npm run lint` 有警告时也会失败。
