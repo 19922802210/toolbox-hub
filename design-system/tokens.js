@@ -97,6 +97,10 @@ const color = {
   'info-soft': ['#EAF2FF', '#18253D'],
   'info-text': ['#1E5FCB', '#86B5FF'],
 
+  // 代码块（浅色主题下也用深底，和终端、编辑器一致）
+  'code-bg': ['#221E1B', '#0C0A09'],
+  'code-text': ['#F3ECE4', '#E9E0D6'],
+
   // 骨架屏
   'skeleton-base': ['#EFEBE6', '#26221F'],
   'skeleton-shine': ['#F8F5F2', '#322D29'],
@@ -261,7 +265,11 @@ const legacyAlias = {
   '--warn': 'var(--c-warning)',
   '--mask': 'var(--c-bg-mask)',
   '--shadow': 'var(--shadow-md)',
-  '--shadow-lg': 'var(--shadow-lg)'
+  '--shadow-lg': 'var(--shadow-lg)',
+  '--code-bg': 'var(--c-code-bg)',
+  '--code-text': 'var(--c-code-text)',
+  '--bubble-user': 'var(--c-primary)',
+  '--bubble-ai': 'var(--c-bg-card)'
 };
 
 /**
@@ -290,7 +298,8 @@ const contrastRules = [
   ['info-text', 'info-soft', 4.5, '信息标签 AA'],
   ['danger', 'bg-card', 3, '危险图标 / 描边'],
   ['text-on-primary', 'danger', 3, '危险按钮白字（同主按钮标准）'],
-  ['text-inverse', 'bg-inverse', 7, 'toast 文字']
+  ['text-inverse', 'bg-inverse', 7, 'toast 文字'],
+  ['code-text', 'code-bg', 7, '代码块文字 AAA']
 ];
 
 module.exports = {

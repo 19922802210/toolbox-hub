@@ -44,6 +44,8 @@
 | `--c-info` | `#2F7BF5` | `#5A9BFF` |
 | `--c-info-soft` | `#EAF2FF` | `#18253D` |
 | `--c-info-text` | `#1E5FCB` | `#86B5FF` |
+| `--c-code-bg` | `#221E1B` | `#0C0A09` |
+| `--c-code-text` | `#F3ECE4` | `#E9E0D6` |
 | `--c-skeleton-base` | `#EFEBE6` | `#26221F` |
 | `--c-skeleton-shine` | `#F8F5F2` | `#322D29` |
 | `--c-accent-orange` | `#FF7A24` | `#FF8A3D` |
@@ -193,6 +195,10 @@
 | `--mask` | `var(--c-bg-mask)` |
 | `--shadow` | `var(--shadow-md)` |
 | `--shadow-lg` | `var(--shadow-lg)` |
+| `--code-bg` | `var(--c-code-bg)` |
+| `--code-text` | `var(--c-code-text)` |
+| `--bubble-user` | `var(--c-primary)` |
+| `--bubble-ai` | `var(--c-bg-card)` |
 
 ## 对比度报告
 
@@ -234,6 +240,8 @@
 | `text-on-primary` | `danger` | 深色 | 3.37 | 3 | 通过 | 危险按钮白字（同主按钮标准） |
 | `text-inverse` | `bg-inverse` | 浅色 | 17.29 | 7 | 通过 | toast 文字 |
 | `text-inverse` | `bg-inverse` | 深色 | 14.99 | 7 | 通过 | toast 文字 |
+| `code-text` | `code-bg` | 浅色 | 14.12 | 7 | 通过 | 代码块文字 AAA |
+| `code-text` | `code-bg` | 深色 | 15.14 | 7 | 通过 | 代码块文字 AAA |
 
 ## 图标
 

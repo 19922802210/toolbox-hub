@@ -170,6 +170,8 @@ function buildMpTokens() {
     // 浮动 tabBar 占位：内容高 + 上下间距 + 底部安全区。tab 页底部留白直接用它。
     ['--tabbar-space', 'calc(var(--tabbar-h) + var(--tabbar-gap) * 2 + env(safe-area-inset-bottom))']
   ]);
+  // 旧变量别名要跟着每个主题块一起声明：var() 在声明它的元素上就算好了值再继承，
+  // 只写在 page 上的话，节点挂 .theme-dark 时旧变量还是浅色的值
   const legacy = Object.entries(tokens.legacyAlias);
   let css = HEADER;
   css += '/*\n * 主题机制（见 design-system/docs/DESIGN-SYSTEM.md §2）：\n';
@@ -177,16 +179,16 @@ function buildMpTokens() {
   css +=
     ' *   2. 用户手动选了浅 / 深色时，页面用 <page-meta page-style="{{dlThemeStyle}}"> 注入整套变量（优先级最高）；\n';
   css += ' *   3. 也可以在节点上挂 .theme-light / .theme-dark 局部强制某个主题（兼容旧页面写法）。\n */\n';
-  css += block('page', mpStatic.concat(legacy));
-  css += block('page,\n.theme-light', light, [['--theme', 'light']]);
+  css += block('page', mpStatic);
+  css += block('page,\n.theme-light', light, [['--theme', 'light']].concat(legacy));
   css += '@media (prefers-color-scheme: dark) {\n';
-  css += block('page', dark, [['--theme', 'dark']])
+  css += block('page', dark, [['--theme', 'dark']].concat(legacy))
     .split('\n')
     .map((l) => (l ? '  ' + l : l))
     .join('\n');
   css += '}\n';
-  css += block('.theme-dark', dark, [['--theme', 'dark']]);
-  css += block('.theme-light', light, [['--theme', 'light']]);
+  css += block('.theme-dark', dark, [['--theme', 'dark']].concat(legacy));
+  css += block('.theme-light', light, [['--theme', 'light']].concat(legacy));
   return css;
 }
 

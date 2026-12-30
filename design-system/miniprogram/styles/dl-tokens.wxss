@@ -87,23 +87,6 @@ page {
   --tabbar-gap: 10px;
   --tap-min: 44px;
   --tabbar-space: calc(var(--tabbar-h) + var(--tabbar-gap) * 2 + env(safe-area-inset-bottom));
-  --bg: var(--c-bg-page);
-  --bg-2: var(--c-bg-sunken);
-  --card: var(--c-bg-card);
-  --text: var(--c-text-1);
-  --text-2: var(--c-text-2);
-  --text-3: var(--c-text-3);
-  --primary: var(--c-primary);
-  --primary-2: var(--c-primary-pressed);
-  --primary-soft: var(--c-primary-soft);
-  --on-primary: var(--c-text-on-primary);
-  --border: var(--c-border);
-  --danger: var(--c-danger);
-  --success: var(--c-success);
-  --warn: var(--c-warning);
-  --mask: var(--c-bg-mask);
-  --shadow: var(--shadow-md);
-  --shadow-lg: var(--shadow-lg);
 }
 page,
 .theme-light {
@@ -143,6 +126,8 @@ page,
   --c-info: #2f7bf5;
   --c-info-soft: #eaf2ff;
   --c-info-text: #1e5fcb;
+  --c-code-bg: #221e1b;
+  --c-code-text: #f3ece4;
   --c-skeleton-base: #efebe6;
   --c-skeleton-shine: #f8f5f2;
   --c-accent-orange: #ff7a24;
@@ -178,6 +163,27 @@ page,
   --shadow-primary: 0 8px 20px -6px rgba(242, 98, 13, 0.45);
   --shadow-edge: inset 0 0 0 1px rgba(30, 26, 22, 0.04);
   --theme: light;
+  --bg: var(--c-bg-page);
+  --bg-2: var(--c-bg-sunken);
+  --card: var(--c-bg-card);
+  --text: var(--c-text-1);
+  --text-2: var(--c-text-2);
+  --text-3: var(--c-text-3);
+  --primary: var(--c-primary);
+  --primary-2: var(--c-primary-pressed);
+  --primary-soft: var(--c-primary-soft);
+  --on-primary: var(--c-text-on-primary);
+  --border: var(--c-border);
+  --danger: var(--c-danger);
+  --success: var(--c-success);
+  --warn: var(--c-warning);
+  --mask: var(--c-bg-mask);
+  --shadow: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --code-bg: var(--c-code-bg);
+  --code-text: var(--c-code-text);
+  --bubble-user: var(--c-primary);
+  --bubble-ai: var(--c-bg-card);
 }
 @media (prefers-color-scheme: dark) {
   page {
@@ -217,6 +223,8 @@ page,
     --c-info: #5a9bff;
     --c-info-soft: #18253d;
     --c-info-text: #86b5ff;
+    --c-code-bg: #0c0a09;
+    --c-code-text: #e9e0d6;
     --c-skeleton-base: #26221f;
     --c-skeleton-shine: #322d29;
     --c-accent-orange: #ff8a3d;
@@ -257,6 +265,27 @@ page,
     --shadow-primary: 0 8px 22px -8px rgba(245, 106, 22, 0.55);
     --shadow-edge: inset 0 1px 0 rgba(255, 248, 240, 0.05);
     --theme: dark;
+    --bg: var(--c-bg-page);
+    --bg-2: var(--c-bg-sunken);
+    --card: var(--c-bg-card);
+    --text: var(--c-text-1);
+    --text-2: var(--c-text-2);
+    --text-3: var(--c-text-3);
+    --primary: var(--c-primary);
+    --primary-2: var(--c-primary-pressed);
+    --primary-soft: var(--c-primary-soft);
+    --on-primary: var(--c-text-on-primary);
+    --border: var(--c-border);
+    --danger: var(--c-danger);
+    --success: var(--c-success);
+    --warn: var(--c-warning);
+    --mask: var(--c-bg-mask);
+    --shadow: var(--shadow-md);
+    --shadow-lg: var(--shadow-lg);
+    --code-bg: var(--c-code-bg);
+    --code-text: var(--c-code-text);
+    --bubble-user: var(--c-primary);
+    --bubble-ai: var(--c-bg-card);
   }
 }
 .theme-dark {
@@ -296,6 +325,8 @@ page,
   --c-info: #5a9bff;
   --c-info-soft: #18253d;
   --c-info-text: #86b5ff;
+  --c-code-bg: #0c0a09;
+  --c-code-text: #e9e0d6;
   --c-skeleton-base: #26221f;
   --c-skeleton-shine: #322d29;
   --c-accent-orange: #ff8a3d;
@@ -331,6 +362,27 @@ page,
   --shadow-primary: 0 8px 22px -8px rgba(245, 106, 22, 0.55);
   --shadow-edge: inset 0 1px 0 rgba(255, 248, 240, 0.05);
   --theme: dark;
+  --bg: var(--c-bg-page);
+  --bg-2: var(--c-bg-sunken);
+  --card: var(--c-bg-card);
+  --text: var(--c-text-1);
+  --text-2: var(--c-text-2);
+  --text-3: var(--c-text-3);
+  --primary: var(--c-primary);
+  --primary-2: var(--c-primary-pressed);
+  --primary-soft: var(--c-primary-soft);
+  --on-primary: var(--c-text-on-primary);
+  --border: var(--c-border);
+  --danger: var(--c-danger);
+  --success: var(--c-success);
+  --warn: var(--c-warning);
+  --mask: var(--c-bg-mask);
+  --shadow: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --code-bg: var(--c-code-bg);
+  --code-text: var(--c-code-text);
+  --bubble-user: var(--c-primary);
+  --bubble-ai: var(--c-bg-card);
 }
 .theme-light {
   --c-bg-page: #f6f4f1;
@@ -369,6 +421,8 @@ page,
   --c-info: #2f7bf5;
   --c-info-soft: #eaf2ff;
   --c-info-text: #1e5fcb;
+  --c-code-bg: #221e1b;
+  --c-code-text: #f3ece4;
   --c-skeleton-base: #efebe6;
   --c-skeleton-shine: #f8f5f2;
   --c-accent-orange: #ff7a24;
@@ -404,4 +458,25 @@ page,
   --shadow-primary: 0 8px 20px -6px rgba(242, 98, 13, 0.45);
   --shadow-edge: inset 0 0 0 1px rgba(30, 26, 22, 0.04);
   --theme: light;
+  --bg: var(--c-bg-page);
+  --bg-2: var(--c-bg-sunken);
+  --card: var(--c-bg-card);
+  --text: var(--c-text-1);
+  --text-2: var(--c-text-2);
+  --text-3: var(--c-text-3);
+  --primary: var(--c-primary);
+  --primary-2: var(--c-primary-pressed);
+  --primary-soft: var(--c-primary-soft);
+  --on-primary: var(--c-text-on-primary);
+  --border: var(--c-border);
+  --danger: var(--c-danger);
+  --success: var(--c-success);
+  --warn: var(--c-warning);
+  --mask: var(--c-bg-mask);
+  --shadow: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --code-bg: var(--c-code-bg);
+  --code-text: var(--c-code-text);
+  --bubble-user: var(--c-primary);
+  --bubble-ai: var(--c-bg-card);
 }
