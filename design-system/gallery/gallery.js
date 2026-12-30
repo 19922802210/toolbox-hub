@@ -62,6 +62,7 @@
       'stat.repairs': 'Open repairs',
       'stat.unit': '',
       'stat.patrol': 'Patrol progress',
+      'stat.patrolLeft': '6 checkpoints left · done by 22:30',
       'table.name': 'Name',
       'table.area': 'Zone',
       'table.shift': 'Shift',
@@ -76,6 +77,7 @@
       'ov.sheet': 'Bottom sheet',
       'sheet.title': 'Quick create',
       'tab.home': 'Home',
+      'tab.kit': 'Kit',
       'tab.states': 'States'
     }
   };
@@ -460,16 +462,57 @@
   }
   $('#icon-filter').addEventListener('input', (e) => renderIcons(e.target.value));
 
-  /* ---------- 演示模式提示条、数字滚动、进度 ---------- */
+  /* ---------- 演示模式提示条、数字滚动、趋势线、进度 ---------- */
   $$('[data-count]').forEach((node) => UI.countUp(node, Number(node.getAttribute('data-count'))));
+  UI.sparkline($('#spark-visits'), [6120, 6880, 6540, 7310, 7020, 7690, 8642]);
+  UI.sparkline($('#spark-repairs'), [11, 9, 12, 10, 9, 9, 7]);
   requestAnimationFrame(() => {
     const bar = $('#patrol-progress > span');
     if (bar) bar.parentElement.style.setProperty('--dl-value', '75%');
   });
 
+  /* ---------- 导航高亮跟着滚动走：侧栏和手机底部 tab 各自高亮当前所在的分区（底部 tab 的「组件」管按钮到列表，「状态」管三态和浮层） ---------- */
+  function syncNav() {
+    const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    for (const group of [$$('.dl-nav-item[href^="#"]'), $$('.dl-tabbar__item[href^="#"]')]) {
+      let best = null;
+      for (const a of group) {
+        const id = a.getAttribute('href').slice(1);
+        const el = id === 'top' ? null : document.getElementById(id);
+        if (id !== 'top' && !el) continue;
+        // #top 永远算「已经过了」；其余取已经滚过顶部的分区里最靠后的一个，滚到底时取最后一个
+        const top = el ? el.getBoundingClientRect().top : -Infinity;
+        if ((atBottom || top - pad <= 8) && (!best || top >= best.top)) best = { a, top };
+      }
+      for (const a of group) {
+        const on = a === (best && best.a);
+        if (on) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+        // 底部 tab 选中时换实心图标（规范 §7），和小程序的 tabBar 一致
+        const icon = a.dataset.icon && a.querySelector('.dl-icon');
+        if (icon) icon.className = `dl-icon i-${a.dataset.icon}${on ? '-fill' : ''}`;
+      }
+    }
+  }
+  let navTick = 0;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (navTick) return;
+      navTick = requestAnimationFrame(() => {
+        navTick = 0;
+        syncNav();
+      });
+    },
+    { passive: true }
+  );
+  window.addEventListener('resize', syncNav);
+
   renderSwatches();
   renderIcons('');
   applyLang();
   syncThemeButtons();
+  syncNav();
   UI.offlineBanner();
 })();

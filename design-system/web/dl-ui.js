@@ -17,6 +17,7 @@
  *   DlUI.offlineBanner()                 断网时顶部提示「修改先保存在本机」，恢复后提示一次
  *   DlUI.reveal(listEl)                  子元素依次淡入
  *   DlUI.countUp(el, 1280)               数字滚动到目标值
+ *   DlUI.sparkline(el, [12, 18, 15, 22]) 趋势线（颜色跟随 CSS color，横向铺满容器）
  *   DlUI.tabs(el, onChange) / DlUI.segmented(el, onChange)   键盘可操作的选项卡 / 分段控件
  *   DlUI.setLocale('en')                 组件内置文案（确定、取消、重试……）切英文
  */
@@ -584,6 +585,91 @@
     root.requestAnimationFrame(step);
   }
 
+  /* ---------------- 趋势线 ---------------- */
+  // 坐标与曲线的算法和小程序 utils/dl-chart.js 一致（test/chart.test.js 对照两边的结果）
+  function sparkPoints(values, width, height, pad) {
+    const list = (values || []).map(Number).filter((v) => isFinite(v));
+    if (list.length < 2) return [];
+    const min = Math.min.apply(null, list);
+    const max = Math.max.apply(null, list);
+    const span = max - min;
+    const step = width / (list.length - 1);
+    return list.map((v, i) => ({
+      x: +(i * step).toFixed(2),
+      y: +(span === 0 ? height / 2 : pad + (1 - (v - min) / span) * (height - pad * 2)).toFixed(2)
+    }));
+  }
+
+  /** 一组数字 → 平滑曲线的 path（d 属性），左右各留半个线宽；少于 2 个数时返回空字符串 */
+  function sparkPath(values, width, height, strokeWidth) {
+    const sw = strokeWidth || 2;
+    const pts = sparkPoints(values, width - sw, height, sw).map((p) => ({ x: +(p.x + sw / 2).toFixed(2), y: p.y }));
+    if (!pts.length) return '';
+    let d = `M${pts[0].x},${pts[0].y}`;
+    for (let i = 1; i < pts.length; i += 1) {
+      const a = pts[i - 1];
+      const b = pts[i];
+      const mx = +((a.x + b.x) / 2).toFixed(2);
+      d += ` C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`;
+    }
+    return d;
+  }
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  let sparkSeq = 0;
+  function svgEl(name, attrs) {
+    const el = document.createElementNS(SVG_NS, name);
+    for (const k of Object.keys(attrs)) el.setAttribute(k, String(attrs[k]));
+    return el;
+  }
+
+  /**
+   * 在 el 里画一条趋势线：横向铺满容器、线宽不变，颜色跟随 el 的 CSS color（默认主色，
+   * 加 dl-spark--success 等换色，放在头图卡片里自动变白），所以深浅主题不用重画。
+   * 有 label 时作为图片朗读，否则对读屏隐藏（数值和涨跌应该已经以文字写在旁边）。
+   */
+  function sparkline(el, values, opts) {
+    if (!hasDom || !el) return null;
+    const o = Object.assign({ fill: true, strokeWidth: 2, label: '' }, opts);
+    const W = 120;
+    const H = 36;
+    const line = sparkPath(values, W, H, o.strokeWidth);
+    const svg = svgEl('svg', { class: 'dl-spark__svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    if (o.label) {
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', o.label);
+    } else svg.setAttribute('aria-hidden', 'true');
+    if (line) {
+      if (o.fill) {
+        const id = 'dl-spark-' + (sparkSeq += 1);
+        const grad = svgEl('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 });
+        grad.appendChild(svgEl('stop', { offset: 0, 'stop-color': 'currentColor', 'stop-opacity': 0.28 }));
+        grad.appendChild(svgEl('stop', { offset: 1, 'stop-color': 'currentColor', 'stop-opacity': 0 }));
+        const defs = svgEl('defs', {});
+        defs.appendChild(grad);
+        svg.appendChild(defs);
+        const tail = line.match(/(-?[\d.]+),(-?[\d.]+)$/);
+        const head = line.match(/^M(-?[\d.]+),/);
+        svg.appendChild(svgEl('path', { d: `${line} L${tail[1]},${H} L${head[1]},${H} Z`, fill: `url(#${id})` }));
+      }
+      svg.appendChild(
+        svgEl('path', {
+          d: line,
+          fill: 'none',
+          stroke: 'currentColor',
+          'stroke-width': o.strokeWidth,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'vector-effect': 'non-scaling-stroke'
+        })
+      );
+    }
+    el.classList.add('dl-spark');
+    clear(el);
+    el.appendChild(svg);
+    return svg;
+  }
+
   /* ---------------- 选项卡 / 分段控件（键盘可用） ---------------- */
   function bindSelectable(container, attr, onChange) {
     if (!hasDom || !container) return;
@@ -639,6 +725,8 @@
     offlineBanner,
     reveal,
     countUp,
+    sparkline,
+    sparkPath,
     tabs,
     segmented,
     reducedMotion,

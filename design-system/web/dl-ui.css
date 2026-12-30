@@ -209,6 +209,16 @@
   }
 }
 
+/* 页内锚点跳转（#buttons 这类）别停在吸顶顶栏的下面；宽屏有侧栏时顶栏隐藏，只留一点空隙 */
+:where(html:has(.dl-topbar)) {
+  scroll-padding-top: calc(56px + env(safe-area-inset-top) + var(--sp-3));
+}
+@media (min-width: 900px) {
+  :where(html:has(.dl-app--sidebar)) {
+    scroll-padding-top: var(--sp-4);
+  }
+}
+
 /* 顶栏 */
 .dl-topbar {
   position: sticky;
@@ -1219,6 +1229,43 @@ button.dl-list-item:hover {
 .dl-progress--indeterminate > span {
   width: 40%;
   animation: dl-indeterminate 1.2s var(--ease-standard) infinite;
+}
+
+/* 趋势线（DlUI.sparkline）：颜色跟随 color，高度由容器决定 */
+.dl-spark {
+  display: block;
+  height: 40px;
+  color: var(--c-primary);
+}
+.dl-spark__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: dl-draw-in var(--dur-slower) var(--ease-out) 240ms both;
+}
+.dl-spark--success {
+  color: var(--c-success);
+}
+.dl-spark--info {
+  color: var(--c-info);
+}
+.dl-spark--warning {
+  color: var(--c-warning);
+}
+.dl-spark--danger {
+  color: var(--c-danger);
+}
+.dl-card--hero .dl-spark {
+  color: #fff;
+}
+@keyframes dl-draw-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 .dl-kbd {
   display: inline-block;

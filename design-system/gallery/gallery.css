@@ -210,6 +210,15 @@
 .g-stats .dl-progress {
   margin-top: var(--sp-2);
 }
+.g-spark {
+  margin-top: var(--sp-3);
+}
+.g-stat-note {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--c-text-3);
+}
 
 .g-split {
   display: grid;

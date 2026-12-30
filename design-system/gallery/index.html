@@ -237,6 +237,7 @@
                 <span class="dl-stat__label" data-i18n="stat.visits">今日客流</span>
                 <span class="dl-stat__value">8,642</span>
                 <span class="dl-trend dl-trend--up"><i class="dl-icon i-trend-up" aria-hidden="true"></i>12.4%</span>
+                <div class="g-spark" id="spark-visits"></div>
               </div>
             </div>
             <div class="dl-card">
@@ -244,6 +245,7 @@
                 <span class="dl-stat__label" data-i18n="stat.repairs">待处理报修</span>
                 <span class="dl-stat__value">7<small data-i18n="stat.unit">件</small></span>
                 <span class="dl-trend dl-trend--down"><i class="dl-icon i-trend-down" aria-hidden="true"></i>2</span>
+                <div class="g-spark dl-spark--info" id="spark-repairs"></div>
               </div>
             </div>
             <div class="dl-card">
@@ -251,6 +253,7 @@
                 <span class="dl-stat__label" data-i18n="stat.patrol">巡检进度</span>
                 <span class="dl-stat__value">18/24</span>
                 <div class="dl-progress" id="patrol-progress"><span></span></div>
+                <span class="g-stat-note" data-i18n="stat.patrolLeft">还剩 6 个点位 · 预计 22:30 完成</span>
               </div>
             </div>
           </div>
@@ -381,16 +384,16 @@
       </main>
 
       <nav class="dl-tabbar" aria-label="快速跳转">
-        <a class="dl-tabbar__item" href="#top" aria-current="page"
+        <a class="dl-tabbar__item" href="#top" data-icon="home" aria-current="page"
           ><i class="dl-icon i-home-fill" aria-hidden="true"></i><span data-i18n="tab.home">首页</span></a
         >
-        <a class="dl-tabbar__item" href="#buttons"
-          ><i class="dl-icon i-lightning" aria-hidden="true"></i><span data-i18n="nav.buttons">按钮</span></a
+        <a class="dl-tabbar__item" href="#buttons" data-icon="apps"
+          ><i class="dl-icon i-apps" aria-hidden="true"></i><span data-i18n="tab.kit">组件</span></a
         >
-        <a class="dl-tabbar__item" href="#states"
-          ><i class="dl-icon i-inbox" aria-hidden="true"></i><span data-i18n="tab.states">状态</span></a
+        <a class="dl-tabbar__item" href="#states" data-icon="lightning"
+          ><i class="dl-icon i-lightning" aria-hidden="true"></i><span data-i18n="tab.states">状态</span></a
         >
-        <a class="dl-tabbar__item" href="#icons"
+        <a class="dl-tabbar__item" href="#icons" data-icon="star"
           ><i class="dl-icon i-star" aria-hidden="true"></i><span data-i18n="nav.icons">图标</span></a
         >
       </nav>

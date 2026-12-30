@@ -68,3 +68,18 @@ test('尺寸只收正数，其他值回落到默认，不会把字符串拼进 S
   assert.match(svg, /stroke-width="2"/);
   assert.doesNotMatch(svg, /"><x/);
 });
+
+test('网页 DlUI.sparkPath 与小程序 dl-chart.js（stretch）画出同一条线', () => {
+  const UI = require('../web/dl-ui.js');
+  for (const values of [
+    [6120, 6880, 6540, 7310, 7020, 7690, 8642],
+    [5, 5, 5],
+    [1, 2]
+  ]) {
+    const svg = chart.sparklineSvg(values, { width: 120, height: 36, stretch: true });
+    const line = svg.match(/<path d="([^"]+)" fill="none"/)[1];
+    assert.equal(UI.sparkPath(values, 120, 36, 2), line, values.join(','));
+  }
+  assert.equal(UI.sparkPath([1], 120, 36, 2), '');
+  assert.equal(UI.sparkline(null, [1, 2]), null, '没有 DOM 时不抛错');
+});
