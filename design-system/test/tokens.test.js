@@ -19,6 +19,13 @@ test('对比度：全部规则达标（正文 AAA、辅助文字与标签 AA、�
   assert.ok(rows.length >= 30);
 });
 
+test('颜色解析：#rgb、#rrggbbaa、rgba() 都认，不认识的写法返回 null', () => {
+  assert.deepEqual(parseColor('#fff'), { r: 255, g: 255, b: 255, a: 1 });
+  assert.equal(parseColor('#00000080').a.toFixed(2), '0.50');
+  assert.equal(parseColor('rgba(1, 2, 3, 0.4)').a, 0.4);
+  assert.equal(parseColor('hsl(10, 50%, 50%)'), null);
+});
+
 test('对比度公式：黑白 21:1，同色 1:1', () => {
   const black = parseColor('#000000');
   const white = parseColor('#FFFFFF');

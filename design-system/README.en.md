@@ -8,7 +8,7 @@ The shared UI foundation for every web module and mini program module in this re
 
 - **Design tokens**: `tokens.js` is the single source of truth. The build checks 32 text contrast pairs (AAA for body text, AA for secondary text and tags).
 - **Web components** (classic scripts, work when you double-click `index.html`, no external resources): app shell (sidebar / top bar / mobile bottom tab bar), buttons, forms, cards, stats, lists, tables, tags, tabs, empty / loading / error states, skeletons, toasts, confirm dialogs, bottom sheets, demo-mode banner, theme switching, built-in strings in Chinese and English.
-- **Mini program kit**: the same tokens as WXSS, mask icons and theme helpers; see [`miniprogram/README.md`](miniprogram/README.md).
+- **Mini program kit**: 18 `dl-*` components (buttons, list rows, segmented control, search, state container, skeletons, toast, confirm dialog, action menu, bottom sheet, custom navigation bar, floating tab bar, demo-mode banner and more), a theme behavior with `page-meta` injection, API-compatible with the dinglaoban-toolbox components, plus a demo app you can import into WeChat DevTools; see [`miniprogram/README.md`](miniprogram/README.md).
 - **Icons**: 227 Phosphor icons (regular / fill / duotone) rendered as CSS masks that follow the text color.
 - **Gallery**: [`gallery/index.html`](gallery/index.html). Double-click to open; every button does something.
 
@@ -21,6 +21,12 @@ The shared UI foundation for every web module and mini program module in this re
 | Mobile · light | Mobile · dark |
 |---|---|
 | ![Gallery, mobile, light](docs/screenshots/gallery-mobile-light.png) | ![Gallery, mobile, dark](docs/screenshots/gallery-mobile-dark.png) |
+
+Mini program demo (rendered with [wx-preview](../tools/wx-preview/README.en.md)):
+
+| Home · light | Home · dark | States · error | Detail |
+|---|---|---|---|
+| ![Mini program home, light](docs/screenshots/mp-overview-light.png) | ![Mini program home, dark](docs/screenshots/mp-overview-dark.png) | ![Mini program error state](docs/screenshots/mp-states-error-dark.png) | ![Mini program detail](docs/screenshots/mp-detail-light.png) |
 
 ## Quick start
 
@@ -54,6 +60,10 @@ Double-click `design-system/gallery/index.html`. Use the controls at the top rig
 
 All base styles are wrapped in `:where()` (zero specificity), so module styles override them without `!important`.
 
+### Use it in a mini program
+
+See [`miniprogram/README.md`](miniprogram/README.md): copy `styles/`, `utils/`, `behaviors/`, `components/` and `theme.json`, import the two stylesheets in `app.wxss`, then add `behaviors: [dlTheme]` and `<page-meta page-style="{{dlThemeStyle}}" />` to each page.
+
 ### Change the tokens
 
 ```bash
@@ -79,7 +89,6 @@ node design-system/scripts/build.js --check  # only verify outputs are fresh and
 
 ## Roadmap
 
-- Mini program component library (`dl-*` components, custom tab bar, navigation bar, bottom sheet), API-compatible with the dinglaoban-toolbox components.
 - `scripts/sync.js`: sync outputs into each module's `vendor/dl-ui/` with one command.
 - Bring each module onto the design system, with screenshots and a dead-button audit.
 
@@ -92,7 +101,7 @@ node design-system/scripts/build.js --check  # only verify outputs are fresh and
 
 | Verified | Simulated | Not verified |
 |---|---|---|
-| `npm test`: outputs match the tokens, all 32 contrast pairs pass, icon paths are structurally valid, every icon name used in code exists, `dl-ui.js` pure functions; ESLint, Prettier and the sanitization scan pass; headless Chromium opened the gallery over `file://` at 1280 and 390 wide, light and dark, with no console errors | — | Safari, Firefox and real mobile browsers; screen reader output |
+| `npm test`, 25 tests: outputs match the tokens, all 32 contrast pairs pass, icon paths are structurally valid, every icon name used in code exists, `dl-ui.js` pure functions, mini program pages and components are complete, every event binding has a handler, every component event is triggered, component styles use class selectors only, old component APIs stay compatible; ESLint, Prettier and the sanitization scan pass; headless Chromium opened the gallery over `file://` at 1280 and 390 wide, light and dark, with no console errors | The demo mini program's 5 pages rendered, clicked through and captured in wx-preview (light / dark) | WeChat DevTools and real devices; Safari, Firefox and real mobile browsers; screen reader output |
 
 ## Third-party
 

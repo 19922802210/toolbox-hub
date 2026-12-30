@@ -1,0 +1,16 @@
+@import './icons.wxss';
+
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+  vertical-align: middle;
+  line-height: 0;
+}
+.spin {
+  animation: dl-icon-spin 0.9s linear infinite;
+}
+@keyframes dl-icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

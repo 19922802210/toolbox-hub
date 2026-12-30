@@ -9,6 +9,7 @@
  *   miniprogram/styles/dl-tokens.wxss      小程序 CSS 变量（page 浅色、跟随系统深色、.theme-light / .theme-dark）
  *   miniprogram/components/dl-icon/icons.wxss  小程序图标类
  *   miniprogram/utils/dl-tokens.js         同一份数值的 JS 版（导航栏取色、canvas、page-meta 注入）
+ *   miniprogram/theme.json                 原生导航栏、窗口背景、tabBar 的深浅色（app.json 用 @变量 引用）
  *   docs/tokens.md                         令牌表与对比度报告
  *   gallery/icon-names.js                  组件展示页用的图标清单
  *
@@ -25,16 +26,36 @@ const HEADER = '/* 自动生成，请勿手改。来源：design-system/tokens.j
 
 /* ---------------- 颜色与对比度 ---------------- */
 
+/**
+ * 解析颜色：#rgb、#rrggbb、#rrggbbaa、rgb()、rgba()。不认识的格式返回 null。
+ * 令牌里用别的写法（hsl、颜色名）时，checkContrast 会带上令牌名报错，而不是在后面抛看不懂的 TypeError。
+ */
 function parseColor(str) {
   const s = String(str).trim();
-  let m = /^#([0-9a-f]{6})$/i.exec(s);
+  let m = /^#([0-9a-f]{3})$/i.exec(s);
+  if (m) {
+    const [r, g, b] = m[1].split('').map((c) => parseInt(c + c, 16));
+    return { r, g, b, a: 1 };
+  }
+  m = /^#([0-9a-f]{6})([0-9a-f]{2})?$/i.exec(s);
   if (m) {
     const n = parseInt(m[1], 16);
-    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255, a: 1 };
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255, a: m[2] ? parseInt(m[2], 16) / 255 : 1 };
   }
   m = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/i.exec(s);
   if (m) return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
   return null;
+}
+
+/** 解析令牌里的颜色，失败时报出是哪个令牌（审查 U-09） */
+function tokenColor(name, ti) {
+  const raw = tokens.color[name] && tokens.color[name][ti];
+  const c = parseColor(raw);
+  if (!c)
+    throw new Error(
+      `令牌 --c-${name}（${ti === 0 ? '浅色' : '深色'}）的颜色写法不支持：${raw}；请用 #rrggbb、#rgb、#rrggbbaa 或 rgb()/rgba()`
+    );
+  return c;
 }
 
 /** 半透明颜色叠到底色上，得到实色 */
@@ -77,9 +98,9 @@ function checkContrast() {
         failures.push(`对比度规则引用了不存在的令牌：${fgName} / ${bgName}`);
         continue;
       }
-      const pageBg = parseColor(tokens.color['bg-page'][ti]);
-      const bg = flatten(parseColor(bgRaw), pageBg);
-      const fg = flatten(parseColor(fgRaw), bg);
+      const pageBg = tokenColor('bg-page', ti);
+      const bg = flatten(tokenColor(bgName, ti), pageBg);
+      const fg = flatten(tokenColor(fgName, ti), bg);
       const ratio = contrast(fg, bg);
       const ok = ratio + 1e-9 >= min;
       rows.push({ fgName, bgName, theme, ratio, min, ok, note });
@@ -234,6 +255,22 @@ function buildMpTokensJs() {
   );
 }
 
+/* ---------------- theme.json（小程序原生导航栏、窗口、tabBar 的深浅色） ---------------- */
+
+function buildThemeJson() {
+  const pick = (ti) => ({
+    navBg: tokens.color['bg-page'][ti],
+    navText: ti === 0 ? 'black' : 'white',
+    bg: tokens.color['bg-page'][ti],
+    bgText: ti === 0 ? 'dark' : 'light',
+    tabColor: tokens.color['text-3'][ti],
+    tabSelected: tokens.color['primary-text'][ti],
+    tabBg: tokens.color['bg-card'][ti],
+    tabBorder: ti === 0 ? 'black' : 'white'
+  });
+  return JSON.stringify({ light: pick(0), dark: pick(1) }, null, 2) + '\n';
+}
+
 /* ---------------- 文档 ---------------- */
 
 const code = (v) => '`' + v + '`';
@@ -303,6 +340,7 @@ function outputs(report) {
     [path.join(ROOT, 'miniprogram/styles/dl-tokens.wxss'), buildMpTokens()],
     [path.join(ROOT, 'miniprogram/components/dl-icon/icons.wxss'), buildMpIcons()],
     [path.join(ROOT, 'miniprogram/utils/dl-tokens.js'), buildMpTokensJs()],
+    [path.join(ROOT, 'miniprogram/theme.json'), buildThemeJson()],
     [path.join(ROOT, 'docs/tokens.md'), buildDoc(report)],
     [
       path.join(ROOT, 'gallery/icon-names.js'),
@@ -347,4 +385,4 @@ if (require.main === module) {
   );
 }
 
-module.exports = { parseColor, contrast, luminance, flatten, checkContrast, svgToDataUri, outputs };
+module.exports = { parseColor, tokenColor, contrast, luminance, flatten, checkContrast, svgToDataUri, outputs };

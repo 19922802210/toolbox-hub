@@ -1,0 +1,7 @@
+<view class="state {{compact ? 'compact' : ''}}" role="status">
+  <view class="art"><dl-icon name="{{icon}}" size="40px" /></view>
+  <view class="title">{{title || dlt.emptyTitle}}</view>
+  <view class="desc" wx:if="{{desc}}">{{desc}}</view>
+  <slot></slot>
+  <view class="action" wx:if="{{actionText}}" hover-class="is-pressed" hover-stay-time="80" bindtap="onAction">{{actionText}}</view>
+</view>

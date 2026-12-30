@@ -1,0 +1,106 @@
+/* 空 / 错误状态共用样式 */
+:host {
+  display: block;
+}
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--sp-12) var(--sp-6);
+  animation: dl-state-in var(--dur-slow) var(--ease-out) both;
+}
+.compact {
+  padding: var(--sp-8) var(--sp-4);
+}
+.art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: var(--sp-4);
+  border-radius: 50%;
+  background: var(--c-primary-soft);
+  color: var(--c-primary-vivid);
+}
+.art::after {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  right: -8px;
+  bottom: -8px;
+  border-radius: 50%;
+  border: 1px dashed var(--c-primary-soft-2);
+}
+.art.error {
+  background: var(--c-danger-soft);
+  color: var(--c-danger);
+}
+.art.error::after {
+  border-color: var(--c-danger-soft);
+}
+.art.offline {
+  background: var(--c-bg-sunken);
+  color: var(--c-text-3);
+}
+.art.offline::after {
+  border-color: var(--c-border-strong);
+}
+.title {
+  font-size: var(--fs-callout);
+  line-height: var(--lh-callout);
+  font-weight: var(--fw-semibold);
+  color: var(--c-text-1);
+}
+.desc {
+  max-width: 280px;
+  margin-top: var(--sp-1_5);
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+  color: var(--c-text-3);
+}
+.code {
+  margin-top: var(--sp-2);
+  padding: 2px var(--sp-2);
+  border-radius: var(--r-xs);
+  background: var(--c-bg-sunken);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--c-text-3);
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  margin-top: var(--sp-5);
+  padding: 0 var(--sp-5);
+  border-radius: var(--r-full);
+  background: var(--c-primary);
+  color: var(--c-text-on-primary);
+  font-size: var(--fs-sub);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--shadow-primary);
+}
+.action.soft {
+  background: var(--c-primary-soft);
+  color: var(--c-primary-text);
+  box-shadow: none;
+}
+.is-pressed {
+  transform: scale(0.96);
+  opacity: 0.88;
+}
+@keyframes dl-state-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,4 @@
+<dl-skeleton wx:if="{{status === 'loading'}}" preset="{{skeleton}}" count="{{skeletonCount}}" rows="{{skeletonCount}}" />
+<dl-empty wx:elif="{{status === 'empty'}}" icon="{{emptyIcon}}" title="{{emptyTitle}}" desc="{{emptyDesc}}" action-text="{{emptyAction}}" compact="{{compact}}" bind:action="onAction" />
+<dl-error wx:elif="{{status === 'error' || status === 'offline'}}" type="{{status}}" title="{{errorTitle}}" desc="{{errorDesc}}" code="{{errorCode}}" retry-text="{{retryText}}" compact="{{compact}}" bind:retry="onRetry" />
+<view wx:else class="ready"><slot></slot></view>

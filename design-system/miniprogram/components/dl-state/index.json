@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "dl-skeleton": "../dl-skeleton/index",
+    "dl-empty": "../dl-empty/index",
+    "dl-error": "../dl-error/index"
+  }
+}

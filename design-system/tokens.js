@@ -132,6 +132,11 @@ const gradient = {
     'linear-gradient(180deg, #FFEBDC 0%, rgba(255,235,220,0.55) 42%, rgba(246,244,241,0) 100%)',
     'linear-gradient(180deg, rgba(255,122,36,0.20) 0%, rgba(255,122,36,0.06) 45%, rgba(18,16,16,0) 100%)'
   ],
+  // 彩色头图上的明暗叠层：叠在 --c-accent-* 上，深色主题压得更暗，保证白字可读
+  shade: [
+    'linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(0,0,0,0.14) 100%)',
+    'linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.42) 100%)'
+  ],
   // 骨架屏流光
   shimmer: [
     'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0) 100%)',

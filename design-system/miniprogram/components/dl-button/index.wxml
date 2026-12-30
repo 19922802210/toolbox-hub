@@ -1,0 +1,22 @@
+<button
+  class="btn {{type}} {{size}} {{block ? 'block' : ''}} {{round ? 'round' : ''}} {{loading ? 'is-loading' : ''}} {{disabled ? 'is-disabled' : ''}} custom-class"
+  style="{{customStyle}}"
+  disabled="{{disabled}}"
+  open-type="{{openType}}"
+  form-type="{{formType}}"
+  hover-class="is-pressed"
+  hover-stay-time="80"
+  aria-disabled="{{disabled || loading}}"
+  catchtap="onTap"
+  bindgetphonenumber="forward"
+  bindchooseavatar="forward"
+  bindcontact="forward"
+  bindopensetting="forward"
+  bindagreeprivacyauthorization="forward"
+>
+  <view class="spinner" wx:if="{{loading}}"></view>
+  <dl-icon wx:elif="{{icon}}" name="{{icon}}" size="{{size === 'sm' ? '16px' : '18px'}}" />
+  <text class="label" wx:if="{{text}}">{{text}}</text>
+  <slot></slot>
+  <dl-icon wx:if="{{iconRight && !loading}}" name="{{iconRight}}" size="16px" />
+</button>

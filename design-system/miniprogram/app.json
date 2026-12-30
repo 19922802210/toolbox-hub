@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/overview/index",
+    "pages/components/index",
+    "pages/states/index",
+    "pages/mine/index",
+    "pages/detail/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "丁老板设计系统",
+    "navigationBarBackgroundColor": "@navBg",
+    "navigationBarTextStyle": "@navText",
+    "backgroundColor": "@bg",
+    "backgroundTextStyle": "@bgText"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "@tabColor",
+    "selectedColor": "@tabSelected",
+    "backgroundColor": "@tabBg",
+    "borderStyle": "@tabBorder",
+    "list": [
+      { "pagePath": "pages/overview/index", "text": "总览" },
+      { "pagePath": "pages/components/index", "text": "组件" },
+      { "pagePath": "pages/states/index", "text": "状态" },
+      { "pagePath": "pages/mine/index", "text": "我的" }
+    ]
+  },
+  "usingComponents": {
+    "dl-icon": "/components/dl-icon/index",
+    "dl-button": "/components/dl-button/index",
+    "dl-cell": "/components/dl-cell/index",
+    "dl-cell-group": "/components/dl-cell-group/index",
+    "dl-section": "/components/dl-section/index",
+    "dl-segmented": "/components/dl-segmented/index",
+    "dl-search": "/components/dl-search/index",
+    "dl-empty": "/components/dl-empty/index",
+    "dl-error": "/components/dl-error/index",
+    "dl-loading": "/components/dl-loading/index",
+    "dl-skeleton": "/components/dl-skeleton/index",
+    "dl-state": "/components/dl-state/index",
+    "dl-toast": "/components/dl-toast/index",
+    "dl-menu": "/components/dl-menu/index",
+    "dl-sheet": "/components/dl-sheet/index",
+    "dl-dialog": "/components/dl-dialog/index",
+    "dl-navbar": "/components/dl-navbar/index",
+    "dl-demo-banner": "/components/dl-demo-banner/index"
+  },
+  "darkmode": true,
+  "themeLocation": "theme.json",
+  "resizable": true,
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

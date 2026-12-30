@@ -139,6 +139,7 @@
   --c-accent-slate-soft: #eef1f4;
   --g-brand: linear-gradient(135deg, #ff9548 0%, #f66a12 52%, #e5560a 100%);
   --g-glow: linear-gradient(180deg, #ffebdc 0%, rgba(255, 235, 220, 0.55) 42%, rgba(246, 244, 241, 0) 100%);
+  --g-shade: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(0, 0, 0, 0.14) 100%);
   --g-shimmer: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
@@ -217,6 +218,7 @@
       rgba(255, 122, 36, 0.06) 45%,
       rgba(18, 16, 16, 0) 100%
     );
+    --g-shade: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.42) 100%);
     --g-shimmer: linear-gradient(
       90deg,
       rgba(255, 255, 255, 0) 0%,
@@ -290,6 +292,7 @@
   --c-accent-slate-soft: #232830;
   --g-brand: linear-gradient(135deg, #ff8e42 0%, #ee6312 55%, #d2500b 100%);
   --g-glow: linear-gradient(180deg, rgba(255, 122, 36, 0.2) 0%, rgba(255, 122, 36, 0.06) 45%, rgba(18, 16, 16, 0) 100%);
+  --g-shade: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.42) 100%);
   --g-shimmer: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,

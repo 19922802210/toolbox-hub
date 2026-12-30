@@ -1,0 +1,107 @@
+:host {
+  display: block;
+}
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-gap) + env(safe-area-inset-bottom));
+  z-index: var(--z-tabbar);
+  display: flex;
+  width: calc(100% - 24px);
+  max-width: 480px;
+  height: var(--tabbar-h);
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: var(--r-2xl);
+  background: var(--c-bg-glass);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow:
+    var(--shadow-lg),
+    inset 0 0 0 1px var(--c-border);
+  transform: translateX(-50%);
+}
+.indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--count));
+  border-radius: var(--r-xl);
+  background: var(--c-primary-soft);
+  transform: translateX(calc(100% * var(--pos)));
+}
+.indicator.animate {
+  transition: transform var(--dur-slow) var(--ease-spring);
+}
+.item {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  color: var(--c-text-3);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+.on {
+  color: var(--c-primary-text);
+}
+.icon-wrap {
+  position: relative;
+  display: flex;
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+.on .icon-wrap {
+  transform: translateY(-1px) scale(1.06);
+  animation: dl-tab-pop var(--dur-slow) var(--ease-spring);
+}
+.label {
+  font-size: var(--fs-micro);
+  line-height: var(--lh-micro);
+  font-weight: var(--fw-medium);
+}
+.on .label {
+  font-weight: var(--fw-semibold);
+}
+.badge {
+  position: absolute;
+  top: -4px;
+  left: 16px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--c-danger);
+  color: #fff;
+  font-size: 10px;
+  font-weight: var(--fw-semibold);
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--c-bg-card);
+}
+.dot {
+  position: absolute;
+  top: -1px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-danger);
+  box-shadow: 0 0 0 2px var(--c-bg-card);
+}
+@keyframes dl-tab-pop {
+  0% {
+    transform: scale(0.86);
+  }
+  60% {
+    transform: translateY(-1px) scale(1.12);
+  }
+  100% {
+    transform: translateY(-1px) scale(1.06);
+  }
+}

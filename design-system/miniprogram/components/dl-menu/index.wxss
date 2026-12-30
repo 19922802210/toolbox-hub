@@ -1,0 +1,121 @@
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-sheet);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--c-bg-mask);
+  animation: dl-menu-fade var(--dur-base) var(--ease-out) both;
+}
+.panel {
+  width: 100%;
+  max-width: var(--content-max);
+  padding: 0 var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom));
+  animation: dl-menu-up var(--dur-slow) var(--ease-out) both;
+}
+.leaving {
+  animation: dl-menu-fade-out var(--dur-base) var(--ease-in) both;
+}
+.leaving .panel {
+  animation: dl-menu-down var(--dur-base) var(--ease-in) both;
+}
+.title {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  background: var(--c-bg-elevated);
+  text-align: center;
+  font-size: var(--fs-footnote);
+  color: var(--c-text-3);
+}
+.group {
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: var(--c-bg-elevated);
+}
+.title + .group {
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+}
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 56px;
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-callout);
+  color: var(--c-text-1);
+}
+.item + .item::before,
+.title + .group .item:first-child::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--c-divider);
+}
+.label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.desc {
+  font-size: var(--fs-caption);
+  color: var(--c-text-3);
+}
+.danger {
+  color: var(--c-danger-text);
+}
+.disabled {
+  opacity: 0.4;
+}
+.is-pressed {
+  background: var(--c-bg-sunken);
+}
+.cancel {
+  margin-top: var(--sp-2);
+  min-height: 56px;
+  line-height: 56px;
+  text-align: center;
+  font-size: var(--fs-callout);
+  font-weight: var(--fw-semibold);
+  color: var(--c-text-1);
+}
+@keyframes dl-menu-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes dl-menu-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dl-menu-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes dl-menu-down {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(110%);
+  }
+}

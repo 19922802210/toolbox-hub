@@ -1,0 +1,131 @@
+:host {
+  display: block;
+}
+.sk {
+  width: 100%;
+}
+.b {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-skeleton-base);
+  border-radius: var(--r-sm);
+}
+.animated .b::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--g-shimmer);
+  transform: translateX(-100%);
+  animation: dl-sk-shimmer 1.4s var(--ease-standard) infinite;
+}
+.line {
+  height: 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.line:last-child {
+  margin-bottom: 0;
+}
+.line.sm {
+  height: 10px;
+}
+.line.lg {
+  height: 18px;
+  margin-bottom: 14px;
+}
+.w80 {
+  width: 80%;
+}
+.w70 {
+  width: 70%;
+}
+.w60 {
+  width: 60%;
+}
+.w50 {
+  width: 50%;
+}
+.w40 {
+  width: 40%;
+}
+.block {
+  width: 100%;
+  height: 0;
+  margin-bottom: var(--sp-3);
+  border-radius: var(--r-lg);
+}
+.circle {
+  border-radius: 50%;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-lg);
+  background: var(--c-bg-card);
+}
+.item + .item {
+  margin-top: var(--sp-2);
+}
+.avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+.grow {
+  flex: 1 1 auto;
+}
+.card {
+  padding: var(--sp-3);
+  border-radius: var(--r-lg);
+  background: var(--c-bg-card);
+}
+.card + .card {
+  margin-top: var(--sp-3);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-4) var(--sp-2);
+}
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.tile {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+}
+.hero {
+  height: 168px;
+  margin-bottom: var(--sp-5);
+  border-radius: var(--r-xl);
+}
+.bubble-row {
+  display: flex;
+  margin-bottom: var(--sp-3);
+}
+.bubble-row.me {
+  justify-content: flex-end;
+}
+.bubble {
+  width: 72%;
+  height: 64px;
+  border-radius: var(--r-lg);
+}
+.bubble.short {
+  width: 46%;
+  height: 40px;
+}
+@keyframes dl-sk-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}

@@ -1,0 +1,19 @@
+<view class="dock" style="--count:{{count}};--pos:{{pos}}" role="tablist">
+  <view class="indicator {{animate ? 'animate' : ''}}"></view>
+  <view
+    wx:for="{{items}}"
+    wx:key="pagePath"
+    class="item {{selected === index ? 'on' : ''}}"
+    data-index="{{index}}"
+    bindtap="onTap"
+    role="tab"
+    aria-selected="{{selected === index}}"
+  >
+    <view class="icon-wrap">
+      <dl-icon name="{{selected === index ? item.iconActive : item.icon}}" size="24px" />
+      <view wx:if="{{item.badge}}" class="badge">{{item.badge}}</view>
+      <view wx:elif="{{item.dot}}" class="dot"></view>
+    </view>
+    <text class="label">{{item.text}}</text>
+  </view>
+</view>

@@ -1,0 +1,22 @@
+{
+  "light": {
+    "navBg": "#F6F4F1",
+    "navText": "black",
+    "bg": "#F6F4F1",
+    "bgText": "dark",
+    "tabColor": "#776E66",
+    "tabSelected": "#BA4603",
+    "tabBg": "#FFFFFF",
+    "tabBorder": "black"
+  },
+  "dark": {
+    "navBg": "#121010",
+    "navText": "white",
+    "bg": "#121010",
+    "bgText": "light",
+    "tabColor": "#8E847B",
+    "tabSelected": "#FF9C57",
+    "tabBg": "#1C1917",
+    "tabBorder": "white"
+  }
+}

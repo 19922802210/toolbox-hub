@@ -230,6 +230,7 @@ const PICK = {
   'calculator-duo': 'calculator-duotone',
   'image-duo': 'image-duotone',
   'database-duo': 'database-duotone',
+  'lightning-duo': 'lightning-duotone',
   'buildings-duo': 'buildings-duotone',
   'truck-duo': 'truck-duotone',
   'coins-duo': 'coins-duotone',

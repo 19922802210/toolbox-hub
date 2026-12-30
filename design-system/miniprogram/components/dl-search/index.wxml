@@ -1,0 +1,7 @@
+<view class="search {{disabled ? 'disabled' : ''}}">
+  <dl-icon name="search" size="18px" color="text-3" />
+  <input class="input" value="{{inner}}" placeholder="{{placeholder}}" placeholder-class="ph" confirm-type="search" focus="{{focus}}" disabled="{{disabled}}" bindinput="onInput" bindconfirm="onConfirm" />
+  <view wx:if="{{inner}}" class="clear" hover-class="is-pressed" bindtap="onClear" aria-label="清除">
+    <dl-icon name="x-circle-fill" size="18px" color="text-4" />
+  </view>
+</view>

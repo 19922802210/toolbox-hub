@@ -1,0 +1,23 @@
+<view wx:if="{{visible}}" class="mask {{leaving ? 'leaving' : ''}}" bindtap="onClose" catchtouchmove="noop">
+  <view class="panel" catchtap="noop">
+    <view class="title" wx:if="{{title}}">{{title}}</view>
+    <view class="group">
+      <view
+        wx:for="{{items}}"
+        wx:key="key"
+        class="item {{item.danger ? 'danger' : ''}} {{item.disabled ? 'disabled' : ''}}"
+        data-index="{{index}}"
+        hover-class="{{item.disabled ? 'none' : 'is-pressed'}}"
+        hover-stay-time="60"
+        bindtap="onSelect"
+      >
+        <dl-icon wx:if="{{item.icon}}" name="{{item.icon}}" size="20px" />
+        <view class="label">
+          <text>{{item.text}}</text>
+          <text class="desc" wx:if="{{item.desc}}">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="group cancel" hover-class="is-pressed" hover-stay-time="60" bindtap="onClose">{{dlt.cancel}}</view>
+  </view>
+</view>

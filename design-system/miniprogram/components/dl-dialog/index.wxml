@@ -1,0 +1,11 @@
+<view wx:if="{{visible}}" class="mask {{leaving ? 'leaving' : ''}}" bindtap="onCancel" catchtouchmove="noop">
+  <view class="dialog {{o.danger ? 'danger' : ''}}" catchtap="noop" role="dialog" aria-modal="true">
+    <view class="icon"><dl-icon name="{{o.icon}}" size="24px" /></view>
+    <view class="title" wx:if="{{o.title}}">{{o.title}}</view>
+    <view class="content" wx:if="{{o.content}}">{{o.content}}</view>
+    <view class="actions">
+      <view wx:if="{{!o.alert}}" class="btn" hover-class="is-pressed" hover-stay-time="60" bindtap="onCancel">{{o.cancelText || dlt.cancel}}</view>
+      <view class="btn main" hover-class="is-pressed" hover-stay-time="60" bindtap="onOk">{{o.confirmText || dlt.ok}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,39 @@
+.state-card {
+  margin-top: var(--sp-3);
+  min-height: 336px;
+}
+.list {
+  padding: var(--sp-1) 0;
+}
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 64px;
+  padding: var(--sp-3) var(--sp-4);
+}
+.row + .row::before {
+  content: '';
+  position: absolute;
+  left: 64px;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--c-divider);
+  transform: scaleY(0.5);
+}
+.feedback {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+.sheet-body {
+  padding-top: var(--sp-2);
+}
+.sheet-label {
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-footnote);
+  font-weight: var(--fw-semibold);
+  color: var(--c-text-3);
+}

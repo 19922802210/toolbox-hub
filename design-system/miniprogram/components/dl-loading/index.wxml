@@ -1,0 +1,11 @@
+<view wx:if="{{visible && mode !== 'inline'}}" class="mask" catchtap="noop" catchtouchmove="noop">
+  <view class="box" role="status" aria-busy="true">
+    <view class="spin big"></view>
+    <text class="text" wx:if="{{label}}">{{label}}</text>
+    <text class="slow" wx:if="{{slow}}">{{dlt.slow}}</text>
+  </view>
+</view>
+<view wx:elif="{{visible}}" class="inline" role="status" aria-busy="true">
+  <view class="spin"></view>
+  <text class="text" wx:if="{{label}}">{{label}}</text>
+</view>

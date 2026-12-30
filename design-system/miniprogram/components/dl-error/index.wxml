@@ -1,0 +1,12 @@
+<view class="state {{compact ? 'compact' : ''}}" role="alert">
+  <view class="art {{type === 'offline' ? 'offline' : 'error'}}">
+    <dl-icon name="{{icon || (type === 'offline' ? 'wifi-off' : 'warning-circle')}}" size="40px" />
+  </view>
+  <view class="title">{{title || (type === 'offline' ? dlt.offlineTitle : dlt.errorTitle)}}</view>
+  <view class="desc">{{desc || (type === 'offline' ? dlt.offlineDesc : dlt.errorDesc)}}</view>
+  <view class="code" wx:if="{{code}}">{{dlt.errorCode}}{{code}}</view>
+  <view class="action soft" wx:if="{{showRetry}}" hover-class="is-pressed" hover-stay-time="80" bindtap="onRetry">
+    <dl-icon name="refresh" size="16px" />
+    <text>{{retryText || dlt.retry}}</text>
+  </view>
+</view>

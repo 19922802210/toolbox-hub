@@ -1,0 +1,13 @@
+<view wx:if="{{mounted}}" class="mask {{leaving ? 'leaving' : ''}}" bindtap="onMask" catchtouchmove="noop">
+  <view class="panel" catchtap="noop">
+    <view class="grip"></view>
+    <view class="head" wx:if="{{title || closable}}">
+      <text class="title">{{title}}</text>
+      <view wx:if="{{closable}}" class="close" hover-class="is-pressed" bindtap="onClose" aria-label="关闭">
+        <dl-icon name="close" size="18px" color="text-2" />
+      </view>
+    </view>
+    <scroll-view class="body" scroll-y enhanced show-scrollbar="{{false}}"><slot></slot></scroll-view>
+    <slot name="footer"></slot>
+  </view>
+</view>

@@ -1,0 +1,28 @@
+.profile {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin: var(--sp-2) 0 var(--sp-6);
+  padding: var(--sp-4);
+  border-radius: var(--r-xl);
+  background: var(--c-bg-card);
+  box-shadow: var(--shadow-sm), var(--shadow-edge);
+}
+.avatar {
+  width: 56px;
+  height: 56px;
+  background: var(--g-brand);
+  color: #fff;
+  font-size: var(--fs-title2);
+  box-shadow: var(--shadow-primary);
+}
+.name {
+  font-size: var(--fs-title2);
+  line-height: var(--lh-title2);
+  font-weight: var(--fw-bold);
+}
+.meta {
+  margin-top: 2px;
+  font-size: var(--fs-footnote);
+  color: var(--c-text-3);
+}

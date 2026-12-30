@@ -1,0 +1,11 @@
+<view class="section">
+  <view class="text">
+    <view class="title">{{title}}</view>
+    <view class="desc" wx:if="{{desc}}">{{desc}}</view>
+  </view>
+  <slot name="extra"></slot>
+  <view wx:if="{{more}}" class="more" hover-class="is-pressed" hover-stay-time="80" bindtap="onMore">
+    <text>{{more}}</text>
+    <dl-icon name="chevron-right" size="14px" />
+  </view>
+</view>

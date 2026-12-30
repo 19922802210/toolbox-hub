@@ -1,0 +1,30 @@
+<page-meta page-style="{{dlThemeStyle}}" />
+<view class="dl-glow"></view>
+<dl-navbar title="我的" background="transparent" scroll-top="{{scrollTop}}" fade-at="40" back="{{false}}" />
+<view class="dl-page dl-page--tab dl-above">
+  <view class="profile dl-fade-up">
+    <view class="dl-avatar avatar">丁</view>
+    <view class="dl-grow">
+      <view class="name">丁老板</view>
+      <view class="meta">示例公司 · 管理员</view>
+    </view>
+    <text class="dl-tag dl-tag--pill dl-tag--primary">演示账号</text>
+  </view>
+
+  <dl-cell-group title="通用">
+    <dl-cell icon="palette" tone="orange" title="外观" value="{{themeText}}" arrow bind:tap="onTheme" />
+    <dl-cell icon="translate" tone="blue" title="组件内置文案" desc="确定、取消、重试等按钮文字" value="{{localeText}}" arrow bind:tap="onLocale" />
+  </dl-cell-group>
+
+  <dl-cell-group title="关于" footer="这是设计系统的示例小程序，所有数据都在本机，不连云端。">
+    <dl-cell icon="info" tone="slate" title="关于设计系统" arrow bind:tap="onAbout" />
+    <dl-cell icon="sparkle" tone="violet" title="演示模式" desc="本示例始终使用示例数据" value="已开启" />
+  </dl-cell-group>
+
+  <dl-cell-group>
+    <dl-cell icon="refresh" tone="pink" title="清除本地设置" danger clickable bind:tap="onReset" />
+  </dl-cell-group>
+</view>
+<dl-menu id="dl-menu" />
+<dl-dialog id="dl-dialog" />
+<dl-toast id="dl-toast" />

@@ -78,7 +78,8 @@ test('代码里用到的图标名都存在（网页 i-名称 / 小程序 name="�
     for (const re of patterns) {
       for (const m of text.matchAll(re)) {
         const name = m[1];
-        if (name.includes('{{') || name === 'name') continue;
+        // wx.showToast 的 icon 取值不是图标名
+        if (name.includes('{{') || name === 'name' || ['none', 'success', 'error', 'loading'].includes(name)) continue;
         if (!known.has(name)) missing.push(`${path.relative(ROOT, f)}: ${name}`);
       }
     }

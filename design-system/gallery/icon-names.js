@@ -211,6 +211,7 @@ window.DL_ICON_NAMES = [
   'calculator-duo',
   'image-duo',
   'database-duo',
+  'lightning-duo',
   'buildings-duo',
   'truck-duo',
   'coins-duo',

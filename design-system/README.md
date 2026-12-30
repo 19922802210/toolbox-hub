@@ -8,7 +8,7 @@
 
 - **设计令牌**：`tokens.js` 是唯一来源，构建时自动校验 32 组文字对比度（正文 AAA、辅助文字和标签 AA）。
 - **网页组件**（经典脚本，双击 `index.html` 就能用，不加载任何外链）：应用外壳（侧栏 / 顶栏 / 手机底部 tab）、按钮、表单、卡片、指标、列表、表格、标签、选项卡、空 / 加载 / 错误三态、骨架屏、toast、确认框、底部面板、演示模式提示条、主题切换、中英文内置文案。
-- **小程序组件**：同一套令牌的 WXSS 版本、遮罩图标、主题工具；组件库见 [`miniprogram/README.md`](miniprogram/README.md)。
+- **小程序组件库**：18 个 `dl-*` 组件（按钮、列表行、分段控件、搜索、三态容器、骨架屏、toast、确认框、操作菜单、底部面板、自定义导航栏、浮动 tabBar、演示模式提示条等），主题行为与 `page-meta` 注入，接口兼容 dinglaoban-toolbox 系列；附一个能直接导入开发者工具的示例小程序，见 [`miniprogram/README.md`](miniprogram/README.md)。
 - **图标**：227 个 Phosphor 图标（线性 / 实心 / 双色），CSS 遮罩实现，颜色跟随文字色。
 - **组件展示页**：[`gallery/index.html`](gallery/index.html)，双击打开；每个按钮都有真实效果。
 
@@ -21,6 +21,12 @@
 | 手机 · 浅色 | 手机 · 深色 |
 |---|---|
 | ![组件展示页手机浅色](docs/screenshots/gallery-mobile-light.png) | ![组件展示页手机深色](docs/screenshots/gallery-mobile-dark.png) |
+
+小程序示例（[wx-preview](../tools/wx-preview/README.md) 渲染）：
+
+| 总览 · 浅色 | 总览 · 深色 | 状态 · 出错 | 详情 |
+|---|---|---|---|
+| ![小程序总览浅色](docs/screenshots/mp-overview-light.png) | ![小程序总览深色](docs/screenshots/mp-overview-dark.png) | ![小程序错误状态](docs/screenshots/mp-states-error-dark.png) | ![小程序详情](docs/screenshots/mp-detail-light.png) |
 
 ## 快速开始
 
@@ -54,6 +60,10 @@
 
 基础样式都包在 `:where()` 里，优先级为 0，模块自己的样式不用加 `!important` 就能覆盖。
 
+### 小程序接入
+
+见 [`miniprogram/README.md`](miniprogram/README.md)：复制 `styles/`、`utils/`、`behaviors/`、`components/`、`theme.json`，`app.wxss` 引入两份样式，页面加 `behaviors: [dlTheme]` 和 `<page-meta page-style="{{dlThemeStyle}}" />`。
+
 ### 改令牌
 
 ```bash
@@ -69,7 +79,7 @@ design-system/
 ├── icons.js             图标源（Phosphor 子集，scripts/icons-pick.js 生成）
 ├── scripts/             build.js 构建、icons-pick.js 挑图标
 ├── web/                 网页产物：dl-tokens.css、dl-icons.css（生成），dl-ui.css、dl-ui.js（手写）
-├── miniprogram/         小程序产物与组件
+├── miniprogram/         小程序组件库 + 示例小程序（可直接导入开发者工具）
 ├── gallery/             组件展示页
 ├── docs/                规范 DESIGN-SYSTEM.md、令牌表 tokens.md、决策 DECISIONS.md、截图
 ├── licenses/            第三方许可证原文
@@ -94,7 +104,6 @@ design-system/
 
 ## 路线图
 
-- 小程序组件库（`dl-*` 组件、自定义 tabBar、导航栏、底部面板），保持与 dinglaoban-toolbox 系列组件的接口兼容。
 - `scripts/sync.js`：一条命令把产物同步进各模块的 `vendor/dl-ui/`。
 - 逐个模块接入设计系统、补截图和无假按钮检查记录。
 
@@ -107,7 +116,7 @@ design-system/
 
 | 已验证 | 模拟验证 | 未验证 |
 |---|---|---|
-| `npm test`：令牌产物与源一致、32 组对比度全部达标、图标路径结构正确、代码里引用的图标名都存在、`dl-ui.js` 纯函数；ESLint、Prettier、脱敏扫描通过；Chromium 无头浏览器以 `file://` 打开展示页，1280 / 390 宽、浅色 / 深色截图，控制台无报错 | — | Safari、Firefox 与真机浏览器的外观；屏幕阅读器朗读效果 |
+| `npm test` 25 项：令牌产物与源一致、32 组对比度全部达标、图标路径结构正确、代码里引用的图标名都存在、`dl-ui.js` 纯函数、小程序页面与组件文件齐全、事件绑定都有方法、组件事件都有 `triggerEvent`、组件样式只用类选择器、旧组件接口兼容；ESLint、Prettier、脱敏扫描通过；Chromium 无头浏览器以 `file://` 打开展示页，1280 / 390 宽、浅色 / 深色截图，控制台无报错 | 示例小程序 5 个页面在 wx-preview 里渲染、点击、截图（浅色 / 深色） | 微信开发者工具与真机；Safari、Firefox 与真机浏览器的外观；屏幕阅读器朗读效果 |
 
 ## 第三方
 

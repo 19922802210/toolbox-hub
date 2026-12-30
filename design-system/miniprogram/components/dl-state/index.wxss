@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+.ready {
+  animation: dl-state-ready var(--dur-base) var(--ease-out);
+}
+@keyframes dl-state-ready {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
