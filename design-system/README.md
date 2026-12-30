@@ -81,6 +81,14 @@ node design-system/scripts/build.js          # 生成 web/、miniprogram/ 下的
 node design-system/scripts/build.js --check  # 只检查产物是否过期、对比度是否达标（npm test 会跑）
 ```
 
+### 社交预览图
+
+`docs/repo-settings.md` 要求的 1280×640 社交预览图已做好：[`docs/social-preview.png`](docs/social-preview.png)（源文件 `social/index.html`，用设计系统的令牌和示例截图拼成）。仓库公开前在 Settings → Social preview 上传即可。换截图后重新生成：
+
+```bash
+node tools/wx-preview/web-shot.js design-system/social/index.html --out design-system/docs/social-preview.png --width 1280 --height 640
+```
+
 ## 目录
 
 ```
@@ -91,6 +99,7 @@ design-system/
 ├── web/                 网页产物：dl-tokens.css、dl-icons.css（生成），dl-ui.css、dl-ui.js（手写）
 ├── miniprogram/         小程序组件库 + 示例小程序（可直接导入开发者工具）
 ├── gallery/             组件展示页
+├── social/              社交预览图源文件
 ├── docs/                规范 DESIGN-SYSTEM.md、令牌表 tokens.md、决策 DECISIONS.md、截图
 ├── licenses/            第三方许可证原文
 └── test/                node:test 单测

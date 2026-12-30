@@ -81,6 +81,14 @@ node design-system/scripts/build.js          # regenerate web/, miniprogram/ out
 node design-system/scripts/build.js --check  # only verify outputs are fresh and contrast passes (run by npm test)
 ```
 
+### Social preview image
+
+The 1280×640 social preview required by `docs/repo-settings.md` is ready: [`docs/social-preview.png`](docs/social-preview.png) (source: `social/index.html`, built from the design tokens and the demo screenshots). Upload it under Settings → Social preview before making the repository public. Regenerate after changing screenshots:
+
+```bash
+node tools/wx-preview/web-shot.js design-system/social/index.html --out design-system/docs/social-preview.png --width 1280 --height 640
+```
+
 ## Documentation
 
 - [Guidelines](docs/DESIGN-SYSTEM.md) (Chinese): color, type, spacing, motion, icons, states, tab bar, responsive layout, no dead buttons, demo mode, accessibility.
