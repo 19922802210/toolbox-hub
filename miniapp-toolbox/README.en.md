@@ -77,6 +77,8 @@ Turning a pack off only hides it: drafts and favorites stay; pinned templates ar
 |---|---|---|---|---|
 | ![Copy studio](docs/screenshots/copy-light.png) | ![Tools](docs/screenshots/tools-dark.png) | ![RMB in words](docs/screenshots/tool-rmb-light.png) | ![Template packs](docs/screenshots/packs-light.png) | ![English settings](docs/screenshots/settings-en-light.png) |
 
+The colors come from the repository design system, [`design-system`](../design-system/README.en.md) (warm grey background with orange accents, light and dark; values in `styles/theme.wxss`). The dead-button audit of all 34 pages is in [`docs/ui-audit.md`](docs/ui-audit.md): 310 tappable elements, 0 missing handlers, 0 errors, and 8 ⚠ items checked by hand.
+
 ## Quick start
 
 You need [WeChat DevTools](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html). Running the mini program does not need `npm install`.

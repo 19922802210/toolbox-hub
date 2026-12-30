@@ -82,6 +82,8 @@
 |---|---|---|---|---|
 | ![文案工坊](docs/screenshots/copy-light.png) | ![工具箱](docs/screenshots/tools-dark.png) | ![人民币大写](docs/screenshots/tool-rmb-light.png) | ![模板包](docs/screenshots/packs-light.png) | ![英文设置](docs/screenshots/settings-en-light.png) |
 
+界面配色取自仓库的设计系统 [`design-system`](../design-system/README.md)（暖灰底、橙色点缀，深浅两套，色值在 `styles/theme.wxss`）。全部 34 个页面的无假按钮巡检见 [`docs/ui-audit.md`](docs/ui-audit.md)：310 个可点元素 0 缺方法 0 报错，8 个 ⚠ 已人工确认。
+
 ## 快速开始
 
 需要：[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)。运行小程序不需要 `npm install`。
