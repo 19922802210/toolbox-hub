@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--
+      内容安全策略（CSP）：
+      - 脚本、样式只允许本目录下的文件，禁止内联脚本、eval 和任何外部脚本；
+      - connect-src 放行任意 https 地址和本机 http 地址：接口地址由用户在设置里填写，事先不知道是哪家服务商，
+        本机 Ollama / LM Studio 通常是 http://localhost 或 http://127.0.0.1；局域网 http 地址默认会被拦截（见 README）；
+        （CSP 不支持 IPv6 字面量，所以本机地址请写 localhost 或 127.0.0.1，不要写 [::1]）；
+      - 图片只允许本地和 data:/blob:，模型输出里的外链图片不会被加载。
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="多模型 AI 聊天工作台：本地网页，自己填接口和 Key，流式对话与多模型并排对比。Local multi-model AI chat workbench: bring your own API and key, stream replies and compare models side by side."
+    />
+    <title>AI 聊天工作台</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/app.css" />
+    <script src="js/ui/boot.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到主要内容</a>
+    <div class="app">
+      <header class="topbar">
+        <button
+          type="button"
+          class="icon-btn drawer-btn"
+          id="drawer-btn"
+          data-action="toggle-drawer"
+          data-icon="menu"
+          aria-controls="sidebar"
+          aria-expanded="false"
+          data-i18n-attr="aria-label:a11y.menu;title:a11y.menu"
+        ></button>
+        <div class="brand">
+          <span class="brand-logo" id="app-logo" aria-hidden="true"></span>
+          <span class="brand-title" id="app-title">AI 聊天工作台</span>
+        </div>
+        <nav class="topnav" data-i18n-attr="aria-label:a11y.mainNav">
+          <button type="button" class="topnav-btn" data-nav="chat" data-action="view-chat" data-icon="chat">
+            <span data-i18n="nav.chat">聊天</span>
+          </button>
+          <button type="button" class="topnav-btn" data-nav="compare" data-action="view-compare" data-icon="columns">
+            <span data-i18n="nav.compare">并排对比</span>
+          </button>
+        </nav>
+        <div class="topbar-spacer"></div>
+        <button
+          type="button"
+          class="mode-badge"
+          id="demo-badge"
+          data-action="open-provider-settings"
+          data-icon="sparkle"
+          hidden
+          data-i18n-attr="title:mode.demoTitle"
+        >
+          <span data-i18n="mode.demo">演示模式</span>
+        </button>
+        <span class="mode-badge is-offline" id="offline-badge" hidden data-icon="wifiOff" role="status">
+          <span data-i18n="mode.offline">离线</span>
+        </span>
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-btn"
+          data-action="toggle-theme"
+          data-i18n-attr="aria-label:nav.themeDark"
+        ></button>
+        <button
+          type="button"
+          class="icon-btn lang-btn"
+          id="lang-btn"
+          data-action="toggle-lang"
+          data-icon="globe"
+          data-i18n-attr="aria-label:nav.langAria;title:nav.langAria"
+        >
+          <span>EN</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          data-nav="settings"
+          data-action="open-settings"
+          data-icon="settings"
+          data-i18n-attr="aria-label:nav.settings;title:nav.settings"
+        ></button>
+      </header>
+      <div id="banners" class="banners"></div>
+      <div class="layout">
+        <aside class="sidebar" id="sidebar" data-i18n-attr="aria-label:a11y.sidebar">
+          <div class="side-top">
+            <button type="button" class="btn btn-primary btn-block" data-action="side-new" data-icon="plus">
+              <span id="side-new-label" data-i18n="sidebar.newChat">新建会话</span>
+            </button>
+            <div class="search-box">
+              <span class="search-icon" data-icon="search" aria-hidden="true"></span>
+              <input
+                type="search"
+                id="side-search"
+                class="input"
+                data-input="search"
+                autocomplete="off"
+                data-i18n-attr="placeholder:sidebar.search;aria-label:sidebar.searchAria"
+              />
+              <kbd class="search-kbd">Ctrl K</kbd>
+            </div>
+            <div class="side-tabs" role="tablist" data-i18n-attr="aria-label:a11y.sidebar">
+              <button
+                type="button"
+                role="tab"
+                class="side-tab"
+                data-side-tab="chats"
+                data-action="side-tab-chats"
+                aria-selected="true"
+                aria-controls="side-list"
+              >
+                <span data-i18n="sidebar.tabChats">会话</span><span class="count" id="count-chats"></span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="side-tab"
+                data-side-tab="compares"
+                data-action="side-tab-compares"
+                aria-selected="false"
+                aria-controls="side-list"
+              >
+                <span data-i18n="sidebar.tabCompares">对比记录</span><span class="count" id="count-compares"></span>
+              </button>
+            </div>
+          </div>
+          <div class="side-list" id="side-list" role="tabpanel"></div>
+          <div class="side-foot">
+            <span class="storage-mode" id="storage-mode"></span>
+            <button type="button" class="link-btn" data-action="open-data-settings">
+              <span data-i18n="sidebar.backup">备份</span>
+            </button>
+          </div>
+        </aside>
+        <div class="scrim" data-action="close-drawer" aria-hidden="true"></div>
+        <main class="main" id="main" tabindex="-1"></main>
+      </div>
+    </div>
+    <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+    <dialog id="dialog" class="dialog"></dialog>
+    <div id="menu" class="menu" role="menu" hidden></div>
+    <noscript><p class="noscript">本页面需要启用 JavaScript。This page requires JavaScript.</p></noscript>
+
+    <script src="js/core/util.js"></script>
+    <script src="js/core/sse.js"></script>
+    <script src="js/core/providers.js"></script>
+    <script src="js/core/errors.js"></script>
+    <script src="js/core/tokens.js"></script>
+    <script src="js/core/markdown.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/compare.js"></script>
+    <script src="js/core/exporter.js"></script>
+    <script src="js/core/demo.js"></script>
+    <script src="js/core/client.js"></script>
+    <script src="js/i18n/zh-CN.js"></script>
+    <script src="js/i18n/en.js"></script>
+    <script src="js/ui/icons.js"></script>
+    <script src="js/ui/i18n.js"></script>
+    <script src="js/ui/persist.js"></script>
+    <script src="js/ui/dom.js"></script>
+    <script src="js/ui/app.js"></script>
+    <script src="js/ui/runner.js"></script>
+    <script src="js/ui/chat.js"></script>
+    <script src="js/ui/compare.js"></script>
+    <script src="js/ui/settings.js"></script>
+  </body>
+</html>

@@ -23,7 +23,7 @@
 | 商场物业办公工具台 | [`property-office-desk/`](property-office-desk/) | 本地网页 | 排班、考勤、档案盒台账、夜间抽查，导出 Excel、A4 横向打印，4 套场景预设，中英界面 | 评审中 |
 | 智能排班求解器 | `shift-scheduler/` | 本地网页 | 按约束自动排班，排不出来时指出是哪几条约束冲突，导出 Excel | 规划中 |
 | 品牌设计生成器 | `brand-studio/` | 本地网页 | Logo SVG 编辑器、品牌色卡，导出 SVG / PNG | 规划中 |
-| 多模型 AI 聊天工作台 | `ai-chat-workbench/` | 本地网页 | 自己填接口和 Key（只存本机），多模型并排对比，导出 Markdown | 规划中 |
+| 多模型 AI 聊天工作台 | [`ai-chat-workbench/`](ai-chat-workbench/) | 本地网页 | 自己填接口和 Key（只存本机，可选只本次有效），2~4 个模型并排对比，演示模式，导出 Markdown | 评审中 |
 | 物业安全巡检 PWA | `patrol-pwa/` | PWA | 离线巡检打卡、异常转工单、统计图表，数据存 IndexedDB | 规划中 |
 | 个人知识库 | `knowledge-base/` | 本地网页 | Markdown 笔记、`[[双向链接]]`、关系图谱、导入导出 | 规划中 |
 | 商场物业经营模拟 | `mall-tycoon/` | 网页游戏 | 招商、定价、维修、安保的经营循环，存档读档，数值公开 | 规划中 |
