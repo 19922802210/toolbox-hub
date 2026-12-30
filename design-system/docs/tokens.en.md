@@ -176,7 +176,7 @@ Pages and components use semantic variables only (for example `var(--c-text-2)`)
 
 ## Legacy variable aliases (mini program only)
 
-Keep the variable names of the dinglaoban-toolbox projects working, so old pages get the new palette without code changes.
+Keep the variable names of the earlier All-in-One Toolbox projects working, so old pages get the new palette without code changes.
 
 | Legacy variable | Points to |
 |---|---|

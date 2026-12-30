@@ -1,5 +1,7 @@
 # 开发常见问题
 
+简体中文 | [English](DEV-FAQ.en.md)
+
 面向参与开发的人。使用上的问题见 [README 的常见问题](../README.md#常见问题)，合格标准见 [QUALITY.md](QUALITY.md)。
 
 ## 检查与 CI

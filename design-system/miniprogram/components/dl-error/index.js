@@ -1,7 +1,7 @@
 /* global Component */
 /**
  * 错误状态：<dl-error title="巡检记录加载失败" desc="本机存储空间已满，先导出备份" code="E_QUOTA" bind:retry="onRetry" />
- * 接口与 dinglaoban-toolbox 的 dl-error 一致（icon / title / code / desc / retryText / showRetry / theme，事件 retry）。
+ * 接口与旧版综合工具箱的 dl-error 一致（icon / title / code / desc / retryText / showRetry / theme，事件 retry）。
  * type="offline" 用断网样式。重试按钮 1 秒内只响应一次。
  */
 const ui = require('../../utils/dl-ui');

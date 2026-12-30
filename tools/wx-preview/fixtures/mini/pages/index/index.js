@@ -10,7 +10,7 @@ Page({
     show: true
   },
   onLoad() {
-    this.setData({ greet: util.greet('丁老板') });
+    this.setData({ greet: util.greet('张三') });
   },
   onAdd() {
     this.setData({ count: this.data.count + 1 });

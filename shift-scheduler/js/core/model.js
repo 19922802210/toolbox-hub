@@ -95,6 +95,17 @@
     return v !== null && typeof v === 'object' && !Array.isArray(v);
   }
 
+  /**
+   * 条目 ID 统一成字符串（手写文件里的数字 ID 也能和锁定格、方案里的字符串键对上）；
+   * 不接受 Object.prototype 上已有的名字（__proto__、constructor、toString…）：这些 ID 会被当成对象键，读写会落到原型链上。
+   * @returns {string|null} 不合法时返回 null
+   */
+  function cleanId(v) {
+    if (typeof v !== 'string' && typeof v !== 'number') return null;
+    const s = String(v);
+    return ID_RE.test(s) && !(s in Object.prototype) ? s : null;
+  }
+
   /** 把控制字符（换行、制表符、NUL 等）换成空格：名称类字段只允许单行可见文字 */
   function stripControl(s) {
     let out = '';
@@ -279,27 +290,29 @@
     const skills = [];
     const skillIds = new Set();
     for (const k of Array.isArray(src.skills) ? src.skills : []) {
-      if (!isObj(k) || !ID_RE.test(String(k.id)) || skillIds.has(k.id)) continue;
+      const id = isObj(k) ? cleanId(k.id) : null;
+      if (id === null || skillIds.has(id)) continue;
       const name = str(k.name, LIMITS.nameLen);
       if (!name) continue;
       if (skills.length >= LIMITS.maxSkills) break;
-      skills.push({ id: k.id, name });
-      skillIds.add(k.id);
+      skills.push({ id, name });
+      skillIds.add(id);
     }
 
     // 班次
     const shifts = [];
     const shiftIds = new Set();
     for (const s of Array.isArray(src.shifts) ? src.shifts : []) {
-      if (!isObj(s) || !ID_RE.test(String(s.id)) || shiftIds.has(s.id)) continue;
+      const id = isObj(s) ? cleanId(s.id) : null;
+      if (id === null || shiftIds.has(id)) continue;
       if (shifts.length >= LIMITS.maxShifts) break;
-      const name = str(s.name, LIMITS.nameLen) || s.id;
+      const name = str(s.name, LIMITS.nameLen) || id;
       const start =
         T.parseTime(s.start) !== null && T.parseTime(s.start) < 1440 ? T.formatTime(T.parseTime(s.start)) : '08:00';
       const endMin = T.parseTime(s.end);
       const end = endMin === null ? '16:00' : endMin === 1440 ? '24:00' : T.formatTime(endMin);
       shifts.push({
-        id: s.id,
+        id,
         name,
         code: str(s.code, 3) || Array.from(name)[0] || '?',
         color: COLOR_RE.test(String(s.color)) ? String(s.color).toLowerCase() : PALETTE[shifts.length % PALETTE.length],
@@ -308,7 +321,7 @@
         night: s.night === 'yes' || s.night === 'no' ? s.night : 'auto',
         category: str(s.category, LIMITS.nameLen)
       });
-      shiftIds.add(s.id);
+      shiftIds.add(id);
     }
 
     // 人员
@@ -316,11 +329,12 @@
     const personIds = new Set();
     const dayCap = LIMITS.maxDays * LIMITS.maxPerDay;
     for (const p of Array.isArray(src.people) ? src.people : []) {
-      if (!isObj(p) || !ID_RE.test(String(p.id)) || personIds.has(p.id)) continue;
+      const id = isObj(p) ? cleanId(p.id) : null;
+      if (id === null || personIds.has(id)) continue;
       if (people.length >= LIMITS.maxPeople) break;
       people.push({
-        id: p.id,
-        name: str(p.name, LIMITS.nameLen) || p.id,
+        id,
+        name: str(p.name, LIMITS.nameLen) || id,
         skills: idList(p.skills, skillIds),
         minShifts: int(p.minShifts, 0, dayCap, null, true),
         maxShifts: int(p.maxShifts, 0, dayCap, null, true),
@@ -334,7 +348,7 @@
         avoidDates: dateList(p.avoidDates),
         note: str(p.note, LIMITS.noteLen)
       });
-      personIds.add(p.id);
+      personIds.add(id);
     }
 
     // 需求
@@ -357,19 +371,20 @@
     const skillRules = [];
     const ruleIds = new Set();
     for (const r of Array.isArray(dem.skillRules) ? dem.skillRules : []) {
-      if (!isObj(r) || !ID_RE.test(String(r.id)) || ruleIds.has(r.id)) continue;
+      const id = isObj(r) ? cleanId(r.id) : null;
+      if (id === null || ruleIds.has(id)) continue;
       if (!skillIds.has(r.skillId)) continue;
       if (r.shiftId !== '*' && !shiftIds.has(r.shiftId)) continue;
       if (skillRules.length >= LIMITS.maxSkillRules) break;
       skillRules.push({
-        id: r.id,
+        id,
         shiftId: r.shiftId,
         skillId: r.skillId,
         min: int(r.min, 1, LIMITS.maxDemand, 1),
         scope: SKILL_SCOPES.includes(r.scope) ? r.scope : 'all',
         exceptDates: dateList(r.exceptDates)
       });
-      ruleIds.add(r.id);
+      ruleIds.add(id);
     }
 
     // 期间

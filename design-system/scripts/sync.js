@@ -87,7 +87,7 @@ function plan(kind, opts) {
 function versionText(files) {
   const h = crypto.createHash('sha256');
   for (const [src, dest] of files) h.update(dest + '\0' + fs.readFileSync(src));
-  return `丁老板设计系统 ${VERSION}\n来源：design-system/（用 design-system/scripts/sync.js 同步，不要直接改这些文件）\n内容哈希：${h.digest('hex').slice(0, 16)}\n`;
+  return `工具箱中枢设计系统 ${VERSION}\n来源：design-system/（用 design-system/scripts/sync.js 同步，不要直接改这些文件）\n内容哈希：${h.digest('hex').slice(0, 16)}\n`;
 }
 
 function sync(kind, target, opts) {

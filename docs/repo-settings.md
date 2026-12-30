@@ -38,7 +38,7 @@ simulation-game, vanilla-javascript, chinese, open-source
 
 ## 社交预览图
 
-Settings → Social preview 上传一张 1280×640 的 PNG：左侧放项目名「dinglaoban-hub」和一句话简介，右侧放 2~3 个模块的截图拼图；底色用浅色，文字不小于 48px。截图从各模块的 `docs/screenshots/` 里挑。
+Settings → Social preview 上传一张 1280×640 的 PNG：左侧放项目名「工具箱中枢 / Toolbox Hub」和一句话简介，右侧放 2~3 个模块的截图拼图；底色用浅色，文字不小于 48px。截图从各模块的 `docs/screenshots/` 里挑。
 
 ## 公开前检查清单
 

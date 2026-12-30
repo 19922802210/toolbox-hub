@@ -390,6 +390,8 @@
           if (!lm) continue;
           for (let s = 0; s < S; s++) {
             if (!(lm & (1 << s))) continue;
+            // 约束传播可能已经把这一格强制指派了（例如当天候选人数正好等于需求），这时锁定已满足，不能再指派一次
+            if (mask[p * D + d] & (1 << s)) continue;
             const g = d * S + s;
             if (!assign(p, g) || !propagate()) {
               clearQueue();

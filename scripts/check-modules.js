@@ -55,6 +55,10 @@ const NPM_NAME_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/;
 
 class UsageError extends Error {}
 
+// 命令行输出中英双语（约定 §0）：中文在前，英文在后，用「 / 」隔开。说明以文件位置（rel、rel:行号）开头时，
+// 位置只写一次，英文接着位置往下说；路径、列表等结尾只写一次，放在英文后面。英文的单复数用 count
+const count = (n, noun) => `${n} ${noun}${n === 1 ? '' : 's'}`;
+
 // ---------------------------------------------------------------------------
 // 文件系统
 // ---------------------------------------------------------------------------
@@ -409,7 +413,8 @@ function checkCsp(rel, metas, lineAt) {
     return [
       [
         'csp',
-        `${rel} 缺少 Content-Security-Policy（<meta http-equiv="Content-Security-Policy" content="default-src 'self'">）`
+        `${rel} 缺少 Content-Security-Policy（<meta http-equiv="Content-Security-Policy" content="default-src 'self'">）` +
+          " / has no Content-Security-Policy <meta> tag (at least default-src 'self')"
       ]
     ];
   }
@@ -419,7 +424,8 @@ function checkCsp(rel, metas, lineAt) {
   if (!restricting.length) {
     problems.push([
       'csp',
-      `${rel}:${lineAt(metas[0].index)} CSP 里没有 default-src，约定要求至少写 default-src 'self'`
+      `${rel}:${lineAt(metas[0].index)} CSP 里没有 default-src，约定要求至少写 default-src 'self' / ` +
+        "the CSP has no default-src; the conventions require at least default-src 'self'"
     ]);
   } else if (!restricting.some((p) => p.policy['default-src'].every((s) => !isNetworkSource(s)))) {
     const first = restricting[0];
@@ -427,7 +433,8 @@ function checkCsp(rel, metas, lineAt) {
     problems.push([
       'csp',
       `${rel}:${lineAt(first.index)} default-src 放开了网络来源（${extra.join(' ')}）；约定要求 default-src 'self'，` +
-        '确实要调外部接口的写在 connect-src'
+        `确实要调外部接口的写在 connect-src / default-src allows network sources (${extra.join(' ')}); ` +
+        "the conventions require default-src 'self', and external APIs belong in connect-src"
     ]);
   }
   for (const directive of FETCH_DIRECTIVES) {
@@ -436,15 +443,22 @@ function checkCsp(rel, metas, lineAt) {
     if (open.every(({ s }) => s === null || s.some(isNetworkSource))) {
       const explicit = open.find(({ s, p }) => s && directive in p.policy && s.some(isNetworkSource));
       if (!explicit) continue; // 没有任何一条明确放开（例如完全没写 default-src），上面已经报过
+      const sources = explicit.s.filter(isNetworkSource).join(' ');
       problems.push([
         'csp',
-        `${rel}:${lineAt(explicit.p.index)} ${directive} 放开了网络来源（${explicit.s.filter(isNetworkSource).join(' ')}），` +
-          '网页模块不能从网络加载资源（约定 §2、§3）'
+        `${rel}:${lineAt(explicit.p.index)} ${directive} 放开了网络来源（${sources}），网页模块不能从网络加载资源（约定 §2、§3） / ` +
+          `${directive} allows network sources (${sources}); web modules must not load resources from the network ` +
+          '(conventions §2, §3)'
       ]);
     }
   }
   const evalMeta = policies.find((p) => Object.values(p.policy).some((s) => s.includes("'unsafe-eval'")));
-  if (evalMeta) problems.push(['csp-unsafe-eval', `${rel}:${lineAt(evalMeta.index)} CSP 放开了 'unsafe-eval'`]);
+  if (evalMeta) {
+    problems.push([
+      'csp-unsafe-eval',
+      `${rel}:${lineAt(evalMeta.index)} CSP 放开了 'unsafe-eval' / the CSP allows 'unsafe-eval'`
+    ]);
+  }
   return problems;
 }
 
@@ -497,39 +511,53 @@ function checkHtml(rel, html, { requireCsp }) {
     const report = (what) => problems.push(['remote-resource', `${rel}:${line} <${name}> ${what}`]);
 
     if (name === 'script' && (attrs.type || '').trim().toLowerCase() === 'module') {
-      problems.push(['module-script', `${rel}:${line} <script type="module"> 在双击打开（file://）时会被浏览器拦截`]);
+      problems.push([
+        'module-script',
+        `${rel}:${line} <script type="module"> 在双击打开（file://）时会被浏览器拦截 / ` +
+          'is blocked by the browser when the page is opened by double-clicking (file://)'
+      ]);
     }
     if (name === 'link') {
       const rels = (attrs.rel || '').toLowerCase().split(/\s+/).filter(Boolean);
       const passive = rels.length > 0 && rels.every((r) => PASSIVE_LINK_RELS.has(r));
       if (!passive && (remote('href') || srcsetRemote(attrs.imagesrcset))) {
-        report(`rel="${attrs.rel || ''}" 从网络加载：${attrs.href || attrs.imagesrcset}`);
+        report(`rel="${attrs.rel || ''}" 从网络加载 / loads from the network: ${attrs.href || attrs.imagesrcset}`);
       }
     } else if (name === 'base' && remote('href')) {
-      report(`指向网络地址，页面里所有相对路径都会从网络加载：${attrs.href}`);
+      report(
+        '指向网络地址，页面里所有相对路径都会从网络加载 / ' +
+          `points to a network address, so every relative path on the page loads from the network: ${attrs.href}`
+      );
     } else {
-      if (SRC_TAGS.has(name) && remote('src')) report(`从网络加载：${attrs.src}`);
+      if (SRC_TAGS.has(name) && remote('src')) report(`从网络加载 / loads from the network: ${attrs.src}`);
       if (HREF_TAGS.has(name) && (remote('href') || remote('xlink:href'))) {
-        report(`从网络加载：${attrs.href || attrs['xlink:href']}`);
+        report(`从网络加载 / loads from the network: ${attrs.href || attrs['xlink:href']}`);
       }
-      if (srcsetRemote(attrs.srcset)) report('srcset 从网络加载');
-      if (remote('poster')) report(`poster 从网络加载：${attrs.poster}`);
-      if (name === 'object' && remote('data')) report(`从网络加载：${attrs.data}`);
-      if (remote('background')) report(`background 从网络加载：${attrs.background}`);
+      if (srcsetRemote(attrs.srcset)) report('srcset 从网络加载 / srcset loads from the network');
+      if (remote('poster')) report(`poster 从网络加载 / poster loads from the network: ${attrs.poster}`);
+      if (name === 'object' && remote('data')) report(`从网络加载 / loads from the network: ${attrs.data}`);
+      if (remote('background'))
+        report(`background 从网络加载 / background loads from the network: ${attrs.background}`);
     }
     if (name === 'meta' && (attrs['http-equiv'] || '').toLowerCase() === 'content-security-policy' && inHead) {
       metas.push({ content: attrs.content || '', index });
     }
     if (attrs.style !== undefined) {
       for (const hit of findRemoteInCss(attrs.style)) {
-        problems.push(['remote-resource', `${rel}:${line} style 属性从网络加载：${hit.url}`]);
+        problems.push([
+          'remote-resource',
+          `${rel}:${line} style 属性从网络加载 / style attribute loads from the network: ${hit.url}`
+        ]);
       }
     }
   }
   for (const style of styles) {
     const startLine = lineAt(style.index);
     for (const hit of findRemoteInCss(style.css)) {
-      problems.push(['remote-resource', `${rel}:${startLine + hit.line - 1} <style> 从网络加载：${hit.url}`]);
+      problems.push([
+        'remote-resource',
+        `${rel}:${startLine + hit.line - 1} <style> 从网络加载 / loads from the network: ${hit.url}`
+      ]);
     }
   }
   if (requireCsp) problems.push(...checkCsp(rel, metas, lineAt));
@@ -640,64 +668,96 @@ function checkModule(root, name) {
     try {
       fn();
     } catch (e) {
-      add('check-error', `${rel} 没能检查：${String(e.message || e).split('\n')[0]}`);
+      add('check-error', `${rel} 没能检查 / could not be checked: ${String(e.message || e).split('\n')[0]}`);
     }
   };
 
-  if (!isFile('README.md')) add('readme-zh', '缺少中文说明 README.md');
+  if (!isFile('README.md')) add('readme-zh', '缺少中文说明 README.md / the Chinese README.md is missing');
   else {
     safely('README.md', () => {
       const missing = missingReadmeSections(readText(path.join(dir, 'README.md')));
-      if (missing.length) add('readme-sections', `README.md 缺少章节：${missing.join('、')}`);
+      if (missing.length) {
+        add('readme-sections', `README.md 缺少章节 / README.md is missing sections: ${missing.join('、')}`);
+      }
     });
   }
-  if (!isFile('README.en.md')) add('readme-en', '缺少英文说明 README.en.md');
+  if (!isFile('README.en.md')) add('readme-en', '缺少英文说明 README.en.md / the English README.en.md is missing');
 
   const { files, broken } = walkFiles(dir);
-  for (const rel of broken) add('check-error', `${rel} 是坏掉的符号链接，没能检查`);
+  for (const rel of broken) {
+    add('check-error', `${rel} 是坏掉的符号链接，没能检查 / is a broken symbolic link and could not be checked`);
+  }
 
   let pkg = null;
-  if (!isFile('package.json')) add('package-json', '缺少 package.json');
+  if (!isFile('package.json')) add('package-json', '缺少 package.json / package.json is missing');
   else {
     try {
       pkg = JSON.parse(readText(path.join(dir, 'package.json')));
-      if (!pkg || typeof pkg !== 'object' || Array.isArray(pkg)) throw new Error('顶层必须是对象');
+      if (!pkg || typeof pkg !== 'object' || Array.isArray(pkg)) {
+        throw new Error('顶层必须是对象 / the top level must be an object');
+      }
     } catch (e) {
-      add('package-json', `package.json 不是合法的 JSON：${e.message}`);
+      add('package-json', `package.json 不是合法的 JSON / package.json is not valid JSON: ${e.message}`);
       pkg = null;
     }
   }
   if (pkg) {
+    // [中文, 英文]：两种语言的写法不一样（括号、顿号），各列一遍
     const fields = [];
-    if (typeof pkg.name !== 'string' || !NPM_NAME_RE.test(pkg.name)) fields.push('name（小写、短横线）');
-    if (typeof pkg.version !== 'string' || !SEMVER_RE.test(pkg.version)) fields.push('version（x.y.z）');
-    if (pkg.private !== true) fields.push('private: true');
-    if (pkg.license !== 'MIT') fields.push('license: "MIT"');
-    if (fields.length) add('package-fields', `package.json 需要：${fields.join('、')}`);
+    if (typeof pkg.name !== 'string' || !NPM_NAME_RE.test(pkg.name)) {
+      fields.push(['name（小写、短横线）', 'name (lowercase, hyphens)']);
+    }
+    if (typeof pkg.version !== 'string' || !SEMVER_RE.test(pkg.version))
+      fields.push(['version（x.y.z）', 'version (x.y.z)']);
+    if (pkg.private !== true) fields.push(['private: true', 'private: true']);
+    if (pkg.license !== 'MIT') fields.push(['license: "MIT"', 'license: "MIT"']);
+    if (fields.length) {
+      add(
+        'package-fields',
+        `package.json 需要：${fields.map((f) => f[0]).join('、')} / package.json needs: ${fields.map((f) => f[1]).join(', ')}`
+      );
+    }
     const testCmd = pkg.scripts && typeof pkg.scripts.test === 'string' ? pkg.scripts.test.trim() : '';
-    if (!testCmd) add('test-script', 'package.json 缺少 scripts.test（必须是字符串）');
-    else if (!/^node\s/.test(testCmd)) {
-      add('test-script', `scripts.test 要直接用 node 运行（例如 node --test "test/*.test.js"），现在是：${testCmd}`);
+    if (!testCmd) {
+      add(
+        'test-script',
+        'package.json 缺少 scripts.test（必须是字符串） / package.json has no scripts.test (it must be a string)'
+      );
+    } else if (!/^node\s/.test(testCmd)) {
+      add(
+        'test-script',
+        'scripts.test 要直接用 node 运行（例如 node --test "test/*.test.js"），现在是 / ' +
+          `scripts.test must run node directly (for example node --test "test/*.test.js"); it is now: ${testCmd}`
+      );
     } else {
       const unmatched = unmatchedTestArgs(testCmd, files);
       if (unmatched.length) {
         add(
           'test-script',
-          `scripts.test 里的 ${unmatched.map((a) => `"${a}"`).join('、')} 没有对上任何文件（node --test 找不到测试时也会显示通过）`
+          `scripts.test 里的 ${unmatched.map((a) => `"${a}"`).join('、')} 没有对上任何文件（node --test 找不到测试时也会显示通过） / ` +
+            `scripts.test: no files match ${unmatched.map((a) => `"${a}"`).join(', ')} ` +
+            '(node --test also passes when it finds no tests)'
         );
       }
     }
     const deps = pkg.dependencies && typeof pkg.dependencies === 'object' ? Object.keys(pkg.dependencies) : [];
-    if (deps.length) add('runtime-deps', `不应声明运行时 dependencies：${deps.join(', ')}`);
+    if (deps.length) {
+      add('runtime-deps', `不应声明运行时 dependencies / runtime dependencies are not allowed: ${deps.join(', ')}`);
+    }
   }
 
-  if (!files.some((f) => /^test\/(?:.+\/)?[^/]+\.test\.js$/.test(f))) add('tests-exist', 'test/ 下没有 *.test.js 单测');
+  if (!files.some((f) => /^test\/(?:.+\/)?[^/]+\.test\.js$/.test(f))) {
+    add('tests-exist', 'test/ 下没有 *.test.js 单测 / no *.test.js unit tests under test/');
+  }
 
   for (const rel of files) {
     const lower = rel.toLowerCase();
     const abs = path.join(dir, rel);
     const big = () =>
-      fs.statSync(abs).size > MAX_CHECK_BYTES ? `${rel} 超过 ${MAX_CHECK_BYTES / 1024 / 1024}MB，没有检查` : '';
+      fs.statSync(abs).size > MAX_CHECK_BYTES
+        ? `${rel} 超过 ${MAX_CHECK_BYTES / 1024 / 1024}MB，没有检查 / ` +
+          `is larger than ${MAX_CHECK_BYTES / 1024 / 1024}MB and was not checked`
+        : '';
     if (/\.html?$/.test(lower)) {
       safely(rel, () => {
         const tooBig = big();
@@ -710,12 +770,16 @@ function checkModule(root, name) {
       safely(rel, () => {
         const tooBig = big();
         if (tooBig) return add('check-error', tooBig);
-        for (const hit of findRemoteInCss(readText(abs)))
-          add('remote-resource', `${rel}:${hit.line} 样式从网络加载：${hit.url}`);
+        for (const hit of findRemoteInCss(readText(abs))) {
+          add('remote-resource', `${rel}:${hit.line} 样式从网络加载 / CSS loads from the network: ${hit.url}`);
+        }
       });
     } else if (/^docs\/screenshots\/.+\.(?:png|jpe?g|webp|gif)$/.test(lower)) {
       const size = fs.statSync(abs).size;
-      if (size > SCREENSHOT_LIMIT) add('screenshot-size', `${rel} 有 ${Math.round(size / 1024)}KB，建议小于 300KB`);
+      if (size > SCREENSHOT_LIMIT) {
+        const kb = Math.round(size / 1024);
+        add('screenshot-size', `${rel} 有 ${kb}KB，建议小于 300KB / is ${kb}KB; keep it under 300KB`);
+      }
     }
   }
 
@@ -724,7 +788,11 @@ function checkModule(root, name) {
     libFiles.length &&
     !libFiles.some((f) => /(?:^|\/|\.)(?:license|licence|copying|notice)(?:[.-][^/]*)?$/i.test(f))
   ) {
-    add('lib-license', 'lib/ 里有第三方文件，但找不到许可证文件（LICENSE、xxx.LICENSE.txt 等）');
+    add(
+      'lib-license',
+      'lib/ 里有第三方文件，但找不到许可证文件（LICENSE、xxx.LICENSE.txt 等） / ' +
+        'lib/ has third-party files but no license file (LICENSE, xxx.LICENSE.txt, etc.)'
+    );
   }
   return { module: name, problems };
 }
@@ -739,7 +807,15 @@ const HELP = `用法：node scripts/check-modules.js [选项] [模块文件夹..
   --json     输出 JSON
   -h, --help 显示帮助
 
-退出码：0 没有错误，1 有错误，2 用法错误。`;
+退出码：0 没有错误，1 有错误，2 用法错误。
+
+Usage: node scripts/check-modules.js [options] [module folders...]
+
+  --strict   treat warnings as errors
+  --json     print JSON
+  -h, --help show this help
+
+Exit codes: 0 no errors, 1 errors found, 2 usage error.`;
 
 function parseArgs(argv) {
   const args = { modules: [], strict: false, json: false, help: false };
@@ -747,8 +823,9 @@ function parseArgs(argv) {
     if (a === '--strict') args.strict = true;
     else if (a === '--json') args.json = true;
     else if (a === '-h' || a === '--help') args.help = true;
-    else if (a.startsWith('-')) throw new UsageError(`不认识的参数：${a}（--help 查看用法）`);
-    else args.modules.push(a.replace(/\/+$/, ''));
+    else if (a.startsWith('-')) {
+      throw new UsageError(`不认识的参数：${a}（--help 查看用法） / unknown argument: ${a} (see --help)`);
+    } else args.modules.push(a.replace(/\/+$/, ''));
   }
   return args;
 }
@@ -772,12 +849,15 @@ function main(argv = process.argv.slice(2), io = {}) {
     const all = discoverModules(root);
     const unknown = args.modules.filter((m) => !all.includes(m));
     if (unknown.length) {
-      throw new UsageError(`不是模块文件夹：${unknown.join(', ')}（现有：${all.length ? all.join(', ') : '无'}）`);
+      throw new UsageError(
+        `不是模块文件夹 / not a module folder: ${unknown.join(', ')}` +
+          `（现有 / available: ${all.length ? all.join(', ') : '无 / none'}）`
+      );
     }
     args.targets = args.modules.length ? args.modules : all;
   } catch (e) {
     if (e instanceof UsageError) {
-      err('模块规范检查：' + e.message);
+      err('模块规范检查 / module check: ' + e.message);
       return 2;
     }
     throw e;
@@ -793,13 +873,17 @@ function main(argv = process.argv.slice(2), io = {}) {
     for (const r of results) {
       if (!r.problems.length) continue;
       out(r.module);
-      for (const p of r.problems) out(`  ${p.level === 'error' ? '错误' : '警告'} [${p.rule}] ${p.message}`);
+      for (const p of r.problems)
+        out(`  ${p.level === 'error' ? '错误 / error' : '警告 / warning'} [${p.rule}] ${p.message}`);
     }
-    out(
-      results.length
-        ? `模块规范检查：${results.length} 个模块，错误 ${counts.error} 处，警告 ${counts.warning} 处${args.strict ? '（--strict：警告也算错误）' : ''}。`
-        : '模块规范检查：还没有模块。'
-    );
+    const zh = results.length
+      ? `${results.length} 个模块，错误 ${counts.error} 处，警告 ${counts.warning} 处${args.strict ? '（--strict：警告也算错误）' : ''}。`
+      : '还没有模块。';
+    const en = results.length
+      ? `${count(results.length, 'module')}, ${count(counts.error, 'error')}, ${count(counts.warning, 'warning')}` +
+        `${args.strict ? ' (--strict: warnings count as errors)' : ''}.`
+      : 'no modules yet.';
+    out(`模块规范检查 / module check: ${zh} / ${en}`);
   }
   return failing ? 1 : 0;
 }

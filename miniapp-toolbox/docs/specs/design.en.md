@@ -1,4 +1,4 @@
-# Design (All-in-one Toolbox)
+# Design (All-in-One Toolbox)
 
 [简体中文](design.md) | English
 

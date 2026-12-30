@@ -27,6 +27,8 @@ An offline patrol tool for security and maintenance staff in malls, office build
 
 Screenshots come from headless Chromium.
 
+The colors come from the repository design system, [`design-system`](../design-system/README.en.md) (warm grey background with orange accents, light and dark; values at the top of `css/app.css`). The app icons and `theme-color` also use the design system's brand orange. Text and buttons all have at least 4.5:1 contrast.
+
 ## Quick start
 
 **Just look around (double-click)**: download the repository, double-click `patrol-pwa/index.html` and choose "Load demo data" on the welcome page. Every business feature works this way; only offline caching and "install" are unavailable, because browsers register Service Workers only on `http(s)` pages.

@@ -200,7 +200,10 @@ test('行内脚本里的引号、比较符号不会吞掉后面真实的 <script
     problems.map(([r]) => r),
     ['remote-resource']
   );
-  assert.match(problems[0][1], /index\.html:4 <script> 从网络加载：https:\/\/cdn\.example\.com\/lib\.js/);
+  assert.match(
+    problems[0][1],
+    /^index\.html:4 <script> 从网络加载 \/ loads from the network: https:\/\/cdn\.example\.com\/lib\.js$/
+  );
 });
 
 test('属性解析：不带引号的值里出现引号时按浏览器的读法处理', () => {

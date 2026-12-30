@@ -591,7 +591,7 @@
     'chk.minOverDemand':
       'Minimum shifts add up to {min}, but the period only has {need} assignments ("no more people than demanded" is on).',
     'chk.nightShort':
-      'Night shifts need {need} assignments, but the night limits of those who can work nights add up to only {cap} ({dayOnly} more people work day shifts only).',
+      'Night shifts need {need} assignments, but those who can work nights can cover at most {cap} given their night limits, shift limits, leave and consecutive-day limits ({dayOnly} more people work day shifts only).',
     'chk.windowShort':
       'The {days} days {from} – {to} need {need} assignments, but with "at most {limit} days in a row" everyone together can cover at most {cap}.',
     'chk.restGap':
@@ -729,7 +729,7 @@
     'data.lang': 'Language / 语言',
     'data.aboutCard': 'About',
     'data.aboutText':
-      'Shift Scheduler 0.1.0 · part of dinglaoban-hub · MIT License © 2026 Xiaoding Studio. Excel export uses SheetJS Community Edition 0.20.3 (Apache-2.0).',
+      'Shift Scheduler 0.1.0 · part of Toolbox Hub · MIT License © 2026 Xiaoding Studio. Excel export uses SheetJS Community Edition 0.20.3 (Apache-2.0).',
     'data.privacy':
       'This tool runs entirely on your device: no network access, no uploads, no analytics, and no AI services.',
 
