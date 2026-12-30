@@ -1,47 +1,51 @@
-/* 两套色板。页面根节点、tabBar 根节点和组件根节点挂 theme-light / theme-dark */
+/*
+ * 两套色板，取自仓库的设计系统（design-system/tokens.js，暖灰底、橙色点缀），变量名保持不变。
+ * Two palettes taken from the repository design system (design-system/tokens.js); variable names are unchanged.
+ * 页面根节点、tabBar 根节点和组件根节点挂 theme-light / theme-dark。
+ */
 .theme-light {
-  --bg: #fff7ee;
-  --bg-2: #ffefdd;
+  --bg: #f6f4f1;
+  --bg-2: #f2efeb;
   --card: #ffffff;
-  --text: #2a2118;
-  --text-2: #6f5f50;
-  --text-3: #a6978a;
-  --primary: #ff7a1a;
-  --primary-2: #e8650b;
-  --primary-soft: #ffe9d3;
-  --on-primary: #2a1500;
-  --border: #f1e2d2;
-  --danger: #e5484d;
-  --success: #2ea36b;
-  --warn: #e9a23b;
-  --code-bg: #2b2520;
-  --code-text: #fbebdd;
-  --bubble-user: #ff7a1a;
+  --text: #1e1a16;
+  --text-2: #5a524b;
+  --text-3: #776e66;
+  --primary: #f2620d;
+  --primary-2: #d95406;
+  --primary-soft: #fff1e7;
+  --on-primary: #ffffff;
+  --border: #ece7e1;
+  --danger: #e2383e;
+  --success: #1f9d5b;
+  --warn: #e09b00;
+  --code-bg: #221e1b;
+  --code-text: #f3ece4;
+  --bubble-user: #f2620d;
   --bubble-ai: #ffffff;
-  --mask: rgba(42, 33, 24, 0.45);
-  --shadow: 0 8rpx 28rpx rgba(255, 122, 26, 0.12);
-  --shadow-lg: 0 16rpx 48rpx rgba(120, 70, 20, 0.18);
+  --mask: rgba(20, 16, 12, 0.45);
+  --shadow: 0 6px 16px -4px rgba(48, 30, 14, 0.08), 0 2px 6px -2px rgba(48, 30, 14, 0.05);
+  --shadow-lg: 0 16px 32px -8px rgba(48, 30, 14, 0.12), 0 4px 10px -4px rgba(48, 30, 14, 0.06);
 }
 .theme-dark {
-  --bg: #15110e;
-  --bg-2: #1d1814;
-  --card: #241e19;
-  --text: #f6eee6;
-  --text-2: #b7a99a;
-  --text-3: #7c6f63;
-  --primary: #ff8a33;
-  --primary-2: #ffa05a;
-  --primary-soft: #3a2616;
-  --on-primary: #2a1500;
-  --border: #3a2f27;
-  --danger: #ff6b70;
-  --success: #4cc38a;
-  --warn: #f2b24f;
-  --code-bg: #120e0b;
-  --code-text: #f3e4d4;
-  --bubble-user: #ff8a33;
-  --bubble-ai: #2c241e;
-  --mask: rgba(0, 0, 0, 0.6);
-  --shadow: 0 8rpx 28rpx rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 16rpx 48rpx rgba(0, 0, 0, 0.6);
+  --bg: #121010;
+  --bg-2: #2a2622;
+  --card: #1c1917;
+  --text: #f3eee8;
+  --text-2: #bbb1a7;
+  --text-3: #8e847b;
+  --primary: #f56a16;
+  --primary-2: #dc5a0b;
+  --primary-soft: #33231a;
+  --on-primary: #ffffff;
+  --border: #2f2b27;
+  --danger: #f2555a;
+  --success: #3fcb82;
+  --warn: #f2b53a;
+  --code-bg: #0c0a09;
+  --code-text: #e9e0d6;
+  --bubble-user: #f56a16;
+  --bubble-ai: #1c1917;
+  --mask: rgba(0, 0, 0, 0.62);
+  --shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 16px 32px -8px rgba(0, 0, 0, 0.6);
 }
