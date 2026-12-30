@@ -9,13 +9,15 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "sanitize": "node scripts/sanitize-scan.js",
-    "test": "node --test \"scripts/test/*.test.js\" && node scripts/run-tests.js",
-    "check": "npm run lint && npm run format:check && npm run sanitize && npm test"
+    "sanitize:history": "node scripts/sanitize-scan.js --history --all-refs",
+    "check:modules": "node scripts/check-modules.js",
+    "test": "node --test --experimental-test-coverage --test-coverage-include=\"scripts/*.js\" --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=85 \"scripts/test/*.test.js\" && node scripts/run-tests.js",
+    "check": "npm run lint && npm run format:check && npm run sanitize && npm run check:modules && npm test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
