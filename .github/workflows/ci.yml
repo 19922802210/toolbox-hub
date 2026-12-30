@@ -19,13 +19,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      # 第三方 Action 固定到提交 SHA（注释里是对应版本），防止标签被改指向恶意代码；
+      # 升级由 Dependabot 提 PR（.github/dependabot.yml）
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 22
+          # 历史扫描需要完整历史；不把令牌留在 .git/config 里，后面的步骤用不到它
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
-      - run: npm run sanitize
+      # 工作区 + 这次要合并的全部 git 历史（每个提交的每个文件版本、提交说明、作者邮箱）
+      - run: npm run sanitize -- --history
+      - name: gitleaks（第二道密钥扫描，覆盖 git 历史）
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          archive="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl -sSfL -o "$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  ${archive}" | sha256sum -c -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --log-opts="--full-history HEAD" .
+      # docs/CONVENTIONS.md 里能机器判定的规则：README、package.json、单测、不加载 CDN、CSP 等
+      - run: npm run check:modules
       - run: npm test

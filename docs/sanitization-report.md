@@ -6,8 +6,11 @@
 
 ```bash
 npm run sanitize                                     # 规则扫描（CI 也会跑）
-node scripts/sanitize-scan.js --deny-file <私有词表>  # 加上私有精确词表
+npm run sanitize -- --history                        # 再加上当前分支的 git 历史（CI 也会跑）
+npm run sanitize:history -- --deny-file <私有词表>    # 全部分支的历史 + 私有精确词表（公开前必跑）
 ```
+
+CI 另外用 gitleaks 扫描一遍这次要合并的历史，作为第二道检查。
 
 - 扫描范围：git 已跟踪的文件 + 尚未提交但没有被 `.gitignore` 忽略的新文件，也就是「会被提交的全部内容」。
 - 规则：小程序原始 ID、AppID、环境 ID 形态（配置赋值 + 字符串形态两条）、`sk-` / AKID / AWS / GitHub / Slack / Google 密钥、私钥块、JWT、密码与令牌赋值、Bearer 令牌、手机号、身份证号（带校验码验证）、非保留域名邮箱、本机用户目录路径。完整列表：`node scripts/sanitize-scan.js --list-rules`。

@@ -17,7 +17,7 @@
 
    ```bash
    npm ci
-   npm run check   # lint + 格式检查 + 脱敏扫描 + 全部单测
+   npm run check   # lint + 格式检查 + 脱敏扫描 + 模块规范检查 + 全部单测
    ```
 
 4. 按 PR 模板填写：做了什么、怎么测的、哪些没测（例如没有真机）、截图（已打码）。
@@ -55,6 +55,8 @@
 - 配置只提交 `config.example.*`（全是占位符），真实配置文件已被 `.gitignore` 忽略。
 - 示例数据只用虚构内容：张三、李四、王五、示例公司、示例广场；电话写成 `138****0001` 这样的掩码；邮箱用 `@example.com`。
 - `npm run sanitize` 会扫描整个仓库，CI 也会跑。确认是误报时，在同一行写 `sanitize-allow: 原因`，或登记到 `.sanitize-allow.json`。
+- CI 还会扫描这次要合并的**全部 git 历史**：在分支里提交过、后来又删掉的敏感内容同样会被拦下，需要改写分支历史后再推送（做法见 [docs/DEV-FAQ.md](docs/DEV-FAQ.md)）。本地可以先跑 `npm run sanitize -- --history`。
+- 提交作者邮箱请用 GitHub 的 noreply 地址（Settings → Emails → Keep my email addresses private），作者邮箱会随仓库公开。
 
 ## 合规
 
@@ -72,6 +74,6 @@
 - **Pull requests:** branch from `main` (`type/module-short-name`), keep one change per PR, run `npm ci && npm run check` at the repository root, and fill in the PR template (what changed, how it was tested, what was not tested, redacted screenshots).
 - **Commits:** [Conventional Commits](https://www.conventionalcommits.org/), e.g. `fix(patrol-pwa): keep photos when import fails`.
 - **Style:** Prettier and ESLint configs live at the root. Comments are in Chinese. Keep pure logic separate from UI and cover it with `node:test`. Web modules have no build step and load nothing from CDNs; vendored libraries go into the module's `lib/` with their license and are listed in its README. Details in [docs/CONVENTIONS.md](docs/CONVENTIONS.md).
-- **Sample data:** fictional only. `npm run sanitize` must pass.
+- **Sample data:** fictional only. `npm run sanitize` must pass. CI also scans the full git history of the change, so content that was committed and later deleted still fails; rewrite your branch history instead. Use your GitHub noreply address as the commit author email.
 - **Compliance:** no gateways, reverse proxies, token forwarding or quota repackaging. See [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 - **License:** contributions are accepted under the [MIT License](LICENSE).
