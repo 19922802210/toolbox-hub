@@ -1,0 +1,105 @@
+# Dinglaoban Design System (design-system)
+
+[中文](README.md)
+
+The shared UI foundation for every web module and mini program module in this repository: one set of design tokens (color, spacing, radius, shadow, type, motion) that builds into web and WeChat mini program outputs, plus a set of ready-made components. Warm orange theme, light and dark, following the system setting by default.
+
+## Features
+
+- **Design tokens**: `tokens.js` is the single source of truth. The build checks 32 text contrast pairs (AAA for body text, AA for secondary text and tags).
+- **Web components** (classic scripts, work when you double-click `index.html`, no external resources): app shell (sidebar / top bar / mobile bottom tab bar), buttons, forms, cards, stats, lists, tables, tags, tabs, empty / loading / error states, skeletons, toasts, confirm dialogs, bottom sheets, demo-mode banner, theme switching, built-in strings in Chinese and English.
+- **Mini program kit**: the same tokens as WXSS, mask icons and theme helpers; see [`miniprogram/README.md`](miniprogram/README.md).
+- **Icons**: 227 Phosphor icons (regular / fill / duotone) rendered as CSS masks that follow the text color.
+- **Gallery**: [`gallery/index.html`](gallery/index.html). Double-click to open; every button does something.
+
+## Screenshots
+
+| Desktop · light | Desktop · dark |
+|---|---|
+| ![Gallery, desktop, light](docs/screenshots/gallery-desktop-light.png) | ![Gallery, desktop, dark](docs/screenshots/gallery-desktop-dark.png) |
+
+| Mobile · light | Mobile · dark |
+|---|---|
+| ![Gallery, mobile, light](docs/screenshots/gallery-mobile-light.png) | ![Gallery, mobile, dark](docs/screenshots/gallery-mobile-dark.png) |
+
+## Quick start
+
+### See it
+
+Double-click `design-system/gallery/index.html`. Use the controls at the top right to switch System / Light / Dark and 中文 / English.
+
+### Use it in a web module
+
+1. Copy the four files under `web/` into the module's `vendor/dl-ui/` (a sync script is on the roadmap): `dl-tokens.css`, `dl-ui.css`, `dl-icons.css`, `dl-ui.js`.
+2. In `index.html`, load the design system first, then the module's own styles:
+
+   ```html
+   <link rel="stylesheet" href="vendor/dl-ui/dl-tokens.css" />
+   <link rel="stylesheet" href="vendor/dl-ui/dl-ui.css" />
+   <link rel="stylesheet" href="vendor/dl-ui/dl-icons.css" />
+   <link rel="stylesheet" href="css/style.css" />
+   <script src="vendor/dl-ui/dl-ui.js"></script>
+   ```
+
+3. Call `DlUI.theme.init()` once on startup, then use what you need:
+
+   ```js
+   DlUI.toast('Saved', { type: 'success' });
+   const ok = await DlUI.confirm({ title: 'Clear all records?', message: 'This cannot be undone', danger: true });
+   DlUI.state(listEl, { status: 'empty', title: 'No shifts yet', actionText: 'New shift', onAction: create });
+   await DlUI.busy(saveButton, () => save());
+   ```
+
+4. Point the module's existing CSS variables at the design tokens (for example `--c-primary`, `--c-bg-card`), or reference the tokens directly.
+
+All base styles are wrapped in `:where()` (zero specificity), so module styles override them without `!important`.
+
+### Change the tokens
+
+```bash
+node design-system/scripts/build.js          # regenerate web/, miniprogram/ outputs and docs/tokens.md
+node design-system/scripts/build.js --check  # only verify outputs are fresh and contrast passes (run by npm test)
+```
+
+## Documentation
+
+- [Guidelines](docs/DESIGN-SYSTEM.md) (Chinese): color, type, spacing, motion, icons, states, tab bar, responsive layout, no dead buttons, demo mode, accessibility.
+- [Token table and contrast report](docs/tokens.md) (generated).
+- [Decision log](docs/DECISIONS.md).
+
+## FAQ
+
+**Why copy files instead of linking to `design-system/web/`?** The repository conventions require every module to run on its own after being copied out, so outputs are vendored into each module's `vendor/dl-ui/`.
+
+**Can I use only the color variables?** Yes. Load `dl-tokens.css` only.
+
+**Why CSS masks for icons?** No font files and no JS; the color follows `color`, so dark mode just works. The page's CSP must allow `data:` in `img-src` (the conventions already do).
+
+**Copy fails under `file://`?** Browsers do not expose the Clipboard API on `file://`. The gallery falls back to `execCommand('copy')`, and if that fails it shows the text in a toast.
+
+## Roadmap
+
+- Mini program component library (`dl-*` components, custom tab bar, navigation bar, bottom sheet), API-compatible with the dinglaoban-toolbox components.
+- `scripts/sync.js`: sync outputs into each module's `vendor/dl-ui/` with one command.
+- Bring each module onto the design system, with screenshots and a dead-button audit.
+
+## Known issues
+
+- White text on the dark-theme primary button is 3.02:1, which meets the 3:1 bar for UI components and large text only (see [D-02](docs/DECISIONS.md)).
+- `dl-icons.css` is about 150 KB (227 icons). Size-sensitive modules can drop unused icon classes.
+
+## Test results
+
+| Verified | Simulated | Not verified |
+|---|---|---|
+| `npm test`: outputs match the tokens, all 32 contrast pairs pass, icon paths are structurally valid, every icon name used in code exists, `dl-ui.js` pure functions; ESLint, Prettier and the sanitization scan pass; headless Chromium opened the gallery over `file://` at 1280 and 390 wide, light and dark, with no console errors | — | Safari, Firefox and real mobile browsers; screen reader output |
+
+## Third-party
+
+| Name | Version | Purpose | License | Source |
+|---|---|---|---|---|
+| Phosphor Icons (`@phosphor-icons/core`) | 2.1.1 | Icon SVG sources (inlined at build time, no runtime dependency) | MIT, see [`licenses/phosphor-icons.txt`](licenses/phosphor-icons.txt) | https://phosphoricons.com |
+
+## License
+
+MIT, see [LICENSE](../LICENSE) at the repository root.
