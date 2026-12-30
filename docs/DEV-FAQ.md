@@ -16,6 +16,9 @@
 **怎么看测试覆盖率？**
 在模块目录运行 `node --test --experimental-test-coverage "test/*.test.js"`。纯逻辑文件的行覆盖率要求见 QUALITY.md 的 T2。
 
+**`npm test` 报 `line coverage does not meet threshold`？**
+仓库根目录 `scripts/*.js` 的覆盖率低于门槛（行 90%、分支 80%、函数 85%）。给新加的脚本在 `scripts/test/` 里补测试；报告表格最后一列是没覆盖到的行号。
+
 **ESLint 报的规则能关掉吗？**
 不要为了通过检查关规则。确实是误报时，在那一行上面写明原因：
 
