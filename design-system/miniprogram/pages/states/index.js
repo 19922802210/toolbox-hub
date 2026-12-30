@@ -1,4 +1,4 @@
-/* global Page */
+/* global Page, wx */
 // 状态与反馈：三态切换演示（加载 / 空 / 错误 / 断网 / 正常），以及 toast、确认框、操作菜单、底部面板、遮罩加载
 const ui = require('../../utils/dl-ui');
 const dlTheme = require('../../behaviors/dl-theme');
@@ -34,7 +34,14 @@ Page({
   },
 
   onShow() {
-    ui.selectTab(this, 2);
+    // 第一次打开后去掉 tab 上的「新」红点
+    try {
+      wx.setStorageSync('dl-demo-seen-states', 1);
+    } catch (e) {
+      /* 存不了只影响红点 */
+    }
+    const bar = ui.selectTab(this, 2);
+    if (bar && bar.sync) bar.sync();
   },
 
   onUnload() {

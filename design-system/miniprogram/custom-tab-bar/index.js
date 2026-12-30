@@ -5,12 +5,21 @@
  */
 const ui = require('../utils/dl-ui');
 
+// newKey：这个 tab 还没打开过时显示红点（打开一次后记在本地存储里，红点消失）
 const LIST = [
   { pagePath: '/pages/overview/index', text: '总览', textEn: 'Home', icon: 'home' },
   { pagePath: '/pages/components/index', text: '组件', textEn: 'Kit', icon: 'apps' },
-  { pagePath: '/pages/states/index', text: '状态', textEn: 'States', icon: 'lightning', dot: true },
+  { pagePath: '/pages/states/index', text: '状态', textEn: 'States', icon: 'lightning', newKey: 'dl-demo-seen-states' },
   { pagePath: '/pages/mine/index', text: '我的', textEn: 'Me', icon: 'user' }
 ];
+
+function seen(key) {
+  try {
+    return !!wx.getStorageSync(key);
+  } catch (e) {
+    return true;
+  }
+}
 
 Component({
   data: { selected: 0, list: [] },
@@ -23,10 +32,20 @@ Component({
       if (this._off) this._off();
     }
   },
+  // 每个 tab 页有自己的 tabBar 实例，页面重新显示时刷新红点
+  pageLifetimes: {
+    show() {
+      this.sync();
+    }
+  },
   methods: {
     sync() {
       const en = ui.getLocale() === 'en';
-      this.setData({ list: LIST.map((it) => Object.assign({}, it, { text: en ? it.textEn : it.text })) });
+      this.setData({
+        list: LIST.map((it) =>
+          Object.assign({}, it, { text: en ? it.textEn : it.text, dot: !!it.newKey && !seen(it.newKey) })
+        )
+      });
     },
     onChange(e) {
       ui.haptic();
