@@ -11,9 +11,9 @@ Rules: updated after every step. **Verified** = actually run; **simulated** = ru
 | A1 | 小程序综合工具箱（成熟版）/ All-in-one Toolbox mini program | `miniapp-toolbox/` | `hub/a1-miniapp-toolbox` | #7 | 评审中 / In review |
 | A2 | 开源模板 / CloudBase AI Starter | `cloudbase-miniapp-ai-starter/` | `hub/a2-miniapp-ai-starter` | #10 | 评审中 / In review |
 | A3 | 商场物业办公工具台 / Property Office Desk | `property-office-desk/` | `hub/a3-property-office-desk` | #11 | 评审中 / In review |
-| B8 | 智能排班求解器 / Shift Scheduler | `shift-scheduler/` | `hub/b08-shift-scheduler` | — | 开发中 / In progress |
+| B8 | 智能排班求解器 / Shift Scheduler | `shift-scheduler/` | `hub/b08-shift-scheduler` | 见日志 / see log | 评审中 / In review |
 | B10 | 品牌设计生成器 / Brand Studio | `brand-studio/` | `hub/b10-brand-studio` | — | 开发中 / In progress |
-| B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | 见日志 / see log | 评审中 / In review |
+| B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | #12 | 评审中 / In review |
 | B12 | 物业安全巡检 PWA / Patrol PWA | `patrol-pwa/` | `hub/b12-patrol-pwa` | — | 开发中 / In progress |
 | B13 | 个人知识库 / Knowledge Base | `knowledge-base/` | `hub/b13-knowledge-base` | — | 开发中 / In progress |
 | B14 | 商场物业经营模拟游戏 / Mall Tycoon | `mall-tycoon/` | `hub/b14-mall-tycoon` | — | 开发中 / In progress |
@@ -73,3 +73,5 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
   A3 office desk v2: features, fixes and e2e by sub-agents; bilingual docs and cleanup here; 106 unit tests and the 25-step e2e pass. Two small archive-box issues are listed as known issues.
 - B11 AI 聊天工作台：两位子代理完成功能、修复（合并导入会丢数据的 bug 等）与 31 步 e2e；本会话清理临时文件、修 ESLint 新规则；133 项单测通过。
   B11 workbench: features, fixes and the 31-step e2e by sub-agents; cleanup and lint fixes here; 133 unit tests pass.
+- B8 排班求解器：子代理完成求解器、诊断、界面、命令行与 e2e；本会话补写中英 README（含算法与自测用例表）与中英算法文档，修 ESLint 新规则与一处被格式化打断的测试；122 项单测、56 项 e2e 通过，示例 12 人 31 天约 0.1 秒求解。
+  B8 scheduler: solver, diagnosis, UI, CLI and e2e by a sub-agent; bilingual README (algorithm + test cases) and algorithm docs plus lint fixes here; 122 unit tests and 56 e2e checks pass.

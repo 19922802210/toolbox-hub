@@ -1,0 +1,20 @@
+{
+  "name": "shift-scheduler",
+  "version": "0.1.0",
+  "private": true,
+  "description": "智能排班求解器 Shift Scheduler：按约束自动排班，排不出来时给出极小冲突集和放宽建议。纯本地网页 + 命令行，零运行时依赖。",
+  "license": "MIT",
+  "author": "Xiaoding Studio",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "shift-scheduler": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:e2e": "node test/e2e/e2e.js",
+    "serve": "node scripts/serve.js",
+    "solve:sample": "node cli.js --sample security-12 --out .tmp/result.json --xlsx .tmp/result.xlsx"
+  }
+}

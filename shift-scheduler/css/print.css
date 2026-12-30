@@ -1,0 +1,125 @@
+/* 打印样式：A4 横向，只打印排班表、图例和统计（由 ShiftApp.buildPrintView 生成到 #print-root） */
+
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+html,
+body {
+  background: #fff !important;
+  color: #111 !important;
+}
+
+.topbar,
+.sidenav,
+.banners,
+.main,
+.toast-root,
+.skip-link,
+.popover,
+dialog {
+  display: none !important;
+}
+
+.layout {
+  display: block !important;
+}
+
+.print-root {
+  display: block !important;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    'Noto Sans SC',
+    sans-serif;
+  font-size: 8pt;
+  color: #111;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.print-title {
+  margin: 0 0 1mm;
+  font-size: 13pt;
+}
+
+.print-sub {
+  margin: 0 0 3mm;
+  color: #444;
+  font-size: 9pt;
+}
+
+.print-matrix,
+.print-stats {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.print-matrix th,
+.print-matrix td,
+.print-stats th,
+.print-stats td {
+  border: 0.3mm solid #bbb;
+  padding: 0.6mm 0.4mm;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.print-matrix thead th {
+  background: #eee;
+  font-weight: 700;
+}
+
+.print-matrix thead .wd {
+  font-weight: 400;
+  color: #555;
+}
+
+.print-matrix tbody th,
+.print-stats tbody th {
+  text-align: left;
+  padding-left: 1.2mm;
+}
+
+.print-matrix .is-weekend {
+  background: #fff4dc;
+}
+
+.print-matrix .is-holiday {
+  background: #ffe2e2;
+}
+
+.print-matrix td.has-shift {
+  background: color-mix(in srgb, var(--c) 32%, #fff);
+  font-weight: 700;
+}
+
+.print-matrix tr,
+.print-stats tr {
+  break-inside: avoid;
+}
+
+.print-legend {
+  margin: 2mm 0 0;
+  color: #333;
+}
+
+.print-page-break {
+  break-before: page;
+}
+
+.print-page-break h2 {
+  margin: 0 0 2mm;
+  font-size: 11pt;
+}
+
+.print-foot {
+  margin-top: 3mm;
+  color: #666;
+  font-size: 7pt;
+}

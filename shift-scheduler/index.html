@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- 只允许加载本目录里的脚本和样式；不连任何网络（connect-src 'none'）。Worker 也只能来自本目录。 -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta
+      name="description"
+      content="智能排班求解器：按约束自动排班，排不出来时指出哪几条约束冲突。纯本地运行，不联网。"
+    />
+    <title>智能排班求解器 · Shift Scheduler</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="assets/favicon.svg" alt="" width="30" height="30" />
+        <div class="brand-text">
+          <div class="brand-title" id="brand-title">智能排班求解器</div>
+          <div class="brand-sub">
+            <span id="project-title" class="project-title"></span>
+            <span id="sample-badge" class="badge badge-warn" hidden></span>
+            <span id="save-status" class="save-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-solve" type="button" class="btn btn-primary" aria-busy="false">
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+          </svg>
+          <span>求解</span>
+        </button>
+        <button id="btn-lang" type="button" class="btn btn-ghost" aria-label="Switch language"><span>EN</span></button>
+        <button id="btn-theme" type="button" class="btn btn-ghost btn-icon" aria-label="切换深浅主题"></button>
+      </div>
+    </header>
+    <div id="banners" class="banners"></div>
+    <div class="layout">
+      <nav id="nav" class="sidenav" aria-label="主导航"></nav>
+      <main id="main" class="main" tabindex="-1"></main>
+    </div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    <div id="print-root" class="print-root"></div>
+    <noscript><p class="noscript">本工具需要启用 JavaScript。This tool needs JavaScript.</p></noscript>
+
+    <script src="lib/xlsx.full.min.js"></script>
+    <script src="js/core/time.js"></script>
+    <script src="js/core/prng.js"></script>
+    <script src="js/core/model.js"></script>
+    <script src="js/core/score.js"></script>
+    <script src="js/core/solver.js"></script>
+    <script src="js/core/validator.js"></script>
+    <script src="js/core/diagnose.js"></script>
+    <script src="js/core/describe.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/io.js"></script>
+    <script src="js/core/samples.js"></script>
+    <script src="js/core/xlsx-export.js"></script>
+    <script src="js/i18n/i18n.js"></script>
+    <script src="js/i18n/zh-CN.js"></script>
+    <script src="js/i18n/en.js"></script>
+    <script src="js/ui/dom.js"></script>
+    <script src="js/ui/engine.js"></script>
+    <script src="js/ui/app.js"></script>
+    <script src="js/ui/views-setup.js"></script>
+    <script src="js/ui/views-results.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
