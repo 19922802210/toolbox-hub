@@ -2,7 +2,7 @@
 
 本目录既是**组件库**（`components/`、`styles/`、`utils/`、`behaviors/`），也是一个**能直接导入微信开发者工具的示例小程序**（`app.json`、`pages/`、`custom-tab-bar/`）。示例里全部是本地示例数据，不连云开发。
 
-示例页面同时是常见页面的模板：首页（问候、头图指标与趋势线、功能宫格、待办）、AI 对话（打字机输出、停止、复制 / 重新生成 / 收藏、快捷提问、模型切换）、列表三态、设置、透明导航栏详情页。
+示例页面同时是常见页面的模板：首页（问候、头图指标与趋势线、功能宫格、待办）、AI 对话（打字机输出、停止、复制 / 重新生成 / 收藏、快捷提问、模型切换）、列表三态与下拉刷新、设置、透明导航栏详情页。
 
 > English: a WeChat mini program component kit plus a runnable demo app. Import this folder in WeChat DevTools (AppID `touristappid` works for a test account). Components are API-compatible with the dinglaoban-toolbox components (`dl-empty`, `dl-error`, `dl-loading`, `dl-toast`, `dl-skeleton`, `dl-menu`, `dl-icon`).
 

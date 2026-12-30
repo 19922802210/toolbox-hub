@@ -1,6 +1,6 @@
 <page-meta page-style="{{dlThemeStyle}}" />
 <view class="dl-page dl-page--tab">
-  <dl-section title="三种状态" desc="每个列表都要设计这几种样子" />
+  <dl-section title="三种状态" desc="每个列表都要设计这几种样子；下拉页面可以刷新" />
   <dl-segmented block items="{{statusItems}}" value="{{status}}" bind:change="onStatus" />
   <view class="dl-card dl-card--flush state-card">
     <dl-state

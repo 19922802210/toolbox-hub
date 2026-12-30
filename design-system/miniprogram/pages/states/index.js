@@ -1,5 +1,5 @@
 /* global Page, wx */
-// 状态与反馈：三态切换演示（加载 / 空 / 错误 / 断网 / 正常），以及 toast、确认框、操作菜单、底部面板、遮罩加载
+// 状态与反馈：三态切换演示（加载 / 空 / 错误 / 断网 / 正常）、下拉刷新，以及 toast、确认框、操作菜单、底部面板、遮罩加载
 const ui = require('../../utils/dl-ui');
 const dlTheme = require('../../behaviors/dl-theme');
 const demo = require('../../data/demo');
@@ -51,6 +51,17 @@ Page({
   onStatus(e) {
     clearTimeout(this._t);
     this.setData({ status: e.detail.value });
+  },
+
+  // 下拉刷新：列表回到加载状态（骨架屏），0.9 秒后恢复并收起下拉动画；窗口底色和下拉文字颜色由 theme.json 跟随主题
+  onPullDownRefresh() {
+    clearTimeout(this._t);
+    this.setData({ status: 'loading' });
+    this._t = setTimeout(() => {
+      this.setData({ status: 'ready' });
+      wx.stopPullDownRefresh();
+      ui.toast(this, '已刷新', 'success');
+    }, 900);
   },
 
   onCreate() {
