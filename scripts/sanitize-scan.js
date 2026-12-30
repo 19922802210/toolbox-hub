@@ -11,7 +11,9 @@
  *   node scripts/sanitize-scan.js                 扫描工作区（git 已跟踪 + 未忽略的新文件）
  *   node scripts/sanitize-scan.js some/dir file   只扫描指定路径
  *   --history            另外扫描 git 历史：当前分支能到达的每个提交里出现过的每个文件版本、提交说明，
- *                        并检查作者 / 提交者邮箱（邮箱只警告，不算命中）
+ *                        并检查作者 / 提交者邮箱。账号信息只警告、不算命中：作者 / 提交者邮箱，
+ *                        以及 GitHub 合并提交标题「Merge pull request #N from 账号名/分支」里的账号名
+ *                        （标题里的分支名和说明正文照常扫描，私有词表照常查原文）
  *   --all-refs           与 --history 一起用：扫描所有分支和标签，而不只是当前分支
  *   --allow-shallow      允许在浅克隆里做历史扫描（默认报错，因为浅克隆看不到完整历史）
  *   --deny-file <文件>   私有精确词表，一行一个词（真实环境 ID、姓名等），文件本身不要放进仓库
@@ -93,6 +95,23 @@ const hasDigit = (s) => /\d/.test(s);
 // 明显的假号码：6 位以上相同数字，或 6 位以上连续 0
 function isFakeNumber(num) {
   return /(\d)\1{5,}/.test(num) || /0{6,}/.test(num);
+}
+
+/**
+ * 命中的是不是一长串十六进制字符（提交 SHA、文件哈希）里的一段数字。
+ * 随机的 40 位 SHA-1 里约有 0.19% 含一段形似手机号的 11 位数字（实测 100 万个），
+ * CI 扫描的 PR 合并提交说明「Merge <SHA> into <SHA>」、Dependabot 写进 ci.yml 的新 SHA 都会因此随机失败。
+ * 只有命中本身全是数字、并且和前后的十六进制字符连起来不少于 minLength 位（MD5 是 32 位）时才算；
+ * 号码前后是中文、普通单词、空格时都不算哈希。向两边最多各看 minLength 个字符，长行上也是常数时间。
+ */
+function insideHexToken(line, start, end, minLength = 32) {
+  if (!/^\d+$/.test(line.slice(start, end))) return false;
+  const isHex = (ch) => ch !== undefined && /[0-9a-f]/i.test(ch);
+  let left = start;
+  while (left > 0 && start - left < minLength && isHex(line[left - 1])) left--;
+  let right = end;
+  while (right < line.length && right - end < minLength && isHex(line[right])) right++;
+  return right - left >= minLength;
 }
 
 // 手机号命中里只保留 11 位号码本身（去掉 +86 / 0086 前缀和分隔符）
@@ -247,7 +266,7 @@ const RULES = [
     desc: '中国大陆手机号',
     // 支持 +86 / 0086 / 86 前缀，以及按 3-4-4 位用空格或短横线分隔的写法
     re: /(?<![\d.])(?:(?:\+|00)?86[- ]?)?1[3-9]\d(?:[- ]?\d{4}){2}(?!\d)/g,
-    check: (m) => !isFakeNumber(mobileDigits(m[0]))
+    check: (m) => !isFakeNumber(mobileDigits(m[0])) && !insideHexToken(m.input, m.index, m.index + m[0].length)
   },
   {
     id: 'cn-id-card',
@@ -454,29 +473,42 @@ function createContext({ denyList = [], allowConfig = { skipPatterns: [], allow:
 }
 
 /**
+ * 私有精确词表：二进制文件和第三方压缩文件也查；命中只报序号，不露出词本身的任何字符。
+ * @param {string[]} hay 要查的文本（二进制文件会同时给 latin1 与 utf8 两种解码）
+ * @param {string[] | null} lines 文本行，用来报行号；二进制文件传 null，行号记 0
+ */
+function denyListFindings(ctx, file, hay, lines, extra = {}) {
+  const findings = [];
+  const lowered = hay.map((h) => h.toLowerCase());
+  ctx.denyLower.forEach((word, idx) => {
+    if (!lowered.some((h) => h.includes(word))) return;
+    const line = lines ? lines.findIndex((l) => l.toLowerCase().includes(word)) + 1 : 0;
+    findings.push({
+      file,
+      line,
+      rule: 'deny-list',
+      desc: '命中私有词表第 ' + (idx + 1) + ' 项',
+      snippet: '***',
+      ...extra
+    });
+  });
+  return findings;
+}
+
+/**
  * 扫描一份内容（工作区文件、历史里的某个版本、提交说明都走这里）。
+ * @param {object} [options]
+ * @param {boolean} [options.denyList=true] 是否查私有词表（调用方已经单独查过原文时传 false）
  * @returns {{findings: object[], skippedReason: string}} skippedReason 非空表示只查了私有词表
  */
-function scanContent(ctx, file, buf, extra = {}) {
+function scanContent(ctx, file, buf, extra = {}, options = {}) {
   const findings = [];
   const { text, binary } = decodeText(file, buf);
   const lines = text.split(/\r?\n/);
 
-  // 私有精确词表：二进制文件和第三方压缩文件也查；命中只报序号，不露出词本身的任何字符
-  if (ctx.denyLower.length) {
-    const hay = binary ? [text.toLowerCase(), buf.toString('utf8').toLowerCase()] : [text.toLowerCase()];
-    ctx.denyLower.forEach((word, idx) => {
-      if (!hay.some((h) => h.includes(word))) return;
-      const line = binary ? 0 : lines.findIndex((l) => l.toLowerCase().includes(word)) + 1;
-      findings.push({
-        file,
-        line,
-        rule: 'deny-list',
-        desc: '命中私有词表第 ' + (idx + 1) + ' 项',
-        snippet: '***',
-        ...extra
-      });
-    });
+  if (ctx.denyLower.length && options.denyList !== false) {
+    const hay = binary ? [text, buf.toString('utf8')] : [text];
+    findings.push(...denyListFindings(ctx, file, hay, binary ? null : lines, extra));
   }
 
   if (binary) return { findings, skippedReason: '' };
@@ -643,15 +675,49 @@ function readBlobs(root, blobs, onBlob) {
 }
 
 function listCommits(root, revs) {
-  const out = git(root, ['log', '--format=%H%x00%ae%x00%ce%x00%B%x1e', ...revs], { encoding: 'utf8' });
+  const out = git(root, ['log', '--format=%H%x00%P%x00%ae%x00%ce%x00%B%x1e', ...revs], { encoding: 'utf8' });
   return out
     .split('\x1e')
     .map((rec) => rec.replace(/^\n+/, ''))
     .filter(Boolean)
     .map((rec) => {
-      const [id, authorEmail, committerEmail, ...rest] = rec.split('\0');
-      return { id, authorEmail, committerEmail, message: rest.join('\0') };
+      const [id, parents, authorEmail, committerEmail, ...rest] = rec.split('\0');
+      return { id, parents: parents.split(' ').filter(Boolean), authorEmail, committerEmail, message: rest.join('\0') };
     });
+}
+
+/**
+ * GitHub 网页上点「Merge pull request」生成的合并提交，标题固定是
+ * `Merge pull request #12 from <账号名>/<分支名>`。账号名是 GitHub 按来源仓库的所有者自动填的，
+ * 和作者邮箱一样属于账号信息（决策 Q-06、Q-15）：合并之后才产生，任何 PR 都改不了它，只能改账号或改写历史。
+ * 只认真正的合并提交（两个以上父提交）；GitHub 账号名最长 39 位，只含字母、数字和短横线。
+ */
+const GITHUB_MERGE_SUBJECT_RE = /^(Merge pull request #\d{1,10} from )([A-Za-z0-9][A-Za-z0-9-]{0,38})(\/\S{1,255})$/;
+const GITHUB_LOGIN_PLACEHOLDER = '<github-login>';
+
+/**
+ * 找出合并提交标题里的 GitHub 账号名。
+ * @returns {{login: string, message: string} | null} message 是把账号名换成占位符之后的完整说明
+ */
+function githubMergeLogin(commit) {
+  if (commit.parents.length < 2) return null;
+  const nl = commit.message.indexOf('\n');
+  const subject = nl < 0 ? commit.message : commit.message.slice(0, nl);
+  const m = GITHUB_MERGE_SUBJECT_RE.exec(subject.replace(/\r$/, ''));
+  if (!m) return null;
+  const rest = nl < 0 ? '' : commit.message.slice(nl);
+  return { login: m[2], message: m[1] + GITHUB_LOGIN_PLACEHOLDER + m[3] + rest };
+}
+
+/** 一段文本会命中哪些规则（只看规则，不看放过清单；只对特定文件生效的规则不算） */
+function matchingRules(text) {
+  return RULES.filter((rule) => {
+    if (rule.appliesTo) return false;
+    rule.re.lastIndex = 0;
+    let m;
+    while ((m = rule.re.exec(text))) if (!rule.check || rule.check(m)) return true;
+    return false;
+  });
 }
 
 /** 最早引入某个 blob 的提交（短 ID），找不到时返回空串 */
@@ -691,11 +757,34 @@ function scanHistory({ root, allRefs = false, allowShallow = false, context, ski
 
   const commits = listCommits(root, revs);
   const emails = new Map();
+  const logins = new Map();
   for (const c of commits) {
-    const res = scanContent(context, `提交说明 ${c.id.slice(0, 12)}`, Buffer.from(c.message, 'utf8'), {
-      commit: c.id.slice(0, 12)
-    });
-    findings.push(...res.findings);
+    const short = c.id.slice(0, 12);
+    const label = `提交说明 ${short}`;
+    const merge = githubMergeLogin(c);
+    if (!merge) {
+      findings.push(...scanContent(context, label, Buffer.from(c.message, 'utf8'), { commit: short }).findings);
+    } else {
+      // 私有词表照常查原文：账号名在词表里时，公开前必须知道历史里有它，由所有者决定怎么处理（D-04）
+      if (context.denyLower.length) {
+        findings.push(...denyListFindings(context, label, [c.message], c.message.split(/\r?\n/), { commit: short }));
+      }
+      // 规则查换掉账号名之后的说明：标题里的分支名、PR 标题和正文照常查
+      const res = scanContent(
+        context,
+        label,
+        Buffer.from(merge.message, 'utf8'),
+        { commit: short },
+        { denyList: false }
+      );
+      findings.push(...res.findings);
+      const rules = matchingRules(merge.login);
+      if (rules.length) {
+        const seen = logins.get(merge.login);
+        if (seen) seen.count++;
+        else logins.set(merge.login, { rules: rules.map((r) => r.desc), count: 1, example: short });
+      }
+    }
     for (const [field, email] of [
       ['作者', c.authorEmail],
       ['提交者', c.committerEmail]
@@ -711,8 +800,20 @@ function scanHistory({ root, allRefs = false, allowShallow = false, context, ski
     type: 'commit-email',
     desc: `${e.count} 个提交的${e.field}邮箱不是 noreply 地址`,
     email: e.email,
-    example: e.example
+    example: e.example,
+    detail: `${e.email}（例如 ${e.example}）`
   }));
+  for (const [login, l] of logins) {
+    warnings.push({
+      type: 'merge-login',
+      desc: `${l.count} 个 GitHub 合并提交的标题里，账号名会命中「${l.rules.join('、')}」规则`,
+      login: mask(login),
+      example: l.example,
+      detail:
+        `${mask(login)}（例如 ${l.example}）。这是 GitHub 按账号名自动生成的，PR 里改不了；` +
+        '处理办法见 docs/repo-settings.md'
+    });
+  }
   if (shallow) warnings.push({ type: 'shallow', desc: '浅克隆：只扫描了已下载的部分历史' });
   return { findings, warnings, commits: commits.length, blobs: blobs.length, skipped };
 }
@@ -788,7 +889,7 @@ function printText(out, result, args) {
   );
   result.skipped.forEach((s) => out('  - ' + s));
   for (const w of result.warnings) {
-    out(`警告：${w.desc}${w.email ? `：${w.email}（例如 ${w.example}）` : ''}`);
+    out(`警告：${w.desc}${w.detail ? `：${w.detail}` : ''}`);
   }
   for (const u of result.unusedAllow) {
     out(`提示：.sanitize-allow.json 的登记项没有再用到，可以删除：file=${u.file} rule=${u.rule || '*'}`);
@@ -874,6 +975,8 @@ module.exports = {
   scanHistory,
   scanContent,
   createContext,
+  githubMergeLogin,
+  matchingRules,
   main,
   parseArgs,
   RULES,
@@ -890,6 +993,7 @@ module.exports = {
   isConfigFile,
   isUrlUserinfo,
   isSshRemote,
+  insideHexToken,
   globToRegExp,
   compileAllowConfig,
   loadAllowConfig,
