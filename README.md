@@ -52,8 +52,10 @@
 
 ```bash
 npm ci          # 安装 ESLint 与 Prettier（只有开发时需要）
-npm run check   # lint + 格式检查 + 脱敏扫描 + 全部单测
+npm run check   # lint + 格式检查 + 脱敏扫描 + 模块规范检查 + 全部单测
 ```
+
+合格标准见 [docs/QUALITY.md](docs/QUALITY.md)，检查报错、脱敏误报、CI 失败等问题见 [docs/DEV-FAQ.md](docs/DEV-FAQ.md)。
 
 ## 合规声明
 

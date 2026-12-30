@@ -1,0 +1,92 @@
+# 开发常见问题
+
+面向参与开发的人。使用上的问题见 [README 的常见问题](../README.md#常见问题)，合格标准见 [QUALITY.md](QUALITY.md)。
+
+## 检查与 CI
+
+**`npm run check` 都查什么？**
+按顺序：ESLint（0 错误 0 警告）→ Prettier 格式 → 脱敏扫描（工作区）→ 模块规范检查 → 仓库脚本单测 + 每个模块的 `npm test`。前一步失败就停下，输出最后几行就是原因。CI 在此基础上多两步：扫描这次要合并的 git 历史、gitleaks。
+
+**各个脚本的退出码是什么意思？**
+`sanitize-scan.js`、`check-modules.js`、`run-tests.js` 统一：`0` 通过，`1` 发现问题（命中、规范错误、测试失败），`2` 用法或配置错误（参数拼错、路径不存在、放过清单格式不对）。看到 `2` 先检查命令本身。
+
+**只想跑一个模块的测试？**
+`node scripts/run-tests.js --only shift-scheduler`（多个用逗号分隔，名字写错会报错），或者进入模块目录运行 `npm test`。
+
+**怎么看测试覆盖率？**
+在模块目录运行 `node --test --experimental-test-coverage "test/*.test.js"`。纯逻辑文件的行覆盖率要求见 QUALITY.md 的 T2。
+
+**ESLint 报的规则能关掉吗？**
+不要为了通过检查关规则。确实是误报时，在那一行上面写明原因：
+
+```js
+// eslint-disable-next-line no-template-curly-in-string -- 这里要原样显示 ${name} 给用户看
+const hint = '模板里可以写 ${name}';
+```
+
+**用哪个 Node 版本？**
+`.nvmrc` 里写的 22（最低 22.13）。装了 nvm 的话在仓库根目录运行 `nvm use`。CI 也读这个文件。
+
+**为什么 CI 里的 Action 写成一长串 SHA？怎么升级？**
+标签可以被改指到别的代码，提交 SHA 不能，固定 SHA 能防止被篡改的 Action 在 CI 里运行。后面的注释是对应的版本号。`.github/dependabot.yml` 每月提一个 PR 统一升级；手动升级时用 `gh api repos/<owner>/<action>/git/ref/tags/<版本>` 查到提交 SHA，同时改 SHA 和注释。
+
+## 脱敏扫描
+
+**扫描报了误报怎么办？**
+先确认真的是误报。然后二选一：
+
+1. 在同一行写注释 `sanitize-allow: 原因`（原因至少 4 个字）。只放过这一行的规则命中，私有词表的命中放不过。
+2. 登记到仓库根目录的 `.sanitize-allow.json`：
+
+   ```json
+   {
+     "allow": [{ "file": "docs/guide.md", "rule": "email", "text": "service@", "reason": "官方客服公开邮箱" }]
+   }
+   ```
+
+   `file`（路径或 glob）和 `reason` 必填，`rule`（规则 id，`--list-rules` 查看）和 `text`（命中内容的片段）至少写一个。写错字段、规则名不存在时扫描直接报错。登记项不再被用到时，扫描会提示删掉它。
+
+整份第三方文件（压缩过的库等）不查规则，放进 `skipPatternRules`；这些文件仍会查私有词表。
+
+**输出里为什么看不到完整内容？**
+所有命中都做了掩码，CI 日志里不会出现完整的敏感值。按输出里的「文件:行号」去看原文。私有词表的命中只报「第 N 项」。
+
+**测试里需要假的密钥、手机号怎么写？**
+在运行时拼出来，源码里不出现完整的字面量，例如 `['139', '1234', '5678'].join('')`。参考 `scripts/test/sanitize-scan.test.js`。
+
+**CI 说历史里有敏感内容，可我已经在后面的提交里删掉了？**
+删掉只影响最新版本，历史里的那个提交仍然能被任何人看到。
+
+1. 如果是真实的密钥、令牌，**先去对应平台作废或更换**，改写历史不能让已经泄露的值失效。
+2. 改写你这个分支的历史，让那个提交消失，例如把分支上的提交合并成一个：`git reset --soft origin/main && git commit`，确认无误后 `git push --force-with-lease`。只改自己的功能分支，不要改 `main`。
+3. 输出里 `@` 后面是最早引入这段内容的提交，可以用 `git show <提交>` 查看。
+
+**怎么用私有词表自查？**
+把真实环境 ID、小程序原始 ID、AppID、姓名、手机号、邮箱写进一个文本文件，一行一个，`#` 开头是注释。文件放在**仓库外面**。然后：
+
+```bash
+npm run sanitize:history -- --deny-file ../my-deny.txt   # 工作区 + 全部分支的历史
+```
+
+也可以设置环境变量 `SANITIZE_DENY_FILE`。
+
+**CI 警告「作者邮箱不是 noreply 地址」？**
+提交的作者邮箱会随仓库公开。到 GitHub 的 Settings → Emails 勾选 Keep my email addresses private，然后把本机的 `git config user.email` 设成页面上给出的 `<ID>+<用户名>@users.noreply.github.com`。已经推送的提交需要改写历史才能改掉，这一项只警告，不会让 CI 失败。
+
+**历史扫描报「浅克隆」？**
+浅克隆看不到完整历史，扫描结果不可信，所以默认报错。运行 `git fetch --unshallow` 后再扫；CI 里给 `actions/checkout` 加 `fetch-depth: 0`。确实只想扫已下载的部分时加 `--allow-shallow`。
+
+## 模块规范检查
+
+**`check-modules` 报错了怎么办？**
+每条错误都对应 [CONVENTIONS.md](CONVENTIONS.md) 里的一条约定，规则 id 和章节写在 `scripts/check-modules.js` 文件头。常见的几条：
+
+| 规则 | 怎么改 |
+|---|---|
+| `remote-resource` | 把 CDN 上的脚本、样式、字体、图片下载到模块的 `lib/` 或 `assets/`，改成相对路径 |
+| `module-script` | 改成经典 `<script src="...">`，用 UMD 写法暴露全局变量（CONVENTIONS §3 有模板） |
+| `csp` | 在 `<head>` 里加 `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:">`，按需放开 |
+| `test-script` | `"test": "node --test \"test/*.test.js\""`，不要用需要先 `npm install` 的测试框架 |
+
+**警告要不要管？**
+章节缺失、许可证文件、截图大小只是警告，不会让 CI 失败；合并前最好处理掉。`node scripts/check-modules.js --strict` 会把警告也当成错误。
