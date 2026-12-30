@@ -53,8 +53,10 @@ function withDeps(names) {
 function plan(kind, opts) {
   const files = [];
   if (kind === 'web') {
-    for (const f of ['dl-tokens.css', 'dl-ui.css', 'dl-icons.css', 'dl-ui.js'])
-      files.push([path.join(DS, 'web', f), 'vendor/dl-ui/' + f]);
+    const web = ['dl-tokens.css', 'dl-ui.css', 'dl-icons.css', 'dl-ui.js'].concat(
+      opts.adapter ? ['dl-adapter.css'] : []
+    );
+    for (const f of web) files.push([path.join(DS, 'web', f), 'vendor/dl-ui/' + f]);
     files.push([path.join(DS, 'licenses', 'phosphor-icons.txt'), 'vendor/dl-ui/LICENSE-phosphor.txt']);
     return files;
   }
