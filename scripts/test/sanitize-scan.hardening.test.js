@@ -536,3 +536,39 @@ test('文本输出：历史命中带提交号，邮箱警告带掩码和示例�
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+// ---------------------------------------------------------------------------
+// 性能：规则正则不能随行长平方变慢
+// ---------------------------------------------------------------------------
+
+test('规则正则里没有无上限的量词（+、*、{n,}），防止长行回溯', () => {
+  // 去掉转义字符和字符类内部，再找量词；固定写法的前缀（如 \b、(?:...)?）不受影响
+  const unbounded = [];
+  for (const rule of scanner.RULES) {
+    const src = rule.re.source.replace(/\\./g, 'x').replace(/\[[^\]]*\]/g, 'C');
+    if (/[+*]|\{\d+,\}/.test(src.replace(/\(\?[:=!<]+/g, '('))) unbounded.push(rule.id);
+  }
+  assert.deepStrictEqual(unbounded, []);
+});
+
+test('一行 20 万字符的「压缩文件」也能很快扫完', () => {
+  const units = ['a.', 'a-', 'a1-', 'token', 'x://a:', 'a@'];
+  const started = Date.now();
+  for (const unit of units) {
+    const line = unit.repeat(Math.ceil(200000 / unit.length));
+    const ctx = scanner.createContext();
+    scanner.scanContent(ctx, 'bundle.min.js', Buffer.from(line));
+  }
+  const elapsed = Date.now() - started;
+  // 线性实现在这台机器上约 0.3 秒；平方级回溯要几十秒。阈值放宽到 5 秒，避免 CI 机器慢时误报
+  assert.ok(elapsed < 5000, `用了 ${elapsed}ms`);
+});
+
+test('收紧上限后，对齐写法、带数字和短横线的字段名仍能识别', () => {
+  const secret = j('Zx9', 'Qw8', 'Er7', 'Ty6');
+  assert.deepStrictEqual(rulesFor({ 'a.js': j('const cfg = { token2:', ' '.repeat(12), "'", secret, "' };") }), [
+    'secret-assign'
+  ]);
+  assert.deepStrictEqual(rulesFor({ 'a.json': j('{ "db-password": "', secret, '" }') }), ['secret-assign']);
+  assert.deepStrictEqual(rulesFor({ 'b.js': j("const label = '", secret, "';") }), []);
+});

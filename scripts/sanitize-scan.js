@@ -153,6 +153,9 @@ function looksLikeSecretValue(value) {
   );
 }
 
+// 名字里带这些词的字段视为密钥类字段（不分大小写）
+const SECRET_KEY_RE = /secret|password|passwd|pwd|token|api[_-]?key|access[_-]?key|private[_-]?key/i;
+
 // 只有这些配置文件才检查「不带引号的赋值」，在代码里 `token = getToken()` 之类的写法太常见
 const CONFIG_EXT = new Set(['.env', '.yml', '.yaml', '.ini', '.toml', '.properties', '.conf', '.cfg']);
 function isConfigFile(file) {
@@ -163,6 +166,10 @@ function isConfigFile(file) {
 /**
  * 规则表：id、说明、正则（必须带 g）、可选的二次校验 check(match)、可选的文件过滤 appliesTo(file)。
  * check 拿到的 match 带 index 与 input（整行），可以看命中前后的字符。
+ *
+ * 正则里的可变长度部分一律写上限：没有上限时，匹配失败会从每个起点一路回溯到行尾，
+ * 耗时随行长平方增长（行长翻倍、耗时翻四倍），一个几 MB 的单行压缩文件能让扫描跑上很久。
+ * 「关键字 + 赋值」类规则先取出完整的标识符，再在 check 里判断关键字，避免嵌套量词来回回溯。
  */
 const RULES = [
   { id: 'wechat-original-id', desc: '小程序原始 ID（gh_ 开头）', re: /\bgh_[0-9a-f]{12}\b/g },
@@ -170,41 +177,49 @@ const RULES = [
   {
     id: 'cloudbase-env-assign',
     desc: '配置里写了非占位的环境 ID',
-    re: /\b(?:env|envId|env_id|ENV_ID|ENV|TCB_ENV|cloudEnv|CLOUD_ENV)\b["']?\s*[:=]\s*['"`]([^'"`\s]{4,})['"`]/g,
+    re: /\b(?:env|envId|env_id|ENV_ID|ENV|TCB_ENV|cloudEnv|CLOUD_ENV)\b["']?[ \t]{0,32}[:=][ \t]{0,32}['"`]([^'"`\s]{4,256})['"`]/g,
     check: (m) => !isPlaceholder(m[1]) && !/DYNAMIC_CURRENT_ENV|SYMBOL_CURRENT_ENV/.test(m[1]) && /\d/.test(m[1])
   },
   {
     id: 'cloudbase-env-shape',
     desc: '形似云开发环境 ID 的字符串',
-    re: /(?<![\w.-])[a-z][a-z0-9]*(?:-[a-z0-9]+)*-[a-z0-9]{10,24}(?![\w-])/g,
+    re: /(?<![\w.-])[a-z][a-z0-9]{0,62}(?:-[a-z0-9]{1,63}){0,8}-[a-z0-9]{10,24}(?![\w-])/g,
     check: (m) => looksLikeEnvId(m[0])
   },
-  { id: 'openai-style-key', desc: 'sk- 开头的 API Key', re: /\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}/g },
+  { id: 'openai-style-key', desc: 'sk- 开头的 API Key', re: /\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,256}/g },
   { id: 'tencent-secret-id', desc: '腾讯云 SecretId（AKID 开头）', re: /\bAKID[A-Za-z0-9]{13,40}\b/g },
   { id: 'aws-access-key', desc: 'AWS Access Key', re: /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g },
-  { id: 'github-token', desc: 'GitHub 令牌', re: /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b/g },
-  { id: 'slack-token', desc: 'Slack 令牌', re: /\bxox[abprs]-[A-Za-z0-9-]{10,}/g },
+  {
+    id: 'github-token',
+    desc: 'GitHub 令牌',
+    re: /\b(?:gh[pousr]_[A-Za-z0-9]{30,255}|github_pat_[A-Za-z0-9_]{40,255})\b/g
+  },
+  { id: 'slack-token', desc: 'Slack 令牌', re: /\bxox[abprs]-[A-Za-z0-9-]{10,255}/g },
   { id: 'google-api-key', desc: 'Google API Key', re: /\bAIza[0-9A-Za-z_-]{35}\b/g },
-  { id: 'private-key', desc: '私钥块', re: new RegExp('-----BEGIN ' + '(?:[A-Z]+ )?PRIVATE KEY-----', 'g') },
-  { id: 'jwt', desc: 'JWT 令牌', re: /\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g },
+  { id: 'private-key', desc: '私钥块', re: new RegExp('-----BEGIN ' + '(?:[A-Z]{1,16} )?PRIVATE KEY-----', 'g') },
+  {
+    id: 'jwt',
+    desc: 'JWT 令牌',
+    re: /\beyJ[A-Za-z0-9_-]{10,4096}\.eyJ[A-Za-z0-9_-]{10,8192}\.[A-Za-z0-9_-]{10,4096}/g
+  },
   {
     id: 'secret-assign',
     desc: '密码 / 密钥 / 令牌赋值了真实形态的值',
-    re: /\b[A-Za-z_]*(?:secret|password|passwd|pwd|token|api[_-]?key|access[_-]?key|private[_-]?key)[A-Za-z_]*\b["']?\s*[:=]\s*['"`]([^'"`\n]{8,})['"`]/gi,
-    check: (m) => looksLikeSecretValue(m[1])
+    re: /\b([A-Za-z_][A-Za-z0-9_-]{0,127})["']?[ \t]{0,32}[:=][ \t]{0,32}['"`]([^'"`\n]{8,1024})['"`]/g,
+    check: (m) => SECRET_KEY_RE.test(m[1]) && looksLikeSecretValue(m[2])
   },
   {
     id: 'secret-assign-unquoted',
     desc: '配置文件里不带引号的密码 / 密钥 / 令牌',
     // 行首允许 # 注释：注释掉的真实密钥一样是泄露
-    re: /^\s*(?:[#;]\s*)?(?:export\s+)?["']?[A-Za-z0-9_.-]*(?:secret|password|passwd|pwd|token|api[_-]?key|access[_-]?key|private[_-]?key)[A-Za-z0-9_.-]*["']?\s*[:=]\s*([^\s'"#][^\s#]*)/gi,
+    re: /^[ \t]{0,40}(?:[#;][ \t]{0,8})?(?:export[ \t]{1,8})?["']?([A-Za-z0-9_.-]{1,128})["']?[ \t]{0,32}[:=][ \t]{0,32}([^\s'"#][^\s#]{0,1023})/g,
     appliesTo: isConfigFile,
-    check: (m) => looksLikeSecretValue(m[1])
+    check: (m) => SECRET_KEY_RE.test(m[1]) && looksLikeSecretValue(m[2])
   },
   {
     id: 'url-credentials',
     desc: 'URL 里写了账号密码',
-    re: /\b[a-z][a-z0-9+.-]{1,15}:\/\/[^\s:/@'"`<>]*:([^\s@/'"`<>]+)@[^\s/'"`<>]+/gi,
+    re: /\b[a-z][a-z0-9+.-]{1,15}:\/\/[^\s:/@'"`<>]{0,128}:([^\s@/'"`<>]{1,256})@[^\s/'"`<>]{1,256}/gi,
     // 文档里的占位写法不算：<password>、${DB_PASS}、****、password、纯中文的「密码」
     check: (m) =>
       /[A-Za-z0-9]/.test(m[1]) &&
@@ -216,7 +231,7 @@ const RULES = [
   {
     id: 'chat-webhook',
     desc: '企业微信 / 钉钉 / 飞书 / Slack 群机器人 webhook（带真实 key）',
-    re: /\b(?:qyapi\.weixin\.qq\.com\/cgi-bin\/webhook\/send\?key=|oapi\.dingtalk\.com\/robot\/send\?access_token=|open\.(?:feishu\.cn|larksuite\.com)\/open-apis\/bot\/v2\/hook\/)([0-9a-f-]{20,})|\bhooks\.slack\.com\/services\/(T[0-9A-Z]+\/B[0-9A-Z]+\/[A-Za-z0-9]{10,})/g,
+    re: /\b(?:qyapi\.weixin\.qq\.com\/cgi-bin\/webhook\/send\?key=|oapi\.dingtalk\.com\/robot\/send\?access_token=|open\.(?:feishu\.cn|larksuite\.com)\/open-apis\/bot\/v2\/hook\/)([0-9a-f-]{20,128})|\bhooks\.slack\.com\/services\/(T[0-9A-Z]{1,32}\/B[0-9A-Z]{1,32}\/[A-Za-z0-9]{10,64})/g,
     // 文档里常见的占位写法（全 0、全 X）不算：只看真正的密钥段
     check: (m) => !/^(.)\1*$/i.test((m[1] || m[2].split('/').pop()).replace(/-/g, ''))
   },
@@ -224,7 +239,7 @@ const RULES = [
   {
     id: 'bearer-token',
     desc: 'Authorization: Bearer 后跟真实令牌',
-    re: /\bBearer\s+([A-Za-z0-9._~+/-]{20,}=*)/g,
+    re: /\bBearer[ \t]{1,8}([A-Za-z0-9._~+/-]{20,4096}={0,2})/g,
     check: (m) => hasLetter(m[1]) && hasDigit(m[1]) && !isPlaceholder(m[1])
   },
   {
@@ -243,10 +258,11 @@ const RULES = [
   {
     id: 'email',
     desc: '邮箱地址（example.com 等保留域名除外）',
-    re: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b/g,
+    // 长度上限按 RFC 5321：本地部分最多 64 个字符，每段域名最多 63 个
+    re: /\b[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63}){0,8}\.[A-Za-z]{2,24}\b/g,
     check: (m) => !isSafeEmail(m[0]) && !isUrlUserinfo(m.input, m.index) && !isSshRemote(m.input, m.index + m[0].length)
   },
-  { id: 'windows-user-path', desc: '本机用户目录路径', re: /\b[A-Za-z]:\\(?:Users|用户)\\[^\\\s'"]+/g }
+  { id: 'windows-user-path', desc: '本机用户目录路径', re: /\b[A-Za-z]:\\(?:Users|用户)\\[^\\\s'"]{1,64}/g }
 ];
 const RULE_IDS = new Set(RULES.map((r) => r.id));
 

@@ -1,7 +1,7 @@
 # 审查报告 · 0 · 仓库开源底座（`hub/00-foundation`，PR #1）
 
 - 审查对象：提交 `cac0f01`，32 个文件。重点是会影响「脱敏是否可信」「CI 是否真的在拦问题」的脚本和配置：`scripts/sanitize-scan.js`、`scripts/run-tests.js`、`.github/workflows/ci.yml`、`eslint.config.js`、`package.json`。
-- 方法：先读代码列出疑点，再在临时仓库里用**原版脚本**逐条复现；能复现的都写成回归测试（`scripts/test/*.hardening.test.js`、`run-tests.args.test.js`），修复后测试通过。
+- 方法：先读代码列出疑点，再在临时仓库里用**原版脚本**逐条复现；能复现的都写成回归测试（`scripts/test/*.hardening.test.js`、`run-tests.args.test.js`），修复后测试通过。第二轮对扫描器做了长行压测（F-21）。
 - 修复位置：`core-quality` 分支。没有改动 `hub/00-foundation`。
 
 ## 结论
@@ -34,6 +34,7 @@
 | F-18 | 中 | CI 里的 Action 用可变标签（`@v7`）；`actions/checkout` 默认把令牌写进 `.git/config` | 见 `ci.yml` | 固定到提交 SHA（注释写版本号），`persist-credentials: false`，Node 版本读 `.nvmrc`；新增 `.github/dependabot.yml` 每月合并升级 |
 | F-19 | 中 | 只有一道自研规则扫描，没有覆盖更多服务商令牌格式的第二道检查 | — | CI 增加 gitleaks（官方二进制，校验 SHA256，扫描这次要合并的全部历史） |
 | F-20 | 中 | CONVENTIONS 里能机器判定的规则（README、package.json 字段、单测、不加载 CDN、不用 `type="module"`、CSP）没有自动检查，模块合并后才靠人工发现 | — | 新增 `scripts/check-modules.js`（`npm run check:modules`），接入 `npm run check` 与 CI；规则与级别见文件头 |
+| F-21 | 中 | 规则正则用了无上限的量词（`+`、`*`、`{n,}`），匹配失败时从每个起点回溯到行尾，耗时随行长平方增长：一行 4 万字符的压缩文件，单是邮箱规则就要 1.1 秒；几 MB 的单行压缩库（`lib/*.min.js` 若没登记跳过）能让扫描卡上很久 | 第二轮压测：行长 2 万 → 4 万，邮箱规则 296ms → 1105ms | 所有可变长度部分加上限（邮箱按 RFC 5321 的长度），「关键字 + 赋值」类规则改为先取完整标识符再判断关键字。现在 8 万字符的行最慢 25ms，随行长线性增长；新增两条测试防止回退（规则里出现无上限量词就失败、20 万字符的单行要在 5 秒内扫完） |
 
 ## 仓库全量脱敏自查（2026-12-30）
 
