@@ -11,6 +11,7 @@
 | 3 | 仓库工具自审（独立审查） | `core-quality` | [round3-tooling.md](round3-tooling.md) | 27 项（独立审查 26 项，CI 上发现 1 项）：修复 26 项，1 项为已知限制 |
 | 4-UI | 界面线第四轮：预览器解析与运行时、存储模拟、设计系统 | `ui-polish` / #8 → #9 | [round4-ui.md](round4-ui.md) | 25 项全部修复，30 项回归测试 |
 | 4-A | 综合工具箱（A1）与 CloudBase AI 小程序模板（A2） | `hub/a1…`、`hub/a2…` / #18、#19 | [round4-a1-a2.md](round4-a1-a2.md) | 20 项：修复 17 项，部分修复 1 项，2 项待产品决定 |
+| 4-B8 | 智能排班求解器（B8）：独立校验器与穷举对拍 | `main` 上的 `shift-scheduler/` / #32 | [round4-b8.md](round4-b8.md) | 9 项：修复 8 项，1 项是设计取舍；1,663 个可穷举项目与求解器全部一致 |
 
 ## 故障复盘
 
