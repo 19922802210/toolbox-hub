@@ -736,7 +736,7 @@
     'Browsers do not allow installing or offline caching from a local file. To install on a phone, serve the folder with npm run serve or any https static host, as described in the README.',
   'settings.about': 'About',
   'settings.aboutText':
-    'Patrol PWA is a module of the open-source dinglaoban-hub project: offline patrol check-ins, checklists, work orders and statistics.',
+    'Patrol PWA is a module of the open-source Toolbox Hub project: offline patrol check-ins, checklists, work orders and statistics.',
   'settings.license': 'MIT License © 2026 Xiaoding Studio',
   'settings.privacy': 'No server, no analytics, no external resources. All data stays in this browser on this device.',
 

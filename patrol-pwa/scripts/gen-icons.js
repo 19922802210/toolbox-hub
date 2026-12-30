@@ -120,9 +120,9 @@ const CHECK = [
   [0.465, 0.625],
   [0.665, 0.41]
 ];
-const TOP = [20, 184, 166]; // #14b8a6
-const BOTTOM = [15, 118, 110]; // #0f766e
-const CHECK_COLOR = [15, 118, 110];
+const TOP = [255, 149, 72]; // #ff9548（设计系统品牌渐变 / design-system brand gradient）
+const BOTTOM = [229, 86, 10]; // #e5560a
+const CHECK_COLOR = [229, 86, 10];
 
 /**
  * 渲染一张图标。
