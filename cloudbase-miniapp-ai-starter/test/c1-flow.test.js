@@ -91,8 +91,7 @@ test('生成：轮数裁剪只带最近 N 轮', async () => {
 
 test('生成：停止后保留已生成部分，stopped 为 true', async () => {
   const { ai } = makeAi({ stream: () => textStream(['甲', '乙', '丙'], { hangAt: 2 }) });
-  let g;
-  g = L.generateReply(
+  const g = L.generateReply(
     Object.assign({}, base, {
       ai,
       onText: (d, full) => {

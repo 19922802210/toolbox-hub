@@ -99,12 +99,13 @@ function applyBackup(storage, backup) {
   const d = backup.data;
   const next = { settings: d.settings, sessions: d.sessions, favs: d.favs, recent: d.recent };
   if (d.usage) next.usage = d.usage;
-  // 本机还在的图片保留原文件路径
-  const local = {};
+  // 本机还在的图片保留原文件路径。用 Map 查找：备份里的 id 是外部输入，
+  // 普通对象会把 'constructor'、'toString'、'__proto__' 匹配到原型上的成员，写进去变成 null 或空对象
+  const local = new Map();
   storage.listGallery().forEach((g) => {
-    local[g.id] = g;
+    local.set(g.id, g);
   });
-  next.gallery = d.gallery.map((g) => local[g.id] || g);
+  next.gallery = d.gallery.map((g) => local.get(g.id) || g);
   d.sessions.forEach((s) => {
     next['s:' + s.id] = d.messages[s.id] || [];
   });
@@ -131,7 +132,9 @@ function exportToFile(backup) {
     if (!wx.shareFileMessage) return resolve({ ok: false, error: t('backupCheck.shareUnsupported') });
     try {
       const name = `ai-starter-backup-${backup.exportedAt}.json`;
-      const filePath = `${wx.env.USER_DATA_PATH}/${name}`;
+      // 固定路径、每次覆盖，分享出去的文件名仍带时间（fileName）。以前每次导出都新建一个文件且从不删除，
+      // 一直占用本地文件空间（与保存的生图共用 200MB 上限）
+      const filePath = `${wx.env.USER_DATA_PATH}/ai-starter-backup.json`;
       wx.getFileSystemManager().writeFileSync(filePath, JSON.stringify(backup), 'utf8');
       wx.shareFileMessage({
         filePath,
