@@ -13,6 +13,7 @@
     "pages/setup/index",
     "pages/settings/index",
     "pages/backup/index",
+    "pages/cloud/index",
     "pages/tools/timestamp/index",
     "pages/tools/json/index",
     "pages/tools/wordcount/index",

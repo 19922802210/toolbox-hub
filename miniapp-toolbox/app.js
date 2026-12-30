@@ -4,6 +4,7 @@ const { storage } = require('./utils/storage');
 const config = require('./utils/config');
 const demoService = require('./services/demo');
 const i18n = require('./utils/i18n');
+const cloudSync = require('./services/cloud-sync');
 
 App({
   globalData: {
@@ -31,6 +32,15 @@ App({
     }
     this.refreshTheme();
     if (wx.onThemeChange) wx.onThemeChange(() => this.refreshTheme());
+  },
+
+  // 云同步（二期，实验）：只有用户开启后才会自动同步；未开启时只读一次本地状态，不调用云端
+  onShow() {
+    cloudSync.maybeAutoSync('app-show');
+  },
+
+  onHide() {
+    cloudSync.maybeAutoSync('app-hide');
   },
 
   // 按设置重新计算主题并通知所有页面

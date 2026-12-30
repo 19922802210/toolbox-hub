@@ -1,12 +1,14 @@
-// 设置页：主题、默认模型、上下文轮数、温度、清空数据
+// 设置页：主题、默认模型、上下文轮数、温度、清空数据、云同步（实验）入口
 const { createPage } = require('../../utils/page');
 const { storage } = require('../../utils/storage');
 const { t, getPref } = require('../../utils/i18n');
 const prefs = require('../../utils/prefs');
 const L = require('./logic');
+const cloudSync = require('../../services/cloud-sync');
+const cloudLogic = require('../cloud/logic');
 
 createPage({
-  i18n: ['settings'],
+  i18n: ['settings', 'cloudEntry'],
   data: {
     state: 'loading', // loading | ready | error
     errorInfo: { code: '', message: '' },
@@ -18,7 +20,8 @@ createPage({
     tempText: '0.7',
     clearItems: L.CLEAR_ITEMS.map((x) => ({ key: x.key, name: x.name, desc: x.desc })),
     packsSummary: '',
-    homeSummary: ''
+    homeSummary: '',
+    cloudStatus: '' // 云同步（实验）入口的状态文字
   },
 
   // 切换语言后重算 JS 里生成的文案（模型说明、清空项等）
@@ -46,9 +49,23 @@ createPage({
         packsSummary: L.packsSummary(prefs.read(s)),
         homeSummary: L.homeSummary(prefs.read(s))
       });
+      this.refreshCloud();
     } catch (e) {
       this.setData({ state: 'error', errorInfo: { code: 'E_READ', message: t('settings.readFailed') } });
     }
+  },
+
+  // 云同步入口只读本机状态，不调用云端
+  refreshCloud() {
+    try {
+      this.setData({ cloudStatus: cloudLogic.entryStatus(cloudSync.view()) });
+    } catch (e) {
+      this.setData({ cloudStatus: '' });
+    }
+  },
+
+  onOpenCloud() {
+    this.$go('/pages/cloud/index');
   },
 
   onRetry() {

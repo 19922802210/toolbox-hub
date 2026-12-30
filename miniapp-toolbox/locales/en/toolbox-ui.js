@@ -40,7 +40,7 @@ module.exports = {
   },
   about: {
     privacy1:
-      "Chats, favorites, gallery records, countdowns, settings (including template packs, home tools and your name) and usage stay in this phone's local mini program storage. Nothing is uploaded to our server (there is no server). All 19 tools compute on the device without network access.",
+      "By default, chats, favorites, gallery records, countdowns, settings (including template packs, home tools and your name) and usage stay in this phone's local mini program storage. Nothing is uploaded to our server (there is no server). Only if you turn on Settings → Cloud sync (beta) are chats, favorites, gallery prompts, copy drafts, settings (except the theme) and daily usage synced to this mini program's own CloudBase environment; you can turn it off, export or delete that data at any time. All 19 tools compute on the device without network access.",
     tagline: 'Ready to use: AI chat, images, industry copy template packs and 19 local tools',
     basedOn: 'Built on the open-source template cloudbase-miniapp-ai-starter, MIT license',
     limitNote:

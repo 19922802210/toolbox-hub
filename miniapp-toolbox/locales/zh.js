@@ -18,5 +18,6 @@ module.exports = mergeLocale(
   base,
   require('./zh/toolbox-tools'),
   require('./zh/toolbox-packs'),
-  require('./zh/toolbox-ui')
+  require('./zh/toolbox-ui'),
+  require('./zh/cloud')
 );

@@ -15,9 +15,9 @@ Rules: updated after every step. **Verified** = actually run; **simulated** = ru
 | B10 | 品牌设计生成器 / Brand Studio | `brand-studio/` | `hub/b10-brand-studio` | — | 开发中 / In progress |
 | B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | #12 | 评审中 / In review |
 | B12 | 物业安全巡检 PWA / Patrol PWA | `patrol-pwa/` | `hub/b12-patrol-pwa` | #15 | 评审中 / In review |
-| B13 | 个人知识库 / Knowledge Base | `knowledge-base/` | `hub/b13-knowledge-base` | 见日志 / see log | 评审中 / In review |
+| B13 | 个人知识库 / Knowledge Base | `knowledge-base/` | `hub/b13-knowledge-base` | #22 | 评审中 / In review |
 | B14 | 商场物业经营模拟游戏 / Mall Tycoon | `mall-tycoon/` | `hub/b14-mall-tycoon` | — | 开发中 / In progress |
-| C | 小程序二期方案（设计 + 云函数）/ Mini program phase 2 | `miniapp-toolbox/cloudfunctions/` 等 | `hub/c-miniapp-phase2` | — | 开发中 / In progress |
+| C | 小程序二期方案（设计 + 云函数）/ Mini program phase 2 | `miniapp-toolbox/cloudfunctions/` 等 | `hub/c-miniapp-phase2` | 见日志 / see log | 评审中 / In review（未部署 / not deployed） |
 | D | 收尾：总览、风格统一、验收报告 / Wrap-up | 根目录 / root | `hub/d-wrap-up` | — | 未开始 / Not started |
 
 不在本清单内：任务 3~7 由另一个会话负责，本会话不做、不改它的分支；任务 9 未分配给本会话。
@@ -79,3 +79,5 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
   B12 patrol PWA: fixed a real debounced-save data-loss bug and two e2e issues; bilingual README and design docs; 129 unit tests and the 20-step e2e pass.
 - B13 知识库：子代理完成功能与测试；本会话补中英 README 与设计文档、修 ESLint 新规则、调整 e2e（本环境无头 Chromium 同一页面连续操作约 5 分钟后渲染进程崩溃，改为分段在新页面继续，写进已知问题）；92 项单测、31 项 e2e 通过。
   B13 knowledge base: bilingual docs, lint fixes and an e2e split (a headless-Chromium renderer crash after ~5 minutes on one page, documented as a known issue); 92 unit tests and 31 e2e checks pass.
+- C 小程序二期（云同步，实验）：子代理完成的设计、3 个云函数与客户端整合进最新 `main` 的综合工具箱（应用入口、页面清单、语言包分层、设置页入口、项目配置）；云函数的输入长度估算跟上质量线对 `utils/token.js` 的新规则；修 ESLint 新规则；补中英 README 一节、四篇 `docs/phase2/*.en.md`、云同步页截图 3 张；关于页隐私说明补充云同步。552 项单测（二期 99 项）、check.js 12 条、根目录检查通过。**没有部署**，`docs/phase2/deploy.md` 等所有者确认后手动执行。
+  C phase 2 (cloud sync, experimental): integrated into the latest toolbox on `main`; token estimate aligned with the client; lint fixes; bilingual README section, English phase-2 docs and three screenshots; About privacy note updated. 552 tests (99 for phase 2) and all checks pass. **Not deployed**; the owner runs `docs/phase2/deploy.en.md` after review.
