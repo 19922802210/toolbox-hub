@@ -572,3 +572,178 @@ test('收紧上限后，对齐写法、带数字和短横线的字段名仍能�
   assert.deepStrictEqual(rulesFor({ 'a.json': j('{ "db-password": "', secret, '" }') }), ['secret-assign']);
   assert.deepStrictEqual(rulesFor({ 'b.js': j("const label = '", secret, "';") }), []);
 });
+
+// ---------------------------------------------------------------------------
+// GitHub 合并提交标题里的账号名（CI 在 04fb32b 上失败的原因）
+// ---------------------------------------------------------------------------
+
+/**
+ * 造一个和 GitHub 网页合并一样的历史：main 上用 --no-ff 合并一个分支，标题写成
+ * 「Merge pull request #1 from <login>/<branch>」，正文是 PR 标题。
+ */
+function repoWithGithubMerge({ login, branch = 'feature', body = '功能：示例', fileText = 'ok\n', mergeArgs = [] }) {
+  const root = initRepo();
+  writeFiles(root, { 'a.txt': 'base\n' });
+  commitAll(root, 'base');
+  gitIn(root, ['checkout', '-q', '-b', branch]);
+  writeFiles(root, { 'b.txt': fileText });
+  commitAll(root, 'feat: 示例');
+  gitIn(root, ['checkout', '-q', 'main']);
+  gitIn(root, [
+    'merge',
+    '-q',
+    '--no-ff',
+    ...mergeArgs,
+    '-m',
+    `Merge pull request #1 from ${login}/${branch}`,
+    '-m',
+    body,
+    branch
+  ]);
+  return root;
+}
+
+test('GitHub 合并提交标题里形似手机号的账号名只警告（掩码），不算命中', () => {
+  const root = repoWithGithubMerge({ login: PHONE });
+  try {
+    const res = runMain(['--history', '--json'], root);
+    assert.strictEqual(res.code, 0, res.out);
+    const json = JSON.parse(res.out);
+    assert.deepStrictEqual(json.findings, []);
+    const w = json.warnings.filter((x) => x.type === 'merge-login');
+    assert.strictEqual(w.length, 1);
+    assert.match(w[0].desc, /1 个 GitHub 合并提交的标题里，账号名会命中「中国大陆手机号」规则/);
+    assert.ok(!res.out.includes(PHONE), '输出里不能有完整的账号名');
+    const text = runMain(['--history'], root);
+    assert.strictEqual(text.code, 0);
+    assert.match(text.out, /警告：1 个 GitHub 合并提交的标题里.*PR 里改不了/);
+    assert.ok(!text.out.includes(PHONE));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('合并提交的其他部分照常扫描：分支名、PR 标题、正文里的号码仍然算命中', () => {
+  for (const opts of [
+    { login: 'octocat', branch: `fix-${PHONE}` },
+    { login: 'octocat', body: `联系 ${PHONE}` },
+    { login: PHONE, body: `联系 ${PHONE}` }
+  ]) {
+    const root = repoWithGithubMerge(opts);
+    try {
+      const res = runMain(['--history', '--json'], root);
+      assert.strictEqual(res.code, 1, JSON.stringify(opts).replace(/\d/g, '#'));
+      const json = JSON.parse(res.out);
+      assert.deepStrictEqual(
+        json.findings.map((f) => f.rule),
+        ['cn-mobile']
+      );
+      assert.match(json.findings[0].file, /^提交说明 /);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  }
+});
+
+test('只认真正的合并提交：普通提交写成同样的标题仍然算命中', () => {
+  const root = initRepo();
+  try {
+    writeFiles(root, { 'a.txt': 'ok\n' });
+    commitAll(root, `Merge pull request #1 from ${PHONE}/feature`);
+    const res = runMain(['--history', '--json'], root);
+    assert.strictEqual(res.code, 1);
+    assert.deepStrictEqual(
+      JSON.parse(res.out).findings.map((f) => f.rule),
+      ['cn-mobile']
+    );
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('同一个号码出现在文件内容里仍然算命中（包括合并进来的分支里的文件）', () => {
+  const root = repoWithGithubMerge({ login: PHONE, fileText: `电话 ${PHONE}\n` });
+  try {
+    const res = runMain(['--history', '--json'], root);
+    assert.strictEqual(res.code, 1);
+    const json = JSON.parse(res.out);
+    assert.deepStrictEqual(
+      json.findings.map((f) => [f.file, f.rule]),
+      [['b.txt', 'cn-mobile']]
+    );
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('私有词表照常查合并提交的原文：账号名在词表里时算命中，不能被放过', () => {
+  const root = repoWithGithubMerge({ login: PHONE });
+  try {
+    writeFiles(root, { '.deny.txt': `${PHONE}\n` });
+    fs.appendFileSync(path.join(root, '.git', 'info', 'exclude'), '.deny.txt\n');
+    const res = runMain(['--history', '--json', '--deny-file', path.join(root, '.deny.txt')], root);
+    assert.strictEqual(res.code, 1);
+    const json = JSON.parse(res.out);
+    assert.deepStrictEqual(
+      json.findings.map((f) => [f.rule, f.snippet]),
+      [['deny-list', '***']]
+    );
+    assert.match(json.findings[0].file, /^提交说明 /);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('普通账号名的合并提交不产生警告；账号名识别有边界', () => {
+  const root = repoWithGithubMerge({ login: 'octo-cat' });
+  try {
+    const json = JSON.parse(runMain(['--history', '--json'], root).out);
+    assert.deepStrictEqual(json.findings, []);
+    assert.strictEqual(json.warnings.filter((w) => w.type === 'merge-login').length, 0);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+  const merge = (message, parents = ['a', 'b']) => scanner.githubMergeLogin({ parents, message });
+  assert.strictEqual(merge('Merge pull request #7 from octo-cat/feat/x\n\n标题').login, 'octo-cat');
+  assert.match(
+    merge('Merge pull request #7 from octo-cat/feat/x\n\n标题').message,
+    /^Merge pull request #7 from <github-login>\/feat\/x\n\n标题$/
+  );
+  assert.strictEqual(merge('Merge pull request #7 from octo-cat/feat/x', ['a']), null, '单个父提交');
+  assert.strictEqual(merge('Merge branch main into feature'), null);
+  assert.strictEqual(merge('Merge pull request #7 from -bad/x'), null, '账号名不能以短横线开头');
+  assert.strictEqual(merge(`Merge pull request #7 from ${'a'.repeat(40)}/x`), null, '账号名最长 39 位');
+  assert.strictEqual(merge('Merge pull request #7 from octo-cat/x y'), null, '标题后面不能有别的内容');
+});
+
+test('提交 SHA、文件哈希里恰好出现的 11 位数字不算手机号', () => {
+  // 40 位 SHA-1、64 位 SHA-256、32 位 MD5，中间夹着一段形似手机号的数字
+  const sha1 = j('ab', PHONE, 'cdef0123456789abcdef0123456');
+  const sha256 = j('0f'.repeat(10), PHONE, 'e'.repeat(33));
+  const md5 = j('fe', PHONE, 'abcdef0123456789abc');
+  assert.strictEqual(sha1.length, 40);
+  assert.strictEqual(md5.length, 32);
+  const lines = [
+    `Merge ${sha1} into ${sha1}`,
+    `- uses: actions/checkout@${sha1} # v7`,
+    `sha256: ${sha256}`,
+    `md5 ${md5}`
+  ];
+  assert.deepStrictEqual(rulesFor({ 'h.txt': lines.join('\n') }), []);
+});
+
+test('号码只粘着很短的十六进制串，或前后是中文、空格、其他字母时照常命中', () => {
+  const lines = [
+    `ab${PHONE}cd`,
+    `电话${PHONE}`,
+    `tel:${PHONE}`,
+    `x${PHONE}y`,
+    `id=${PHONE}`,
+    `${'f'.repeat(20)}${PHONE}`
+  ];
+  for (const line of lines) {
+    assert.deepStrictEqual(rulesFor({ 'p.txt': line }), ['cn-mobile'], line.replace(/\d/g, '#'));
+  }
+  assert.strictEqual(scanner.insideHexToken(`${'f'.repeat(21)}${PHONE}`, 21, 32), true, '凑满 32 位才算哈希');
+  assert.strictEqual(scanner.insideHexToken(`+86 ${PHONE}`, 0, 15), false, '命中里有非数字字符时不算哈希');
+});
