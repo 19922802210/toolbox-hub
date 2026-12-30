@@ -18,7 +18,7 @@
 | 个人知识库 `knowledge-base/` | Markdown、双向链接、关系图谱、全文搜索，兼容 Obsidian 的导入导出 |
 | 商场物业经营模拟 `mall-tycoon/` | 36 个月经营小游戏，27 种随机事件，所有公式公开 |
 
-配套：工具箱中枢设计系统 `design-system/`、小程序预览器 `tools/wx-preview/`；统一的 ESLint / Prettier、脱敏扫描（含 git 历史）、模块规范检查和 CI。共 2003 项单测，8 套浏览器端到端测试。
+配套：工具箱中枢设计系统 `design-system/`、小程序预览器 `tools/wx-preview/`；统一的 ESLint / Prettier、脱敏扫描（含 git 历史）、模块规范检查和 CI。共 2015 项单测，8 套浏览器端到端测试。
 
 ## 安装与运行
 
@@ -60,7 +60,7 @@ The first release of Toolbox Hub: two WeChat Mini Programs that call Tencent Clo
 | Knowledge Base `knowledge-base/` | Markdown, wiki links, graph view, full-text search, Obsidian-compatible import / export |
 | Mall Tycoon `mall-tycoon/` | A 36-month mall management game with 27 random events and all formulas public |
 
-Supporting pieces: the Toolbox Hub Design System `design-system/`, the mini program previewer `tools/wx-preview/`, shared ESLint / Prettier, a sanitization scan (including git history), module checks and CI. 2003 unit tests and 8 browser e2e suites.
+Supporting pieces: the Toolbox Hub Design System `design-system/`, the mini program previewer `tools/wx-preview/`, shared ESLint / Prettier, a sanitization scan (including git history), module checks and CI. 2015 unit tests and 8 browser e2e suites.
 
 ## Install and run
 

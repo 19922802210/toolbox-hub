@@ -18,7 +18,7 @@ Rules: updated after every step. **Verified** = actually run; **simulated** = ru
 | B13 | 个人知识库 / Knowledge Base | `knowledge-base/` | `hub/b13-knowledge-base` | #22 | 评审中 / In review |
 | B14 | 商场物业经营模拟游戏 / Mall Tycoon | `mall-tycoon/` | `hub/b14-mall-tycoon` | #31 | 评审中 / In review |
 | C | 小程序二期方案（设计 + 云函数）/ Mini program phase 2 | `miniapp-toolbox/cloudfunctions/` 等 | `hub/c-miniapp-phase2` | #27 | 评审中 / In review（未部署 / not deployed） |
-| D | 收尾：总览、风格统一、验收报告 / Wrap-up | 根目录 / root | `hub/d-wrap-up` | 见日志 / see log | 评审中 / In review |
+| D | 收尾：总览、风格统一、验收报告 / Wrap-up | 根目录 / root | `hub/d-wrap-up` | #34 | 评审中 / In review |
 
 不在本清单内：任务 3~7 由另一个会话负责，本会话不做、不改它的分支；任务 9 未分配给本会话。
 Out of scope: tasks 3–7 belong to another session (their branches are never touched here); task 9 was not assigned to this session.
@@ -28,7 +28,7 @@ Out of scope: tasks 3–7 belong to another session (their branches are never to
 分支按上表顺序叠加：每个分支都从上一个分支切出，所有 PR 都指向 `main`。**请按编号顺序合并**；先合并后面的 PR 会把前面的提交一起带进 `main`。只看某个 PR 自己的改动，用 PR 描述里给出的对比链接。
 Branches are stacked in the order above and every PR targets `main`. **Merge in order**; merging a later PR first also brings in the earlier commits. Each PR description links to a compare view that shows only its own changes.
 
-收尾时建议的完整顺序（含其他两条线，已模拟合并并跑过全部检查）/ Suggested full order at wrap-up, including the other lines (simulated and fully checked): #21 → #22 → #23 → #24 → #25 → #27 → #28 → #29 → #30 → #31 → 收尾 PR / wrap-up PR。
+收尾时建议的完整顺序（含其他两条线，已模拟合并并跑过全部检查）/ Suggested full order at wrap-up, including the other lines (simulated and fully checked): #21 → #22 → #23 → #24 → #25 → #27 → #28 → #29 → #30 → #31 → #32 → #33 → #34。
 
 ## 决策记录 / Decisions
 
@@ -91,5 +91,5 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
   B14 Mall Tycoon: UI, saves, i18n, balance tool, tests and docs built on the earlier core; six core bugs fixed. 107 unit tests, a 19-step e2e; balance: balanced 99% pass, cost-cutting 1% pass and 47% bankrupt.
 - 12-30 晚：所有者要求改名（工具箱中枢 / Toolbox Hub、综合工具箱 / All-in-One Toolbox、物业办公工具台）。内核质量线已在 #25 统一替换并加防回退测试；本线让 C 避开 #25 改动的行，B13 的备份标识改为中性的 `knowledge-base`（#22 补充提交），B10、B14 直接用新名字。
   Evening: rename requested by the owner. #25 (quality line) does the replacement with a regression test; this line keeps its branches clear of #25's lines and renamed B13's backup id.
-- D 收尾：合并 #25；README 中英总览的状态改为合并后的实际状态，补「配套工具」（设计系统、小程序预览器）与验收报告入口；合规说明更正三期生图模型（官方只列 `hy-image-v3.5`）并列为待核对；发布说明草稿补全；脱敏终查（文件 + 全部分支历史 + 私有词表）；新增中英验收报告 `docs/ACCEPTANCE.md`。把全部未合并 PR 按编号顺序模拟合并：无冲突，`npm run check` 通过，8 套浏览器 e2e 全部通过，单测合计 2003 项。
-  D wrap-up: merged #25; README statuses, supporting tools and acceptance link; compliance correction for the phase-3 image model; release notes draft; final sanitization scan; bilingual acceptance report. Simulated merging every open PR in number order: no conflicts, full check and all 8 e2e suites pass, 2003 unit tests in total.
+- D 收尾：合并 #25；README 中英总览的状态改为合并后的实际状态，补「配套工具」（设计系统、小程序预览器）与验收报告入口；合规说明更正三期生图模型（官方只列 `hy-image-v3.5`）并列为待核对；发布说明草稿补全；脱敏终查（文件 + 全部分支历史 + 私有词表）；新增中英验收报告 `docs/ACCEPTANCE.md`。把全部未合并 PR（#21~#34）按编号顺序模拟合并：无冲突，`npm run check` 通过，8 套浏览器 e2e 全部通过，单测合计 2015 项。
+  D wrap-up: merged #25; README statuses, supporting tools and acceptance link; compliance correction for the phase-3 image model; release notes draft; final sanitization scan; bilingual acceptance report. Simulated merging every open PR (#21–#34) in number order: no conflicts, full check and all 8 e2e suites pass, 2015 unit tests in total.
