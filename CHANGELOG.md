@@ -13,27 +13,48 @@
 - 物业安全巡检 PWA `patrol-pwa/`：离线巡检（扫码 / 编码 / 列表打卡、检查项、照片压缩）、异常工单状态机与时间线、8 类 SVG 统计图表、二维码标签、Service Worker 离线与安装、IndexedDB 备份；修复防抖保存在 flush 时丢失待保存文字的 bug；129 项单测 + 20 步端到端测试。/ Patrol PWA with offline check-ins, work-order state machine, SVG statistics, QR labels, offline install, IndexedDB backup; fixed a debounced-save data-loss bug; 129 unit tests and a 20-step e2e.
 - 智能排班求解器 `shift-scheduler/`：约束传播 + 回溯（MRV、Luby 重启）找可行解、模拟退火优化公平性，无解时必要条件检查 + QuickXplain 极小冲突集 + 已验证的最小放宽建议；导出 Excel / CSV / 打印，命令行；122 项单测 + 56 项端到端检查。/ Shift Scheduler: constraint search plus annealing, minimal conflict sets and verified relaxations, Excel / CSV / print, CLI; 122 unit tests and 56 e2e checks.
 - 多模型 AI 聊天工作台 `ai-chat-workbench/`：OpenAI 兼容 / Anthropic / Ollama 接口在设置页填写（Key 只存本机，可选只本次有效，备份默认不含 Key），流式与降级、停止、编辑重发、Markdown 防 XSS，2~4 个模型并排对比与打分，演示模式，导出 Markdown / JSON / HTML；不提供任何代理；133 项单测 + 31 步端到端测试（含本地假 SSE 服务器）。/ AI Chat Workbench: bring-your-own endpoints, streaming, side-by-side comparison, demo mode, Markdown export, no proxy; 133 unit tests and a 31-step e2e.
-- 商场物业办公工具台 `property-office-desk/` v2：排班 / 考勤 / 档案盒 / 夜间抽查，可配置单位与班次、4 套预设、首次向导、轮换填充、借还记录、中英界面；SheetJS 升级到 0.20.3；四类 Excel 导出与 A4 打印在 Chromium 里验证，106 项单测 + 25 步端到端测试。/ Property Office Desk v2 with configurable organization, presets, wizard, rotation fill, borrow history, zh / en UI, SheetJS 0.20.3, exports and printing verified in Chromium.
+- 物业办公工具台 `property-office-desk/` v2：排班 / 考勤 / 档案盒 / 夜间抽查，可配置单位与班次、4 套预设、首次向导、轮换填充、借还记录、中英界面；SheetJS 升级到 0.20.3；四类 Excel 导出与 A4 打印在 Chromium 里验证，106 项单测 + 25 步端到端测试。/ Property Office Desk v2 with configurable organization, presets, wizard, rotation fill, borrow history, zh / en UI, SheetJS 0.20.3, exports and printing verified in Chromium.
 - 开源模板 `cloudbase-miniapp-ai-starter/` 0.2.0：带日期的模型清单（成长计划二期 / 三期）、单次输入长度保护、游客模式演示、预览审查回归修复，341 项单测；目录自带 LICENSE、CI、Issue / PR 模板，可单独拆仓。/ CloudBase AI Starter 0.2.0: dated model catalog, input guard, tourist-mode demo, regression fixes, 341 tests, ready to split into its own repository.
-- 综合工具箱 `miniapp-toolbox/`：AI 对话 / 生图 / 文案工坊 + 19 个本地工具（新增人民币大写、房贷、倒数日、文本对比、进制、颜色、正则、随机），物业安保 / 电商 / 自媒体模板包，首页个性化，演示模式，中英双语，442 项单测。/ All-in-one Toolbox mini program with 19 local tools, industry template packs, home personalization, demo mode, zh / en UI and 442 unit tests.
+- 综合工具箱 `miniapp-toolbox/`：AI 对话 / 生图 / 文案工坊 + 19 个本地工具（新增人民币大写、房贷、倒数日、文本对比、进制、颜色、正则、随机），物业安保 / 电商 / 自媒体模板包，首页个性化，演示模式，中英双语，442 项单测。/ All-in-One Toolbox mini program with 19 local tools, industry template packs, home personalization, demo mode, zh / en UI and 442 unit tests.
 - 仓库开源底座：MIT 许可证、中英文 README、贡献指南、行为准则、安全策略、Issue / PR 模板、CI（lint、格式检查、脱敏扫描、单测）、工程约定与合规说明。
 - 脱敏扫描脚本 `scripts/sanitize-scan.js`：识别小程序原始 ID / AppID、环境 ID 形态、各类密钥、手机号、身份证号、个人邮箱、本机路径，支持仓库外的私有词表。
 - 子项目测试汇总脚本 `scripts/run-tests.js`。
 - 中英双语的工程约定、合规说明、仓库设置建议（`docs/*.en.md`），PROGRESS 中英对照。
 - (EN) Open-source foundation: MIT license, bilingual READMEs, contributing guide, code of conduct, security policy, issue / PR templates, CI, bilingual engineering conventions, compliance notes and repository-settings suggestions.
-- (EN) `scripts/sanitize-scan.js` and `scripts/run-tests.js` (see the quality-line entries above for later hardening).
+- (EN) `scripts/sanitize-scan.js` and `scripts/run-tests.js` (see the core-quality entries below for later hardening).
 - 脱敏扫描支持 git 历史（`--history`、`--all-refs`）：每个提交里的每个文件版本、提交说明，以及作者邮箱检查；新增 URL 账号密码、群机器人 webhook、npm 令牌、配置文件里不带引号的密钥等规则。
+- (EN) The sanitization scan covers the git history (`--history`, `--all-refs`): every file version in every commit, commit messages, and an author email check. New rules for user names and passwords in URLs, group bot webhooks, npm tokens, unquoted secrets in config files and more.
 - 模块规范检查 `scripts/check-modules.js`（`npm run check:modules`），把 CONVENTIONS 里能机器判定的规则放进 CI。
+- (EN) Module conventions check `scripts/check-modules.js` (`npm run check:modules`), which puts the rules in CONVENTIONS that a machine can check into CI.
 - CI 增加 git 历史扫描和 gitleaks 第二道扫描；Action 固定到提交 SHA，由 Dependabot 每月升级。
+- (EN) CI adds the git history scan and gitleaks as a second scan; Actions are pinned to commit SHAs and upgraded monthly by Dependabot.
 - 质量基线与审查清单 `docs/QUALITY.md`、开发常见问题 `docs/DEV-FAQ.md`、审查报告 `docs/reviews/`。
+- (EN) Quality baseline and review checklist `docs/QUALITY.md`, developer FAQ `docs/DEV-FAQ.md` and review reports `docs/reviews/`.
+
+### 变更 / Changed
+
+- 展示名统一改为中性名，不再用人名打头：仓库总称「工具箱中枢 / Toolbox Hub」，小程序「综合工具箱 / All-in-One Toolbox」，办公台「物业办公工具台 / Property Office Desk」，设计系统「工具箱中枢设计系统 / Toolbox Hub Design System」；README、界面标题、文档、示例称呼、截图和社交预览图同步更新。仓库地址暂不变。
+- (EN) Display names are now neutral and no longer start with a personal name: "Toolbox Hub / 工具箱中枢" for the repository, "All-in-One Toolbox / 综合工具箱" for the mini program, "Property Office Desk / 物业办公工具台" and "Toolbox Hub Design System / 工具箱中枢设计系统". READMEs, UI titles, docs, demo greetings, screenshots and the social preview are updated. The repository URL is unchanged for now.
+- 内核质量线的文档全部中英两份（`docs/QUALITY.en.md`、`docs/DEV-FAQ.en.md`、`docs/reviews/*.en.md`）；脱敏扫描、模块规范检查、测试汇总的命令行输出中英双语；根目录 `npm run lint` 始终用根配置，模块自带的 ESLint 配置不再放宽检查。
+- (EN) Core-quality docs now come in Chinese and English (`docs/QUALITY.en.md`, `docs/DEV-FAQ.en.md`, `docs/reviews/*.en.md`); the sanitization scan, module conventions check and test runner print bilingual output; the root `npm run lint` always uses the root config, so a module's own ESLint config can no longer relax the rules.
 
 ### 修复 / Fixed
 
 - 脱敏扫描：参数拼错、`--deny-file` 漏写路径、放过清单写错时不再「什么都没查就显示通过」，改为报错退出（退出码 2）；`**/` 不再匹配半个目录名；`+86` 前缀和带分隔符的手机号、带符号的密码不再漏报；私有词表命中不再露出词的头尾字符。
+- (EN) Sanitization scan: a misspelled argument, a missing path after `--deny-file` or a malformed allow list no longer "checks nothing and reports a pass"; the scan now stops with an error (exit code 2). `**/` no longer matches part of a folder name; phone numbers with a `+86` prefix or separators, and passwords with symbols, are no longer missed; private word list hits no longer show the first and last characters of the word.
 - `run-tests.js --only` 写错文件夹名时报错，不再显示通过。
+- (EN) `run-tests.js --only` with a misspelled folder name is an error instead of a pass.
 - `npm run lint` 有警告时也会失败。
+- (EN) `npm run lint` also fails on warnings.
 - CI 历史扫描：GitHub 网页合并生成的标题 `Merge pull request #N from <账号名>/<分支>` 里的账号名改为警告，不再让之后每个 PR 的 CI 都失败；提交 SHA 里恰好出现的 11 位数字不再被当成手机号。复盘见 `docs/reviews/incident-2026-12-30-ci.md`。
+- (EN) CI history scan: the account name in the title that GitHub generates for web merges, `Merge pull request #N from <account>/<branch>`, is now a warning, so it no longer fails CI on every later PR; 11 digits that happen to appear in a commit SHA are no longer taken for a phone number. Incident review: `docs/reviews/incident-2026-12-30-ci.md`.
 - CI 里某一项检查失败时，其余检查照常运行，一次就能看到全部问题。
+- (EN) When one CI check fails, the other checks still run, so one CI run shows every problem.
 - 脱敏扫描（第三轮独立审查，详见 `docs/reviews/round3-tooling.md`）：二进制文件、没有 BOM 的 UTF-16、GBK 文本、zip / xlsx / docx / gzip 不再漏查；文件路径、提交者信息、附注标签也扫描；私有词表编码不对或为空时报错；历史里按文件出现过的每个路径扫描；补上 docker-compose、Dockerfile、PHP、微信支付密钥等写法；扫描没能完成时退出码 2。
-- 模块规范检查：CSP 检查取值（`default-src` 只能是 `'self'`）；HTML 按浏览器的方式分词；补上 `<base>`、SVG、`image-set()` 等写法；`scripts.test` 对不上文件时报错；长页面不再变慢。
+- (EN) Sanitization scan (round 3, independent review; details in `docs/reviews/round3-tooling.md`): binary files, UTF-16 without a BOM, GBK text and zip / xlsx / docx / gzip are no longer missed; file paths, author and committer info and annotated tags are scanned too; a private word list with the wrong encoding or no words is an error; the history is scanned under every path a file has had; docker-compose, Dockerfile, PHP, WeChat Pay keys and similar forms are now caught; a scan that cannot finish exits with code 2.
+- 模块规范检查：CSP 检查取值（`default-src` 只能是 `'self'` 或 `'none'`）；HTML 按浏览器的方式分词；补上 `<base>`、SVG、`image-set()` 等写法；`scripts.test` 对不上文件时报错；长页面不再变慢。
+- (EN) Module conventions check: the CSP check looks at the values (`default-src` may only be `'self'` or `'none'`); HTML is tokenized the way browsers do it; `<base>`, SVG, `image-set()` and similar forms are now caught; a `scripts.test` that matches no files is an error; long pages are no longer slow.
 - `run-tests.js`：每个子项目默认 300 秒超时；显示 npm 自己的报错。
+- (EN) `run-tests.js`: each subproject has a 300-second timeout by default; npm's own errors are shown.
+- 第四轮审查修复（报告见 `docs/reviews/`）：界面线预览器与设计系统 25 项（#8、#9）；综合工具箱与 CloudBase AI 小程序模板 17 项，含对话页清空后新消息不保存、备份导入原型键损坏图库、JSON 大数被改（#18、#19）；排班求解器 8 项，含锁定格被传播强制指派时有解项目被判成无解（#32）。
+- (EN) Review round 4 fixes (reports in `docs/reviews/`): 25 in the UI line's previewer and design system (#8, #9); 17 in the All-in-One Toolbox and the CloudBase AI Starter, including new chat messages lost after clearing history, gallery corruption from prototype keys in backups and big numbers changed by the JSON tool (#18, #19); 8 in the shift scheduler, including solvable projects reported as infeasible when propagation had already assigned a locked cell (#32).

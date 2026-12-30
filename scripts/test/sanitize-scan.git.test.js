@@ -155,7 +155,7 @@ test('--all-refs：附注标签的说明、打标签的人、分支名都扫描'
     const files = jsonOf(res)
       .findings.map((f) => f.file.replace(/[0-9a-f]{12}/, '<id>'))
       .sort();
-    assert.deepStrictEqual(files, ['引用名 refs/heads/fix-1*********8', '标签说明 <id>']);
+    assert.deepStrictEqual(files, ['引用名 / ref name refs/heads/fix-1*********8', '标签说明 / tag message <id>']);
   });
 });
 
@@ -252,7 +252,10 @@ test('仓库损坏（对象读不出来）时退出码 2，只打印一行原因
     fs.rmSync(path.join(root, '.git', 'objects', head.slice(0, 2), head.slice(2)));
     const res = runMain(['--history'], root);
     assert.strictEqual(res.code, 2);
-    assert.match(res.err, /^脱敏扫描：扫描没有完成，结果不可信：git \S+ 失败/);
+    assert.match(
+      res.err,
+      /^脱敏扫描 \/ sanitize scan: 扫描没有完成，结果不可信 \/ the scan did not finish, so the result cannot be trusted: git (\S+) 失败 \/ git \1 failed/
+    );
     assert.strictEqual(res.err.split('\n').length, 1, '不带调用栈和 git 的标准输出');
   });
 });

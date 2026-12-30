@@ -1,7 +1,7 @@
 /* global Component */
 /**
  * 空状态：<dl-empty icon="calendar-duo" title="还没有排班" desc="新建第一张，或者导入上个月的" action-text="新建排班" bind:action="onCreate" />
- * 接口与 dinglaoban-toolbox 的 dl-empty 一致（icon / title / desc / actionText / theme，事件 action）。
+ * 接口与旧版综合工具箱的 dl-empty 一致（icon / title / desc / actionText / theme，事件 action）。
  * 写法要求：说清为什么是空的、下一步做什么；有下一步时一定给按钮。
  */
 const ui = require('../../utils/dl-ui');

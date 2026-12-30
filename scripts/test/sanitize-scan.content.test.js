@@ -181,13 +181,20 @@ test('gzip 展开后扫描；嵌套的 zip 也展开', () => {
 test('无法检查的压缩内容会列在「跳过」里，不会悄悄当成干净', () => {
   const ctx = scanner.createContext();
   const enc = scanner.scanContent(ctx, 'a.zip', makeZip({ 'secret.txt': 'x' }, { encrypted: ['secret.txt'] }));
-  assert.match(enc.skipped.join('\n'), /a\.zip!secret\.txt：加密条目，无法检查/);
+  assert.match(enc.skipped.join('\n'), /a\.zip!secret\.txt：加密条目，无法检查 \/ encrypted entry, cannot be checked/);
   const odd = scanner.scanContent(ctx, 'b.zip', makeZip({ 'x.txt': 'x' }, { method: { 'x.txt': 14 } }));
-  assert.match(odd.skipped.join('\n'), /压缩方式 14 不支持/);
+  assert.match(odd.skipped.join('\n'), /压缩方式 14 不支持，无法检查 \/ compression method 14 is not supported/);
   const sevenZip = scanner.scanContent(ctx, 'c.7z', Buffer.from([0x37, 0x7a, 0xbc, 0xaf, 0x27, 0x1c, 0, 4]));
-  assert.match(sevenZip.skipped.join('\n'), /c\.7z（7z 格式无法展开，只查了私有词表）/);
+  assert.match(
+    sevenZip.skipped.join('\n'),
+    /c\.7z（7z 格式无法展开，只查了私有词表 \/ 7z files cannot be unpacked; only the private word list was checked）/
+  );
   const broken = scanner.scanContent(ctx, 'd.zip', Buffer.from('PK\x03\x04 not really a zip'));
   assert.match(broken.skipped.join('\n'), /d\.zip（zip 无法展开（找不到 zip 目录/);
+  assert.match(
+    broken.skipped.join('\n'),
+    / \/ zip cannot be unpacked \(zip directory not found; the file is incomplete/
+  );
 });
 
 test('压缩炸弹：展开后的总大小、嵌套层数都有上限', () => {
@@ -271,7 +278,10 @@ test('文件名、目录名里的手机号和私有词也算命中，输出的�
       const json = JSON.parse(res.out);
       const rules = json.findings.map((f) => f.rule).sort();
       assert.deepStrictEqual(rules, ['cn-mobile', 'deny-list']);
-      assert.ok(json.findings.every((f) => f.desc.endsWith('（文件路径里）')));
+      assert.ok(
+        json.findings.every((f) => /（文件路径里） \/ .+ \(in a file path\)$/.test(f.desc)),
+        json.findings.map((f) => f.desc).join('\n')
+      );
       assert.ok(!res.out.includes(PHONE) && !res.out.includes(WORD), '路径里的敏感内容要掩码');
     } finally {
       fs.rmSync(deny, { force: true });
@@ -392,7 +402,10 @@ test('git 仓库里：明确指定的文件即使被忽略也扫描；目录里�
       assert.strictEqual(runMain(['secret.txt'], root).code, 1, '明确指定时扫描');
       const res = runMain(['build'], root);
       assert.strictEqual(res.code, 0);
-      assert.match(res.out, /build（目录里的文件都被 \.gitignore 忽略，没有扫描）/);
+      assert.match(
+        res.out,
+        /build（目录里的文件都被 \.gitignore 忽略，没有扫描 \/ every file in this folder is ignored by \.gitignore, not scanned）/
+      );
     }
   );
 });

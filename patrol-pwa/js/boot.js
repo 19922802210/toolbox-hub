@@ -66,7 +66,7 @@
     el.setAttribute('data-size', prefs.large ? 'large' : 'normal');
     if (lang) el.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
     const meta = root.document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1220' : '#0f766e');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#121010' : '#f2620d');
   }
 
   const state = read();

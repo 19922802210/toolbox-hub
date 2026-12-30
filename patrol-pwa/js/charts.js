@@ -17,17 +17,17 @@
     const cs = getComputedStyle(document.documentElement);
     const v = (n, d) => cs.getPropertyValue(n).trim() || d;
     return {
-      text: v('--text', '#0f172a'),
-      muted: v('--text-3', '#64748b'),
-      grid: v('--chart-grid', '#e5e9f0'),
+      text: v('--text', '#1e1a16'),
+      muted: v('--text-3', '#776e66'),
+      grid: v('--chart-grid', '#ece7e1'),
       surface: v('--surface', '#ffffff'),
-      series: [1, 2, 3, 4, 5, 6].map((i) => v('--chart-' + i, '#0f766e')),
-      ok: v('--ok', '#15803d'),
-      warn: v('--warn', '#b45309'),
-      danger: v('--danger', '#dc2626'),
-      heatZero: v('--heat-zero', '#f1f5f9'),
-      heatLow: v('--heat-low', '#fde7d9'),
-      heatHigh: v('--heat-high', '#b91c1c')
+      series: [1, 2, 3, 4, 5, 6].map((i) => v('--chart-' + i, '#f2620d')),
+      ok: v('--ok', '#167a46'),
+      warn: v('--warn', '#8c6000'),
+      danger: v('--danger', '#bc2328'),
+      heatZero: v('--heat-zero', '#f2efeb'),
+      heatLow: v('--heat-low', '#ffe2cc'),
+      heatHigh: v('--heat-high', '#bc2328')
     };
   }
 

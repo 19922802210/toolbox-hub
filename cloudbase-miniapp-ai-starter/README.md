@@ -46,6 +46,8 @@
 |---|---|---|---|
 | ![文案工坊](docs/screenshots/copy-light.png) | ![工具箱](docs/screenshots/tools-dark.png) | ![JSON 工具](docs/screenshots/tool-json-light.png) | ![英文设置](docs/screenshots/settings-en-light.png) |
 
+界面配色取自仓库的设计系统 [`design-system`](../design-system/README.md)（暖灰底、橙色点缀，深浅两套）。色值直接写在 `styles/theme.wxss`，单独拆仓后也不依赖它。全部 24 个页面的无假按钮巡检见 [`docs/ui-audit.md`](docs/ui-audit.md)：205 个可点元素 0 缺方法 0 报错，6 个 ⚠ 已人工确认。
+
 ## 快速开始
 
 ### 第 1 步：下载

@@ -6,13 +6,13 @@
 
 「综合工具箱」是面向最终用户的成品小程序（装上就能用），和开源模板 `cloudbase-miniapp-ai-starter` 共用同一套底座（AI 对话、生图、文案工坊、11 个本地工具、演示模式、中英双语、带日期的模型清单、单次输入长度保护）。本模块在底座之上增加工具箱独有的功能；底座修复与模板同步。
 
-English: All-in-one Toolbox is the end-user edition built on the same base as the open-source template. This document lists what the toolbox adds.
+English: All-in-One Toolbox is the end-user edition built on the same base as the open-source template. This document lists what the toolbox adds.
 
 ## 范围 / Scope
 
 | 编号 | 需求 | 验收 |
 |---|---|---|
-| R1 | 品牌与身份：显示名「综合工具箱 / All-in-one Toolbox」（app.json、语言包、关于页、我的页）；`projectname` 为 `miniapp-toolbox`，`appid` 为 `touristappid`；`package.json` 名称 `miniapp-toolbox`、版本 0.1.0、无开发依赖与 lint 脚本；去掉可单独拆仓用的开源文件 | `tb-pages.test.js`「品牌」用例 |
+| R1 | 品牌与身份：显示名「综合工具箱 / All-in-One Toolbox」（app.json、语言包、关于页、我的页）；`projectname` 为 `miniapp-toolbox`，`appid` 为 `touristappid`；`package.json` 名称 `miniapp-toolbox`、版本 0.1.0、无开发依赖与 lint 脚本；去掉可单独拆仓用的开源文件 | `tb-pages.test.js`「品牌」用例 |
 | R2 | 8 个纯本地工具：rmb、loan、countdown、diff、radix、color、regex、random。每个都有四件套页面、`logic.js` 纯函数、中英文案、注册到 `config/tools.js` 与 `app.json`、单测；结果可一键复制；输入有校验和清晰的错误提示 | `tb-<工具>.test.js`、`tb-tool-pages.test.js`、底座 `c4-pages.test.js` 对全部工具的静态检查 |
 | R2.1 | 人民币大写：到分、含零读法、整、负数、最大值；数字千分位 | 官方示例与边界用例 |
 | R2.2 | 房贷：等额本息、等额本金；期数、年利率、前 N 期明细、总利息 | 0 利率、1 期、360 期、600 期 |

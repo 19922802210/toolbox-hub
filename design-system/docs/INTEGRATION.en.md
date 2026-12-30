@@ -12,9 +12,9 @@ node design-system/scripts/doctor.js <module-dir> --lang en
 
 For mini programs it checks that the component library is synced and current, that `app.wxss` imports `dl-tokens.wxss`, `darkmode`, the native navigation bar and window colors, and the custom tab bar. For web modules it checks that `vendor/dl-ui/` is current, the stylesheet order, where the adapter sits, `dl-ui.js` with `DlUI.theme.init()`, and whether the CSP `img-src` allows `data:` (icons need it). Hard-coded colors and pages without the theme behavior are listed as hints. Without `--lang en` the report is in Chinese; `--json` includes both languages.
 
-## Mini program modules (dinglaoban-toolbox family as the example)
+## Mini program modules (the earlier All-in-One Toolbox family as the example)
 
-Walked through end to end on local copies of the dinglaoban-toolbox mini program templates (see "Verification" below).
+Walked through end to end on local copies of the earlier All-in-One Toolbox mini program templates (see "Verification" below).
 
 1. **Sync the component library**
 
@@ -56,8 +56,8 @@ Walked through end to end on local copies of the dinglaoban-toolbox mini program
 
 ### Verification
 
-- A local copy of the dinglaoban-toolbox mini program template (`cloudbase-miniapp-ai-starter`), steps 1 and 2: home, chat, toolbox and me render correctly in wx-preview, light and dark both switched to the new palette, and chat bubbles, code blocks and the demo bar picked it up through the legacy aliases with no page changes.
-- A local copy of the dinglaoban-toolbox "综合工具箱" (the source of A1 `miniapp-toolbox`), steps 1–3: its pages use 24 CSS variables; the 21 color and shadow variables all have aliases, and the other 3 motion variables are defined in the module's own `app.wxss` and unaffected. After switching the native navigation bar colors and the tab bar as described above, home, chat, toolbox, me, settings, the JSON tool and the copy page look right in light and dark, and an audit of 52 tappable elements on the three tab pages found 0 missing handlers and 0 errors. This rehearsal found that the `image` and `toolbox` tab icons had no filled versions (added to the icon set, and `dl-tabbar` now falls back to the outline icon) and that the navigation bar color needs its own change (now in step 2).
+- A local copy of the earlier All-in-One Toolbox mini program template (`cloudbase-miniapp-ai-starter`), steps 1 and 2: home, chat, toolbox and me render correctly in wx-preview, light and dark both switched to the new palette, and chat bubbles, code blocks and the demo bar picked it up through the legacy aliases with no page changes.
+- A local copy of the earlier All-in-One Toolbox (综合工具箱, the source of A1 `miniapp-toolbox`), steps 1–3: its pages use 24 CSS variables; the 21 color and shadow variables all have aliases, and the other 3 motion variables are defined in the module's own `app.wxss` and unaffected. After switching the native navigation bar colors and the tab bar as described above, home, chat, toolbox, me, settings, the JSON tool and the copy page look right in light and dark, and an audit of 52 tappable elements on the three tab pages found 0 missing handlers and 0 errors. This rehearsal found that the `image` and `toolbox` tab icons had no filled versions (added to the icon set, and `dl-tabbar` now falls back to the outline icon) and that the navigation bar color needs its own change (now in step 2).
 - Neither copy enters the repository, and none of their config files were copied.
 
 ## Web modules
@@ -77,7 +77,7 @@ Walked through end to end on local copies of the dinglaoban-toolbox mini program
 
 3. **Put the adapter on pages that already exist** (fastest): `sync.js web <module> --adapter` also copies `dl-adapter.css`, which goes **after** the module's styles. It maps common class names (`.topbar .nav .btn .btn-primary .card .input .state .modal .toast .tbl .notice`) and variables (`--bg --card --text --muted --border --primary`) onto the design system with no HTML or JS changes: frosted top bar, pill navigation, orange primary buttons, card title accents, empty states with a halo, rounded dialogs, pill toasts, and a floating bottom nav on phones. When class names differ, copy it to the module's `css/ui-polish.css` and edit.
 
-   Verified on a copy of the dinglaoban-toolbox office desk app (商场物业办公工具台): the home page and the shift table look right at 1280 wide (desktop) and 390 wide (phone, dark).
+   Verified on a copy of the earlier Property Office Desk app (物业办公工具台): the home page and the shift table look right at 1280 wide (desktop) and 390 wide (phone, dark).
 
 4. **Map variables**: point the module's own color variables at the tokens, for example
 
@@ -107,3 +107,19 @@ The rules are in [D-25](DECISIONS.en.md):
 2. Module not merged yet: branch from the matching `hub/*` branch and set that `hub/*` branch as the PR base, so the PR shows only UI changes; the PR description says "do not merge into `hub/*`", and the base is switched to `main` once the module is merged.
 3. The UI line never pushes commits to any `hub/*` branch and does not change module features; anything that needs a feature change is listed in the PR for the main build.
 4. Each module PR includes: the synced `vendor/dl-ui/` (web) or `dl-*` components (mini program), page style adjustments, light / dark screenshots in `docs/screenshots/` (plus an English set for README.en.md when the module has an English interface), the `docs/ui-audit.md` report, and updated screenshot tables in README / README.en. PR descriptions are in Chinese and English.
+5. If the `hub/*` branch a PR targets has already been merged into `main` before the PR merges, its changes never reach `main`: branch from `main`, cherry-pick the same commit and reopen the PR ([D-32](DECISIONS.en.md)).
+
+### Integration record (wrap-up)
+
+At wrap-up every module changed its palette only, per [D-29](DECISIONS.en.md); web modules use `primary-text` as their primary, per [D-30](DECISIONS.en.md). Each module ran its own unit tests, its end-to-end test (web) or the `tools/wx-preview` audit (mini programs), and re-shot its README screenshots.
+
+| Module | PR | What changed | UI checks |
+|---|---|---|---|
+| A1 All-in-One Toolbox `miniapp-toolbox` | #14 (reached `main` with #7) | `styles/theme.wxss`, the `dl-icon` color table, window and tab bar colors; fixed the English screenshot | 34 pages, 310 tappable elements audited, 0 missing handlers, 0 errors, 8 ⚠ checked by hand |
+| A2 CloudBase AI Starter `cloudbase-miniapp-ai-starter` | #21 (follows #16) | Same as A1 | 24 pages, 205 tappable elements audited, 0 missing handlers, 0 errors, 6 ⚠ checked by hand |
+| A3 Property Office Desk (物业办公工具台) `property-office-desk` | #17 | The three token blocks; the module's own contrast test passes | 25 end-to-end steps, button check on 37 views |
+| B11 AI Chat Workbench `ai-chat-workbench` | #20 | Token blocks, hard-coded code-block and toast colors, orange logo | 31 end-to-end steps, including no dead buttons on settings pages |
+| B8 Shift Scheduler `shift-scheduler` | #23 | Token blocks, 7 hard-coded colors, orange logo | 56 end-to-end checks |
+| B12 Patrol PWA `patrol-pwa` | #24 | Token blocks, large-text overrides, app icons, `theme-color`; Service Worker fingerprint updated | 20 end-to-end steps |
+
+To run the web modules' end-to-end tests in this repository, point `PLAYWRIGHT_CORE_PATH` at `tools/wx-preview/node_modules/playwright-core` and use `FONTCONFIG_FILE=tools/wx-preview/.cache/fonts.conf` for Chinese fonts (downloaded by `tools/wx-preview`); without it, Chinese text is blank in screenshots.

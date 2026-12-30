@@ -1,5 +1,5 @@
 /**
- * 丁老板设计系统 · 网页交互 dl-ui.js（经典脚本 + UMD，双击 index.html 也能用）
+ * 工具箱中枢设计系统 · 网页交互 dl-ui.js（经典脚本 + UMD，双击 index.html 也能用）
  *
  * 全局变量 DlUI，Node 里 require 得到同一个对象（纯函数部分可单测）。
  * 只用 textContent / createElement 拼界面，不把外部文本当 HTML；不写 style 属性，CSP 只开 'self' 也能用。

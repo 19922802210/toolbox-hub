@@ -114,8 +114,8 @@ test('package.json 写坏、字段不全时报错，并列出缺哪些字段', (
 
 test('name 不要求与文件夹名相同（约定里没有这条），带前缀或 scope 都可以', () => {
   const pkg = (name) => JSON.stringify({ ...JSON.parse(goodModule()['package.json']), name });
-  assert.deepStrictEqual(problemsOf({ ...goodModule(), 'package.json': pkg('dinglaoban-demo-tool') }), []);
-  assert.deepStrictEqual(problemsOf({ ...goodModule(), 'package.json': pkg('@dinglaoban/demo-tool') }), []);
+  assert.deepStrictEqual(problemsOf({ ...goodModule(), 'package.json': pkg('toolbox-hub-demo-tool') }), []);
+  assert.deepStrictEqual(problemsOf({ ...goodModule(), 'package.json': pkg('@toolbox-hub/demo-tool') }), []);
 });
 
 test('scripts.test 必须直接用 node 运行，不能依赖 npm install 后才有的命令', () => {
@@ -274,8 +274,8 @@ test('命令行：错误时退出码 1，--strict 时警告也算；--json 输�
   withRepo({ 'demo-tool': goodModule(), 'warn-only': warnOnly }, (root) => {
     const normal = run([], root);
     assert.strictEqual(normal.code, 0);
-    assert.match(normal.out, /2 个模块，错误 0 处，警告 1 处/);
-    assert.match(normal.out, /警告 \[lib-license\]/);
+    assert.match(normal.out, /2 个模块，错误 0 处，警告 1 处。 \/ 2 modules, 0 errors, 1 warning\./);
+    assert.match(normal.out, /警告 \/ warning \[lib-license\] lib\/ 里有第三方文件.* \/ lib\/ has third-party files/);
     assert.strictEqual(run(['--strict'], root).code, 1);
     const json = JSON.parse(run(['--json', 'demo-tool'], root).out);
     assert.deepStrictEqual(json, { results: [{ module: 'demo-tool', problems: [] }], errors: 0, warnings: 0 });
@@ -285,7 +285,10 @@ test('命令行：错误时退出码 1，--strict 时警告也算；--json 输�
   withRepo({ broken }, (root) => {
     const res = run([], root);
     assert.strictEqual(res.code, 1);
-    assert.match(res.out, /^broken\n {2}错误 \[readme-en\]/m);
+    assert.match(
+      res.out,
+      /^broken\n {2}错误 \/ error \[readme-en\] 缺少英文说明 README\.en\.md \/ the English README/m
+    );
   });
 });
 
@@ -294,7 +297,10 @@ test('命令行：参数写错、模块不存在时退出码 2；没有模块时
     assert.strictEqual(run(['--stirct'], root).code, 2);
     const res = run(['demo-tol'], root);
     assert.strictEqual(res.code, 2);
-    assert.match(res.err, /不是模块文件夹：demo-tol（现有：demo-tool）/);
+    assert.match(
+      res.err,
+      /^模块规范检查 \/ module check: 不是模块文件夹 \/ not a module folder: demo-tol（现有 \/ available: demo-tool）$/
+    );
     assert.strictEqual(run(['demo-tool/'], root).code, 0, '允许结尾带斜杠');
     assert.strictEqual(run(['--help'], root).code, 0);
   });
@@ -302,5 +308,6 @@ test('命令行：参数写错、模块不存在时退出码 2；没有模块时
     const res = run([], root);
     assert.strictEqual(res.code, 0);
     assert.match(res.out, /还没有模块/);
+    assert.match(res.out, /no modules yet/);
   });
 });
