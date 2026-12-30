@@ -9,6 +9,9 @@
 - 仓库开源底座：MIT 许可证、中英文 README、贡献指南、行为准则、安全策略、Issue / PR 模板、CI（lint、格式检查、脱敏扫描、单测）、工程约定与合规说明。
 - 脱敏扫描脚本 `scripts/sanitize-scan.js`：识别小程序原始 ID / AppID、环境 ID 形态、各类密钥、手机号、身份证号、个人邮箱、本机路径，支持仓库外的私有词表。
 - 子项目测试汇总脚本 `scripts/run-tests.js`。
+- 中英双语的工程约定、合规说明、仓库设置建议（`docs/*.en.md`），PROGRESS 中英对照。
+- (EN) Open-source foundation: MIT license, bilingual READMEs, contributing guide, code of conduct, security policy, issue / PR templates, CI, bilingual engineering conventions, compliance notes and repository-settings suggestions.
+- (EN) `scripts/sanitize-scan.js` and `scripts/run-tests.js` (see the quality-line entries above for later hardening).
 - 脱敏扫描支持 git 历史（`--history`、`--all-refs`）：每个提交里的每个文件版本、提交说明，以及作者邮箱检查；新增 URL 账号密码、群机器人 webhook、npm 令牌、配置文件里不带引号的密钥等规则。
 - 模块规范检查 `scripts/check-modules.js`（`npm run check:modules`），把 CONVENTIONS 里能机器判定的规则放进 CI。
 - CI 增加 git 历史扫描和 gitleaks 第二道扫描；Action 固定到提交 SHA，由 Dependabot 每月升级。
