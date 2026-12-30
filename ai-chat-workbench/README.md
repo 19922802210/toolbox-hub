@@ -257,7 +257,7 @@ Key 只存在你的浏览器里，只发往你填写的地址。localStorage 是
 
 | 已验证（真的跑过） | 模拟验证（用假环境跑过） | 未验证（没有条件） |
 |---|---|---|
-| `npm test`：10 个测试文件、131 个用例全部通过（Node 24 与 Node 22；用时约 4 秒，不访问外网） | 三种接口类型（OpenAI 兼容、Anthropic Messages、Ollama 原生）的流式、整段、降级、停止、超时、401 / 429 / 500 等错误：单测用假 fetch，e2e 和回环测试用本机假服务器 | 真实云端服务商（OpenAI、Anthropic、DeepSeek、Kimi、智谱、通义千问）：没有账号和 Key，未调用 |
+| `npm test`：10 个测试文件、133 个用例全部通过（Node 24 与 Node 22；用时约 4 秒，不访问外网） | 三种接口类型（OpenAI 兼容、Anthropic Messages、Ollama 原生）的流式、整段、降级、停止、超时、401 / 429 / 500 等错误：单测用假 fetch，e2e 和回环测试用本机假服务器 | 真实云端服务商（OpenAI、Anthropic、DeepSeek、Kimi、智谱、通义千问）：没有账号和 Key，未调用 |
 | `npm run test:e2e`：无头 Chromium 打开 `file://` 页面走完 31 步——演示对话 → 停止 → 重新生成 → 参数 → 编辑重发 → 导出会话 Markdown（检查文件内容）→ 三模型并排对比 → 打分 / 最佳 → 复制代码 → 拖动栏宽 → 导出对比 Markdown / HTML → 深色 / 手机 / 英文界面 → 接口设置（错误 Key 得 401、获取模型列表、测试连接）→ OpenAI 兼容、Anthropic（Key 只存 sessionStorage）、Ollama 三种接口的真实流式对话 → HTTP 500 提示与重试 → 备份导出（不含 Key）/ 坏文件被拒 → 合并导入不覆盖本机较新的会话（刷新后检查）→ 150 条长会话分段渲染 → 会话菜单 → 提示词 → 搜索 → 断网提示 → 刷新后数据仍在 → 清除所有 Key；全程无控制台错误、无未捕获异常，约 30 秒 | 浏览器发出的请求头：不带 Cookie 和 Referer、`file://` 页面的 Origin 为 `null`、Anthropic 带 `x-api-key` / `anthropic-version` / 浏览器直连头（假服务器记录到） | 各服务商是否允许浏览器跨域调用（CORS） |
 | 12 张截图：中英文、深浅主题、桌面 1280×800 与手机 390×844（见上方和英文 README） | 存储写满、IndexedDB 不可用时的降级（代码路径有，未在浏览器里制造写满） | 真实的 Ollama / LM Studio，以及 `npm run serve` 配合 Ollama 默认来源设置 |
 | 360 / 390 / 768 / 1920 宽度下聊天、对比、设置三个界面没有横向溢出（脚本检查） | | Chromium 以外的浏览器（Firefox、Safari、Edge）、真实手机与触屏、中文输入法组合输入 |

@@ -95,3 +95,8 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
   D wrap-up: merged #25; README statuses, supporting tools and acceptance link; compliance correction for the phase-3 image model; release notes draft; final sanitization scan; bilingual acceptance report. Simulated merging every open PR (#21–#34) in number order: no conflicts, full check and all 8 e2e suites pass, 2015 unit tests in total.
 - 12-30 晚：所有者合并 #21~#25、#28、#29、#32、#33。本线把最新 `main` 依次合并进 C → B10 → B14 → D（git 没有报文本冲突，GitHub 显示的冲突状态在推送后消失），四个分支各自自测通过。#29 合进的是 `hub/b13-knowledge-base`，没有进 `main`，已在验收报告里提示。
   Evening: the owner merged #21–#25, #28, #29, #32 and #33. The latest `main` was merged into C → B10 → B14 → D in turn (no textual conflicts) and each branch passed its self-test. #29 went into `hub/b13-knowledge-base`, not `main`; flagged in the acceptance report.
+
+### 2026-12-31
+
+- 终审验收测试（`main` 32779fb，#21~#34 全部合并后）：`npm run check`、2015 项单测、8 套浏览器 e2e、两个小程序自检、二期共享模块、设计系统产物、平衡脚本、GitHub CI 全部通过；脱敏（文件 + 全部分支历史 + 私有词表）文件内容 0 命中；用当前代码重拍 107 张截图对比，提交的截图与代码一致。修复：合入没进 `main` 的 #29（知识库配色）、3 个 README 的过时测试数量、7 篇文档里只有中文的段落。报告见 `docs/ACCEPTANCE-TEST.md`。
+  Final acceptance test on `main` 32779fb: full check, 2015 unit tests, 8 e2e suites, self-checks and CI pass; 0 hits in file contents; re-shot screenshots match the code. Fixed: #29 brought into `main`, stale test counts in 3 READMEs, Chinese-only passages in 7 docs. Report: `docs/ACCEPTANCE-TEST.en.md`.

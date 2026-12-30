@@ -2,6 +2,8 @@
 
 [简体中文](ACCEPTANCE.md) | English
 
+> The final acceptance test (2026-12-31, after every PR was merged) is reported in [ACCEPTANCE-TEST.en.md](ACCEPTANCE-TEST.en.md).
+
 Date: 2026-12-30 (evening, UTC+8). Scope: A1–A3, B8, B10–B14, C and D, which this session owns. Tasks 3–7 belong to another session and task 9 was not assigned here. The repository stays private, no Release was published and nothing was deployed.
 
 ## 1. What is done
