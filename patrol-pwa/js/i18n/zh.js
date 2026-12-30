@@ -710,7 +710,7 @@
     '双击打开时浏览器不允许安装和离线缓存。需要安装到手机桌面时，请按 README 用 npm run serve 或任何 https 静态服务打开。',
   'settings.about': '关于',
   'settings.aboutText':
-    '物业安全巡检是 dinglaoban-hub 开源项目里的一个模块：离线巡检打卡、检查项、异常转工单与统计图表。',
+    '物业安全巡检是工具箱中枢（Toolbox Hub）开源项目里的一个模块：离线巡检打卡、检查项、异常转工单与统计图表。',
   'settings.license': 'MIT 许可证 © 2026 Xiaoding Studio',
   'settings.privacy': '没有服务器、没有统计脚本、不加载外部资源；所有数据只保存在这台设备的浏览器里。',
 
