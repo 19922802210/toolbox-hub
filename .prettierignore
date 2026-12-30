@@ -1,0 +1,11 @@
+# 不参与格式化：依赖、锁文件、第三方库原文、Markdown 与 WXML（保持手写排版）、截图
+node_modules/
+package-lock.json
+**/lib/
+**/vendor/
+*.min.js
+**/utils/qrcode.js
+*.md
+*.wxml
+**/docs/screenshots/
+coverage/

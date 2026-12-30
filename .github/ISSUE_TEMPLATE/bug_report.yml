@@ -1,0 +1,65 @@
+name: Bug 报告 / Bug report
+description: 功能不正常、报错、显示错乱 / Something is broken
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请确认：**不要贴密钥、AppID、云开发环境 ID、手机号、真实姓名**，截图请先打码。安全漏洞请按 SECURITY.md 私下报告。
+        Please do not paste keys, AppIDs, environment IDs, phone numbers or real names. Report security issues privately (see SECURITY.md).
+  - type: dropdown
+    id: module
+    attributes:
+      label: 模块 / Module
+      options:
+        - miniapp-toolbox（综合工具箱）
+        - cloudbase-miniapp-ai-starter（小程序模板）
+        - property-office-desk（物业办公工具台）
+        - shift-scheduler（排班求解器）
+        - brand-studio（品牌设计生成器）
+        - ai-chat-workbench（AI 聊天工作台）
+        - patrol-pwa（安全巡检 PWA）
+        - knowledge-base（个人知识库）
+        - mall-tycoon（经营模拟游戏）
+        - 仓库整体 / repository
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 看到 ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果 / Expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果 / Actual
+      description: 报错信息、控制台输出、截图（已打码）/ Error messages, console output, redacted screenshots
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境 / Environment
+      placeholder: 例如 Chrome 131 / Windows 11；微信 8.0.x / 基础库 3.17.4；演示模式或真实配置
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认 / Confirm
+      options:
+        - label: 我已搜索过现有 Issue / I searched existing issues
+          required: true
+        - label: 内容里没有密钥和真实个人信息 / No secrets or personal data included
+          required: true

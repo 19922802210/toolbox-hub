@@ -1,0 +1,26 @@
+{
+  "name": "dinglaoban-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source toolkits: WeChat mini programs for CloudBase AI, offline web tools for property-management offices, and more.",
+  "license": "MIT",
+  "author": "Xiaoding Studio",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "sanitize": "node scripts/sanitize-scan.js",
+    "test": "node --test \"scripts/test/*.test.js\" && node scripts/run-tests.js",
+    "check": "npm run lint && npm run format:check && npm run sanitize && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3"
+  }
+}
