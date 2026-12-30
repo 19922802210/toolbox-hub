@@ -29,6 +29,8 @@ Write notes in Markdown, connect them with `[[wiki links]]`, and see the whole p
 
 Screenshots come from headless Chromium.
 
+The colors come from the repository design system, [`design-system`](../design-system/README.en.md) (warm grey background with orange accents, light and dark; values at the top of `css/app.css`), and the icon uses the design system's brand orange. Text and buttons all have at least 4.5:1 contrast; syntax colors and the search highlight are unchanged.
+
 ## Quick start
 
 1. Download the repository and double-click `knowledge-base/index.html` (recent Chrome, Edge, Firefox or Safari).
