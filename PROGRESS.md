@@ -12,7 +12,7 @@ Rules: updated after every step. **Verified** = actually run; **simulated** = ru
 | A2 | 开源模板 / CloudBase AI Starter | `cloudbase-miniapp-ai-starter/` | `hub/a2-miniapp-ai-starter` | #10 | 评审中 / In review |
 | A3 | 物业办公工具台 / Property Office Desk | `property-office-desk/` | `hub/a3-property-office-desk` | #11 | 评审中 / In review |
 | B8 | 智能排班求解器 / Shift Scheduler | `shift-scheduler/` | `hub/b08-shift-scheduler` | #13 | 评审中 / In review |
-| B10 | 品牌设计生成器 / Brand Studio | `brand-studio/` | `hub/b10-brand-studio` | — | 开发中 / In progress |
+| B10 | 品牌设计生成器 / Brand Studio | `brand-studio/` | `hub/b10-brand-studio` | 见日志 / see log | 评审中 / In review |
 | B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | #12 | 评审中 / In review |
 | B12 | 物业安全巡检 PWA / Patrol PWA | `patrol-pwa/` | `hub/b12-patrol-pwa` | #15 | 评审中 / In review |
 | B13 | 个人知识库 / Knowledge Base | `knowledge-base/` | `hub/b13-knowledge-base` | #22 | 评审中 / In review |
@@ -81,3 +81,5 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
   B13 knowledge base: bilingual docs, lint fixes and an e2e split (a headless-Chromium renderer crash after ~5 minutes on one page, documented as a known issue); 92 unit tests and 31 e2e checks pass.
 - C 小程序二期（云同步，实验）：子代理完成的设计、3 个云函数与客户端整合进最新 `main` 的综合工具箱（应用入口、页面清单、语言包分层、设置页入口、项目配置）；云函数的输入长度估算跟上质量线对 `utils/token.js` 的新规则；修 ESLint 新规则；补中英 README 一节、四篇 `docs/phase2/*.en.md`、云同步页截图 3 张；关于页隐私说明补充云同步。552 项单测（二期 99 项）、check.js 12 条、根目录检查通过。**没有部署**，`docs/phase2/deploy.md` 等所有者确认后手动执行。
   C phase 2 (cloud sync, experimental): integrated into the latest toolbox on `main`; token estimate aligned with the client; lint fixes; bilingual README section, English phase-2 docs and three screenshots; About privacy note updated. 552 tests (99 for phase 2) and all checks pass. **Not deployed**; the owner runs `docs/phase2/deploy.en.md` after review.
+- B10 品牌设计生成器：上一位子代理被限流中断后由新的子代理接手补完：修双击编辑无效、ZIP 中文文件名在 Linux 上乱码、窄屏缩放按钮被挤出、缩略图缺失等问题，补 e2e、截图 9 张、中英 README 与设计文档；本会话复核并加 package.json。136 项单测、32 步 e2e（ZIP 用 Node 解析、Python `testzip()`、`unzip -t` 三重校验）、根目录检查通过。
+  B10 Brand Studio: resumed after throttling; fixed double-click editing, garbled Chinese ZIP names on Linux, hidden zoom buttons and missing thumbnails; e2e, 9 screenshots, bilingual README and design docs. 136 unit tests and a 32-step e2e pass.

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 只允许加载本目录的脚本和样式；图片允许 data: / blob:（画布导出、缩略图）；不发任何网络请求 -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="品牌设计生成器：本地运行的 Logo SVG 编辑器与品牌色卡工具，导出 SVG、PNG、图标包与品牌包。"
+    />
+    <title>品牌设计生成器 · Brand Studio</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到主要内容</a>
+    <div class="app" id="app">
+      <header class="topbar">
+        <div class="brandmark">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="bm-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#6366F1" />
+                <stop offset="1" stop-color="#EC4899" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#bm-grad)" />
+            <circle cx="12.5" cy="13" r="5.5" fill="#FFFFFF" />
+            <rect x="15" y="15.5" width="10" height="10" rx="2.5" fill="#FFFFFF" fill-opacity="0.72" />
+          </svg>
+          <span><span class="name-full" data-i18n="app.name">品牌设计生成器</span></span>
+        </div>
+        <div class="project-title">
+          <label class="sr-only" for="projectName" data-i18n="top.projectName">项目名称</label>
+          <input id="projectName" class="input" maxlength="60" autocomplete="off" spellcheck="false" />
+          <span class="save-status" id="saveStatus" role="status" aria-live="polite" data-state="saved"
+            ><span class="dot"></span><span class="text"></span
+          ></span>
+        </div>
+        <nav class="tabs" role="tablist" data-i18n-aria="top.pages">
+          <button
+            type="button"
+            role="tab"
+            data-action="view"
+            data-view="editor"
+            aria-selected="true"
+            aria-controls="viewEditor"
+            data-i18n="top.editor"
+          >
+            Logo 编辑
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-action="view"
+            data-view="palette"
+            aria-selected="false"
+            aria-controls="paletteView"
+            data-tour="palette-tab"
+            data-i18n="top.palette"
+          >
+            品牌色卡
+          </button>
+          <button
+            type="button"
+            role="tab"
+            data-action="view"
+            data-view="projects"
+            aria-selected="false"
+            aria-controls="projectsView"
+            data-i18n="top.projects"
+          >
+            我的项目
+          </button>
+        </nav>
+        <div class="top-actions">
+          <button
+            type="button"
+            class="btn primary"
+            data-action="open-generate"
+            data-tour="generate"
+            data-i18n-title="top.generateTip"
+          >
+            <svg class="ui-icon sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z" />
+              <path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" />
+            </svg>
+            <span class="label" data-i18n="top.generate">一键生成</span>
+          </button>
+          <button
+            type="button"
+            class="btn"
+            data-action="open-export"
+            data-tour="export"
+            data-i18n-title="top.exportTip"
+          >
+            <svg class="ui-icon sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+            </svg>
+            <span class="label" data-i18n="top.export">导出</span>
+          </button>
+          <button
+            type="button"
+            class="icon-btn lang-btn"
+            data-action="toggle-lang"
+            id="langBtn"
+            data-i18n-aria="top.lang"
+            data-i18n-title="top.lang"
+          >
+            EN
+          </button>
+          <button type="button" class="icon-btn" data-action="cycle-theme" id="themeBtn"></button>
+          <button
+            type="button"
+            class="icon-btn"
+            data-action="open-help-menu"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            data-i18n-aria="top.help"
+            data-i18n-title="top.help"
+          >
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div class="banner-area" id="banner" aria-live="polite"></div>
+
+      <main id="main" tabindex="-1">
+        <section class="view view-editor" id="viewEditor" data-mobile-panel="layers" role="tabpanel">
+          <aside class="side left">
+            <div class="side-tabs" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                data-action="left-tab"
+                data-tab="layers"
+                aria-selected="true"
+                aria-controls="layersPanel"
+                data-i18n="left.layers"
+              >
+                图层
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-action="left-tab"
+                data-tab="insert"
+                aria-selected="false"
+                aria-controls="insertPanel"
+                data-i18n="left.insert"
+              >
+                插入
+              </button>
+              <button
+                type="button"
+                role="tab"
+                data-action="left-tab"
+                data-tab="templates"
+                aria-selected="false"
+                aria-controls="templatesPanel"
+                data-tour="templates"
+                data-i18n="left.templates"
+              >
+                模板
+              </button>
+            </div>
+            <div class="side-body flush" id="layersPanel" role="tabpanel"></div>
+            <div class="side-body flush" id="insertPanel" role="tabpanel" hidden></div>
+            <div class="side-body flush" id="templatesPanel" role="tabpanel" hidden></div>
+          </aside>
+
+          <div class="center">
+            <div class="toolbar" role="toolbar" id="toolbar" data-i18n-aria="toolbar.label">
+              <span class="tb-group">
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="tool"
+                  data-tool="select"
+                  data-icon="select"
+                  data-i18n-tip="tool.select"
+                  data-kbd="V"
+                ></button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="tool"
+                  data-tool="text"
+                  data-icon="text"
+                  data-i18n-tip="tool.text"
+                  data-kbd="T"
+                ></button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="tool"
+                  data-tool="rect"
+                  data-icon="rect"
+                  data-i18n-tip="tool.rect"
+                  data-kbd="R"
+                ></button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="tool"
+                  data-tool="ellipse"
+                  data-icon="ellipse"
+                  data-i18n-tip="tool.ellipse"
+                  data-kbd="O"
+                ></button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="tool"
+                  data-tool="polygon"
+                  data-icon="polygon"
+                  data-i18n-tip="tool.polygon"
+                  data-kbd="P"
+                ></button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="tool"
+                  data-tool="star"
+                  data-icon="star"
+                  data-i18n-tip="tool.star"
+                  data-kbd="S"
+                ></button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="tool"
+                  data-tool="line"
+                  data-icon="line"
+                  data-i18n-tip="tool.line"
+                  data-kbd="L"
+                ></button>
+              </span>
+              <span class="sep" aria-hidden="true"></span>
+              <span class="tb-group">
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="undo"
+                  id="undoBtn"
+                  data-icon="undo"
+                  data-i18n-tip="tool.undo"
+                  data-kbd="Ctrl+Z"
+                ></button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="redo"
+                  id="redoBtn"
+                  data-icon="redo"
+                  data-i18n-tip="tool.redo"
+                  data-kbd="Ctrl+Shift+Z"
+                ></button>
+              </span>
+              <span class="sep" aria-hidden="true"></span>
+              <span class="tb-group">
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="align-menu"
+                  id="alignBtn"
+                  data-icon="align-hcenter"
+                  aria-haspopup="menu"
+                  aria-expanded="false"
+                  data-i18n-tip="tool.align"
+                ></button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="duplicate"
+                  id="dupBtn"
+                  data-icon="duplicate"
+                  data-i18n-tip="arrange.duplicate"
+                  data-kbd="Ctrl+D"
+                ></button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="delete"
+                  id="delBtn"
+                  data-icon="trash"
+                  data-i18n-tip="arrange.delete"
+                  data-kbd="Delete"
+                ></button>
+              </span>
+              <span class="sep tb-doc" aria-hidden="true"></span>
+              <span class="tb-group tb-doc">
+                <label class="sr-only" for="presetSelect" data-i18n="props.preset">画布尺寸</label>
+                <select id="presetSelect" class="select"></select>
+              </span>
+              <span class="spacer"></span>
+              <span class="tb-group tb-view">
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="toggle-setting"
+                  data-key="showGrid"
+                  id="gridBtn"
+                  data-icon="grid"
+                  data-i18n-tip="props.showGrid"
+                ></button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="toggle-setting"
+                  data-key="snapObjects"
+                  id="snapBtn"
+                  data-icon="magnet"
+                  data-i18n-tip="props.snapObjects"
+                ></button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="toggle-setting"
+                  data-key="showSafeArea"
+                  id="safeBtn"
+                  data-icon="safe-area"
+                  data-i18n-tip="props.safeArea"
+                ></button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="toggle-crop"
+                  id="cropBtn"
+                  data-icon="circle-crop"
+                  data-i18n-tip="props.cropPreview"
+                ></button>
+              </span>
+              <span class="sep tb-view" aria-hidden="true"></span>
+              <span class="tb-group">
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="zoom-out"
+                  data-icon="minus"
+                  data-i18n-tip="tool.zoomOut"
+                  data-kbd="-"
+                ></button>
+                <button
+                  type="button"
+                  class="zoom-label"
+                  data-action="zoom-menu"
+                  id="zoomLabel"
+                  aria-haspopup="menu"
+                  aria-expanded="false"
+                  data-i18n-aria="tool.zoom"
+                >
+                  100%
+                </button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="zoom-in"
+                  data-icon="plus"
+                  data-i18n-tip="tool.zoomIn"
+                  data-kbd="+"
+                ></button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="zoom-fit"
+                  data-icon="fit"
+                  data-i18n-tip="tool.zoomFit"
+                  data-kbd="Shift+1"
+                ></button>
+              </span>
+            </div>
+            <div class="canvas-wrap" id="canvasWrap" tabindex="0" role="application"></div>
+          </div>
+
+          <div class="mobile-panel-tabs" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              data-action="mobile-panel"
+              data-panel="layers"
+              aria-selected="true"
+              data-i18n="left.layers"
+            >
+              图层
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-action="mobile-panel"
+              data-panel="insert"
+              aria-selected="false"
+              data-i18n="left.insert"
+            >
+              插入
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-action="mobile-panel"
+              data-panel="templates"
+              aria-selected="false"
+              data-i18n="left.templates"
+            >
+              模板
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-action="mobile-panel"
+              data-panel="props"
+              aria-selected="false"
+              data-i18n="right.props"
+            >
+              属性
+            </button>
+          </div>
+
+          <aside class="side right" data-tour="props">
+            <div class="side-tabs side-head"><h2 class="side-title" data-i18n="right.props">属性</h2></div>
+            <div class="side-body flush" id="propsPanel"></div>
+          </aside>
+        </section>
+
+        <section class="view" id="paletteView" role="tabpanel" hidden></section>
+        <section class="view" id="projectsView" role="tabpanel" hidden></section>
+      </main>
+    </div>
+
+    <div id="dialogs"></div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <noscript><p class="noscript">本工具需要启用 JavaScript。This tool requires JavaScript.</p></noscript>
+
+    <script src="js/core/util.js"></script>
+    <script src="js/core/color.js"></script>
+    <script src="js/core/fonts.js"></script>
+    <script src="js/core/palette.js"></script>
+    <script src="js/core/path.js"></script>
+    <script src="js/core/geometry.js"></script>
+    <script src="js/core/icons.js"></script>
+    <script src="js/core/doc.js"></script>
+    <script src="js/core/svg.js"></script>
+    <script src="js/core/history.js"></script>
+    <script src="js/core/zip.js"></script>
+    <script src="js/core/templates.js"></script>
+    <script src="js/core/generator.js"></script>
+    <script src="js/core/project.js"></script>
+    <script src="js/core/store-core.js"></script>
+    <script src="js/core/brand-guide.js"></script>
+    <script src="js/core/i18n.js"></script>
+    <script src="js/i18n/zh.js"></script>
+    <script src="js/i18n/en.js"></script>
+    <script src="js/ui/dom.js"></script>
+    <script src="js/ui/dialogs.js"></script>
+    <script src="js/ui/platform.js"></script>
+    <script src="js/ui/canvas.js"></script>
+    <script src="js/ui/panels.js"></script>
+    <script src="js/ui/palette-view.js"></script>
+    <script src="js/ui/projects-view.js"></script>
+    <script src="js/ui/export.js"></script>
+    <script src="js/ui/generate.js"></script>
+    <script src="js/ui/tour.js"></script>
+    <script src="js/ui/app.js"></script>
+  </body>
+</html>

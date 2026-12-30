@@ -1,0 +1,11 @@
+{
+  "name": "brand-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Brand Studio: an offline logo SVG editor and brand color palette tool. Exports SVG, PNG, icon packs and a brand kit ZIP. Runs by opening index.html; zh/en UI.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:e2e": "node test/e2e/smoke.js"
+  }
+}
