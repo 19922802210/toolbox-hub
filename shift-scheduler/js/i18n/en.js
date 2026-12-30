@@ -729,7 +729,7 @@
     'data.lang': 'Language / 语言',
     'data.aboutCard': 'About',
     'data.aboutText':
-      'Shift Scheduler 0.1.0 · part of dinglaoban-hub · MIT License © 2026 Xiaoding Studio. Excel export uses SheetJS Community Edition 0.20.3 (Apache-2.0).',
+      'Shift Scheduler 0.1.0 · part of Toolbox Hub · MIT License © 2026 Xiaoding Studio. Excel export uses SheetJS Community Edition 0.20.3 (Apache-2.0).',
     'data.privacy':
       'This tool runs entirely on your device: no network access, no uploads, no analytics, and no AI services.',
 

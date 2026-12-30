@@ -38,7 +38,7 @@ Also: deepseek-v4.1-flash and deepseek-v4.1-flash-1017 are scheduled to retire o
 
 | Module | AI calls | Quota |
 |---|---|---|
-| All-in-one Toolbox, CloudBase AI Starter | `wx.cloud.extend.AI` in the mini program; the optional phase-2 cloud functions call with the user's identity | The Growth Plan quota / plan of your own environment |
+| All-in-One Toolbox, CloudBase AI Starter | `wx.cloud.extend.AI` in the mini program; the optional phase-2 cloud functions call with the user's identity | The Growth Plan quota / plan of your own environment |
 | AI Chat Workbench (web) | The browser calls the endpoint you enter in settings; the key stays in your browser | Unrelated to the Growth Plan; billed by that provider |
 | Other web modules | No AI calls | — |
 

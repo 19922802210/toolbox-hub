@@ -2,7 +2,7 @@
 /**
  * 图标：<dl-icon name="home" size="24px" color="primary" />
  *
- * size：带单位的字符串原样使用（"24px"、"48rpx"）；纯数字按 rpx 处理（兼容 dinglaoban-toolbox 的写法，size="44" 即 44rpx）。
+ * size：带单位的字符串原样使用（"24px"、"48rpx"）；纯数字按 rpx 处理（兼容旧版综合工具箱的写法，size="44" 即 44rpx）。
  * color：令牌名（text / text-2 / text-3 / primary / danger / success / warning / info / on-primary / white），
  *        或任意 CSS 颜色；不填则跟随父元素文字颜色。
  * theme：旧接口的参数，保留但不再需要（颜色由 CSS 变量决定，深浅主题自动适配）。

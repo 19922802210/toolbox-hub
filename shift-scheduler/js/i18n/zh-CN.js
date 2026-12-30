@@ -692,7 +692,7 @@
     'data.lang': '语言 / Language',
     'data.aboutCard': '关于',
     'data.aboutText':
-      '智能排班求解器 0.1.0 · dinglaoban-hub 的一个模块 · MIT 许可证 © 2026 Xiaoding Studio。Excel 导出使用 SheetJS Community Edition 0.20.3（Apache-2.0）。',
+      '智能排班求解器 0.1.0 · 工具箱中枢的一个模块 · MIT 许可证 © 2026 Xiaoding Studio。Excel 导出使用 SheetJS Community Edition 0.20.3（Apache-2.0）。',
     'data.privacy': '本工具完全在本机运行：不联网、不上传、不统计，也不调用任何 AI 接口。',
 
     'csv.name': '姓名',

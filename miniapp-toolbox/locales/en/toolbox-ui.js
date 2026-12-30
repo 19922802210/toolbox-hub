@@ -1,8 +1,8 @@
-// English strings: the All-in-one Toolbox brand, the template pack and home settings pages, and strings added to
+// English strings: the All-in-One Toolbox brand, the template pack and home settings pages, and strings added to
 // or rewritten on existing pages (sections with the same name are merged key by key)
 module.exports = {
   common: {
-    appName: 'All-in-one Toolbox'
+    appName: 'All-in-One Toolbox'
   },
   home: {
     toolsTitle: 'My tools',

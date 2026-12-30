@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
-  "description": "All-in-one Toolbox: a ready-to-use native WeChat mini program with CloudBase AI chat, image generation, copywriting template packs and 19 offline tools. Demo mode and zh/en UI.",
+  "description": "All-in-One Toolbox: a ready-to-use native WeChat mini program with CloudBase AI chat, image generation, copywriting template packs and 19 offline tools. Demo mode and zh/en UI.",
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
     "check": "node scripts/check.js",

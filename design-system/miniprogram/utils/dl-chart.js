@@ -1,5 +1,5 @@
 /**
- * 丁老板设计系统 · 迷你图表（小程序）：趋势线（sparkline），输出 SVG 的 data URI，直接给 <image> 用。
+ * 工具箱中枢设计系统 · 迷你图表（小程序）：趋势线（sparkline），输出 SVG 的 data URI，直接给 <image> 用。
  *
  *   const chart = require('../../utils/dl-chart');
  *   const uri = chart.sparklineUri([12, 18, 15, 22, 30, 28, 36], { color: '#FFFFFF', fill: true });

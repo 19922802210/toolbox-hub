@@ -1,8 +1,8 @@
-# 综合工具箱 · All-in-one Toolbox
+# 综合工具箱 · All-in-One Toolbox
 
 [English](README.en.md) | 简体中文
 
-> **English summary.** All-in-one Toolbox is a ready-to-use native WeChat mini program for end users. It shares its base with the open-source template [cloudbase-miniapp-ai-starter](../cloudbase-miniapp-ai-starter/) (CloudBase AI chat, image generation, Copy Studio, demo mode, Chinese/English UI) and adds 8 more offline tools (19 in total), optional industry template packs, a personalized home screen and countdowns. AI calls go only through the mini program's built-in `wx.cloud.extend.AI`; there are no cloud functions, no gateway and no keys in the code. Without a config file it runs in demo mode. Full English docs: [README.en.md](README.en.md).
+> **English summary.** All-in-One Toolbox is a ready-to-use native WeChat mini program for end users. It shares its base with the open-source template [cloudbase-miniapp-ai-starter](../cloudbase-miniapp-ai-starter/) (CloudBase AI chat, image generation, Copy Studio, demo mode, Chinese/English UI) and adds 8 more offline tools (19 in total), optional industry template packs, a personalized home screen and countdowns. AI calls go only through the mini program's built-in `wx.cloud.extend.AI`; there are no cloud functions, no gateway and no keys in the code. Without a config file it runs in demo mode. Full English docs: [README.en.md](README.en.md).
 
 ## 项目定位
 

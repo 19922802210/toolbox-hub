@@ -18,7 +18,7 @@
 | D-08 | 网页组件只用 `textContent` / `createElement` 拼界面，不写 `style` 属性（只用 CSSOM 设置 CSS 变量） | 兼容模块的严格 CSP（`style-src 'self'`）；避免把外部文本当 HTML |
 | D-09 | 色板：暖灰底（#F6F4F1）+ 白卡片 + 橙色点缀；深色用暖炭黑（#121010），卡片靠亮度分层，阴影弱化 | 大面积用橙色容易廉价和刺眼；暖灰和橙色搭配不发冷，深色模式下不刺眼 |
 | D-10 | 截图规格遵循 `docs/CONVENTIONS.md`：手机 390 宽、桌面 1280 宽，PNG，单张尽量小于 300KB；固定时间 09:41、固定示例数据 | 和主建设的模块 README 一致；截图可复现 |
-| D-11 | 小程序组件沿用 `dl-` 前缀和 dinglaoban-toolbox 系列的属性、事件名（`dl-empty` 的 `bind:action`、`dl-error` 的 `bind:retry` 等），新增能力只加不改 | 主建设的 A1 / A2 以旧项目为底座，替换成新组件时页面代码不用改 |
+| D-11 | 小程序组件沿用 `dl-` 前缀和旧版综合工具箱系列的属性、事件名（`dl-empty` 的 `bind:action`、`dl-error` 的 `bind:retry` 等），新增能力只加不改 | 主建设的 A1 / A2 以旧项目为底座，替换成新组件时页面代码不用改 |
 | D-12 | wx-preview 的 WXML / WXSS 解析器只用 Node 内置模块，不用 postcss；playwright-core 是可选依赖，只有截图和巡检才需要 | 工程约定 §8 要求单测只依赖 Node 内置模块，`npm test` 不装依赖也能跑；解析器只需要选择器加前缀、`@import`、`@media` 这几种变换，自己写比引入一整套 CSS 工具链小 |
 | D-13 | 图标路径压缩时先切成命令和数字再处理，数字保留 1 位小数 | 试过直接取整，`shield`、`chat-duo` 等图标的弧线变形；1 位小数在常用的 16～32px 下看不出差别 |
 | D-14 | 旧变量名别名（`--bg`、`--card`、`--primary` …）在每个主题块里都声明一遍：`page`、`prefers-color-scheme`、`.theme-dark` / `.theme-light`、`page-meta` 注入串 | 只在 `page` 上声明一次时，`var()` 在 `page` 上就算成了浅色值，子节点继承的是算好的值，`.theme-dark` 里改了新令牌，旧别名也不会跟着变 |
