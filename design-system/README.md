@@ -7,7 +7,7 @@
 ## 功能清单
 
 - **设计令牌**：`tokens.js` 是唯一来源，构建时自动校验 36 组文字对比度（正文 AAA、辅助文字和标签 AA、主按钮白字 ≥3:1）。
-- **网页组件**（经典脚本，双击 `index.html` 就能用，不加载任何外链）：应用外壳（侧栏 / 顶栏 / 手机底部 tab）、按钮、表单、卡片、指标、列表、表格、标签、选项卡、空 / 加载 / 错误三态、骨架屏、toast、确认框、底部面板、演示模式提示条、主题切换、中英文内置文案。
+- **网页组件**（经典脚本，双击 `index.html` 就能用，不加载任何外链）：应用外壳（侧栏 / 顶栏 / 手机底部 tab）、按钮、表单、卡片、指标与趋势线、列表、表格、标签、选项卡、空 / 加载 / 错误三态、骨架屏、toast、确认框、底部面板、演示模式提示条、主题切换、中英文内置文案。
 - **小程序组件库**：19 个 `dl-*` 组件（按钮、列表行、分段控件、搜索、三态容器、骨架屏、toast、确认框、操作菜单、底部面板、自定义导航栏、浮动 tabBar、演示模式提示条等）和不用 canvas 的趋势图工具，主题行为与 `page-meta` 注入，接口兼容 dinglaoban-toolbox 系列；附一个能直接导入开发者工具的示例小程序，见 [`miniprogram/README.md`](miniprogram/README.md)。
 - **图标**：228 个 Phosphor 图标（线性 / 实心 / 双色），CSS 遮罩实现，颜色跟随文字色。
 - **组件展示页**：[`gallery/index.html`](gallery/index.html)，双击打开；每个按钮都有真实效果。
@@ -90,13 +90,15 @@ node design-system/scripts/build.js          # 生成 web/、miniprogram/ 下的
 node design-system/scripts/build.js --check  # 只检查产物是否过期、对比度是否达标（npm test 会跑）
 ```
 
-### 社交预览图
-
-`docs/repo-settings.md` 要求的 1280×640 社交预览图已做好：[`docs/social-preview.png`](docs/social-preview.png)（源文件 `social/index.html`，用设计系统的令牌和示例截图拼成）。仓库公开前在 Settings → Social preview 上传即可。换截图后重新生成：
+### 截图与社交预览图
 
 ```bash
-node tools/wx-preview/web-shot.js design-system/social/index.html --out design-system/docs/social-preview.png --width 1280 --height 640
+npm --prefix design-system run shots   # 展示页 4 张、示例小程序 12 张、社交预览图，约 1 分钟
 ```
+
+和冒烟测试一样，需要先在 `tools/wx-preview` 里 `npm install`（playwright-core）。展示页深色截图按分区选择器滚动（`#lists`、`#cards`），页面变长也不用改参数；示例小程序的截图配置在 `docs/shots.config.js`。
+
+`docs/repo-settings.md` 要求的 1280×640 社交预览图：[`docs/social-preview.png`](docs/social-preview.png)（源文件 `social/index.html`，用设计系统的令牌和示例截图拼成）。仓库公开前在 Settings → Social preview 上传即可。
 
 ## 目录
 
@@ -143,7 +145,7 @@ design-system/
 
 | 已验证 | 模拟验证 | 未验证 |
 |---|---|---|
-| `npm test` 43 项：令牌产物与源一致、36 组对比度全部达标、图标路径结构正确、代码里引用的图标名都存在、`dl-ui.js` 纯函数、小程序页面与组件文件齐全、事件绑定都有方法、组件事件都有 `triggerEvent`、组件样式只用类选择器、组件动画都有「减少动态效果」覆盖、旧组件接口兼容、主题行为的 `onDlThemeChange` 调用时机、趋势图（坐标、base64、颜色与尺寸过滤）、同步脚本（复制、`--check`、依赖自动带上、参数错误退出码 2）；ESLint、Prettier、脱敏扫描通过；Chromium 无头浏览器以 `file://` 打开展示页，1280 / 390 宽、浅色 / 深色截图，控制台无报错 | `npm run test:e2e`：展示页 1280 / 360 宽各点 277 个按钮 0 个无反应 0 个错误；示例小程序 6 个页面 116 个可点元素巡检 0 缺方法 0 报错；wx-preview 截图浅色 / 深色 | 微信开发者工具与真机；Safari、Firefox 与真机浏览器的外观；屏幕阅读器朗读效果 |
+| `npm test` 47 项：令牌产物与源一致、36 组对比度全部达标、图标路径结构正确、代码里引用的图标名都存在、`dl-ui.js` 纯函数、小程序页面与组件文件齐全、事件绑定都有方法、组件事件都有 `triggerEvent`、组件样式只用类选择器、组件动画都有「减少动态效果」覆盖、旧组件接口兼容、主题行为的 `onDlThemeChange` 调用时机、趋势图（坐标、base64、颜色与尺寸过滤）、同步脚本（复制、`--check`、依赖自动带上、参数错误退出码 2）、网页和小程序趋势线画出同一条线、展示页文案都有英文、截图脚本覆盖 README 引用的截图；ESLint、Prettier、脱敏扫描通过；Chromium 无头浏览器以 `file://` 打开展示页，1280 / 390 宽、浅色 / 深色截图，控制台无报错 | `npm run test:e2e`：展示页 1280 / 360 宽各点 277 个按钮 0 个无反应 0 个错误；示例小程序 6 个页面 116 个可点元素巡检 0 缺方法 0 报错；wx-preview 截图浅色 / 深色 | 微信开发者工具与真机；Safari、Firefox 与真机浏览器的外观；屏幕阅读器朗读效果 |
 
 ## 第三方
 

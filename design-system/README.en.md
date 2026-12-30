@@ -7,7 +7,7 @@ The shared UI foundation for every web module and mini program module in this re
 ## Features
 
 - **Design tokens**: `tokens.js` is the single source of truth. The build checks 36 text contrast pairs (AAA for body text, AA for secondary text and tags, at least 3:1 for white text on the primary button).
-- **Web components** (classic scripts, work when you double-click `index.html`, no external resources): app shell (sidebar / top bar / mobile bottom tab bar), buttons, forms, cards, stats, lists, tables, tags, tabs, empty / loading / error states, skeletons, toasts, confirm dialogs, bottom sheets, demo-mode banner, theme switching, built-in strings in Chinese and English.
+- **Web components** (classic scripts, work when you double-click `index.html`, no external resources): app shell (sidebar / top bar / mobile bottom tab bar), buttons, forms, cards, stats with sparklines, lists, tables, tags, tabs, empty / loading / error states, skeletons, toasts, confirm dialogs, bottom sheets, demo-mode banner, theme switching, built-in strings in Chinese and English.
 - **Mini program kit**: 19 `dl-*` components (buttons, list rows, segmented control, search, state container, skeletons, toast, confirm dialog, action menu, bottom sheet, custom navigation bar, floating tab bar, demo-mode banner and more), a sparkline helper that needs no canvas, a theme behavior with `page-meta` injection, API-compatible with the dinglaoban-toolbox components, plus a demo app you can import into WeChat DevTools; see [`miniprogram/README.md`](miniprogram/README.md).
 - **Icons**: 228 Phosphor icons (regular / fill / duotone) rendered as CSS masks that follow the text color.
 - **Gallery**: [`gallery/index.html`](gallery/index.html). Double-click to open; every button does something.
@@ -90,13 +90,15 @@ node design-system/scripts/build.js          # regenerate web/, miniprogram/ out
 node design-system/scripts/build.js --check  # only verify outputs are fresh and contrast passes (run by npm test)
 ```
 
-### Social preview image
-
-The 1280×640 social preview required by `docs/repo-settings.md` is ready: [`docs/social-preview.png`](docs/social-preview.png) (source: `social/index.html`, built from the design tokens and the demo screenshots). Upload it under Settings → Social preview before making the repository public. Regenerate after changing screenshots:
+### Screenshots and social preview
 
 ```bash
-node tools/wx-preview/web-shot.js design-system/social/index.html --out design-system/docs/social-preview.png --width 1280 --height 640
+npm --prefix design-system run shots   # 4 gallery shots, 12 mini program shots and the social preview, about a minute
 ```
+
+Like the smoke test, it needs `npm install` in `tools/wx-preview` first (playwright-core). The dark gallery shots scroll to section selectors (`#lists`, `#cards`), so they survive content changes; the mini program shot list lives in `docs/shots.config.js`.
+
+The 1280×640 social preview required by `docs/repo-settings.md`: [`docs/social-preview.png`](docs/social-preview.png) (source: `social/index.html`, built from the design tokens and the demo screenshots). Upload it under Settings → Social preview before making the repository public.
 
 ## Documentation
 
@@ -127,7 +129,7 @@ node tools/wx-preview/web-shot.js design-system/social/index.html --out design-s
 
 | Verified | Simulated | Not verified |
 |---|---|---|
-| `npm test`, 43 tests: outputs match the tokens, all 36 contrast pairs pass, icon paths are structurally valid, every icon name used in code exists, `dl-ui.js` pure functions, mini program pages and components are complete, every event binding has a handler, every component event is triggered, component styles use class selectors only, every component animation has a reduced-motion override, old component APIs stay compatible, when the theme behavior calls `onDlThemeChange`, the sparkline helper (coordinates, base64, color and size filtering), the sync script (copy, `--check`, dependency closure, exit code 2 on bad arguments); ESLint, Prettier and the sanitization scan pass; headless Chromium opened the gallery over `file://` at 1280 and 390 wide, light and dark, with no console errors | `npm run test:e2e`: 277 gallery buttons clicked at 1280 and 360 wide, 0 without a reaction, 0 errors; demo mini program's 6 pages audited (116 tappable elements), 0 missing handlers, 0 exceptions; wx-preview screenshots in light / dark | WeChat DevTools and real devices; Safari, Firefox and real mobile browsers; screen reader output |
+| `npm test`, 47 tests: outputs match the tokens, all 36 contrast pairs pass, icon paths are structurally valid, every icon name used in code exists, `dl-ui.js` pure functions, mini program pages and components are complete, every event binding has a handler, every component event is triggered, component styles use class selectors only, every component animation has a reduced-motion override, old component APIs stay compatible, when the theme behavior calls `onDlThemeChange`, the sparkline helper (coordinates, base64, color and size filtering), the sync script (copy, `--check`, dependency closure, exit code 2 on bad arguments), web and mini program sparklines draw the same line, every gallery string has an English translation, the screenshot script covers every screenshot the README uses; ESLint, Prettier and the sanitization scan pass; headless Chromium opened the gallery over `file://` at 1280 and 390 wide, light and dark, with no console errors | `npm run test:e2e`: 277 gallery buttons clicked at 1280 and 360 wide, 0 without a reaction, 0 errors; demo mini program's 6 pages audited (116 tappable elements), 0 missing handlers, 0 exceptions; wx-preview screenshots in light / dark | WeChat DevTools and real devices; Safari, Firefox and real mobile browsers; screen reader output |
 
 ## Third-party
 

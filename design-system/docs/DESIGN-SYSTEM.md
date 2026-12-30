@@ -88,7 +88,7 @@
 | 外壳 | `.dl-app`（`--sidebar` 桌面侧栏）、`.dl-topbar`、`.dl-sidebar`、`.dl-nav-item`、`.dl-tabbar`（手机底部 tab）、`.dl-container`、`.dl-page-head`、`.dl-section-title` |
 | 按钮 | `.dl-btn` + `--primary` `--soft` `--ghost` `--danger` `--danger-soft` `--sm` `--lg` `--block` `--icon` `--pill`；处理中 `DlUI.busy()` |
 | 表单 | `.dl-field` `.dl-label` `.dl-hint` `.dl-input` `.dl-select` `.dl-textarea` `.dl-input-group` `.dl-search` `.dl-check` `.dl-switch` `.dl-segmented` |
-| 展示 | `.dl-card`（`--hover` `--hero` `--flat`）、`.dl-stat`、`.dl-trend`、`.dl-list` / `.dl-list-item`、`.dl-tile`（8 种点缀色）、`.dl-table-wrap` / `.dl-table`、`.dl-tag`、`.dl-badge`、`.dl-avatar`、`.dl-progress`、`.dl-tabs`、`.dl-kbd`、`.dl-callout` |
+| 展示 | `.dl-card`（`--hover` `--hero` `--flat`）、`.dl-stat`、`.dl-trend`、趋势线 `DlUI.sparkline()`（`.dl-spark--success` 等换色）、`.dl-list` / `.dl-list-item`、`.dl-tile`（8 种点缀色）、`.dl-table-wrap` / `.dl-table`、`.dl-tag`、`.dl-badge`、`.dl-avatar`、`.dl-progress`、`.dl-tabs`、`.dl-kbd`、`.dl-callout` |
 | 状态 | `DlUI.state()`（empty / loading / error / offline）、`DlUI.skeleton()`（list / cards / table / detail）、`.dl-spinner` |
 | 浮层 | `DlUI.toast()`、`DlUI.confirm()` / `DlUI.alert()`、`DlUI.sheet()`（配合 `<dialog class="dl-sheet">`） |
 | 其他 | `DlUI.theme`、`DlUI.demoBanner()`、`DlUI.reveal()`、`DlUI.countUp()`、`DlUI.tabs()`、`DlUI.segmented()`、`DlUI.setLocale()` |
