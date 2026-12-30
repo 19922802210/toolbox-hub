@@ -1,4 +1,4 @@
-# Dinglaoban Design System (design-system)
+# Toolbox Hub Design System (design-system)
 
 [中文](README.md)
 
@@ -8,7 +8,7 @@ The shared UI foundation for every web module and mini program module in this re
 
 - **Design tokens**: `tokens.js` is the single source of truth. The build checks 36 text contrast pairs (AAA for body text, AA for secondary text and tags, at least 3:1 for white text on the primary button).
 - **Web components** (classic scripts, work when you double-click `index.html`, no external resources): app shell (sidebar / top bar / mobile bottom tab bar), buttons, forms, cards, stats with sparklines, lists, tables, tags, tabs, empty / loading / error states, skeletons, toasts, confirm dialogs, bottom sheets, demo-mode banner, theme switching, built-in strings in Chinese and English.
-- **Mini program kit**: 19 `dl-*` components (buttons, list rows, segmented control, search, state container, skeletons, toast, confirm dialog, action menu, bottom sheet, custom navigation bar, floating tab bar, demo-mode banner and more), a sparkline helper that needs no canvas, a theme behavior with `page-meta` injection, API-compatible with the dinglaoban-toolbox components, plus a bilingual demo app you can import into WeChat DevTools; see [`miniprogram/README.en.md`](miniprogram/README.en.md).
+- **Mini program kit**: 19 `dl-*` components (buttons, list rows, segmented control, search, state container, skeletons, toast, confirm dialog, action menu, bottom sheet, custom navigation bar, floating tab bar, demo-mode banner and more), a sparkline helper that needs no canvas, a theme behavior with `page-meta` injection, API-compatible with the earlier All-in-One Toolbox components, plus a bilingual demo app you can import into WeChat DevTools; see [`miniprogram/README.en.md`](miniprogram/README.en.md).
 - **Icons**: 230 Phosphor icons (regular / fill / duotone) rendered as CSS masks that follow the text color.
 - **Gallery**: [`gallery/index.html`](gallery/index.html). Double-click to open; switch between 中文 and English in one click (it follows the browser language until you pick one), and every button does something.
 

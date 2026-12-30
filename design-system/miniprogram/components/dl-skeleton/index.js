@@ -2,7 +2,7 @@
 /**
  * 骨架屏：<dl-skeleton preset="list" count="4" />
  * preset：text（默认，rows 行文字）/ list（头像 + 两行）/ card（大图 + 文字）/ grid（宫格）/ detail（头图 + 段落）/ chat（对话气泡）
- * 兼容 dinglaoban-toolbox 的 dl-skeleton：rows / image / ratio / theme。
+ * 兼容旧版综合工具箱的 dl-skeleton：rows / image / ratio / theme。
  * 骨架要和真实布局一致，避免加载完成时跳动。
  */
 const ui = require('../../utils/dl-ui');

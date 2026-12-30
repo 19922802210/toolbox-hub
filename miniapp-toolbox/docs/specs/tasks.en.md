@@ -1,4 +1,4 @@
-# Tasks (All-in-one Toolbox)
+# Tasks (All-in-One Toolbox)
 
 [简体中文](tasks.md) | English · Requirements: [requirements.en.md](requirements.en.md) · Design: [design.en.md](design.en.md)
 

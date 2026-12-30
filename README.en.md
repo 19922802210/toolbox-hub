@@ -1,4 +1,4 @@
-# dinglaoban-hub
+# Toolbox Hub · 工具箱中枢
 
 English | [简体中文](README.md)
 
@@ -18,7 +18,7 @@ Every module ships a Chinese / English interface and bilingual documentation.
 
 | Module | Folder | Type | What it does | Status |
 |---|---|---|---|---|
-| All-in-one Toolbox | [`miniapp-toolbox/`](miniapp-toolbox/) | WeChat Mini Program | AI chat, image generation and copywriting, 19 local tools, optional industry template packs, home personalization | In review |
+| All-in-One Toolbox | [`miniapp-toolbox/`](miniapp-toolbox/) | WeChat Mini Program | AI chat, image generation and copywriting, 19 local tools, optional industry template packs, home personalization | In review |
 | CloudBase AI Mini Program Starter | [`cloudbase-miniapp-ai-starter/`](cloudbase-miniapp-ai-starter/) | Mini Program template | Clone it, fill in your CloudBase environment ID, and you have a working AI mini program; ready to split into its own repository | In review |
 | Property Office Desk | [`property-office-desk/`](property-office-desk/) | Offline web app | Rosters, attendance, archive-box ledger and night checks, Excel export, A4 landscape printing, 4 presets, zh / en UI | In review |
 | Shift Scheduler | [`shift-scheduler/`](shift-scheduler/) | Offline web app + CLI | Constraint-based rostering with minimal conflict sets and one-click relaxations when no roster exists; Excel export | In review |

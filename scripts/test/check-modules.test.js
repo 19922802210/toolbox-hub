@@ -114,8 +114,8 @@ test('package.json 写坏、字段不全时报错，并列出缺哪些字段', (
 
 test('name 不要求与文件夹名相同（约定里没有这条），带前缀或 scope 都可以', () => {
   const pkg = (name) => JSON.stringify({ ...JSON.parse(goodModule()['package.json']), name });
-  assert.deepStrictEqual(problemsOf({ ...goodModule(), 'package.json': pkg('dinglaoban-demo-tool') }), []);
-  assert.deepStrictEqual(problemsOf({ ...goodModule(), 'package.json': pkg('@dinglaoban/demo-tool') }), []);
+  assert.deepStrictEqual(problemsOf({ ...goodModule(), 'package.json': pkg('toolbox-hub-demo-tool') }), []);
+  assert.deepStrictEqual(problemsOf({ ...goodModule(), 'package.json': pkg('@toolbox-hub/demo-tool') }), []);
 });
 
 test('scripts.test 必须直接用 node 运行，不能依赖 npm install 后才有的命令', () => {
