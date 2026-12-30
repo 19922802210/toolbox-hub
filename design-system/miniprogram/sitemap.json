@@ -1,1 +1,4 @@
-{ "desc": "示例小程序不需要被搜索", "rules": [{ "action": "disallow", "page": "*" }] }
+{
+  "desc": "示例小程序不需要被搜索 / the demo app does not need to be indexed",
+  "rules": [{ "action": "disallow", "page": "*" }]
+}

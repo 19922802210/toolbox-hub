@@ -3,7 +3,7 @@
     <view class="grip"></view>
     <view class="head" wx:if="{{title || closable}}">
       <text class="title">{{title}}</text>
-      <view wx:if="{{closable}}" class="close" hover-class="is-pressed" bindtap="onClose" aria-label="关闭">
+      <view wx:if="{{closable}}" class="close" hover-class="is-pressed" bindtap="onClose" aria-label="{{dlt.close}}">
         <dl-icon name="close" size="18px" color="text-2" />
       </view>
     </view>

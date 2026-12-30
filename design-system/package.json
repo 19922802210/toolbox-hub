@@ -2,7 +2,7 @@
   "name": "dinglaoban-design-system",
   "version": "0.1.0",
   "private": true,
-  "description": "丁老板设计系统：暖橙主题、深浅双色的设计令牌、网页组件与小程序组件（一份令牌，两端产物）",
+  "description": "丁老板设计系统：暖橙主题、深浅双色的设计令牌、网页组件与小程序组件（一份令牌，两端产物） / Dinglaoban Design: warm-orange light and dark design tokens, web components and a mini program kit from one source",
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.js",

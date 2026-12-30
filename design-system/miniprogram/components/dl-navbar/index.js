@@ -9,6 +9,8 @@
  * home-url：栈里只有当前页且不是首页时显示「首页」按钮，点了 reLaunch 到这里；不填就不显示。
  * 事件：back（返回前触发；custom-back 为 true 时不自动返回，由页面处理）
  */
+const ui = require('../../utils/dl-ui');
+
 const MODES = ['page', 'card', 'glass', 'transparent'];
 
 Component({
@@ -27,9 +29,23 @@ Component({
     loading: { type: Boolean, value: false },
     border: { type: Boolean, value: false }
   },
-  data: { statusBar: 20, navH: 44, side: 96, showBack: false, showHome: false, mode: 'page', bgStyle: '', solid: true },
+  data: {
+    statusBar: 20,
+    navH: 44,
+    side: 96,
+    showBack: false,
+    showHome: false,
+    mode: 'page',
+    bgStyle: '',
+    solid: true,
+    dlt: ui.messages()
+  },
   lifetimes: {
+    detached() {
+      if (this._offLocale) this._offLocale();
+    },
     attached() {
+      this._offLocale = ui.onLocaleChange(() => this.setData({ dlt: ui.messages() }));
       let win;
       try {
         win = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync();

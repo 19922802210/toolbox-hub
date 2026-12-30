@@ -412,6 +412,13 @@ test('示例页面：WXML 里没有写死的中文，{{L.xxx}} 引用的文案�
   assert.deepEqual(problems, []);
 });
 
+test('组件 WXML 不写死中文：内置文案（返回、关闭、清除、加载中…）都走 dlt，跟着 setLocale 切换', () => {
+  const offenders = files
+    .filter((f) => /^(components|custom-tab-bar)\/.+\.wxml$/.test(f))
+    .filter((f) => CJK.test(read(f).replace(/<!--[\s\S]*?-->/g, '')));
+  assert.deepEqual(offenders, []);
+});
+
 test('示例数据与对话回复：英文版和中文版结构一致、英文里没有中文（翻译示例除外）', () => {
   const demo = require(path.join(MP, 'data', 'demo.js'));
   const zh = demo.localized('zh');

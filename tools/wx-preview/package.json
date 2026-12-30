@@ -2,7 +2,7 @@
   "name": "wx-preview",
   "version": "0.1.0",
   "private": true,
-  "description": "在浏览器里近似渲染原生微信小程序页面，用于截图、深浅主题对比和无假按钮巡检（开发工具，不进小程序包）",
+  "description": "在浏览器里近似渲染原生微信小程序页面，用于截图、深浅主题对比和无假按钮巡检（开发工具，不进小程序包） / Renders native WeChat mini program pages in a browser for screenshots, light / dark comparison and dead-button audits (a dev tool, not shipped in the mini program)",
   "license": "MIT",
   "scripts": {
     "test": "node --test \"test/*.test.js\"",

@@ -38,7 +38,8 @@ const MESSAGES = {
     back: '返回',
     home: '首页',
     search: '搜索',
-    clear: '清除'
+    clear: '清除',
+    pageError: '页面打不开'
   },
   en: {
     ok: 'OK',
@@ -60,7 +61,8 @@ const MESSAGES = {
     back: 'Back',
     home: 'Home',
     search: 'Search',
-    clear: 'Clear'
+    clear: 'Clear',
+    pageError: "Couldn't open the page"
   }
 };
 let locale = 'zh';
