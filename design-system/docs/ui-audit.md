@@ -19,7 +19,7 @@
 | 10 | `view.dl-grid-item.module.dl-fade-up` | 收支 | `tap:onModule` | ✓ | setData、navigate |
 | 11 | `view.dl-grid-item.module.dl-fade-up` | 物业办公 | `tap:onModule` | ✓ | setData、navigate |
 | 12 | `view.dl-grid-item.module.dl-fade-up` | 工具箱 | `tap:onModule` | ✓ | setData、navigate |
-| 13 | `view.more` | 查看全部 | `tap:onMore` | ✓ | switchTab、setData、navigate |
+| 13 | `view.more` | 查看全部 | `tap:onMore` | ✓ | switchTab、setData、navigate、storage |
 | 14 | `view.dl-list-item.todo` | 核对 12 月排班表 今天 18:00 前 ·  | `tap:onTodo` | ✓ | setData、vibrate |
 | 15 | `view.dl-list-item.todo` | 夜间巡检 · B 区 李四 · 22:00 进行 | `tap:onTodo` | ✓ | setData、vibrate |
 | 16 | `view.dl-list-item.todo.done` | 示例公司 物业费到账确认 ¥ 12,800 ·  | `tap:onTodo` | ✓ | setData、vibrate |
@@ -38,7 +38,7 @@
 | 29 | `view.dl-grid-item` | 数据 | `tap:onSheetModule` | · | 当前不可见（条件渲染或在弹层里），未点击 |
 | 30 | `view.item.on` | 总览 | `tap:onTap` | ✓ | pageScrollTo |
 | 31 | `view.item` | 组件 | `tap:onTap` | ✓ | vibrate、switchTab、setData、navigate |
-| 32 | `view.item` | 状态 | `tap:onTap` | ✓ | vibrate、switchTab、setData、navigate |
+| 32 | `view.item` | 状态 | `tap:onTap` | ✓ | vibrate、switchTab、setData、navigate、storage |
 | 33 | `view.item` | 我的 | `tap:onTap` | ✓ | vibrate、switchTab、setData、navigate |
 
 ## pages/components/index
@@ -72,7 +72,7 @@
 | 25 | `button.btn.primary.md` |  | `tap:onTap` | ✓ | setData |
 | 26 | `view.item` | 总览 | `tap:onTap` | ✓ | vibrate、switchTab、setData、navigate |
 | 27 | `view.item.on` | 组件 | `tap:onTap` | ✓ | pageScrollTo |
-| 28 | `view.item` | 状态 | `tap:onTap` | ✓ | vibrate、switchTab、setData、navigate |
+| 28 | `view.item` | 状态 | `tap:onTap` | ✓ | vibrate、switchTab、setData、navigate、storage |
 | 29 | `view.item` | 我的 | `tap:onTap` | ✓ | vibrate、switchTab、setData、navigate |
 
 ## pages/states/index
@@ -122,8 +122,23 @@
 | 8 | `view.cell.border.danger` | 清除本地设置 | `tap:onTap` | ✓ | setData |
 | 9 | `view.item` | 总览 | `tap:onTap` | ✓ | vibrate、switchTab、setData、navigate |
 | 10 | `view.item` | 组件 | `tap:onTap` | ✓ | vibrate、switchTab、setData、navigate |
-| 11 | `view.item` | 状态 | `tap:onTap` | ✓ | vibrate、switchTab、setData、navigate |
+| 11 | `view.item` | 状态 | `tap:onTap` | ✓ | vibrate、switchTab、setData、navigate、storage |
 | 12 | `view.item.on` | 我的 | `tap:onTap` | ✓ | pageScrollTo |
+
+## pages/chat/index
+
+| # | 元素 | 文字 | 绑定 | 结果 | 说明 |
+|---|---|---|---|---|---|
+| 1 | `view.model` | 混元 4 Flash | `tap:onModel` | ✓ | setData |
+| 2 | `view.new` | 新对话 | `tap:onNew` | ✓ | setData |
+| 3 | `view.act` | 复制 | `tap:onCopy` | ✓ | clipboard、toast |
+| 4 | `view.act` | 重新生成 | `tap:onRegenerate` | ✓ | setData |
+| 5 | `view.act` | 收藏 | `tap:onStar` | ✓ | setData、vibrate |
+| 6 | `view.chip` | 写周报 | `tap:onPrompt` | ✓ | setData |
+| 7 | `view.chip` | 改通知 | `tap:onPrompt` | ✓ | setData |
+| 8 | `view.chip` | 翻译 | `tap:onPrompt` | ✓ | setData |
+| 9 | `view.chip` | 起标题 | `tap:onPrompt` | ✓ | setData |
+| 10 | `view.send.idle` |  | `tap:onSend` | ✓ | setData |
 
 ## pages/detail/index
 
@@ -136,7 +151,7 @@
 
 ## 汇总
 
-共 106 个可点击元素：有效果 73，没有可见效果 1，缺方法 0，报错 0，未点击 32。
+共 116 个可点击元素：有效果 83，没有可见效果 1，缺方法 0，报错 0，未点击 32。
 
 ## 人工确认
 

@@ -19,6 +19,16 @@ module.exports = {
       actions: [{ eval: "window.__wxPreview.topPage().ctl.instance.setData({ status: 'error' })" }]
     },
     { name: 'mp-mine', page: 'pages/mine/index' },
+    {
+      name: 'mp-chat',
+      page: 'pages/chat/index',
+      actions: [
+        { eval: "window.__wxPreview.topPage().ctl.instance.ask('帮我写本周周报', 'weekly')" },
+        { wait: 3800 },
+        { eval: "window.__wxPreview.topPage().ctl.instance.ask('改一下车库维修通知', 'notice')" },
+        { wait: 4200 }
+      ]
+    },
     { name: 'mp-detail', page: 'pages/detail/index', q: 'key=patrol' }
   ]
 };

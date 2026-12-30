@@ -87,7 +87,9 @@ Page({
   },
 
   onModule(e) {
-    wx.navigateTo({ url: '/pages/detail/index?key=' + e.currentTarget.dataset.key });
+    const key = e.currentTarget.dataset.key;
+    // AI 助手打开对话页模板，其余打开详情页
+    wx.navigateTo({ url: key === 'ai' ? '/pages/chat/index' : '/pages/detail/index?key=' + key });
   },
 
   onAllModules() {
@@ -101,7 +103,7 @@ Page({
   onSheetModule(e) {
     const key = e.currentTarget.dataset.key;
     this.setData({ sheetOpen: false });
-    wx.navigateTo({ url: '/pages/detail/index?key=' + key });
+    wx.navigateTo({ url: key === 'ai' ? '/pages/chat/index' : '/pages/detail/index?key=' + key });
   },
 
   onTodo(e) {

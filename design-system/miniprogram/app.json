@@ -4,6 +4,7 @@
     "pages/components/index",
     "pages/states/index",
     "pages/mine/index",
+    "pages/chat/index",
     "pages/detail/index"
   ],
   "window": {
@@ -20,10 +21,22 @@
     "backgroundColor": "@tabBg",
     "borderStyle": "@tabBorder",
     "list": [
-      { "pagePath": "pages/overview/index", "text": "总览" },
-      { "pagePath": "pages/components/index", "text": "组件" },
-      { "pagePath": "pages/states/index", "text": "状态" },
-      { "pagePath": "pages/mine/index", "text": "我的" }
+      {
+        "pagePath": "pages/overview/index",
+        "text": "总览"
+      },
+      {
+        "pagePath": "pages/components/index",
+        "text": "组件"
+      },
+      {
+        "pagePath": "pages/states/index",
+        "text": "状态"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
     ]
   },
   "usingComponents": {
