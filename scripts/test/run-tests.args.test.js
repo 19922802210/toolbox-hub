@@ -9,8 +9,17 @@ const { parseArgs } = require('../run-tests');
 
 const found = ['app-a', 'tools/preview'];
 
-test('不带参数时运行全部子项目', () => {
-  assert.deepStrictEqual(parseArgs([], found), { list: false, projects: found });
+test('不带参数时运行全部子项目，默认超时 300 秒', () => {
+  assert.deepStrictEqual(parseArgs([], found), { list: false, projects: found, timeoutSeconds: 300 });
+});
+
+test('--only 可以写多次，--timeout 只接受正整数', () => {
+  assert.deepStrictEqual(parseArgs(['--only', 'app-a', '--only', 'tools/preview'], found).projects, found);
+  assert.strictEqual(parseArgs(['--timeout', '30'], found).timeoutSeconds, 30);
+  assert.strictEqual(parseArgs(['--timeout=5'], found).timeoutSeconds, 5);
+  for (const bad of [['--timeout'], ['--timeout', '0'], ['--timeout', '1.5'], ['--timeout', 'abc']]) {
+    assert.throws(() => parseArgs(bad, found), /--timeout 后面要跟正整数/, bad.join(' '));
+  }
 });
 
 test('--only 支持逗号分隔、--only= 写法，并容忍结尾的斜杠', () => {
@@ -83,6 +92,32 @@ test('没有任何子项目时提示并返回 0', () => {
     const lines = [];
     assert.strictEqual(main([], { root, out: (s) => lines.push(s), err: (s) => lines.push(s) }), 0);
     assert.deepStrictEqual(lines, ['没有发现带测试的子项目。']);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('子项目卡住时按超时终止并算失败，后面的子项目照常运行', () => {
+  const fs = require('fs');
+  const os = require('os');
+  const { main } = require('../run-tests');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'runtests-timeout-'));
+  const pkg = (dir, test) => {
+    fs.mkdirSync(path.join(root, dir), { recursive: true });
+    fs.writeFileSync(path.join(root, dir, 'package.json'), JSON.stringify({ scripts: { test } }));
+  };
+  try {
+    pkg('a-stuck', 'node -e "setInterval(() => {}, 1000)"');
+    pkg('b-after', 'node -e "process.exit(0)"');
+    const lines = [];
+    const started = Date.now();
+    const code = main(['--timeout', '2'], { root, out: (s) => lines.push(s), err: (s) => lines.push(s) });
+    assert.strictEqual(code, 1);
+    assert.ok(Date.now() - started < 30000, '超时后要继续往下跑');
+    const text = lines.join('\n');
+    assert.match(text, /a-stuck 的测试超过 2 秒没有结束/);
+    assert.match(text, /失败 {2}a-stuck/);
+    assert.match(text, /通过 {2}b-after/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
