@@ -33,7 +33,7 @@ simulation-game, vanilla-javascript, chinese, open-source
 | Actions | On, default read-only permissions | CI only runs lint, format, sanitization scan and unit tests |
 | Branch protection on `main` | Require PRs and passing CI | Prevent accidental pushes |
 | Automatically delete head branches | On | Clean up after merges |
-| Pull Requests → Allow merge commits → Default commit message | "Pull request title" | The default "Default message" writes the title as `Merge pull request #N from <account>/<branch>`, which puts the account name into every merge commit. When the account name looks like a phone number, the CI history scan warns about it (a warning, not a failure; see Q-15 in [QUALITY.md](QUALITY.md), Chinese only) |
+| Pull Requests → Allow merge commits → Default commit message | "Pull request title" | The default "Default message" writes the title as `Merge pull request #N from <account>/<branch>`, which puts the account name into every merge commit. When the account name looks like a phone number, the CI history scan warns about it (a warning, not a failure; see Q-15 in [QUALITY.en.md](QUALITY.en.md)) |
 | Personal settings → Emails → Keep my email addresses private | On | When you click "Merge" on the website, the merge commit uses your account email as the author email; with this on, GitHub uses a noreply address |
 
 ## Social preview

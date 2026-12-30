@@ -1,5 +1,7 @@
 # 审查报告 · 0 · 仓库开源底座（`hub/00-foundation`，PR #1）
 
+简体中文 | [English](00-foundation.en.md)
+
 - 审查对象：提交 `cac0f01`，32 个文件。重点是会影响「脱敏是否可信」「CI 是否真的在拦问题」的脚本和配置：`scripts/sanitize-scan.js`、`scripts/run-tests.js`、`.github/workflows/ci.yml`、`eslint.config.js`、`package.json`。
 - 方法：先读代码列出疑点，再在临时仓库里用**原版脚本**逐条复现；能复现的都写成回归测试（`scripts/test/*.hardening.test.js`、`run-tests.args.test.js`），修复后测试通过。第二轮对扫描器做了长行压测（F-21）。
 - 修复位置：`core-quality` 分支。没有改动 `hub/00-foundation`。
