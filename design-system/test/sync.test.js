@@ -24,6 +24,17 @@ test('网页模块：复制四个文件和许可证，再次运行没有变化�
   }
 });
 
+test('--adapter 额外复制旧类名适配层', () => {
+  const dir = tmpdir();
+  try {
+    const res = sync('web', dir, { adapter: true });
+    assert.ok(res.files.includes('vendor/dl-ui/dl-adapter.css'));
+    assert.ok(!sync('web', tmpdir(), {}).files.includes('vendor/dl-ui/dl-adapter.css'));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('--check 发现被改过的文件，且不写入', () => {
   const dir = tmpdir();
   try {

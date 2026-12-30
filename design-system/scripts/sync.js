@@ -3,8 +3,9 @@
 /**
  * 把设计系统的产物复制进模块（模块之间不互相引用文件，见 docs/CONVENTIONS.md §1）。
  *
- *   网页模块：node design-system/scripts/sync.js web <模块目录>
+ *   网页模块：node design-system/scripts/sync.js web <模块目录> [--adapter]
  *     → <模块>/vendor/dl-ui/：dl-tokens.css、dl-ui.css、dl-icons.css、dl-ui.js、LICENSE-phosphor.txt、VERSION
+ *       --adapter 另外复制 dl-adapter.css（把 .btn .card .topbar 等常见旧类名映射到设计系统，旧页面不改代码换外观）
  *   小程序：  node design-system/scripts/sync.js mp <小程序根目录> [--components dl-icon,dl-empty …]
  *     → styles/dl-tokens.wxss、styles/dl-base.wxss、utils/dl-tokens.js、utils/dl-ui.js、
  *       behaviors/dl-theme.js、components/dl-*（默认全部）、licenses/phosphor-icons.txt、dl-ui.VERSION
@@ -105,12 +106,13 @@ function sync(kind, target, opts) {
 }
 
 function parseArgs(argv) {
-  const opts = { check: false, themeJson: false, components: null };
+  const opts = { check: false, themeJson: false, adapter: false, components: null };
   const pos = [];
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === '--check') opts.check = true;
     else if (a === '--theme-json') opts.themeJson = true;
+    else if (a === '--adapter') opts.adapter = true;
     else if (a === '--components') {
       const v = argv[(i += 1)];
       if (!v) throw new UsageError('--components 后面要跟组件名，用逗号分隔');

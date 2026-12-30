@@ -2,7 +2,7 @@
 'use strict';
 /**
  * 网页截图（给双击打开的网页模块用）：
- *   node tools/wx-preview/web-shot.js <index.html 或 URL> --out shot.png [--width 390] [--height 844]
+ *   node tools/wx-preview/web-shot.js <index.html[#/路由] 或 URL> --out shot.png [--width 390] [--height 844]
  *        [--theme light|dark] [--scale 1] [--full] [--wait 800] [--scroll 像素] [--eval "JS 表达式"] [--click 选择器]
  *
  * 本地文件用 file:// 打开，和用户双击的效果一致；--theme 同时设置系统配色并写 localStorage 的 dl-theme。
@@ -22,7 +22,13 @@ function arg(name, def) {
 
 async function shoot(target, opts) {
   const o = Object.assign({ width: 390, height: 844, theme: 'light', scale: 1, full: false, wait: 800 }, opts);
-  const url = /^https?:|^file:/.test(target) ? target : pathToFileURL(path.resolve(target)).href;
+  // 本地文件可以带 #/路由（单页应用常用），# 后面的部分不能被当成文件名编码
+  let url = target;
+  if (!/^https?:|^file:/.test(target)) {
+    const hash = target.indexOf('#');
+    const file = hash >= 0 ? target.slice(0, hash) : target;
+    url = pathToFileURL(path.resolve(file)).href + (hash >= 0 ? target.slice(hash) : '');
+  }
   const browser = await launch();
   const errors = [];
   try {

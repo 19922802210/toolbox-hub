@@ -57,7 +57,11 @@
 
    CSP 需要 `img-src 'self' data:`（图标是 data URI 遮罩）；不需要 `'unsafe-inline'`。
 
-3. **映射变量**：模块原有的颜色变量指向设计令牌，例如
+3. **已经写好的页面先套适配层**（最快）：`sync.js web <模块> --adapter` 会多复制一份 `dl-adapter.css`，放在模块样式**之后**引入。它把 `.topbar .nav .btn .btn-primary .card .input .state .modal .toast .tbl .notice` 这些常见类名和 `--bg --card --text --muted --border --primary` 这些变量映射到设计系统，HTML 和 JS 不用改：顶栏毛玻璃、胶囊导航、橙色主按钮、卡片标题色条、带光圈的空状态、圆角弹窗、胶囊 toast，手机上底部导航变成浮动胶囊。类名不完全一样时把它复制成模块的 `css/ui-polish.css` 再删改。
+
+   在 dinglaoban-toolbox 的「商场物业办公工具台」副本上验证过：首页、排班表桌面 1280 宽与手机 390 宽深色都正常。
+
+4. **映射变量**：模块原有的颜色变量指向设计令牌，例如
 
    ```css
    :root {
@@ -69,10 +73,10 @@
 
    深色模式由 `dl-tokens.css` 处理（跟随系统 + `<html data-theme>`），模块自己的深色变量可以删掉。
 
-4. **主题切换**：启动时 `DlUI.theme.init()`；设置里用 `DlUI.theme.set('system' | 'light' | 'dark')`。如果模块原来有自己的主题开关，把它的回调改成调用 `DlUI.theme.set`，保持一个存储键（`dl-theme`）。
+5. **主题切换**：启动时 `DlUI.theme.init()`；设置里用 `DlUI.theme.set('system' | 'light' | 'dark')`。如果模块原来有自己的主题开关，把它的回调改成调用 `DlUI.theme.set`，保持一个存储键（`dl-theme`）。
 
-5. **三态与反馈**：列表区域用 `DlUI.state()`，按钮用 `DlUI.busy()` 防重复点击，危险操作用 `DlUI.confirm({ danger: true })`，结果用 `DlUI.toast()`。
+6. **三态与反馈**：列表区域用 `DlUI.state()`，按钮用 `DlUI.busy()` 防重复点击，危险操作用 `DlUI.confirm({ danger: true })`，结果用 `DlUI.toast()`。
 
-6. **手机底部 tab**：页面主导航在 900px 以下用 `.dl-tabbar`，以上用 `.dl-sidebar`（`.dl-app--sidebar` 布局会自动切换）。
+7. **手机底部 tab**：页面主导航在 900px 以下用 `.dl-tabbar`，以上用 `.dl-sidebar`（`.dl-app--sidebar` 布局会自动切换）。
 
-7. **检查**：`node tools/wx-preview/web-shot.js <模块>/index.html --out <模块>/docs/screenshots/<名字>.png --width 390 --height 844 --theme dark`，桌面再截一张 1280 宽。
+8. **检查**：`node tools/wx-preview/web-shot.js <模块>/index.html --out <模块>/docs/screenshots/<名字>.png --width 390 --height 844 --theme dark`，桌面再截一张 1280 宽。
