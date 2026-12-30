@@ -27,6 +27,8 @@
 
 打印（A4 横向 PDF 渲染图）：[排班表](docs/screenshots/print-schedule-a4.png) · [夜间抽查](docs/screenshots/print-inspection-a4.png) · [打印预览](docs/screenshots/print-preview-schedule.png)；其他：[设置向导](docs/screenshots/wizard-desktop-light.png) · [设置](docs/screenshots/settings-desktop-light.png) · [英文界面](docs/screenshots/schedule-desktop-en.png)。截图由无头 Chromium 生成。
 
+界面配色取自仓库的设计系统 [`design-system`](../design-system/README.md)（暖灰底、橙色点缀，深浅两套）。本模块要求所有文字对比度 ≥ 4.5:1（`test/contrast.test.js`），所以主色用设计系统里白底文字那一档橙色。`npm run test:e2e` 会检查 37 个界面上的每个按钮都绑定了点击处理，没有假按钮。
+
 ## 快速开始
 
 1. 下载仓库（`git clone` 或 GitHub 上 **Code → Download ZIP**），进入 `property-office-desk/`。
