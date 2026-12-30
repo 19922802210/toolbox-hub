@@ -1,0 +1,98 @@
+/* 工具箱子页共用样式（各子页用 @import 引入）。类名不以 dl- 开头，避免和公共组件冲突 */
+.lab {
+  margin: 8rpx 0 12rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.area {
+  height: 280rpx;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+.area.tall {
+  height: 360rpx;
+}
+.ph {
+  color: var(--text-3);
+}
+.opts {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 16rpx 0 8rpx;
+}
+.acts {
+  display: flex;
+  margin: 16rpx 0 0;
+}
+.acts .btn {
+  width: auto;
+  flex: 1;
+  height: 80rpx;
+  font-size: 28rpx;
+  margin-right: 16rpx;
+}
+.acts .btn:last-child {
+  margin-right: 0;
+}
+.out {
+  margin-top: 8rpx;
+  padding: 20rpx 24rpx;
+  min-height: 120rpx;
+  border-radius: 20rpx;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 28rpx;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.err {
+  margin-top: 16rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  background: var(--bg-2);
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+.note {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: var(--success);
+}
+.warnbox {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: var(--warn);
+}
+.kv {
+  display: flex;
+  align-items: flex-start;
+  padding: 14rpx 0;
+  border-bottom: 1px solid var(--border);
+}
+.kv:last-child {
+  border-bottom: none;
+}
+.kv-k {
+  width: 180rpx;
+  flex-shrink: 0;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+.kv-v {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  word-break: break-all;
+}
+.kv-act {
+  margin-left: 12rpx;
+  padding: 4rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  background: var(--primary-soft);
+  color: var(--text);
+  flex-shrink: 0;
+}

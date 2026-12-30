@@ -19,7 +19,7 @@
 | 模块 | 文件夹 | 类型 | 一句话介绍 | 状态 |
 |---|---|---|---|---|
 | 综合工具箱 | [`miniapp-toolbox/`](miniapp-toolbox/) | 微信小程序 | AI 对话、生图、文案工坊，19 个纯本地小工具，可选的行业模板包，首页个性化 | 评审中 |
-| CloudBase AI 小程序模板 | `cloudbase-miniapp-ai-starter/` | 微信小程序模板 | 给领了成长计划额度的开发者：克隆、填环境 ID，就有一个能用的 AI 小程序 | 规划中 |
+| CloudBase AI 小程序模板 | [`cloudbase-miniapp-ai-starter/`](cloudbase-miniapp-ai-starter/) | 微信小程序模板 | 给领了成长计划额度的开发者：克隆、填环境 ID，就有一个能用的 AI 小程序；可单独拆成仓库 | 评审中 |
 | 商场物业办公工具台 | `property-office-desk/` | 本地网页 | 排班、考勤、档案盒台账、夜间抽查，导出 Excel、A4 打印 | 规划中 |
 | 智能排班求解器 | `shift-scheduler/` | 本地网页 | 按约束自动排班，排不出来时指出是哪几条约束冲突，导出 Excel | 规划中 |
 | 品牌设计生成器 | `brand-studio/` | 本地网页 | Logo SVG 编辑器、品牌色卡，导出 SVG / PNG | 规划中 |

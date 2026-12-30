@@ -1,0 +1,60 @@
+/* 文案工坊列表 */
+.search {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  padding: 0 24rpx;
+  margin-bottom: 20rpx;
+  border-radius: 20rpx;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  margin: 0 12rpx;
+  font-size: 28rpx;
+  color: var(--text);
+}
+.ph {
+  color: var(--text-3);
+}
+.clear {
+  padding: 8rpx;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 8rpx;
+}
+.item {
+  display: flex;
+  align-items: center;
+}
+.ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 24rpx;
+  border-radius: 20rpx;
+  background: var(--primary-soft);
+  flex-shrink: 0;
+}
+.main {
+  flex: 1;
+  min-width: 0;
+}
+.name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.tag {
+  margin: 0 12rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  background: var(--primary-soft);
+  color: var(--text-2);
+}

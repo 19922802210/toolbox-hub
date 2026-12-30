@@ -1,0 +1,114 @@
+/* AI 生图 */
+.body-state {
+  padding-top: 48rpx;
+}
+.link {
+  padding: 8rpx 12rpx;
+  font-size: 26rpx;
+  color: var(--primary-2);
+}
+.img-input {
+  height: 200rpx;
+  margin-top: 16rpx;
+  box-sizing: border-box;
+  font-size: 30rpx;
+  line-height: 44rpx;
+}
+.ph {
+  color: var(--text-3);
+}
+.count {
+  text-align: right;
+  margin-top: 8rpx;
+}
+.group {
+  margin: 20rpx 0 12rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+}
+.pad-top {
+  margin-top: 16rpx;
+}
+.warn {
+  color: var(--warn);
+}
+.gen-err {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: var(--danger);
+}
+.gal-head {
+  margin: 8rpx 0 20rpx;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.cell {
+  width: calc(50% - 10rpx);
+  margin-bottom: 24rpx;
+}
+.thumb {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  border-radius: 24rpx;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+}
+.pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.lost-text {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--text-3);
+}
+.tag-remote {
+  position: absolute;
+  left: 12rpx;
+  bottom: 12rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  background: var(--mask);
+  color: #fff;
+}
+.cap {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+}
+.cap-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 24rpx;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.more {
+  padding: 4rpx 16rpx;
+  font-size: 32rpx;
+  color: var(--text-2);
+}

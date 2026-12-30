@@ -1,0 +1,6 @@
+/* 随机密码 */
+@import '../tools.wxss';
+.pwd {
+  font-size: 36rpx;
+  letter-spacing: 2rpx;
+}

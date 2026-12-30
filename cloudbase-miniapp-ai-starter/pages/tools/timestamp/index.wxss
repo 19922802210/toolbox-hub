@@ -1,0 +1,5 @@
+/* 时间戳转换 */
+@import '../tools.wxss';
+.rows {
+  margin-top: 12rpx;
+}

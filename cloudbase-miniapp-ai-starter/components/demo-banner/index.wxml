@@ -1,0 +1,6 @@
+<view class="banner theme-{{theme}}" wx:if="{{show}}" hover-class="hover" bindtap="onTap">
+  <dl-icon name="info" size="32" color="primary" theme="{{theme}}" />
+  <text class="text">{{t.bannerText}}</text>
+  <text class="action">{{t.bannerAction}}</text>
+  <dl-icon name="chevron-right" size="28" color="primary" theme="{{theme}}" />
+</view>

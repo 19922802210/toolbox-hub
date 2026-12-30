@@ -1,0 +1,30 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <demo-banner theme="{{theme}}" />
+    <!-- 搜索框 -->
+    <view class="search">
+      <dl-icon name="search" size="36" color="text-3" theme="{{theme}}" />
+      <input class="search-input" value="{{keyword}}" placeholder="{{t.searchPlaceholder}}" placeholder-class="ph" confirm-type="search" bindinput="onSearch" />
+      <view class="clear press" wx:if="{{keyword}}" bindtap="onClearSearch"><dl-icon name="close" size="32" color="text-3" theme="{{theme}}" /></view>
+    </view>
+
+    <view class="chips">
+      <view class="chip press {{item.selected ? 'active' : ''}}" wx:for="{{categories}}" wx:key="key" data-key="{{item.key}}" bindtap="onPickCategory">{{item.name}}</view>
+    </view>
+
+    <dl-empty wx:if="{{state === 'empty'}}" theme="{{theme}}" icon="search" title="{{t.emptyTitle}}" desc="{{t.emptyDesc}}" actionText="{{t.clearFilter}}" bindaction="onResetFilter" />
+
+    <view class="card item press" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="onOpen">
+      <view class="ico"><dl-icon name="{{item.icon}}" size="44" color="primary" theme="{{theme}}" /></view>
+      <view class="main">
+        <view class="name">{{item.name}}</view>
+        <view class="hint">{{item.desc}}</view>
+      </view>
+      <text class="tag">{{item.category}}</text>
+      <dl-icon name="chevron-right" size="32" color="text-3" theme="{{theme}}" />
+    </view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

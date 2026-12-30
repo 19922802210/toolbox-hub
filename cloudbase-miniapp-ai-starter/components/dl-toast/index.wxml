@@ -1,0 +1,6 @@
+<view class="wrap theme-{{theme}}" wx:if="{{visible}}">
+  <view class="toast">
+    <dl-icon name="{{icon}}" color="{{color}}" theme="{{theme}}" size="36" />
+    <text class="text">{{text}}</text>
+  </view>
+</view>

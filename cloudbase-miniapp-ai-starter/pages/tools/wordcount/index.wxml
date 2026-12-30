@@ -1,0 +1,27 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="lab">{{t.inputLabel}}</view>
+      <textarea class="field area tall" value="{{input}}" maxlength="-1" show-confirm-bar="{{false}}" placeholder="{{t.placeholder}}" placeholder-class="ph" bindinput="onInput" />
+      <view class="hint" wx:if="{{empty}}">{{t.emptyHint}}</view>
+    </view>
+
+    <view class="card">
+      <view class="grid3">
+        <view class="stat" wx:for="{{rows}}" wx:key="label">
+          <view class="stat-num">{{item.value}}</view>
+          <view class="hint">{{item.label}}</view>
+        </view>
+      </view>
+      <view class="hint">{{t.hint}}</view>
+    </view>
+
+    <view class="acts">
+      <button class="btn" bindtap="onCopy">{{t.copyStats}}</button>
+      <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+    </view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

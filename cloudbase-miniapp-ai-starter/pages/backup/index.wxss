@@ -1,0 +1,38 @@
+/* 备份页 */
+.gap {
+  margin-top: 16rpx;
+  margin-bottom: 16rpx;
+}
+.cur {
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+.box {
+  height: 280rpx;
+  font-size: 24rpx;
+  font-family: Menlo, Consolas, monospace;
+}
+.ph {
+  color: var(--text-3);
+}
+/* 优先级要高过 app.wxss 的 .btn:not([size=mini])，否则会被撑成整行 */
+.btn.half:not([size='mini']) {
+  width: 48%;
+}
+.row {
+  justify-content: space-between;
+}
+.result {
+  margin-top: 20rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+}
+.result.good {
+  background: var(--primary-soft);
+  color: var(--success);
+}
+.result.bad {
+  background: var(--bg-2);
+  color: var(--danger);
+}

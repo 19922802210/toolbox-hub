@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/chat/index",
+    "pages/image/index",
+    "pages/tools/index",
+    "pages/mine/index",
+    "pages/copy/index",
+    "pages/copy/editor/index",
+    "pages/favorites/index",
+    "pages/usage/index",
+    "pages/about/index",
+    "pages/setup/index",
+    "pages/settings/index",
+    "pages/backup/index",
+    "pages/tools/timestamp/index",
+    "pages/tools/json/index",
+    "pages/tools/wordcount/index",
+    "pages/tools/textlines/index",
+    "pages/tools/case/index",
+    "pages/tools/url/index",
+    "pages/tools/base64/index",
+    "pages/tools/password/index",
+    "pages/tools/datediff/index",
+    "pages/tools/unit/index",
+    "pages/tools/qrcode/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "CloudBase AI Starter",
+    "navigationBarBackgroundColor": "#FFF7EE",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFF7EE",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#A6978A",
+    "selectedColor": "#FF7A1A",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "Home" },
+      { "pagePath": "pages/chat/index", "text": "Chat" },
+      { "pagePath": "pages/image/index", "text": "Image" },
+      { "pagePath": "pages/tools/index", "text": "Tools" },
+      { "pagePath": "pages/mine/index", "text": "Me" }
+    ]
+  },
+  "usingComponents": {
+    "dl-icon": "/components/dl-icon/index",
+    "dl-toast": "/components/dl-toast/index",
+    "dl-loading": "/components/dl-loading/index",
+    "dl-empty": "/components/dl-empty/index",
+    "dl-error": "/components/dl-error/index",
+    "dl-menu": "/components/dl-menu/index",
+    "dl-markdown": "/components/dl-markdown/index",
+    "dl-skeleton": "/components/dl-skeleton/index",
+    "demo-banner": "/components/demo-banner/index"
+  },
+  "darkmode": true,
+  "networkTimeout": { "request": 600000, "downloadFile": 120000 },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

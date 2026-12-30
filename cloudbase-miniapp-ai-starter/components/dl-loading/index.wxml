@@ -1,0 +1,6 @@
+<view wx:if="{{visible}}" class="theme-{{theme}} {{mode}}" catchtap="noop" catchtouchmove="noop">
+  <view class="box">
+    <view class="spin" />
+    <text class="text" wx:if="{{label}}">{{label}}</text>
+  </view>
+</view>

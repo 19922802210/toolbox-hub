@@ -1,0 +1,37 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="title">{{vm.ui.setupModeLabel}}</view>
+      <view class="mode {{vm.isDemo ? 'demo' : 'real'}}">{{vm.modeText}}</view>
+      <view class="para">{{vm.ui.setupIntro}}</view>
+    </view>
+
+    <view class="card">
+      <view class="title">{{vm.ui.stepsTitle}}</view>
+      <view class="step" wx:for="{{vm.steps}}" wx:key="no">
+        <view class="no">{{item.no}}</view>
+        <view class="step-text">{{item.text}}</view>
+      </view>
+      <view class="copy press" bindtap="onCopyName">
+        <dl-icon name="copy" size="32" color="primary" theme="{{theme}}" />
+        <text>{{vm.ui.copyPath}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="title">{{vm.ui.judgeTitle}}</view>
+      <view class="para">{{vm.ui.judge}}</view>
+    </view>
+
+    <view class="card">
+      <view class="title">{{vm.ui.quotaTitle}}</view>
+      <view class="para">{{vm.ui.quota}}</view>
+    </view>
+
+    <view class="card" wx:if="{{vm.hasDemoData}}">
+      <view class="clear press" bindtap="onClearDemo">{{vm.ui.clearDemo}}</view>
+    </view>
+
+  </view>
+  <dl-toast id="dl-toast" />
+</view>

@@ -41,3 +41,11 @@ Outside the file contents (owner's decision): the first commit, created on the G
 | 规则扫描（`miniapp-toolbox/`）/ Rule scan | 0 命中 / 0 hits |
 | 私有词表 / Private word list | 0 命中 / 0 hits |
 | 说明 / Notes | 测试里的负面样例在运行时拼接；`config.example.js` 只有占位符；`project.config.json` 的 `appid` 为游客模式 `touristappid`。/ Negative samples in tests are built at runtime; only placeholders in `config.example.js`; tourist-mode appid. |
+
+### 2026-12-30 · A2 开源模板 / CloudBase AI Starter（`hub/a2-miniapp-ai-starter`）
+
+| 项 / Item | 结果 / Result |
+|---|---|
+| 规则扫描（`cloudbase-miniapp-ai-starter/`）/ Rule scan | 0 命中 / 0 hits |
+| 私有词表 / Private word list | 0 命中 / 0 hits |
+| 说明 / Notes | 详见模块内 `docs/脱敏自查.md`。/ See the module's `docs/脱敏自查.md`. |

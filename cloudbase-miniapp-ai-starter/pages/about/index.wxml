@@ -1,0 +1,36 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="title">{{t.appInfo}}</view>
+      <view class="info" wx:for="{{rows}}" wx:key="label">
+        <text class="label">{{item.label}}</text>
+        <text class="value mono">{{item.value}}</text>
+        <view class="copy press" wx:if="{{item.copy}}" data-value="{{item.value}}" bindtap="onCopyValue"><dl-icon name="copy" size="32" color="text-2" theme="{{theme}}" /></view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="title">{{t.quotaTitle}}</view>
+      <view class="para" wx:for="{{quota}}" wx:key="*this">{{item}}</view>
+      <view class="para warn">{{limitNote}}</view>
+    </view>
+
+    <view class="card">
+      <view class="title">{{t.libsTitle}}</view>
+      <view class="lib" wx:for="{{libs}}" wx:key="name">
+        <view class="lib-name">{{item.name}} {{item.version}}</view>
+        <view class="hint">{{t.useLabel}}{{item.use}}{{t.licenseLabel}}{{item.license}}{{t.authorLabel}}{{item.author}}</view>
+        <view class="hint mono">{{item.source}}</view>
+      </view>
+      <view class="hint">{{t.noOtherLibs}}</view>
+    </view>
+
+    <view class="card">
+      <view class="title">{{t.privacyTitle}}</view>
+      <view class="para" wx:for="{{privacy}}" wx:key="*this">{{item}}</view>
+    </view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

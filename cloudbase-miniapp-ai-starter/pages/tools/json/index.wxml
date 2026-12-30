@@ -1,0 +1,33 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="lab">{{t.inputLabel}}</view>
+      <textarea class="field area tall mono" value="{{input}}" maxlength="-1" show-confirm-bar="{{false}}" placeholder="{{t.placeholder}}" placeholder-class="ph" bindinput="onInput" />
+      <view class="opts">
+        <view class="chip press {{indent === 2 ? 'active' : ''}}" data-n="2" bindtap="onPickIndent">{{t.indent2}}</view>
+        <view class="chip press {{indent === 4 ? 'active' : ''}}" data-n="4" bindtap="onPickIndent">{{t.indent4}}</view>
+      </view>
+      <view class="acts">
+        <button class="btn" bindtap="onFormat">{{t.format}}</button>
+        <button class="btn ghost" bindtap="onMinify">{{t.minify}}</button>
+        <button class="btn ghost" bindtap="onCheck">{{t.check}}</button>
+      </view>
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+      <view class="note" wx:if="{{note}}">{{note}}</view>
+      <view class="hint">{{t.hint}}</view>
+    </view>
+
+    <view class="card" wx:if="{{output}}">
+      <view class="lab">{{t.result}}</view>
+      <text class="out mono" user-select>{{output}}</text>
+      <view class="acts">
+        <button class="btn" bindtap="onCopy">{{t.copyResult}}</button>
+        <button class="btn ghost" bindtap="onUseOutput">{{t.useOutput}}</button>
+      </view>
+    </view>
+    <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>
