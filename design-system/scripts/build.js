@@ -410,7 +410,7 @@ async function main() {
       const cur = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
       if (cur !== content) {
         stale += 1;
-        console.error(`✗ ${rel} 与令牌不一致，请运行 node design-system/scripts/build.js`);
+        console.error(`✗ ${rel} 与令牌不一致 / out of date, run: node design-system/scripts/build.js`);
       }
     } else {
       fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -418,9 +418,12 @@ async function main() {
       console.log(`✓ ${rel}（${Buffer.byteLength(content)} 字节）`);
     }
   }
-  if (check && !prettier) console.log('提示：没找到 Prettier，比对结果可能受格式影响（先在仓库根目录 npm ci）');
-  for (const f of report.failures) console.error('✗ 对比度：' + f);
-  console.log(`对比度：${report.rows.filter((r) => r.ok).length}/${report.rows.length} 项通过`);
+  if (check && !prettier)
+    console.log(
+      '提示：没找到 Prettier，比对结果可能受格式影响（先在仓库根目录 npm ci） / Prettier not found, run npm ci at the repo root'
+    );
+  for (const f of report.failures) console.error('✗ 对比度 / contrast: ' + f);
+  console.log(`对比度 / contrast: ${report.rows.filter((r) => r.ok).length}/${report.rows.length} 项通过 passed`);
   return report.failures.length || stale ? 1 : 0;
 }
 

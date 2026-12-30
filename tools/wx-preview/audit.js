@@ -216,7 +216,7 @@ async function main() {
   const root = process.argv[2];
   if (!root || root.startsWith('--') || !fs.existsSync(path.join(root, 'app.json'))) {
     console.error(
-      '用法：node tools/wx-preview/audit.js <小程序根目录> [--pages a,b] [--query 页面=查询串] [--out 报告.md] [--notes 人工确认.md] [--json]'
+      '用法 / Usage: node tools/wx-preview/audit.js <小程序根目录 mini-program-root> [--pages a,b] [--query page=query] [--out report.md] [--notes notes.md] [--json]'
     );
     process.exitCode = 2;
     return;
@@ -241,12 +241,14 @@ async function main() {
   const report = [];
   try {
     for (const route of pages) {
-      process.stdout.write(`巡检 ${route} … `);
+      process.stdout.write(`巡检 audit ${route} … `);
       const r = await auditPage(browser, port, route, queries[route]);
       report.push(r);
       const bad = r.results.filter((x) => x.status === 'missing' || x.status === 'error').length;
       const warn = r.results.filter((x) => x.status === 'noop' || x.status === 'unhandled').length;
-      console.log(`${r.results.length} 个元素，✗ ${bad}，⚠ ${warn}${r.placeholder ? '，有占位词' : ''}`);
+      console.log(
+        `${r.results.length} 个元素 elements，✗ ${bad}，⚠ ${warn}${r.placeholder ? '，有占位词 placeholder text' : ''}`
+      );
     }
   } finally {
     await browser.close();
@@ -261,7 +263,7 @@ async function main() {
   if (out && out !== true) {
     fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
     fs.writeFileSync(out, md);
-    console.log('报告：' + out);
+    console.log('报告 / report: ' + out);
   }
   if (arg('json', false) === true) console.log(JSON.stringify(report, null, 2));
   if (count.missing || count.error) process.exitCode = 1;

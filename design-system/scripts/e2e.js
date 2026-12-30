@@ -83,7 +83,9 @@ async function galleryCheck(width, height) {
       await page.waitForTimeout(after.busy ? 1300 : 50);
     }
     if (errors.length) problems.push(...errors.map((e) => `${width}px 控制台错误：${e}`));
-    console.log(`展示页 ${width}px：点了 ${count} 个按钮，${silent} 个没有反应，${errors.length} 个错误`);
+    console.log(
+      `展示页 ${width}px：点了 ${count} 个按钮，${silent} 个没有反应，${errors.length} 个错误 / gallery ${width}px: ${count} buttons clicked, ${silent} without a reaction, ${errors.length} errors`
+    );
     await ctx.close();
   } finally {
     await browser.close();
@@ -108,7 +110,7 @@ async function main() {
   try {
     require.resolve('playwright-core', { paths: [TOOLS] });
   } catch (e) {
-    console.error('缺少 playwright-core：先运行 cd tools/wx-preview && npm install');
+    console.error('缺少 playwright-core / playwright-core is missing: cd tools/wx-preview && npm install');
     return 2;
   }
   const problems = [];
@@ -116,10 +118,10 @@ async function main() {
   problems.push(...(await galleryCheck(360, 740)));
   problems.push(...auditMiniProgram());
   if (problems.length) {
-    console.error('\n✗ 发现问题：\n  ' + problems.join('\n  '));
+    console.error('\n✗ 发现问题 / problems found:\n  ' + problems.join('\n  '));
     return 1;
   }
-  console.log('\n✓ 浏览器冒烟测试通过');
+  console.log('\n✓ 浏览器冒烟测试通过 / browser smoke test passed');
   return 0;
 }
 

@@ -61,11 +61,11 @@ function main() {
     console.log('▶ ' + label);
     const r = spawnSync(process.execPath, args, { stdio: 'inherit' });
     if (r.status !== 0) {
-      console.error(`✗ ${label} 失败（退出码 ${r.status}）`);
+      console.error(`✗ ${label} 失败 / failed（退出码 exit code ${r.status}）`);
       return r.status || 1;
     }
   }
-  console.log('全部截图已更新：' + path.relative(process.cwd(), OUT));
+  console.log('全部截图已更新 / all screenshots updated: ' + path.relative(process.cwd(), OUT));
   return 0;
 }
 

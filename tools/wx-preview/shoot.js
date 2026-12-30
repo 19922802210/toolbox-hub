@@ -75,7 +75,9 @@ function matchOnly(only) {
 async function shootAll(config, only) {
   const wanted = matchOnly(only);
   if (!config.shots.some((s) => wanted(s.name))) {
-    const err = new Error(`--only ${only} 没有匹配任何截图，可选：${config.shots.map((s) => s.name).join('、')}`);
+    const err = new Error(
+      `--only ${only} 没有匹配任何截图 / matched no screenshot. 可选 / available: ${config.shots.map((s) => s.name).join(', ')}`
+    );
     err.code = 'NO_MATCH';
     throw err;
   }
@@ -146,7 +148,7 @@ if (require.main === module) {
       // 有截图带了报错（页面异常、动作失败）时退出码 1，截图照常保存，方便对照
       const bad = results.filter((r) => r.errors.length).length;
       if (bad) {
-        console.error(`✗ ${bad} 张截图有报错，见上面的 ! 行`);
+        console.error(`✗ ${bad} 张截图有报错，见上面的 ! 行 / ${bad} screenshot(s) had errors, see the ! lines above`);
         process.exitCode = 1;
       }
     },

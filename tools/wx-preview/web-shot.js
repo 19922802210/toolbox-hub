@@ -92,7 +92,7 @@ if (require.main === module) {
   const target = process.argv[2];
   if (!target || target.startsWith('--')) {
     console.error(
-      '用法：node tools/wx-preview/web-shot.js <index.html 或 URL> --out shot.png [--width 390 --height 844 --theme dark --full]'
+      '用法 / Usage: node tools/wx-preview/web-shot.js <index.html 或 URL> --out shot.png [--width 390 --height 844 --theme dark --locale en-US --scroll #id --full]'
     );
     process.exit(1);
   }
@@ -114,7 +114,7 @@ if (require.main === module) {
     (errors) => {
       console.log(`✓ ${opts.out}`);
       if (errors.length) {
-        console.log('控制台错误：\n  ' + errors.join('\n  '));
+        console.log('控制台错误 / console errors:\n  ' + errors.join('\n  '));
         process.exitCode = 2;
       }
     },
