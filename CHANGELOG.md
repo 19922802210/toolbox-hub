@@ -21,3 +21,6 @@
 - `npm run lint` 有警告时也会失败。
 - CI 历史扫描：GitHub 网页合并生成的标题 `Merge pull request #N from <账号名>/<分支>` 里的账号名改为警告，不再让之后每个 PR 的 CI 都失败；提交 SHA 里恰好出现的 11 位数字不再被当成手机号。复盘见 `docs/reviews/incident-2026-12-30-ci.md`。
 - CI 里某一项检查失败时，其余检查照常运行，一次就能看到全部问题。
+- 脱敏扫描（第三轮独立审查，详见 `docs/reviews/round3-tooling.md`）：二进制文件、没有 BOM 的 UTF-16、GBK 文本、zip / xlsx / docx / gzip 不再漏查；文件路径、提交者信息、附注标签也扫描；私有词表编码不对或为空时报错；历史里按文件出现过的每个路径扫描；补上 docker-compose、Dockerfile、PHP、微信支付密钥等写法；扫描没能完成时退出码 2。
+- 模块规范检查：CSP 检查取值（`default-src` 只能是 `'self'`）；HTML 按浏览器的方式分词；补上 `<base>`、SVG、`image-set()` 等写法；`scripts.test` 对不上文件时报错；长页面不再变慢。
+- `run-tests.js`：每个子项目默认 300 秒超时；显示 npm 自己的报错。
