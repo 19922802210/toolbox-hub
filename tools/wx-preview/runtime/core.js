@@ -1,5 +1,11 @@
 /* wx-preview 运行时核心：模块、组件实例、setData / observers、虚拟 DOM、事件。
- * 只求“看起来和小程序一致”，不追求完整实现；不支持的能力会在控制台打 [wx-preview] 警告。 */
+ * 只求“看起来和小程序一致”，不追求完整实现；不支持的能力会在控制台打 [wx-preview] 警告。
+ *
+ * 关于 new Function / with（docs/CONVENTIONS.md §3 要求开发工具在文件头说明）：
+ *   - 编译后的 WXML 模板用 with(作用域) 求值表达式，内联 <wxs> 用 new Function 执行；
+ *   - 只在本地预览器里运行，执行的是开发者自己目录里的小程序代码，与小程序包本身无关；
+ *   - 预览服务只接受本机 Host（见 serve.js），外部网页无法借它执行代码。
+ */
 (function () {
   'use strict';
   const W = (window.__wx = window.__wx || {});
@@ -809,7 +815,7 @@
       destroyChildren(this.vnodes);
       this.alive = false;
       if (this.tabBar) this.tabBar.destroy();
-      if (!this.isPage || this.kind === 'page-component') this.callHook('detached');
+      this.callHook('detached');
     }
   }
   W.Ctl = Ctl;
@@ -880,8 +886,10 @@
     const own = W.sheet(def.cssFile);
     if (own) sheets.push(own);
     shadow.adoptedStyleSheets = sheets;
-    if (def.options.virtualHost) host.style.display = 'contents';
+    // virtualHost：宿主不参与布局（小程序里这个节点不存在）
+    if (def.options.virtualHost) host.__extraStyle = 'display:contents';
     applyHostProps(host, {}, v.props, ctl, true);
+    if (def.options.virtualHost && !host.getAttribute('style')) host.setAttribute('style', 'display:contents');
     bindEvents(host, v.events, owner);
     ctl.callHook('created');
     ctl.attached = true;
@@ -949,7 +957,7 @@
     }
     const st = newP.style == null ? '' : String(newP.style);
     if (el.__st !== st) {
-      if (st) el.setAttribute('style', W.convertCss(st) + (el.__extraStyle || ''));
+      if (st) el.setAttribute('style', W.convertCss(st) + (el.__extraStyle ? ';' + el.__extraStyle : ''));
       else if (el.__extraStyle) el.setAttribute('style', el.__extraStyle);
       else el.removeAttribute('style');
       el.__st = st;

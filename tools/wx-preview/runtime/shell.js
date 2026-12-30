@@ -315,9 +315,10 @@
       const props = {};
       for (const k of Object.keys(query)) if (def.properties[k]) props[k] = query[k];
       ctl.setProps(props, true);
-      ctl.callHook('created');
-      ctl.callHook('attached');
     }
+    // 页面也是组件：behaviors 里的 created / attached 在 onLoad 之前执行（基础库 2.9.2+）
+    ctl.callHook('created');
+    ctl.callHook('attached');
     ctl.render();
     // 自定义 tabBar
     if (isTab(route) && appJson.tabBar && appJson.tabBar.custom && W.modules['custom-tab-bar/index.js']) {

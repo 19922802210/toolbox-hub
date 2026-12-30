@@ -597,32 +597,79 @@
     }
   };
 
-  /* rich-text */
-  function richNodes(nodes) {
-    if (typeof nodes === 'string') return nodes.replace(/<script[\s\S]*?<\/script>/gi, '');
-    if (!Array.isArray(nodes)) return '';
-    return nodes
-      .map((n) => {
-        if (!n) return '';
-        if (n.type === 'text') return String(n.text || '').replace(/</g, '&lt;');
-        const name = String(n.name || 'div').replace(/[^a-z0-9-]/gi, '');
-        if (name === 'script') return '';
-        const attrs = Object.keys(n.attrs || {})
-          .map((k) => ` ${k.replace(/[^a-z0-9-:]/gi, '')}="${String(n.attrs[k]).replace(/"/g, '&quot;')}"`)
-          .join('');
-        return `<${name}${attrs}>${richNodes(n.children || [])}</${name}>`;
-      })
-      .join('');
+  /* rich-text：只保留小程序 rich-text 支持的标签与属性（审查 U-06）。
+     真机的 rich-text 不执行事件、不打开 javascript: 链接；预览页和预览文件同源，这里必须同样拦掉。 */
+  const RICH_TAGS = new Set(
+    'a abbr address article aside b bdi bdo big blockquote br caption center cite code col colgroup dd del div dl dt em fieldset font footer h1 h2 h3 h4 h5 h6 header hr i img ins label legend li mark nav ol p pre q rt ruby s section small span strong sub sup table tbody td tfoot th thead tr tt u ul'.split(
+      ' '
+    )
+  );
+  const RICH_ATTRS = new Set([
+    'class',
+    'style',
+    'src',
+    'alt',
+    'width',
+    'height',
+    'title',
+    'href',
+    'colspan',
+    'rowspan',
+    'align',
+    'start',
+    'type',
+    'span'
+  ]);
+  const safeUrl = (v) => !/^\s*(javascript|vbscript|data:text\/html)/i.test(String(v));
+  function buildRich(parent, nodes) {
+    for (const n of nodes || []) {
+      if (!n) continue;
+      if (n.type === 'text') {
+        parent.appendChild(document.createTextNode(String(n.text || '')));
+        continue;
+      }
+      const name = String(n.name || '').toLowerCase();
+      if (!RICH_TAGS.has(name)) {
+        // 不认识的标签只保留子节点
+        buildRich(parent, n.children);
+        continue;
+      }
+      const el = document.createElement(name);
+      for (const k of Object.keys(n.attrs || {})) {
+        const key = k.toLowerCase();
+        const v = n.attrs[k];
+        if (!RICH_ATTRS.has(key)) continue;
+        if ((key === 'href' || key === 'src') && !safeUrl(v)) continue;
+        el.setAttribute(key, key === 'style' ? W.convertCss(String(v)) : String(v));
+      }
+      buildRich(el, n.children);
+      parent.appendChild(el);
+    }
+  }
+  // 字符串节点：用 DOMParser 解析成惰性文档（不执行脚本、不加载资源），再按白名单转成节点数组
+  function parseRich(html) {
+    const doc = new DOMParser().parseFromString('<body>' + String(html) + '</body>', 'text/html');
+    const walk = (node) =>
+      Array.from(node.childNodes).map((c) => {
+        if (c.nodeType === 3) return { type: 'text', text: c.nodeValue };
+        if (c.nodeType !== 1) return null;
+        const attrs = {};
+        for (const a of Array.from(c.attributes)) attrs[a.name] = a.value;
+        return { name: c.tagName.toLowerCase(), attrs, children: walk(c) };
+      });
+    return walk(doc.body);
   }
   B['rich-text'] = {
     void: true,
     update(el, p, o) {
       if (p.nodes !== o.nodes || !el.__rt) {
-        el.innerHTML = richNodes(p.nodes);
+        el.textContent = '';
+        buildRich(el, typeof p.nodes === 'string' ? parseRich(p.nodes) : Array.isArray(p.nodes) ? p.nodes : []);
         el.__rt = true;
       }
     }
   };
+  W.parseRich = parseRich;
 
   /* canvas：真实 canvas，2d 节点可直接绘制 */
   B.canvas = {

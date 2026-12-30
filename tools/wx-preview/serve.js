@@ -54,16 +54,47 @@ function send(res, code, type, body) {
   res.end(body);
 }
 
+// 只允许 base 目录里面的路径。比较时必须带上分隔符：只比前缀的话，
+// 根目录是 /a/mini 时 /a/mini-private/x 也会被放行（审查 U-01）
 function safeJoin(base, rel) {
-  const p = path.normalize(path.join(base, rel));
-  return p.startsWith(base) ? p : null;
+  const p = path.resolve(base, '.' + path.sep + rel);
+  return p === base || p.startsWith(base + path.sep) ? p : null;
+}
+
+// 只接受 Host 为本机的请求。服务只监听 127.0.0.1，但不校验 Host 的话，
+// 网页可以用 DNS 重绑定把自己的域名解析到 127.0.0.1，读走预览目录里的文件（包括本机真实的 config.js）（U-04）
+const LOCAL_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]']);
+function isLocalHost(hostHeader) {
+  return LOCAL_HOSTS.has(
+    String(hostHeader || '')
+      .replace(/:\d+$/, '')
+      .toLowerCase()
+  );
+}
+
+// 只发送普通文件；目录、不存在的路径一律 404。读流出错时结束响应，不让进程崩溃（U-03）
+function sendFile(res, file, type, cacheControl) {
+  let st;
+  try {
+    st = fs.statSync(file);
+  } catch (e) {
+    st = null;
+  }
+  if (!st || !st.isFile()) return send(res, 404, 'text/plain', 'not found');
+  res.writeHead(200, { 'Content-Type': type, 'Cache-Control': cacheControl });
+  return fs
+    .createReadStream(file)
+    .on('error', () => res.destroy())
+    .pipe(res);
 }
 
 function createServer(root) {
   return http.createServer((req, res) => {
-    const url = new URL(req.url, 'http://x');
-    const p = decodeURIComponent(url.pathname);
+    if (!isLocalHost(req.headers.host)) return send(res, 403, 'text/plain', 'forbidden host');
     try {
+      // 坏编码（例如 %E0%A4%A）会让 decodeURIComponent 抛错，放在 try 里返回 400（U-02）
+      const url = new URL(req.url, 'http://x');
+      const p = decodeURIComponent(url.pathname);
       if (p === '/') return send(res, 200, TYPES['.html'], INDEX);
       if (p === '/__bundle.js') {
         const out = build(root);
@@ -88,29 +119,32 @@ function createServer(root) {
       }
       if (p.startsWith('/__wxp/fonts/')) {
         const f = safeJoin(FONTS, p.slice('/__wxp/fonts/'.length));
-        if (f && fs.existsSync(f)) {
-          res.writeHead(200, {
-            'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream',
-            'Cache-Control': 'max-age=86400'
-          });
-          return fs.createReadStream(f).pipe(res);
-        }
-        return send(res, 404, 'text/plain', 'font not found');
+        if (!f) return send(res, 404, 'text/plain', 'font not found');
+        return sendFile(res, f, TYPES[path.extname(f)] || 'application/octet-stream', 'max-age=86400');
       }
       if (p.startsWith('/__wxp/')) {
         const f = safeJoin(RUNTIME, p.slice('/__wxp/'.length));
-        if (f && fs.existsSync(f)) return send(res, 200, TYPES[path.extname(f)] || 'text/plain', fs.readFileSync(f));
-        return send(res, 404, 'text/plain', 'not found');
+        if (!f) return send(res, 404, 'text/plain', 'not found');
+        return sendFile(res, f, TYPES[path.extname(f)] || 'text/plain', 'no-store');
       }
       if (p.startsWith('/__mp/')) {
         const f = safeJoin(root, p.slice('/__mp/'.length));
-        if (f && fs.existsSync(f) && fs.statSync(f).isFile())
-          return send(res, 200, TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', fs.readFileSync(f));
-        return send(res, 404, 'text/plain', 'not found');
+        if (!f) return send(res, 404, 'text/plain', 'not found');
+        return sendFile(res, f, TYPES[path.extname(f).toLowerCase()] || 'application/octet-stream', 'no-store');
       }
       return send(res, 404, 'text/plain', 'not found');
     } catch (e) {
-      return send(res, 500, 'text/plain; charset=utf-8', String(e && e.stack ? e.stack : e));
+      if (e instanceof URIError) return send(res, 400, 'text/plain', 'bad request');
+      // 堆栈留在终端；浏览器里只给错误信息（编译 WXML 出错时开发者要看到原因），去掉本机路径（U-05）
+      console.error(e);
+      return send(
+        res,
+        500,
+        'text/plain; charset=utf-8',
+        String((e && e.message) || e)
+          .split(path.dirname(root))
+          .join('…')
+      );
     }
   });
 }
@@ -130,4 +164,4 @@ if (require.main === module) {
   start(root, port).then(() => console.log(`wx-preview: http://127.0.0.1:${port}/  （根目录 ${path.resolve(root)}）`));
 }
 
-module.exports = { start };
+module.exports = { start, createServer, safeJoin, isLocalHost };

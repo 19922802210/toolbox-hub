@@ -5,7 +5,7 @@ const path = require('path');
 const vm = require('vm');
 const { build, resolvePath } = require('../lib/bundle');
 
-const FIXTURE = path.join(__dirname, 'fixtures', 'mini');
+const FIXTURE = path.join(__dirname, '..', 'fixtures', 'mini');
 
 test('resolvePath：相对路径与根路径', () => {
   assert.equal(resolvePath('pages/a/index.js', '../../util'), 'util');
