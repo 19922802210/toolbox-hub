@@ -195,6 +195,34 @@
   }
 
   /**
+   * 「某人最多能上几个班」（maxWorkDays × 每天班数、班次上限）用到的约束组：班次上限、连续天数、请假、锁定休息。
+   * 总量类检查要把它们列进 groups，否则列出的约束单独并不冲突。每天班数（rule:maxPerDay）由调用方按需加。
+   */
+  function capacityGroups(inst, ps) {
+    const D = inst.D;
+    const out = [];
+    for (const p of ps) {
+      const per = inst.persons[p];
+      if (Number.isFinite(per.maxShifts)) out.push('maxShifts:' + per.id);
+      if (Number.isFinite(per.maxConsec) && per.maxConsec < D) out.push('consec:' + per.id);
+      for (let d = 0; d < D; d++) {
+        const i = p * D + d;
+        if (per.leave[d]) out.push('leave:' + per.id + ':' + inst.dates[d]);
+        if (inst.locked[i] && inst.lockMask[i] === 0) out.push('lock:' + per.id + ':' + inst.dates[d]);
+      }
+    }
+    if (inst.K < inst.S) out.push('rule:maxPerDay');
+    return out;
+  }
+
+  /** 某天某班次对某技能的全部规则都加例外：同一技能可能有多条规则（例如「所有班次」和「仅早班」），只免掉一条时要求仍在 */
+  function skillExceptPatches(project, date, sid, skillId) {
+    return M.skillReqsFor(project, date, sid)
+      .filter((q) => q.skillId === skillId)
+      .map((q) => ({ op: 'skillExcept', ruleId: q.rule.id, date }));
+  }
+
+  /**
    * 运行全部必要条件检查。
    * @param {object} project 已规范化的项目
    * @returns {Array<{type: string, params: object, groups: string[], suggestions: object[]}>}
@@ -286,7 +314,7 @@
                 {
                   type: 'skillExcept',
                   params: { date: inst.dates[d], sid: sid(s), skillId },
-                  patches: [{ op: 'skillExcept', ruleId: parseGroupId(req.gid).ruleId, date: inst.dates[d] }]
+                  patches: skillExceptPatches(project, inst.dates[d], sid(s), skillId)
                 }
               ]
             });
@@ -298,7 +326,7 @@
               {
                 type: 'skillExcept',
                 params: { date: inst.dates[d], sid: sid(s), skillId },
-                patches: [{ op: 'skillExcept', ruleId: parseGroupId(req.gid).ruleId, date: inst.dates[d] }]
+                patches: skillExceptPatches(project, inst.dates[d], sid(s), skillId)
               }
             ];
             const ub = unblockSuggestion(project, skilledBlocked, short);
@@ -354,16 +382,17 @@
             for (const s of worst.sub) for (const b of blockersFor(inst, project, p, d, s)) bl.add(b);
             unavailable.push({ p, pid: inst.persons[p].id, name: nameOf(p), blockers: [...bl] });
           }
-          // 建议：把需求最大的那个班次降下来
+          // 建议：把需求最大的那个班次降下来；这个班的需求比缺口还小时，降到 0 也补不上，就不给这条建议
           const big = worst.sub.slice().sort((a, b) => inst.lo[d * S + b] - inst.lo[d * S + a])[0];
           const cur = inst.lo[d * S + big];
-          const sugg = [
-            {
+          const sugg = [];
+          if (cur >= worst.short) {
+            sugg.push({
               type: 'lowerDemand',
-              params: { date: inst.dates[d], sid: sid(big), from: cur, to: Math.max(0, cur - worst.short) },
-              patches: [{ op: 'demand', date: inst.dates[d], sid: sid(big), value: Math.max(0, cur - worst.short) }]
-            }
-          ];
+              params: { date: inst.dates[d], sid: sid(big), from: cur, to: cur - worst.short },
+              patches: [{ op: 'demand', date: inst.dates[d], sid: sid(big), value: cur - worst.short }]
+            });
+          }
           const ub = unblockSuggestion(project, unavailable, worst.short);
           if (ub) sugg.push(ub);
           if (inst.S > 1) {
@@ -421,7 +450,7 @@
           const sugg = list.map((x) => ({
             type: 'skillExcept',
             params: { date: inst.dates[d], sid: sid(x.s), skillId },
-            patches: [{ op: 'skillExcept', ruleId: parseGroupId(x.req.gid).ruleId, date: inst.dates[d] }]
+            patches: skillExceptPatches(project, inst.dates[d], sid(x.s), skillId)
           }));
           const ub = unblockSuggestion(project, unavailable, need - can.size);
           if (ub) sugg.unshift(ub);
@@ -461,7 +490,8 @@
           const i = p * D + d;
           if (inst.locked[i] && inst.lockMask[i] === 0) groups.push('lock:' + per.id + ':' + inst.dates[d]);
         }
-        if (K1 && S > 1) groups.push('rule:maxPerDay');
+        // 每天最多 K 班（K 小于班次数）也限制了上限：K = 2、3 个班时同样要列出
+        if (inst.K < S) groups.push('rule:maxPerDay');
         push({
           type: 'personCap',
           params: {
@@ -514,6 +544,7 @@
       const sugg = [];
       if (patches.length && left <= 0)
         sugg.push({ type: 'raiseMaxShifts', params: { count: patches.length, add: short }, patches });
+      const everyone = inst.persons.map((_, p) => p);
       push({
         type: 'totalShort',
         params: { need: totalNeed, cap: totalCap, people: P },
@@ -523,7 +554,9 @@
           .concat(
             inst.persons.filter((x) => Number.isFinite(x.maxConsec) && x.maxConsec < D).map((x) => 'consec:' + x.id)
           )
-          .concat(listDemandGroups(inst, project)),
+          .concat(listDemandGroups(inst, project))
+          // 上限 capOf 还取决于请假、锁定休息和每天最多班数
+          .concat(capacityGroups(inst, everyone)),
         suggestions: sugg
       });
     }
@@ -548,13 +581,22 @@
 
     // 6. 夜班总量：夜班需求 vs 能上夜班的人的夜班上限合计
     if (nightNeed > 0) {
+      // 每人每天最多能上几个夜班：不超过每天最多班数，也不超过夜班的种类数
+      // （允许一天两班时，前半夜 + 后半夜可以是同一个人，不能按每天 1 个算）
+      const nightDayCap = D * Math.min(inst.K, M.popcount(inst.nightMask));
       let nightCap = 0;
+      let dayOnlyCap = 0;
       const limited = [];
+      const canNight = [];
       for (let p = 0; p < P; p++) {
         const per = inst.persons[p];
-        if (per.dayOnly) continue;
-        const c = Math.min(per.maxNights, capOf[p]);
-        nightCap += Math.min(c, D);
+        const c = Math.min(per.maxNights, capOf[p], nightDayCap);
+        if (per.dayOnly) {
+          dayOnlyCap += c;
+          continue;
+        }
+        nightCap += c;
+        canNight.push(p);
         if (Number.isFinite(per.maxNights)) limited.push(p);
       }
       if (nightNeed > nightCap) {
@@ -565,7 +607,7 @@
         for (const p of limited) {
           if (left <= 0) break;
           const per = inst.persons[p];
-          const room = Math.min(capOf[p], D) - per.maxNights;
+          const room = Math.min(capOf[p], nightDayCap) - per.maxNights;
           const add = Math.min(room, share, left);
           if (add > 0) {
             patches.push({ op: 'person', pid: per.id, field: 'maxNights', value: per.maxNights + add });
@@ -576,7 +618,8 @@
         if (patches.length && left <= 0)
           sugg.push({ type: 'raiseNights', params: { count: patches.length, add: short }, patches });
         const dayOnlyPeople = inst.persons.filter((x) => x.dayOnly);
-        if (dayOnlyPeople.length) {
+        // 和「提高夜班上限」一样：放开「只上白班」也补不上缺口时不给这条建议
+        if (dayOnlyPeople.length && nightCap + dayOnlyCap >= nightNeed) {
           sugg.push({
             type: 'allowNights',
             params: { pids: dayOnlyPeople.map((x) => x.id) },
@@ -589,7 +632,9 @@
           groups: limited
             .map((p) => 'nights:' + inst.persons[p].id)
             .concat(dayOnlyPeople.map((x) => 'dayOnly:' + x.id))
-            .concat(listDemandGroups(inst, project, true)),
+            .concat(listDemandGroups(inst, project, true))
+            // 夜班容量也受每个人的总上限 capOf 限制（班次上限、请假、连续天数、锁定休息）
+            .concat(capacityGroups(inst, canNight)),
           suggestions: sugg
         });
       }
@@ -612,6 +657,7 @@
           }
           let cap = 0;
           const binding = [];
+          const capped = [];
           for (let p = 0; p < P; p++) {
             const per = inst.persons[p];
             let availDays = 0;
@@ -623,18 +669,25 @@
             let v = maxWorkDays(inst, p, w, w + L);
             if (v < availDays) binding.push(p);
             if (!K1) v *= Math.min(inst.K, S);
+            if (per.maxShifts < v) capped.push(p);
             cap += Math.min(v, per.maxShifts);
           }
           if (need > cap) {
             reported = true;
             const groups = binding.map((p) => 'consec:' + inst.persons[p].id);
+            // 班次上限比窗口内能上的天数还小的人，上限也在起作用
+            for (const p of capped) groups.push('maxShifts:' + inst.persons[p].id);
             for (let d = w; d < w + L; d++) {
               for (let s = 0; s < S; s++)
                 if (inst.lo[d * S + s] > 0) groups.push('demand:' + inst.dates[d] + ':' + sid(s));
-              for (let p = 0; p < P; p++)
+              for (let p = 0; p < P; p++) {
                 if (inst.persons[p].leave[d]) groups.push('leave:' + inst.persons[p].id + ':' + inst.dates[d]);
+                const i = p * D + d;
+                if (inst.locked[i] && inst.lockMask[i] === 0)
+                  groups.push('lock:' + inst.persons[p].id + ':' + inst.dates[d]);
+              }
             }
-            if (K1) groups.push('rule:maxPerDay');
+            if (inst.K < S) groups.push('rule:maxPerDay');
             push({
               type: 'windowShort',
               params: { from: inst.dates[w], to: inst.dates[w + L - 1], days: L, need, cap, limit: c },
