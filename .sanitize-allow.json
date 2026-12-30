@@ -1,0 +1,5 @@
+{
+  "$comment": "脱敏扫描的登记放过清单。skipPatternRules：第三方原文文件只查私有词表；allow：确认是误报的命中（file 支持 glob，rule 为规则 id，text 为命中片段的子串，reason 必填）。",
+  "skipPatternRules": ["package-lock.json", "**/lib/*.min.js", "**/vendor/**", "**/utils/qrcode.js"],
+  "allow": []
+}

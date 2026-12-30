@@ -1,0 +1,28 @@
+# 依赖与构建产物
+node_modules/
+coverage/
+dist/
+*.zip
+*.log
+
+# 真实配置只留在本机，仓库里只提交 config.example.*
+/miniapp-toolbox/config.js
+/cloudbase-miniapp-ai-starter/config.js
+**/config.local.*
+project.private.config.json
+.env
+.env.*
+!.env.example
+
+# 私有脱敏词表（真实环境 ID、姓名等），绝不提交
+.sanitize-deny*
+*.deny.txt
+
+# 测试与临时产物
+test-results/
+playwright-report/
+.tmp/
+
+# 系统文件
+.DS_Store
+Thumbs.db

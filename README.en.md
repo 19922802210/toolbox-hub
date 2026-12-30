@@ -1,0 +1,103 @@
+# dinglaoban-hub
+
+English | [简体中文](README.md)
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+
+A collection of ready-to-use open-source tools by Xiaoding Studio: two WeChat Mini Programs that call Tencent CloudBase AI the officially supported way, plus a set of offline-first web tools for property-management offices and everyday work.
+
+- **No server required.** Web tools run by double-clicking `index.html`; data stays in your own browser. The mini programs talk only to your own CloudBase environment.
+- **No keys in the repository.** Configuration goes through committed `config.example.*` templates or in-app settings; real values stay on your machine.
+- **Look first, configure later.** Every module has a demo mode with fictional sample data. Real calls happen only after you configure them.
+
+Most user interfaces are Chinese-first; modules that ship an English UI say so in their own README.
+
+## Modules
+
+| Module | Folder | Type | What it does | Status |
+|---|---|---|---|---|
+| All-in-one Toolbox | `miniapp-toolbox/` | WeChat Mini Program | AI chat, image generation and copywriting, plus local utilities and optional industry template packs | Planned |
+| CloudBase AI Mini Program Starter | `cloudbase-miniapp-ai-starter/` | Mini Program template | Clone it, fill in your CloudBase environment ID, and you have a working AI mini program | Planned |
+| Property Office Desk | `property-office-desk/` | Offline web app | Rosters, attendance, archive-box ledger and night checks, with Excel export and A4 printing | Planned |
+| Shift Scheduler | `shift-scheduler/` | Offline web app | Constraint-based rostering that explains which constraints conflict when no schedule exists; Excel export | Planned |
+| Brand Studio | `brand-studio/` | Offline web app | SVG logo editor and brand color cards; export SVG / PNG | Planned |
+| AI Chat Workbench | `ai-chat-workbench/` | Offline web app | Bring your own endpoint and key (stored locally only), compare models side by side, export Markdown | Planned |
+| Patrol PWA | `patrol-pwa/` | PWA | Offline security patrols, issue-to-work-order flow, statistics charts; data in IndexedDB | Planned |
+| Knowledge Base | `knowledge-base/` | Offline web app | Markdown notes, `[[wiki links]]` with backlinks, link graph, import / export | Planned |
+| Mall Tycoon | `mall-tycoon/` | Web game | Leasing, pricing, maintenance and security management loop, save slots, documented formulas | Planned |
+
+Status: **Available** = merged into `main` and self-tested; **In review** = a pull request is open; **Planned** = not started. Progress and test notes live in [PROGRESS.md](PROGRESS.md).
+
+## Quick start (about 10 minutes)
+
+### Web tools
+
+1. Get the code: `git clone`, or **Code → Download ZIP** on GitHub and unzip it.
+2. Open the module folder and open `index.html` in a recent Chrome, Edge, Firefox or Safari. No network needed.
+3. On first launch, click "load demo data" to explore; clear it before real use.
+
+Features that need a Service Worker (for example installing the patrol PWA and its offline cache) require `http://localhost`. Run `npm run serve` in the module folder (Node built-ins only, nothing to install) or use any static file server.
+
+### WeChat Mini Programs
+
+1. Install [WeChat DevTools](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html).
+2. Import `miniapp-toolbox/` or `cloudbase-miniapp-ai-starter/`. Without an AppID, choose the test account; the project starts in demo mode and every page works.
+3. For real AI calls, copy the module's `config.example.js` to `config.js` and fill in your own AppID and CloudBase environment ID. `config.js` is git-ignored. See each module's README for details.
+
+### Development
+
+Requires Node.js 22.13 or later:
+
+```bash
+npm ci          # installs ESLint and Prettier (development only)
+npm run check   # lint + format check + sanitization scan + all unit tests
+```
+
+## Compliance
+
+- The mini programs call CloudBase AI only from inside the mini program: the base library's `wx.cloud.extend.AI` on the client, and, where a cloud function is needed, a function invoked by the mini program that makes the AI request with the calling user's identity.
+- **This project does not provide, and will not accept,** API gateways, reverse proxies, access-token forwarding, or anything that repackages mini program quota as an external OpenAI-compatible API.
+- The tokens and image credits gifted by the Mini Program Growth Plan count only for three sources: the mini program base library, cloud functions / CloudBase Run invoked by the mini program, and the CloudBase console. Other sources (for example HTTP API calls with an API key) do not consume the gifted quota; they are billed against your CloudBase plan or fail.
+- Web modules such as the AI Chat Workbench call third-party endpoints with keys you provide. They have nothing to do with the Growth Plan quota; the provider bills you under its own terms.
+- Rules change. The official Tencent Cloud docs are authoritative: [Mini Program Growth Plan](https://docs.cloudbase.net/ai/ai-inspire-plan), [usage guide](https://docs.cloudbase.net/ai/ai-inspire-plan-guide). More detail in [docs/COMPLIANCE.md](docs/COMPLIANCE.md) (Chinese).
+
+## Privacy
+
+- No backend of our own, no analytics, no third-party CDN. Web tools work offline.
+- Data stays on your device: browser localStorage / IndexedDB or mini program local storage. Every module offers JSON backup export and import.
+- Demo data is fictional.
+- A sanitization scan (`npm run sanitize`) runs locally and in CI; see [scripts/sanitize-scan.js](scripts/sanitize-scan.js).
+
+## FAQ
+
+**Do I need a server or a paid plan?** No. Web tools run locally and the mini programs' demo mode never contacts the cloud. Real AI calls use the quota of your own CloudBase environment; this project never enables paid services for you.
+
+**Is my data uploaded?** No. Apart from AI requests you start yourself (sent to the environment or endpoint you configured), everything stays on your device.
+
+**How do I move data to another computer or browser?** Export a JSON backup in the old browser and import it in the new one. On the same computer, `file://` pages and `http://localhost` pages have separate storage.
+
+**Why do some features not work when I double-click `index.html`?** Browsers only allow Service Workers on `http(s)` pages, so PWA installation and offline caching need `npm run serve`. Everything else works from `file://`.
+
+**Can I run the mini programs without an AppID?** Yes, with the DevTools test account; the app runs in demo mode. Real AI calls need your own AppID and CloudBase environment.
+
+**Can I use this commercially?** The code is MIT-licensed. Publishing a mini program still requires you to meet WeChat's platform rules (service category, entity qualification, content safety and generative-AI filing requirements).
+
+**Why no "turn my quota into an OpenAI API" feature?** It violates the Growth Plan's source rules and can get the quota suspended. We won't build it or merge it.
+
+**Can I copy just one module?** Yes. Each module folder runs on its own.
+
+## Roadmap
+
+- **v0.1.0 (in progress):** first usable version of every module above, with shared lint, formatting, sanitization scan and CI.
+- **v0.2.0:** mini program phase 2 (optional cloud database sync and usage statistics, off by default, deployed only after you confirm); more templates.
+- **Later:** driven by issues. Feature requests are welcome in [Issues](../../issues).
+
+## Contributing
+
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/CONVENTIONS.md](docs/CONVENTIONS.md), and follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE) © 2026 Xiaoding Studio. Third-party libraries and their licenses are listed in each module's README.
