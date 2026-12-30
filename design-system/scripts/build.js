@@ -398,6 +398,28 @@ function outputs(report) {
   ];
 }
 
+/**
+ * 没有 Prettier 时的比对：去掉空白、统一引号，只比内容不比排版。
+ * 单独复制 design-system 文件夹运行 npm test 时（约定 §8：单测只依赖 Node 内置模块）找不到仓库根目录的 Prettier，
+ * 按字节比对会把每个产物都报成「不一致」。令牌值、选择器、图标数据有任何改动，归一化后仍然不同
+ * （只改大小写的改动除外）。
+ * Without Prettier, compare content only (whitespace removed, quotes unified), so a standalone copy can run its tests.
+ */
+function normalizeForCompare(text) {
+  // Prettier 会：改空白和换行、统一引号、去掉对象键的引号、去掉末尾逗号和右花括号前的分号、去掉小数末尾的 0、把 CSS 里的十六进制颜色改成小写
+  return (
+    String(text)
+      .replace(/\s+/g, '')
+      .replace(/"/g, "'")
+      .replace(/'([A-Za-z_$][\w$]*)':/g, '$1:')
+      .replace(/,([}\])])/g, '$1')
+      .replace(/;}/g, '}')
+      // 小数末尾的 0：0.20 → 0.2，1.0 → 1
+      .replace(/(\d)\.(\d*?)0+(?!\d)/g, (m, a, b) => a + (b ? '.' + b : ''))
+      .toLowerCase()
+  );
+}
+
 async function main() {
   const check = process.argv.includes('--check');
   const report = checkContrast();
@@ -408,7 +430,9 @@ async function main() {
     const rel = path.relative(ROOT, file);
     if (check) {
       const cur = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
-      if (cur !== content) {
+      const same =
+        prettier || cur === null ? cur === content : normalizeForCompare(cur) === normalizeForCompare(content);
+      if (!same) {
         stale += 1;
         console.error(`✗ ${rel} 与令牌不一致 / out of date, run: node design-system/scripts/build.js`);
       }
@@ -418,10 +442,12 @@ async function main() {
       console.log(`✓ ${rel}（${Buffer.byteLength(content)} 字节）`);
     }
   }
-  if (check && !prettier)
+  if (check && !prettier) {
     console.log(
-      '提示：没找到 Prettier，比对结果可能受格式影响（先在仓库根目录 npm ci） / Prettier not found, run npm ci at the repo root'
+      '提示：没找到 Prettier，只比对了内容、没有比对排版（在仓库根目录 npm ci 后可以完整比对） / ' +
+        'Prettier not found: compared content only, not formatting (run npm ci at the repository root for a full check)'
     );
+  }
   for (const f of report.failures) console.error('✗ 对比度 / contrast: ' + f);
   console.log(`对比度 / contrast: ${report.rows.filter((r) => r.ok).length}/${report.rows.length} 项通过 passed`);
   return report.failures.length || stale ? 1 : 0;
@@ -437,4 +463,14 @@ if (require.main === module) {
   );
 }
 
-module.exports = { parseColor, tokenColor, contrast, luminance, flatten, checkContrast, svgToDataUri, outputs };
+module.exports = {
+  parseColor,
+  tokenColor,
+  contrast,
+  luminance,
+  flatten,
+  checkContrast,
+  svgToDataUri,
+  outputs,
+  normalizeForCompare
+};

@@ -19,7 +19,13 @@ function parse(src, file = '') {
   let i = 0;
   const n = src.length;
   const top = () => stack[stack.length - 1];
-  const lineAt = (pos) => src.slice(0, pos).split('\n').length;
+  // 增量计算行号（原来每个元素都 slice+split 一次整段前缀，O(n²)）
+  let linePos = 0;
+  let lineNo = 1;
+  const lineAt = (pos) => {
+    for (; linePos < pos; linePos += 1) if (src.charCodeAt(linePos) === 10) lineNo += 1;
+    return lineNo;
+  };
 
   // 跳过 {{ ... }}，返回结束位置（指向 }} 之后）
   function skipMustache(pos) {
@@ -122,9 +128,11 @@ function parse(src, file = '') {
         j = skipMustache(j);
         continue;
       }
-      if (src[j] === '<' && (src[j + 1] === '/' || src[j + 1] === '!' || /[A-Za-z]/.test(src[j + 1] || ''))) break;
+      // 只在主循环能处理的位置停下（</、<!--、<字母），否则 `<!DOCTYPE` / `<!- x -->` 会让 i 原地不动、死循环
+      if (src[j] === '<' && (src[j + 1] === '/' || src.startsWith('<!--', j) || /[A-Za-z]/.test(src[j + 1] || ''))) break;
       j += 1;
     }
+    if (j === i) j = i + 1; // 兜底：保证前进
     const text = src.slice(i, j);
     if (text.trim()) top().children.push({ type: 'text', text });
     i = j;
@@ -158,9 +166,73 @@ function splitMustache(str) {
   return parts;
 }
 
+// 小程序表达式的成员访问 / 调用自动可选链化：a.b → a?.b，a[b] → a?.[b]，f(x) → f?.(x)
+// （https://developers.weixin.qq.com/miniprogram/dev/reference/wxml/expression.html「自动可选链化」）
+const NOT_CALLEE = new Set(['typeof', 'void', 'in', 'instanceof', 'new', 'delete', 'return']);
+function optionalChain(expr) {
+  let out = '';
+  let prev = ''; // 上一个有效记号的类别：'id' | 'num' | ')' | ']' | 'op' | ''
+  let prevWord = '';
+  for (let i = 0; i < expr.length; ) {
+    const c = expr[i];
+    if (c === '"' || c === "'") {
+      let j = i + 1;
+      while (j < expr.length && expr[j] !== c) j += expr[j] === '\\' ? 2 : 1;
+      out += expr.slice(i, j + 1);
+      i = j + 1;
+      prev = 'str';
+      continue;
+    }
+    if (/\s/.test(c)) {
+      out += c;
+      i += 1;
+      continue;
+    }
+    if (/[A-Za-z_$]/.test(c)) {
+      let j = i;
+      while (j < expr.length && /[\w$]/.test(expr[j])) j += 1;
+      prevWord = expr.slice(i, j);
+      out += prevWord;
+      i = j;
+      prev = 'id';
+      continue;
+    }
+    if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(expr[i + 1] || '') && prev !== 'id' && prev !== ')' && prev !== ']')) {
+      let j = i;
+      while (j < expr.length && /[\w.]/.test(expr[j])) j += 1;
+      out += expr.slice(i, j);
+      i = j;
+      prev = 'num';
+      continue;
+    }
+    const operand = prev === 'id' || prev === ')' || prev === ']' || prev === 'str';
+    if (c === '.' && expr.startsWith('...', i)) {
+      out += '...';
+      i += 3;
+      prev = 'op';
+      continue;
+    }
+    if (c === '.' && operand) out += '?.';
+    else if (c === '[' && operand) out += '?.[';
+    else if (c === '(' && (prev === ')' || prev === ']' || (prev === 'id' && !NOT_CALLEE.has(prevWord)))) out += '?.(';
+    else out += c;
+    prev = c === ')' ? ')' : c === ']' ? ']' : 'op';
+    i += 1;
+  }
+  return out;
+}
+
 function exprCode(expr, asObject) {
-  const body = asObject ? `({${expr}})` : `(${expr})`;
-  return `__h.x(function(){return ${body};})`;
+  const body = asObject ? `({${optionalChain(expr)}})` : `(${optionalChain(expr)})`;
+  const code = `__h.x(function(){return ${body};})`;
+  // 只编译不执行：表达式有语法错误时换成一条警告，而不是让整个 bundle 解析失败
+  try {
+    // eslint-disable-next-line no-new-func
+    new Function('__h', 'return ' + code);
+  } catch (e) {
+    return `(__h.warn(${J('WXML 表达式语法错误 / WXML expression syntax error: {{' + expr + '}} ' + e.message)}), undefined)`;
+  }
+  return code;
 }
 
 // 属性值 → JS 表达式代码。单个 {{}} 保留原始类型，混合文本拼成字符串。
@@ -203,10 +275,12 @@ function createCompiler(file, readFile) {
           } else break;
         }
         let code = '[]';
+        const chainId = 'if' + ++uid;
         for (let c = chain.length - 1; c >= 0; c -= 1) {
           const it = chain[c];
           const cond = attr(it, 'wx:if') || attr(it, 'wx:elif');
-          const body = genNode(it, scopeVar);
+          // 每个分支带隐式 key：分支出现 / 消失时，后面的兄弟节点（尤其是自定义组件）不会错位重建
+          const body = `__h.k(${J(chainId + ':' + c)}, ${genNode(it, scopeVar)})`;
           code = cond ? `(${valueCode(cond.value)} ? ${body} : ${code})` : body;
         }
         out.push(code);

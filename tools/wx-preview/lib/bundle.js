@@ -4,6 +4,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const vm = require('vm');
 const wxml = require('./wxml');
 const wxss = require('./wxss');
 
@@ -11,7 +12,8 @@ const SKIP = new Set(['node_modules', '.git', '.kiro', '.preview', 'test', 'test
 
 function walk(dir, base, out) {
   for (const name of fs.readdirSync(dir)) {
-    if (name.startsWith('.') || SKIP.has(name)) continue;
+    // test / tests 只在根目录跳过：pages/test/index 是正常页面
+    if (name.startsWith('.') || name === 'node_modules' || (dir === base && SKIP.has(name))) continue;
     const full = path.join(dir, name);
     const st = fs.statSync(full);
     if (st.isDirectory()) walk(full, base, out);
@@ -68,6 +70,8 @@ function build(root) {
         chunks.push(`__wx.json(${J(f)}, ${J(data)});`);
       } else if (ext === '.wxml') {
         const code = wxml.compile(read(f), f, read);
+        // 单个文件生成的代码有语法错误时只丢这个文件（进 catch 给警告），不让整个 bundle 解析失败
+        new vm.Script('(' + code + ')', { filename: f });
         chunks.push(`__wx.wxml(${J(f)}, ${code});`);
       } else if (ext === '.wxss') {
         const res = wxss.transform(read(f), f, resolvePath, read);

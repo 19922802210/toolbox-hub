@@ -720,29 +720,33 @@
   }
 
   /* ---------------- 存储 ---------------- */
+  // 规则（大小上限、Date、副本、缺省值）在 runtime/storage.js，这里只负责存进浏览器的 sessionStorage。
+  // 保存格式 { v: 2, items: { key: JSON 文本 } }；旧版直接存值的格式照常读取
   const STORE_KEY = 'wxp-storage';
-  let store = {};
+  let saved = {};
   if (params.get('fresh') !== '1') {
     try {
-      store = JSON.parse(sessionStorage.getItem(STORE_KEY) || '{}');
+      saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || '{}') || {};
     } catch (e) {
-      store = {};
+      W.warn('上次保存的本地存储读不出来，已清空 / saved storage was unreadable and has been cleared');
+      saved = {};
     }
   }
+  let preset = {};
   if (params.get('storage')) {
     try {
-      Object.assign(store, JSON.parse(params.get('storage')));
+      preset = JSON.parse(params.get('storage'));
     } catch (e) {
-      W.warn('storage 参数不是 JSON');
+      W.warn('storage 参数不是 JSON / the storage URL parameter is not JSON');
     }
   }
-  const persist = () => {
-    try {
-      sessionStorage.setItem(STORE_KEY, JSON.stringify(store));
-    } catch (e) {
-      /* 忽略 */
-    }
-  };
+  const isV2 = saved && saved.v === 2 && saved.items && typeof saved.items === 'object';
+  const storage = window.__wxStorage.createStorage({
+    texts: isV2 ? saved.items : {},
+    values: Object.assign({}, isV2 ? {} : saved, preset),
+    save: (items) => sessionStorage.setItem(STORE_KEY, JSON.stringify({ v: 2, items })),
+    warn: (msg) => W.warn(msg)
+  });
 
   /* ---------------- 选择器查询 ---------------- */
   function scopeOf(inst) {
@@ -1134,29 +1138,22 @@
     getNetworkType: api('getNetworkType', () => ok('getNetworkType', { networkType: 'wifi', signalStrength: 4 })),
     // 存储
     setStorageSync: (k, v) => {
-      store[k] = JSON.parse(JSON.stringify(v === undefined ? null : v));
-      persist();
+      storage.set(k, v);
       W.record('storage', { op: 'set', key: k });
     },
-    getStorageSync: (k) => (Object.prototype.hasOwnProperty.call(store, k) ? JSON.parse(JSON.stringify(store[k])) : ''),
+    getStorageSync: (k) => storage.get(k),
     removeStorageSync: (k) => {
-      delete store[k];
-      persist();
+      storage.remove(k);
       W.record('storage', { op: 'remove', key: k });
     },
     clearStorageSync: () => {
-      store = {};
-      persist();
+      storage.clear();
       W.record('storage', { op: 'clear' });
     },
-    getStorageInfoSync: () => ({
-      keys: Object.keys(store),
-      currentSize: Math.ceil(JSON.stringify(store).length / 1024),
-      limitSize: 10240
-    }),
+    getStorageInfoSync: () => storage.info(),
     setStorage: api('setStorage', (o) => wxImpl.setStorageSync(o.key, o.data)),
     getStorage: api('getStorage', (o) =>
-      Object.prototype.hasOwnProperty.call(store, o.key)
+      storage.has(o.key)
         ? ok('getStorage', { data: wxImpl.getStorageSync(o.key) })
         : rej('getStorage', 'data not found')
     ),
@@ -1480,10 +1477,8 @@
       overlay.innerHTML = '';
     },
     topPage: () => (stack.length ? stack[stack.length - 1] : null),
-    storage: () => JSON.parse(JSON.stringify(store)),
-    resetStorage: (s) => {
-      store = s || {};
-      persist();
-    }
+    // 调试用：当前存储的全部内容（读出来的副本，Date 仍是 Date）
+    storage: () => Object.fromEntries(storage.info().keys.map((k) => [k, storage.get(k)])),
+    resetStorage: (s) => storage.reset(s || {})
   };
 })();

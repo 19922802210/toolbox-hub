@@ -116,7 +116,22 @@ function sync(kind, target, opts) {
       fs.writeFileSync(abs, content);
     }
   }
-  return { files: entries.map(([d]) => d), stale };
+  // 设计系统里已经删掉的组件，目标目录里还留着旧版本：不自动删除（可能被页面引用着），列出来让人处理
+  // Components removed from the design system but still present in the target: listed, not deleted.
+  const extra = [];
+  if (kind === 'mp' && fs.existsSync(path.join(root, 'components'))) {
+    const known = new Set(listComponents());
+    for (const name of fs.readdirSync(path.join(root, 'components'))) {
+      if (
+        name.startsWith('dl-') &&
+        !known.has(name) &&
+        fs.statSync(path.join(root, 'components', name)).isDirectory()
+      ) {
+        extra.push('components/' + name + '/');
+      }
+    }
+  }
+  return { files: entries.map(([d]) => d), stale, extra };
 }
 
 function parseArgs(argv) {
@@ -137,6 +152,11 @@ function parseArgs(argv) {
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean);
+      if (!opts.components.length) {
+        throw new UsageError(
+          '--components 后面要跟组件名，用逗号分隔 / --components needs comma-separated component names'
+        );
+      }
     } else if (a === '-h' || a === '--help') opts.help = true;
     else if (a.startsWith('--')) throw new UsageError('不认识的参数 / unknown option: ' + a);
     else pos.push(a);
@@ -155,11 +175,18 @@ function main(argv) {
       return 0;
     }
     const res = sync(args.kind, args.target, args.opts);
+    const extraNote = res.extra.length
+      ? `设计系统里已经没有这些组件，目标目录里还留着旧版本（确认没有页面再用后手动删除） / ` +
+        `these components no longer exist in the design system (delete them once no page uses them):\n  ${res.extra.join('\n  ')}`
+      : '';
     if (args.opts.check) {
-      if (res.stale.length) {
-        console.error(
-          `✗ ${res.stale.length} 个文件与设计系统不一致 / file(s) differ from the design system:\n  ${res.stale.join('\n  ')}\n运行 / run: node design-system/scripts/sync.js ${args.kind} ${args.target}`
-        );
+      if (res.stale.length || res.extra.length) {
+        if (res.stale.length) {
+          console.error(
+            `✗ ${res.stale.length} 个文件与设计系统不一致 / file(s) differ from the design system:\n  ${res.stale.join('\n  ')}\n运行 / run: node design-system/scripts/sync.js ${args.kind} ${args.target}`
+          );
+        }
+        if (extraNote) console.error('✗ ' + extraNote);
         return 1;
       }
       console.log(`✓ ${res.files.length} 个文件与设计系统一致 / files match the design system`);
@@ -170,6 +197,7 @@ function main(argv) {
         ? `✓ 更新了 ${res.stale.length} 个文件（共 ${res.files.length} 个） / updated ${res.stale.length} of ${res.files.length} files`
         : `✓ 已是最新（${res.files.length} 个文件） / already up to date (${res.files.length} files)`
     );
+    if (extraNote) console.warn('⚠ ' + extraNote);
     return 0;
   } catch (e) {
     if (e instanceof UsageError) {

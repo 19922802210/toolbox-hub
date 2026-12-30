@@ -161,7 +161,9 @@ function transform(css, file, resolve, readFile, seen = new Set()) {
       }
       const prelude = text.slice(i, j).trim();
       if (j >= n) {
-        if (prelude) out += prelude;
+        // 文件末尾的 @import 可以不写分号（CSS 语法里 EOF 也结束 at-rule）
+        if (/^@import\b/i.test(prelude)) out += importRule(prelude);
+        else if (prelude) out += prelude;
         break;
       }
       if (text[j] === '}') {
@@ -204,7 +206,10 @@ function transform(css, file, resolve, readFile, seen = new Set()) {
     return sub.css;
   }
 
-  return { css: block(src), warnings };
+  const result = { css: block(src), warnings };
+  // seen 只记录当前 import 链（防循环）；同一个文件被两个兄弟文件各自 import 时要各插一份
+  seen.delete(file);
+  return result;
 }
 
 module.exports = { transform, transformSelector, stripComments, BUILTIN };

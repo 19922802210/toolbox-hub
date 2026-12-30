@@ -17,7 +17,7 @@
 - 自定义组件：`properties`（类型转换、`observer`）、`data`、`observers`（含 `**`）、`lifetimes`、`pageLifetimes`、`behaviors`、`triggerEvent`（`bubbles` / `composed`）、`selectComponent`、`externalClasses`、样式隔离（`isolated` / `apply-shared` / `shared`，用 Shadow DOM 实现）、`virtualHost`、`export`。
 - 页面：`Page()` 与用 `Component()` 写的页面，完整生命周期、页面栈（最多 10 层）、`switchTab` 保留 tab 页实例、`onPageScroll` / `onReachBottom`、`page-meta`、`navigation-bar`、自定义 tabBar（`getTabBar()`）。
 - 外壳：状态栏、导航栏（含返回 / 首页按钮、`navigationStyle: custom`）、胶囊按钮、toast / loading / modal / actionSheet / picker 的微信样式。
-- `wx` API：路由、界面、存储（会话内保存）、系统信息（按机型）、剪贴板、选择器查询、交叉观察器、主题变化等常用接口；`wx.request`、`wx.cloud.*`、登录、选图等一律返回失败，正好用来验证演示模式和错误状态。没模拟的接口会在控制台提示，不会让页面崩掉。
+- `wx` API：路由、界面、存储（会话内保存；按文档模拟单个 key 1MB、总共 10MB 的上限，超出时 `setStorageSync` 抛错，Date 读出来仍是 Date，读不存在的 key 返回空字符串，见 `runtime/storage.js`）、系统信息（按机型）、剪贴板、选择器查询、交叉观察器、主题变化等常用接口；`wx.request`、`wx.cloud.*`、登录、选图等一律返回失败，正好用来验证演示模式和错误状态。没模拟的接口会在控制台提示，不会让页面崩掉。
 - 机型：`iphone14`（默认）、`iphonese`、`iphone15promax`、`android`、`ipad`。
 
 ## 快速开始
