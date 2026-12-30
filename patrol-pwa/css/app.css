@@ -1,6 +1,11 @@
 /* 物业安全巡检 · 样式
  * 设计 token（颜色、圆角、阴影、间距、字号）集中在 :root；深色主题覆盖颜色；大字号模式放大根字号并加深文字。
  * 手机优先：底部标签栏；≥ 960px 换成左侧导航。所有按钮在触屏设备上 ≥ 44px。
+ * 色值取自仓库的设计系统 design-system（暖灰底、橙色点缀）。--primary 同时用作文字和填充色，所以取设计系统里
+ * 白底文字那一档橙色（primary-text #BA4603，白字 5.3:1）；深色主题用浅橙配深色字；图表系列用设计系统的点缀色。
+ * Colors come from the repository design system (warm grey, orange accents). --primary is used for text and fills, so it is
+ * the design system's text-safe orange (primary-text #BA4603, 5.3:1 with white); dark mode uses light orange with dark text;
+ * chart series use the design system's accent colors.
  */
 
 :root {
@@ -30,98 +35,98 @@
   --content-max: 1180px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  --bg: #f2f5f8;
+  --bg: #f6f4f1;
   --surface: #ffffff;
-  --surface-2: #f7f9fb;
-  --surface-3: #edf1f5;
-  --border: #e1e7ee;
-  --border-strong: #c9d3de;
-  --text: #0f1b2d;
-  --text-2: #3f4d60;
-  --text-3: #66758a;
-  --primary: #0f766e;
-  --primary-strong: #0b5f58;
-  --primary-soft: #e3f3f0;
+  --surface-2: #fbfaf8;
+  --surface-3: #f2efeb;
+  --border: #e2ddd6;
+  --border-strong: #cfc8bf;
+  --text: #1e1a16;
+  --text-2: #5a524b;
+  --text-3: #776e66;
+  --primary: #ba4603;
+  --primary-strong: #9c3d08;
+  --primary-soft: #fff1e7;
   --primary-contrast: #ffffff;
-  --ok: #15803d;
-  --ok-soft: #e6f5ea;
-  --warn: #b45309;
-  --warn-soft: #fdf1e0;
-  --danger: #c62828;
-  --danger-soft: #fdeaea;
-  --info: #1d5fd6;
-  --info-soft: #e8f0fd;
-  --violet: #6d28d9;
-  --violet-soft: #f0ebfd;
-  --chart-1: #0f766e;
-  --chart-2: #2563eb;
-  --chart-3: #d97706;
-  --chart-4: #dc2626;
-  --chart-5: #7c3aed;
-  --chart-6: #0891b2;
-  --chart-grid: #e6ebf1;
-  --heat-zero: #f1f4f8;
-  --heat-low: #fde4d3;
-  --heat-high: #b91c1c;
-  --shadow-sm: 0 1px 2px rgb(15 27 45 / 6%);
-  --shadow: 0 1px 2px rgb(15 27 45 / 5%), 0 8px 24px -12px rgb(15 27 45 / 18%);
-  --shadow-lg: 0 24px 56px -16px rgb(15 27 45 / 35%);
-  --focus: 0 0 0 3px rgb(15 118 110 / 35%);
+  --ok: #167a46;
+  --ok-soft: #e6f6ec;
+  --warn: #8c6000;
+  --warn-soft: #fff5d9;
+  --danger: #bc2328;
+  --danger-soft: #fdecec;
+  --info: #1e5fcb;
+  --info-soft: #eaf2ff;
+  --violet: #6847d9;
+  --violet-soft: #f0ecff;
+  --chart-1: #f2620d;
+  --chart-2: #3370f5;
+  --chart-3: #e7a008;
+  --chart-4: #e2383e;
+  --chart-5: #7c5cf0;
+  --chart-6: #0e9f92;
+  --chart-grid: #ece7e1;
+  --heat-zero: #f2efeb;
+  --heat-low: #ffe2cc;
+  --heat-high: #bc2328;
+  --shadow-sm: 0 1px 3px rgb(48 30 14 / 6%), 0 1px 2px rgb(48 30 14 / 4%);
+  --shadow: 0 6px 16px -4px rgb(48 30 14 / 8%), 0 2px 6px -2px rgb(48 30 14 / 5%);
+  --shadow-lg: 0 16px 32px -8px rgb(48 30 14 / 12%), 0 4px 10px -4px rgb(48 30 14 / 6%);
+  --focus: 0 0 0 3px rgb(242 98 13 / 35%);
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #0b1220;
-  --surface: #111a2c;
-  --surface-2: #152036;
-  --surface-3: #1b2840;
-  --border: #24324b;
-  --border-strong: #33445f;
-  --text: #e6edf7;
-  --text-2: #b4c0d3;
-  --text-3: #8b9ab0;
-  --primary: #2dd4bf;
-  --primary-strong: #5eead4;
-  --primary-soft: #0f2f2e;
-  --primary-contrast: #062421;
-  --ok: #4ade80;
-  --ok-soft: #0f2a1b;
-  --warn: #fbbf24;
-  --warn-soft: #2d2410;
-  --danger: #f87171;
-  --danger-soft: #2f1616;
-  --info: #60a5fa;
-  --info-soft: #132440;
-  --violet: #a78bfa;
-  --violet-soft: #221a3d;
-  --chart-1: #2dd4bf;
-  --chart-2: #60a5fa;
-  --chart-3: #fbbf24;
-  --chart-4: #f87171;
-  --chart-5: #a78bfa;
-  --chart-6: #22d3ee;
-  --chart-grid: #22304a;
-  --heat-zero: #16213a;
-  --heat-low: #4a3020;
-  --heat-high: #f87171;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
-  --shadow: 0 1px 2px rgb(0 0 0 / 35%), 0 10px 28px -14px rgb(0 0 0 / 70%);
-  --shadow-lg: 0 24px 56px -16px rgb(0 0 0 / 80%);
-  --focus: 0 0 0 3px rgb(45 212 191 / 40%);
+  --bg: #121010;
+  --surface: #1c1917;
+  --surface-2: #221e1b;
+  --surface-3: #2a2622;
+  --border: #36302b;
+  --border-strong: #4a433d;
+  --text: #f3eee8;
+  --text-2: #bbb1a7;
+  --text-3: #8e847b;
+  --primary: #ff9c57;
+  --primary-strong: #ffb585;
+  --primary-soft: #33231a;
+  --primary-contrast: #1e1a16;
+  --ok: #5ed898;
+  --ok-soft: #17301f;
+  --warn: #f5c462;
+  --warn-soft: #33290f;
+  --danger: #ff8589;
+  --danger-soft: #3a1d1e;
+  --info: #86b5ff;
+  --info-soft: #18253d;
+  --violet: #a08bff;
+  --violet-soft: #262040;
+  --chart-1: #ff8a3d;
+  --chart-2: #6b9bff;
+  --chart-3: #f4b93e;
+  --chart-4: #f2555a;
+  --chart-5: #a08bff;
+  --chart-6: #2cc5b6;
+  --chart-grid: #2f2b27;
+  --heat-zero: #25211e;
+  --heat-low: #4a2e1c;
+  --heat-high: #f2555a;
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 45%);
+  --shadow: 0 6px 16px -4px rgb(0 0 0 / 55%);
+  --shadow-lg: 0 16px 32px -8px rgb(0 0 0 / 60%);
+  --focus: 0 0 0 3px rgb(255 138 61 / 40%);
   color-scheme: dark;
 }
 
 /* 大字号：户外强光下看得清 */
 html[data-size='large'] {
   font-size: 19px;
-  --text-2: #22303f;
-  --text-3: #3f4d60;
-  --border: #c9d3de;
+  --text-2: #3a342f;
+  --text-3: #544c45;
+  --border: #cfc8bf;
 }
 html[data-size='large'][data-theme='dark'] {
-  --text-2: #d3dceb;
-  --text-3: #b4c0d3;
-  --border: #33445f;
+  --text-2: #e0d8cf;
+  --text-3: #bbb1a7;
+  --border: #4a433d;
 }
 html[data-size='large'] body {
   font-weight: 500;
@@ -281,7 +286,7 @@ hr.sep {
   padding: 4px;
   border-radius: 9px;
   color: #fff;
-  background: linear-gradient(140deg, #14b8a6, #0f766e);
+  background: linear-gradient(140deg, #ff9548, #e5560a);
   fill: none;
   stroke: currentColor;
   stroke-width: 2.2;
@@ -476,13 +481,13 @@ hr.sep {
     padding: 7px;
     border-radius: 12px;
     color: #fff;
-    background: linear-gradient(140deg, #14b8a6, #0f766e);
+    background: linear-gradient(140deg, #ff9548, #e5560a);
     fill: none;
     stroke: currentColor;
     stroke-width: 2.2;
     stroke-linecap: round;
     stroke-linejoin: round;
-    box-shadow: 0 6px 16px -6px rgb(15 118 110 / 60%);
+    box-shadow: 0 6px 16px -6px rgb(242 98 13 / 45%);
   }
   .brand-text {
     display: flex;
@@ -1282,9 +1287,9 @@ meter {
   padding: 14px;
   border-radius: 20px;
   color: #fff;
-  background: linear-gradient(140deg, #14b8a6, #0f766e);
+  background: linear-gradient(140deg, #ff9548, #e5560a);
   stroke-width: 2;
-  box-shadow: 0 12px 28px -10px rgb(15 118 110 / 60%);
+  box-shadow: 0 12px 28px -10px rgb(242 98 13 / 45%);
 }
 .welcome h2 {
   font-size: var(--fs-2xl);
@@ -1729,7 +1734,7 @@ meter {
 [data-theme='dark'] .seg-ok[aria-pressed='true'],
 [data-theme='dark'] .seg-abnormal[aria-pressed='true'],
 [data-theme='dark'] .seg-na[aria-pressed='true'] {
-  color: #0b1220;
+  color: #1e1a16;
 }
 .item-abnormal > .item-abnormal,
 div.item-abnormal {
@@ -1794,7 +1799,7 @@ div.item-abnormal {
   height: 32px;
   border: 0;
   border-radius: 50%;
-  background: rgb(15 27 45 / 70%);
+  background: rgb(20 16 12 / 70%);
   color: #fff;
   cursor: pointer;
 }
@@ -1802,7 +1807,7 @@ div.item-abnormal {
   margin: 0;
   display: grid;
   place-items: center;
-  background: #0b1220;
+  background: #121010;
   border-radius: var(--radius);
   min-height: 240px;
 }
@@ -2429,7 +2434,7 @@ div.item-abnormal {
   width: min(760px, calc(100vw - 24px));
 }
 .dialog::backdrop {
-  background: rgb(8 15 28 / 55%);
+  background: rgb(12 10 9 / 55%);
   backdrop-filter: blur(2px);
 }
 .dialog[open] {
@@ -2502,37 +2507,37 @@ div.item-abnormal {
   gap: 10px;
   padding: 12px 14px;
   border-radius: var(--radius);
-  background: #13203a;
-  color: #f3f6fb;
+  background: #1e1a16;
+  color: #f3eee8;
   box-shadow: var(--shadow-lg);
   font-size: var(--fs-sm);
   pointer-events: auto;
   animation: toast-in 0.22s var(--ease);
 }
 [data-theme='dark'] .toast {
-  background: #e8eef7;
-  color: #0b1220;
+  background: #f3eee8;
+  color: #1e1a16;
 }
 .toast-msg {
   flex: 1;
 }
 .toast-ok .icon {
-  color: #4ade80;
+  color: #5ed898;
 }
 .toast-warn .icon {
-  color: #fbbf24;
+  color: #f5c462;
 }
 .toast-error .icon {
-  color: #f87171;
+  color: #ff8589;
 }
 [data-theme='dark'] .toast-ok .icon {
-  color: #15803d;
+  color: #167a46;
 }
 [data-theme='dark'] .toast-warn .icon {
-  color: #b45309;
+  color: #8c6000;
 }
 [data-theme='dark'] .toast-error .icon {
-  color: #c62828;
+  color: #bc2328;
 }
 .toast-link {
   color: inherit;
@@ -2642,7 +2647,7 @@ div.item-abnormal {
   gap: 1.5mm;
   font-size: 3.2mm;
   font-weight: 700;
-  color: #0f766e;
+  color: #ba4603;
 }
 .label-head .icon {
   width: 4mm;

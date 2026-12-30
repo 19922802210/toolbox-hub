@@ -62,7 +62,7 @@ npm ci          # installs ESLint and Prettier (development only)
 npm run check   # lint + format check + sanitization scan + module conventions + all unit tests
 ```
 
-The quality bar is in [docs/QUALITY.md](docs/QUALITY.md); check failures, sanitization false positives and CI questions are answered in [docs/DEV-FAQ.md](docs/DEV-FAQ.md) (both in Chinese).
+The quality bar is in [docs/QUALITY.en.md](docs/QUALITY.en.md); check failures, sanitization false positives and CI questions are answered in [docs/DEV-FAQ.en.md](docs/DEV-FAQ.en.md).
 
 ## Compliance
 

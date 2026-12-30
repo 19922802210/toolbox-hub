@@ -275,7 +275,10 @@ test('没再用到的放过登记项会提示清理', () => {
     });
     const res = runMain(['--no-git'], root);
     assert.strictEqual(res.code, 0);
-    assert.match(res.out, /没有再用到，可以删除：file=old\.js rule=email/);
+    assert.match(
+      res.out,
+      /^提示 \/ note: \.sanitize-allow\.json 的登记项没有再用到，可以删除 \/ this \.sanitize-allow\.json entry is no longer used and can be removed: file=old\.js rule=email$/m
+    );
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -512,7 +515,7 @@ test('列表里的文件读不到时记为跳过，不中断扫描', () => {
     writeFiles(root, { 'ok.txt': 'fine\n' });
     const res = scanner.scan({ root, files: ['ok.txt', 'gone.txt'] });
     assert.strictEqual(res.findings.length, 0);
-    assert.deepStrictEqual(res.skipped, ['gone.txt（读取失败）']);
+    assert.deepStrictEqual(res.skipped, ['gone.txt（读取失败 / could not be read）']);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -530,7 +533,11 @@ test('文本输出：历史命中带提交号，邮箱警告带掩码和示例�
     assert.strictEqual(res.code, 1);
     assert.match(res.out, /^leak\.txt:1 @[0-9a-f]{7,} {2}\[aws-access-key\]/m);
     assert.match(res.out, /历史：2 个提交/);
-    assert.match(res.out, /警告：1 个提交的作者邮箱不是 noreply 地址：s\*\*\*e@mail\.cn（例如 [0-9a-f]{12}）/);
+    assert.match(res.out, /; history: 2 commits, /);
+    assert.match(
+      res.out,
+      /^警告 \/ warning: 1 个提交的作者邮箱不是 noreply 地址 \/ the author email is not a noreply address in 1 commit: s\*\*\*e@mail\.cn（例如 \/ e\.g\. [0-9a-f]{12}）$/m
+    );
     assert.ok(!res.out.includes(personal));
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
@@ -613,10 +620,15 @@ test('GitHub 合并提交标题里形似手机号的账号名只警告（掩码�
     const w = json.warnings.filter((x) => x.type === 'merge-login');
     assert.strictEqual(w.length, 1);
     assert.match(w[0].desc, /1 个 GitHub 合并提交的标题里，账号名会命中「中国大陆手机号」规则/);
+    assert.match(
+      w[0].desc,
+      /the account name hits the rule "Chinese mainland phone number" in 1 GitHub merge commit title$/
+    );
     assert.ok(!res.out.includes(PHONE), '输出里不能有完整的账号名');
     const text = runMain(['--history'], root);
     assert.strictEqual(text.code, 0);
-    assert.match(text.out, /警告：1 个 GitHub 合并提交的标题里.*PR 里改不了/);
+    assert.match(text.out, /警告 \/ warning: 1 个 GitHub 合并提交的标题里.*PR 里改不了.*no PR can change it/);
+    assert.match(text.out, /docs\/repo-settings\.md \(docs\/repo-settings\.en\.md\)/);
     assert.ok(!text.out.includes(PHONE));
   } finally {
     fs.rmSync(root, { recursive: true, force: true });

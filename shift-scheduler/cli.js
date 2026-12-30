@@ -212,6 +212,9 @@ function summary(out, i18n) {
     );
   } else if (out.diagnosis) {
     lines.push(out.status.toUpperCase() + '  ' + t('diag.title'));
+    // 时限内没排出来（unknown）时，诊断可能找到了解或也证明不了：照实说，不能只留一句「为什么排不出来」
+    if (out.diagnosis.status === 'feasible' || out.diagnosis.status === 'unknown')
+      lines.push('  ' + t('diag.status.' + out.diagnosis.status));
     for (const c of out.diagnosis.checks) {
       lines.push('  - ' + c.text);
       for (const s of c.suggestions) lines.push('      * ' + s.text + ' [' + s.effect + ']');
@@ -264,33 +267,44 @@ function main(argv) {
   delete out._masks;
   delete out._diagnosis;
   const json = JSON.stringify(out, null, 2) + '\n';
-  if (a.out) fs.writeFileSync(a.out, json);
-  else if (a.quiet) process.stdout.write(json);
-  if (a.xlsx) {
-    if (!masks) process.stderr.write('note: no roster, --xlsx skipped\n');
-    else {
-      const XLSX = require(path.join(__dirname, 'lib', 'xlsx.full.min.js'));
-      const plan = {
-        start: project.period.start,
-        days: project.period.days,
-        edited: false,
-        meta: Object.assign({}, out.meta)
-      };
-      fs.writeFileSync(
-        a.xlsx,
-        Buffer.from(
-          Xlsx.writeXlsx(XLSX, project, masks, i18n, {
-            plan,
-            diagnosis: dg || null,
-            exportedAt: new Date().toISOString()
-          })
-        )
-      );
+  // 输出路径写不进去（目录不存在、是个目录、没有权限）时给出明确错误，不打印调用栈
+  let target = a.out;
+  try {
+    if (a.out) fs.writeFileSync(a.out, json);
+    else if (a.quiet) process.stdout.write(json);
+    if (a.xlsx) {
+      if (!masks) process.stderr.write('note: no roster, --xlsx skipped\n');
+      else {
+        target = a.xlsx;
+        const XLSX = require(path.join(__dirname, 'lib', 'xlsx.full.min.js'));
+        const plan = {
+          start: project.period.start,
+          days: project.period.days,
+          edited: false,
+          meta: Object.assign({}, out.meta)
+        };
+        fs.writeFileSync(
+          a.xlsx,
+          Buffer.from(
+            Xlsx.writeXlsx(XLSX, project, masks, i18n, {
+              plan,
+              diagnosis: dg || null,
+              exportedAt: new Date().toISOString()
+            })
+          )
+        );
+      }
     }
-  }
-  if (a.csv) {
-    if (!masks) process.stderr.write('note: no roster, --csv skipped\n');
-    else fs.writeFileSync(a.csv, IO.toCsv(project, masks, { t: i18n.t }));
+    if (a.csv) {
+      if (!masks) process.stderr.write('note: no roster, --csv skipped\n');
+      else {
+        target = a.csv;
+        fs.writeFileSync(a.csv, IO.toCsv(project, masks, { t: i18n.t }));
+      }
+    }
+  } catch (e) {
+    process.stderr.write('error: 无法写入输出文件 / cannot write output file ' + target + ': ' + e.message + '\n');
+    return 1;
   }
   if (!a.quiet) {
     process.stderr.write(summary(out, i18n) + '\n');
