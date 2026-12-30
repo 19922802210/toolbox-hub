@@ -6,7 +6,7 @@ A development tool; it never ships inside a mini program package. It compiles a 
 
 - take screenshots for mini program READMEs (light / dark, several devices);
 - see roughly what a page looks like without WeChat DevTools;
-- click every tappable element and list the ones that do nothing ("dead buttons", on the roadmap).
+- click every tappable element and list the ones that do nothing ("dead buttons", `audit.js`).
 
 **This is not WeChat's renderer.** Layout and styling go through Chromium, which is close to the WebView used on devices, but fonts, native components (anything beyond `canvas` 2d), performance and some API behavior differ. Screenshots are fine for READMEs; on-device appearance should still be listed as "not verified".
 
@@ -75,6 +75,14 @@ module.exports = {
 
 `actions` supports `tap` (a selector, searched through component shadow roots), `wait`, `scroll`, `navigate` and `eval`.
 
+### Dead-button audit
+
+```bash
+node tools/wx-preview/audit.js <mini-program-root> --out <module>/docs/ui-audit.md [--notes notes.md] [--query "pages/detail/index=id=1"]
+```
+
+Opens every page, finds every element bound to tap / longpress (including inside custom components), reloads the page before each click, clicks one and records whether anything visible happened: `setData`, navigation, toast / modal / menu, clipboard, storage, vibration, open capabilities, page scroll. Results: ✓ had an effect, ⚠ the handler ran but nothing visible happened (check by hand), ✗ missing handler or exception (exit code 1), · not visible so not clicked. Placeholder text such as 「敬请期待」 is flagged too. `--notes` appends a hand-written note to the report so it survives regeneration.
+
 ### Web module screenshots
 
 ```bash
@@ -102,7 +110,7 @@ Compiled templates use `with` and `new Function`. That is limited to this dev to
 
 | Verified | Simulated | Not verified |
 |---|---|---|
-| `npm test`: WXML parsing and rendering (for / if / template / wxs / events), WXSS transforms (prefixing, @import, @media, import cycles), bundling and running the bundle in an isolated context; rendered the open-source dinglaoban-toolbox template's home, tools and chat pages and checked the screenshots against the page structure | — | Pixel comparison with WeChat DevTools or real devices |
+| `npm test`, 34 tests: WXML parsing and rendering (for / if / template / wxs / events), WXSS transforms (prefixing, @import, @media, import cycles), bundling and running the bundle in an isolated context, local server security regressions (path traversal, bad encoding, directory requests, Host check), audit classification and report; rendered the open-source dinglaoban-toolbox template's home, tools and chat pages and checked the screenshots against the page structure; audited 106 tappable elements on the design-system demo app's 5 pages, 0 missing handlers, 0 exceptions | — | Pixel comparison with WeChat DevTools or real devices |
 
 ## Third-party
 

@@ -8,7 +8,8 @@
     "test": "node --test \"test/*.test.js\"",
     "serve": "node serve.js",
     "shots": "node shoot.js",
-    "fonts": "node setup-fonts.js"
+    "fonts": "node setup-fonts.js",
+    "audit": "node audit.js"
   },
   "optionalDependencies": {
     "playwright-core": "^1.57.0"

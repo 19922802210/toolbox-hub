@@ -1017,6 +1017,7 @@
     }),
     setBackgroundTextStyle: api('setBackgroundTextStyle', () => {}),
     pageScrollTo: api('pageScrollTo', (o) => {
+      W.record('pageScrollTo', { scrollTop: o.scrollTop, selector: o.selector });
       const top = stack[stack.length - 1];
       if (!top) return;
       const sc = top.dom.scroller;
@@ -1292,8 +1293,11 @@
   let downInfo = null;
   let lpTimer = null;
   let suppressTap = false;
-  const inApp = (t) =>
-    screen.contains(t.getRootNode && t.getRootNode().host ? t.getRootNode().host : t) || screen.contains(t);
+  // 事件目标可能在多层组件的 shadow root 里：沿着 parentNode / host 一路往上找外壳
+  const inApp = (t) => {
+    for (let n = t; n; n = n.parentNode || n.host) if (n === screen) return true;
+    return false;
+  };
   const touchOf = (e) => [
     { identifier: 0, pageX: e.clientX, pageY: e.clientY, clientX: e.clientX, clientY: e.clientY, force: 1 }
   ];

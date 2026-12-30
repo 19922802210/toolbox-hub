@@ -34,7 +34,7 @@
 
   <dl-section title="设置行" />
   <dl-cell-group footer="开关、箭头、数值都放在右侧，标题保持左对齐。">
-    <dl-cell icon="bell" tone="orange" title="提前提醒" desc="交班前 15 分钟">
+    <dl-cell icon="bell" tone="orange" title="提前提醒" desc="交班前 15 分钟" clickable bind:tap="onRemindRow">
       <switch slot="right" checked="{{remind}}" color="#F2620D" bindchange="onRemind" />
     </dl-cell>
     <dl-cell icon="calendar-check" tone="blue" title="排班规则" value="连续夜班 ≤ 2" arrow url="/pages/detail/index?key=shift" />

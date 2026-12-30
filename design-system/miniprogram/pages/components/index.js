@@ -79,8 +79,17 @@ Page({
   },
 
   onRemind(e) {
-    this.setData({ remind: e.detail.value });
-    ui.toast(this, e.detail.value ? '已开启提前提醒' : '已关闭提前提醒', 'info');
+    this.setRemind(e.detail.value);
+  },
+
+  // 点整行也能切换开关（点击区域比开关本身大，更好按）
+  onRemindRow() {
+    this.setRemind(!this.data.remind);
+  },
+
+  setRemind(on) {
+    this.setData({ remind: on });
+    ui.toast(this, on ? '已开启提前提醒' : '已关闭提前提醒', 'info');
   },
 
   onName(e) {
