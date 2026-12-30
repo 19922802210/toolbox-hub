@@ -6,10 +6,10 @@ The shared UI foundation for every web module and mini program module in this re
 
 ## Features
 
-- **Design tokens**: `tokens.js` is the single source of truth. The build checks 32 text contrast pairs (AAA for body text, AA for secondary text and tags).
+- **Design tokens**: `tokens.js` is the single source of truth. The build checks 36 text contrast pairs (AAA for body text, AA for secondary text and tags, at least 3:1 for white text on the primary button).
 - **Web components** (classic scripts, work when you double-click `index.html`, no external resources): app shell (sidebar / top bar / mobile bottom tab bar), buttons, forms, cards, stats, lists, tables, tags, tabs, empty / loading / error states, skeletons, toasts, confirm dialogs, bottom sheets, demo-mode banner, theme switching, built-in strings in Chinese and English.
-- **Mini program kit**: 18 `dl-*` components (buttons, list rows, segmented control, search, state container, skeletons, toast, confirm dialog, action menu, bottom sheet, custom navigation bar, floating tab bar, demo-mode banner and more), a theme behavior with `page-meta` injection, API-compatible with the dinglaoban-toolbox components, plus a demo app you can import into WeChat DevTools; see [`miniprogram/README.md`](miniprogram/README.md).
-- **Icons**: 227 Phosphor icons (regular / fill / duotone) rendered as CSS masks that follow the text color.
+- **Mini program kit**: 19 `dl-*` components (buttons, list rows, segmented control, search, state container, skeletons, toast, confirm dialog, action menu, bottom sheet, custom navigation bar, floating tab bar, demo-mode banner and more), a sparkline helper that needs no canvas, a theme behavior with `page-meta` injection, API-compatible with the dinglaoban-toolbox components, plus a demo app you can import into WeChat DevTools; see [`miniprogram/README.md`](miniprogram/README.md).
+- **Icons**: 228 Phosphor icons (regular / fill / duotone) rendered as CSS masks that follow the text color.
 - **Gallery**: [`gallery/index.html`](gallery/index.html). Double-click to open; every button does something.
 
 ## Screenshots
@@ -121,13 +121,13 @@ node tools/wx-preview/web-shot.js design-system/social/index.html --out design-s
 ## Known issues
 
 - White text on the dark-theme primary button is 3.02:1 (danger button 3.37:1), which meets the 3:1 bar for UI components and large text only (see [D-02](docs/DECISIONS.md)).
-- `dl-icons.css` is about 150 KB (227 icons). Size-sensitive modules can drop unused icon classes.
+- `dl-icons.css` is about 150 KB (228 icons). Size-sensitive modules can drop unused icon classes.
 
 ## Test results
 
 | Verified | Simulated | Not verified |
 |---|---|---|
-| `npm test`, 30 tests: outputs match the tokens, all 32 contrast pairs pass, icon paths are structurally valid, every icon name used in code exists, `dl-ui.js` pure functions, mini program pages and components are complete, every event binding has a handler, every component event is triggered, component styles use class selectors only, old component APIs stay compatible, the sync script (copy, `--check`, dependency closure, exit code 2 on bad arguments); ESLint, Prettier and the sanitization scan pass; headless Chromium opened the gallery over `file://` at 1280 and 390 wide, light and dark, with no console errors | `npm run test:e2e`: 277 gallery buttons clicked at 1280 and 360 wide, 0 without a reaction, 0 errors; demo mini program's 5 pages audited, 0 missing handlers, 0 exceptions; wx-preview screenshots in light / dark | WeChat DevTools and real devices; Safari, Firefox and real mobile browsers; screen reader output |
+| `npm test`, 41 tests: outputs match the tokens, all 36 contrast pairs pass, icon paths are structurally valid, every icon name used in code exists, `dl-ui.js` pure functions, mini program pages and components are complete, every event binding has a handler, every component event is triggered, component styles use class selectors only, old component APIs stay compatible, when the theme behavior calls `onDlThemeChange`, the sparkline helper (coordinates, base64, color and size filtering), the sync script (copy, `--check`, dependency closure, exit code 2 on bad arguments); ESLint, Prettier and the sanitization scan pass; headless Chromium opened the gallery over `file://` at 1280 and 390 wide, light and dark, with no console errors | `npm run test:e2e`: 277 gallery buttons clicked at 1280 and 360 wide, 0 without a reaction, 0 errors; demo mini program's 6 pages audited (116 tappable elements), 0 missing handlers, 0 exceptions; wx-preview screenshots in light / dark | WeChat DevTools and real devices; Safari, Firefox and real mobile browsers; screen reader output |
 
 ## Third-party
 
