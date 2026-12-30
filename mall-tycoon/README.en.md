@@ -142,6 +142,8 @@ Test date: 2026-12-30.
 cd mall-tycoon
 npm test                          # unit tests, zero dependencies (about 2 s)
 npm run test:e2e                  # browser smoke test; regenerates docs/screenshots/
+
+The colors come from the repository design system, [`design-system`](../design-system/README.en.md) (warm grey background with orange accents, light and dark; values at the top of `css/app.css`), and the icon uses the design system's brand orange. Text and buttons all have at least 4.5:1 contrast.
 node tools/balance.js --games 200 # balance simulation: 4 strategies × 200 games (about 5 s)
 node tools/docs.js --write        # regenerate the doc tables after changing numbers
 ```
