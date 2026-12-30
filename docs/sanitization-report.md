@@ -93,3 +93,11 @@ Outside the file contents (owner's decision): the first commit, created on the G
 | 规则扫描 / Rule scan | `miniapp-toolbox/` 440 个文件 0 命中 / 440 files, 0 hits（`utils/qrcode.js` 第三方原文只查私有词表 / vendored file: word list only） |
 | 私有词表 / Private word list | 0 命中 / 0 hits |
 | 测试里的假身份 / Fake identities in tests | 假 OPENID 运行时拼接，示例人名只用张三、李四、王五 / Fake OPENIDs are built at runtime; sample names are placeholders |
+
+### 2026-12-30 · B10 品牌设计生成器 / Brand Studio（`hub/b10-brand-studio`）
+
+| 项 / Item | 结果 / Result |
+|---|---|
+| 规则扫描 / Rule scan | 0 命中 / 0 hits |
+| 私有词表 / Private word list | 0 命中 / 0 hits |
+| 旧展示名 / Old display names | 0 处 / none |

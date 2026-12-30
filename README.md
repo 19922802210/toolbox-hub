@@ -22,7 +22,7 @@
 | CloudBase AI 小程序模板 | [`cloudbase-miniapp-ai-starter/`](cloudbase-miniapp-ai-starter/) | 微信小程序模板 | 给领了成长计划额度的开发者：克隆、填环境 ID，就有一个能用的 AI 小程序；可单独拆成仓库 | 评审中 |
 | 商场物业办公工具台 | [`property-office-desk/`](property-office-desk/) | 本地网页 | 排班、考勤、档案盒台账、夜间抽查，导出 Excel、A4 横向打印，4 套场景预设，中英界面 | 评审中 |
 | 智能排班求解器 | [`shift-scheduler/`](shift-scheduler/) | 本地网页 + 命令行 | 按约束自动排班，排不出来时给出极小冲突集和可一键应用的放宽建议，导出 Excel | 评审中 |
-| 品牌设计生成器 | `brand-studio/` | 本地网页 | Logo SVG 编辑器、品牌色卡，导出 SVG / PNG | 规划中 |
+| 品牌设计生成器 | [`brand-studio/`](brand-studio/) | 本地网页 | Logo SVG 编辑器（60 个自绘图标、10 个模板、一键生成 6 个方案）、品牌色卡（5 种配色方案、50~900 梯度、WCAG 对比度与最近合格色）、导出 SVG / PNG / 图标 ZIP / 品牌包 | 评审中 |
 | 多模型 AI 聊天工作台 | [`ai-chat-workbench/`](ai-chat-workbench/) | 本地网页 | 自己填接口和 Key（只存本机，可选只本次有效），2~4 个模型并排对比，演示模式，导出 Markdown | 评审中 |
 | 物业安全巡检 PWA | [`patrol-pwa/`](patrol-pwa/) | PWA | 离线巡检打卡（扫码 / 编码 / 列表）、异常拍照转工单、SVG 统计图表、二维码标签，数据存 IndexedDB | 评审中 |
 | 个人知识库 | [`knowledge-base/`](knowledge-base/) | 本地网页 | Markdown 笔记、`[[双向链接]]` 与反向链接、关系图谱、全文搜索、历史版本、导入导出（兼容 Obsidian） | 评审中 |
