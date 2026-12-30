@@ -11,7 +11,7 @@
 'use strict';
 
 const VERSION = '0.1.0';
-const BUILD = '0491b552f2';
+const BUILD = 'b6ffbbc6a6';
 const PREFIX = 'patrol-pwa-shell-';
 const CACHE = PREFIX + VERSION + '-' + BUILD;
 
