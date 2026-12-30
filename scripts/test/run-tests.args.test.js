@@ -46,7 +46,7 @@ test('命令行：参数错误时退出码为 2', () => {
   assert.match(r.stderr, /no-such-project/);
 });
 
-test('汇总：子项目失败或 package.json 写坏时退出码为 1，全部通过时为 0', () => {
+test('汇总：子项目失败或 package.json 写坏时退出码为 1，全部通过时为 0', async () => {
   const fs = require('fs');
   const os = require('os');
   const { main } = require('../run-tests');
@@ -62,10 +62,10 @@ test('汇总：子项目失败或 package.json 写坏时退出码为 1，全部�
     const lines = [];
     const io = { root, out: (s) => lines.push(s), err: (s) => lines.push(s) };
 
-    assert.strictEqual(main(['--list'], io), 0);
+    assert.strictEqual(await main(['--list'], io), 0);
     assert.deepStrictEqual(lines.splice(0), ['broken', 'fail', 'pass']);
 
-    assert.strictEqual(main([], io), 1);
+    assert.strictEqual(await main([], io), 1);
     const summary = lines.join('\n');
     assert.match(summary, /失败 {2}broken/);
     assert.match(summary, /失败 {2}fail/);
@@ -73,31 +73,31 @@ test('汇总：子项目失败或 package.json 写坏时退出码为 1，全部�
     assert.match(summary, /2 个子项目测试失败/);
 
     lines.length = 0;
-    assert.strictEqual(main(['--only', 'pass'], io), 0);
+    assert.strictEqual(await main(['--only', 'pass'], io), 0);
     assert.match(lines.join('\n'), /全部 1 个子项目测试通过/);
 
     lines.length = 0;
-    assert.strictEqual(main(['--only', 'nope'], io), 2);
+    assert.strictEqual(await main(['--only', 'nope'], io), 2);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
 
-test('没有任何子项目时提示并返回 0', () => {
+test('没有任何子项目时提示并返回 0', async () => {
   const fs = require('fs');
   const os = require('os');
   const { main } = require('../run-tests');
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'runtests-empty-'));
   try {
     const lines = [];
-    assert.strictEqual(main([], { root, out: (s) => lines.push(s), err: (s) => lines.push(s) }), 0);
+    assert.strictEqual(await main([], { root, out: (s) => lines.push(s), err: (s) => lines.push(s) }), 0);
     assert.deepStrictEqual(lines, ['没有发现带测试的子项目。']);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
 
-test('子项目卡住时按超时终止并算失败，后面的子项目照常运行', () => {
+test('子项目卡住时按超时终止并算失败，后面的子项目照常运行', async () => {
   const fs = require('fs');
   const os = require('os');
   const { main } = require('../run-tests');
@@ -111,13 +111,41 @@ test('子项目卡住时按超时终止并算失败，后面的子项目照常�
     pkg('b-after', 'node -e "process.exit(0)"');
     const lines = [];
     const started = Date.now();
-    const code = main(['--timeout', '2'], { root, out: (s) => lines.push(s), err: (s) => lines.push(s) });
+    const code = await main(['--timeout', '2'], { root, out: (s) => lines.push(s), err: (s) => lines.push(s) });
     assert.strictEqual(code, 1);
     assert.ok(Date.now() - started < 30000, '超时后要继续往下跑');
     const text = lines.join('\n');
     assert.match(text, /a-stuck 的测试超过 2 秒没有结束/);
     assert.match(text, /失败 {2}a-stuck/);
     assert.match(text, /通过 {2}b-after/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('子项目留下的后台进程（孙进程）不会让汇总卡住：超时时整组结束，正常结束时也清理', async () => {
+  const fs = require('fs');
+  const os = require('os');
+  const { main } = require('../run-tests');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'runtests-orphan-'));
+  // 启动一个继承输出的孙进程后自己也挂住：只结束直接子进程的话，孙进程占着输出管道，外层会一直等
+  const spawnGrandchild =
+    "require('child_process').spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'inherit' })";
+  const pkg = (dir, test) => {
+    fs.mkdirSync(path.join(root, dir), { recursive: true });
+    fs.writeFileSync(path.join(root, dir, 'package.json'), JSON.stringify({ scripts: { test } }));
+  };
+  try {
+    pkg('a-hang', `node -e "${spawnGrandchild}; setInterval(() => {}, 1000)"`);
+    pkg('b-leak', `node -e "${spawnGrandchild}.unref(); process.exit(0)"`);
+    const lines = [];
+    const started = Date.now();
+    const code = await main(['--timeout', '2'], { root, out: (s) => lines.push(s), err: (s) => lines.push(s) });
+    assert.strictEqual(code, 1);
+    assert.ok(Date.now() - started < 30000, `用了 ${Date.now() - started}ms`);
+    const text = lines.join('\n');
+    assert.match(text, /失败 {2}a-hang/);
+    assert.match(text, /通过 {2}b-leak/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

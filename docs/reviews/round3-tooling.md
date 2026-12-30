@@ -41,6 +41,7 @@
 | C-10 | 低 | 误报：`@namespace`、`<link rel="privacy-policy">`、textarea 里的示例代码、带 BOM 的 package.json | 修正 | `html`：不算远程资源、BOM |
 | C-11 | 低 | 符号链接过来的页面不检查、指向文件夹的模块找不到、README.md 是目录时崩溃、UTF-16 页面读不懂 | 跟随链接（防环），坏链接报 `check-error` | `html`：符号链接、目录、UTF-16 |
 | C-12 | 低 | `run-tests.js` 用 `--silent` 吞掉了 npm 自己的报错；`--only` 写两次只认最后一次 | 改用 `--loglevel=error`；`--only` 可累加 | `run-tests.args` |
+| C-13 | 高 | C-06 的第一版修复在 CI 上卡住了 15 分钟（PR #5 第一次运行）：超时只结束了 npm，子项目启动的孙进程还占着输出管道，外层的 `node --test` 一直等。CI 的 `/bin/sh` 是 dash，不会把脚本最后一条命令直接 exec，所以多出一层进程；本地的 `/bin/sh` 是 bash，复现不出来 | 每个子项目放进单独的进程组，超时或结束后整组结束；Ctrl+C 转发给子进程组 | `run-tests.args`：孙进程 |
 
 审查者确认没有问题的部分：`readBlobs` 分批解析（把批大小强制设为 37 字节结果相同）、浅克隆检测、合并提交账号名的处理、掩码函数、放过清单校验、glob、CI 工作流（actionlint + shellcheck、固定的 SHA 与官方版本一致、gitleaks 校验和与官方一致、`if: !cancelled()` 的写法正确）。
 

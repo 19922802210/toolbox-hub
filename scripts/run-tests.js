@@ -12,12 +12,15 @@
  *   node scripts/run-tests.js --only a,b 只运行指定文件夹（逗号分隔，可以写多次），名字写错会报错
  *   --timeout <秒>                        单个子项目的超时时间，默认 300 秒；超时算失败
  *
+ * 每个子项目在单独的进程组里运行：超时时连同它启动的子进程一起结束；测试结束后留下的进程
+ * （例如没关掉的本地服务器）也一并结束。否则留下的进程占着输出管道，外层（CI、node --test）会一直等下去。
+ *
  * 退出码：0 全部通过；1 有子项目失败（含超时）；2 参数错误。
  */
 
 const fs = require('fs');
 const path = require('path');
-const { spawnSync } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_TIMEOUT_SECONDS = 300;
@@ -85,12 +88,66 @@ function parseArgs(argv, discovered) {
   return { list, projects: discovered.filter((p) => only.includes(p)), timeoutSeconds };
 }
 
+const IS_WINDOWS = process.platform === 'win32';
+// 超时后先发 SIGTERM，给这么久收尾，还没退出就 SIGKILL
+const KILL_GRACE_MS = 5000;
+
+/** 结束一个子进程和它启动的全部进程 */
+function killTree(child, signal) {
+  if (!child || !child.pid) return;
+  if (IS_WINDOWS) {
+    spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+    return;
+  }
+  try {
+    process.kill(-child.pid, signal); // 负数 PID：整个进程组
+  } catch (e) {
+    // 进程组里已经没有进程了
+  }
+}
+
 /**
- * 命令行入口，返回退出码。root 与输出可注入，便于测试。
+ * 运行一个子项目的 npm test。
+ * @returns {Promise<{status: number|null, signal: string|null, timedOut: boolean, error?: Error}>}
+ */
+function runProject(npm, cwd, timeoutMs, onChild) {
+  return new Promise((resolve) => {
+    // --loglevel=error：保留 npm 自己的报错（package.json 写坏、缺少 test 脚本等），去掉其余提示
+    const child = spawn(npm, ['test', '--loglevel=error'], {
+      cwd,
+      stdio: 'inherit',
+      shell: IS_WINDOWS,
+      detached: !IS_WINDOWS // 自己做进程组组长，才能连同子进程一起结束
+    });
+    onChild(child);
+    let timedOut = false;
+    let settled = false;
+    const finish = (result) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      // 测试进程已经退出：它留下的进程一并结束
+      killTree(child, 'SIGKILL');
+      onChild(null);
+      resolve({ timedOut, ...result });
+    };
+    const timer = setTimeout(() => {
+      timedOut = true;
+      killTree(child, 'SIGTERM');
+      setTimeout(() => killTree(child, 'SIGKILL'), KILL_GRACE_MS).unref();
+    }, timeoutMs);
+    child.on('error', (error) => finish({ status: null, signal: null, error }));
+    child.on('exit', (status, signal) => finish({ status, signal }));
+  });
+}
+
+/**
+ * 命令行入口，返回退出码（Promise）。root 与输出可注入，便于测试。
  * @param {string[]} [argv]
  * @param {{root?: string, out?: (s: string) => void, err?: (s: string) => void}} [io]
+ * @returns {Promise<number>}
  */
-function main(argv = process.argv.slice(2), io = {}) {
+async function main(argv = process.argv.slice(2), io = {}) {
   const root = io.root || ROOT;
   const out = io.out || ((s) => console.log(s));
   const err = io.err || ((s) => console.error(s));
@@ -111,24 +168,39 @@ function main(argv = process.argv.slice(2), io = {}) {
     return 0;
   }
 
-  const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+  const npm = IS_WINDOWS ? 'npm.cmd' : 'npm';
   const results = [];
-  for (const p of projects) {
-    out(`\n=== ${p} ===`);
-    const started = Date.now();
-    // --loglevel=error：保留 npm 自己的报错（package.json 写坏、缺少 test 脚本等），去掉其余提示
-    const r = spawnSync(npm, ['test', '--loglevel=error'], {
-      cwd: path.join(root, p),
-      stdio: 'inherit',
-      shell: process.platform === 'win32',
-      timeout: args.timeoutSeconds * 1000
-    });
-    // 超时、npm 没装、被信号杀掉时 status 为 null，要把原因打出来，而不是只显示「失败」
-    if (r.error && r.error.code === 'ETIMEDOUT')
-      err(`${p} 的测试超过 ${args.timeoutSeconds} 秒没有结束，已终止（--timeout 可调整）`);
-    else if (r.error) err(`无法运行 ${p} 的测试：${r.error.message}`);
-    else if (r.signal) err(`${p} 的测试被信号 ${r.signal} 终止`);
-    results.push({ project: p, ok: r.status === 0, seconds: ((Date.now() - started) / 1000).toFixed(1) });
+  // 子进程不在终端的前台进程组里，收不到 Ctrl+C：这里转发，并在退出前结束它
+  let current = null;
+  const forward = (signal) => {
+    killTree(current, signal);
+    process.exit(signal === 'SIGINT' ? 130 : 143);
+  };
+  const onSigint = () => forward('SIGINT');
+  const onSigterm = () => forward('SIGTERM');
+  process.once('SIGINT', onSigint);
+  process.once('SIGTERM', onSigterm);
+  try {
+    for (const p of projects) {
+      out(`\n=== ${p} ===`);
+      const started = Date.now();
+      const r = await runProject(npm, path.join(root, p), args.timeoutSeconds * 1000, (c) => {
+        current = c;
+      });
+      // 超时、npm 没装、被信号杀掉时 status 为 null，要把原因打出来，而不是只显示「失败」
+      if (r.timedOut)
+        err(`${p} 的测试超过 ${args.timeoutSeconds} 秒没有结束，已连同它启动的进程一起终止（--timeout 可调整）`);
+      else if (r.error) err(`无法运行 ${p} 的测试：${r.error.message}`);
+      else if (r.signal) err(`${p} 的测试被信号 ${r.signal} 终止`);
+      results.push({
+        project: p,
+        ok: r.status === 0 && !r.timedOut,
+        seconds: ((Date.now() - started) / 1000).toFixed(1)
+      });
+    }
+  } finally {
+    process.removeListener('SIGINT', onSigint);
+    process.removeListener('SIGTERM', onSigterm);
   }
 
   out('\n=== 汇总 ===');
@@ -138,6 +210,10 @@ function main(argv = process.argv.slice(2), io = {}) {
   return failed.length ? 1 : 0;
 }
 
-if (require.main === module) process.exitCode = main();
+if (require.main === module) {
+  main().then((code) => {
+    process.exitCode = code;
+  });
+}
 
-module.exports = { discover, parseArgs, main };
+module.exports = { discover, parseArgs, main, killTree };
