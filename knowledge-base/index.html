@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="个人知识库：Markdown 笔记、双向链接、关系图谱、全文搜索，数据只存本机。" />
+    <title>知识库</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/app.css" />
+    <script src="js/ui/boot.js"></script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="i-note" viewBox="0 0 24 24">
+          <path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
+          <path d="M14 3v5h5M9 13h6M9 17h4" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+          <rect x="4" y="5" width="16" height="15" rx="2" />
+          <path d="M8 3v4M16 3v4M4 10h16M9 14h2M13 14h2M9 17h2" />
+        </symbol>
+        <symbol id="i-star" viewBox="0 0 24 24">
+          <path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3zM12 15v6" /></symbol>
+        <symbol id="i-graph" viewBox="0 0 24 24">
+          <circle cx="6" cy="7" r="2.5" />
+          <circle cx="18" cy="6" r="2.5" />
+          <circle cx="12" cy="17" r="3" />
+          <path d="M8.2 8.3l2.4 6.1M15.9 7.7l-2.6 6.6M8.5 7l7-.8" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+          <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+        </symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24">
+          <path d="M3 12V4h8l9 9-8 8z" />
+          <circle cx="7.5" cy="8.5" r="1.3" />
+        </symbol>
+        <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 3L8 21M16 3l-2 18" /></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M20 20l-4.2-4.2" />
+        </symbol>
+        <symbol id="i-help" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.6V14M12 17.2v.3" />
+        </symbol>
+        <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3" /></symbol>
+        <symbol id="i-more" viewBox="0 0 24 24">
+          <circle cx="5" cy="12" r="1.2" />
+          <circle cx="12" cy="12" r="1.2" />
+          <circle cx="19" cy="12" r="1.2" />
+        </symbol>
+        <symbol id="i-link" viewBox="0 0 24 24">
+          <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
+          <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <path d="M12 4l9 16H3z" />
+          <path d="M12 10v4M12 17v.3" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v6M12 7.5v.3" />
+        </symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24">
+          <path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M12 4v12M7 11l5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+        </symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"
+          />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"
+          />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></symbol>
+        <symbol id="i-panel-left" viewBox="0 0 24 24">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+          <path d="M9 4.5v15" />
+        </symbol>
+        <symbol id="i-panel-right" viewBox="0 0 24 24">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+          <path d="M15 4.5v15" />
+        </symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24">
+          <path d="M4 20h4L19 9l-4-4L4 16z" />
+          <path d="M13.5 6.5l4 4" />
+        </symbol>
+        <symbol id="i-split" viewBox="0 0 24 24">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+          <path d="M12 4.5v15" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-bold" viewBox="0 0 24 24">
+          <path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z" />
+        </symbol>
+        <symbol id="i-italic" viewBox="0 0 24 24"><path d="M11 5h7M6 19h7M14.5 5l-5 14" /></symbol>
+        <symbol id="i-strike" viewBox="0 0 24 24">
+          <path
+            d="M4 12h16M16.5 7.5C16 5.8 14.3 5 12 5c-2.8 0-4.5 1.3-4.5 3.2 0 1.4.9 2.3 2.5 3M8 16.5c.6 1.7 2.2 2.5 4.3 2.5 2.8 0 4.5-1.3 4.5-3.2"
+          />
+        </symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" /></symbol>
+        <symbol id="i-code-block" viewBox="0 0 24 24">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+          <path d="M10 9.5L7.5 12l2.5 2.5M14 9.5l2.5 2.5-2.5 2.5" />
+        </symbol>
+        <symbol id="i-heading" viewBox="0 0 24 24"><path d="M6 5v14M16 5v14M6 12h10M19 19h2" /></symbol>
+        <symbol id="i-list" viewBox="0 0 24 24">
+          <path d="M9 6h11M9 12h11M9 18h11" />
+          <circle cx="4.5" cy="6" r="1" />
+          <circle cx="4.5" cy="12" r="1" />
+          <circle cx="4.5" cy="18" r="1" />
+        </symbol>
+        <symbol id="i-list-ordered" viewBox="0 0 24 24">
+          <path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M3.8 14.5c.3-.8 2.7-1 2.6.6 0 1-2.6 2-2.6 3.4h2.7" />
+        </symbol>
+        <symbol id="i-task" viewBox="0 0 24 24">
+          <rect x="3.5" y="4" width="7" height="7" rx="1.5" />
+          <path d="M5.2 7.6l1.4 1.4 2.4-2.6M14 7.5h6.5M3.5 15h7v5h-7zM14 17.5h6.5" />
+        </symbol>
+        <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 5v14M9 8h10M9 12h10M9 16h6" /></symbol>
+        <symbol id="i-table" viewBox="0 0 24 24">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+          <path d="M3.5 10h17M3.5 15h17M10 4.5v15" />
+        </symbol>
+        <symbol id="i-hr" viewBox="0 0 24 24"><path d="M3 12h18M7 7h10M7 17h10" /></symbol>
+        <symbol id="i-image" viewBox="0 0 24 24">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+          <circle cx="9" cy="10" r="1.8" />
+          <path d="M4 18l5-5 3.5 3.5L15 14l5 5" />
+        </symbol>
+        <symbol id="i-history" viewBox="0 0 24 24">
+          <path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4v4h4" />
+          <path d="M12 8v4.5l3 2" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="12" height="12" rx="2" />
+          <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" />
+        </symbol>
+        <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="7.5" />
+          <circle cx="12" cy="12" r="2.5" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+        </symbol>
+        <symbol id="i-zoom-in" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M20 20l-4.2-4.2M8 11h6M11 8v6" />
+        </symbol>
+        <symbol id="i-zoom-out" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M20 20l-4.2-4.2M8 11h6" />
+        </symbol>
+        <symbol id="i-fit" viewBox="0 0 24 24">
+          <path d="M8 4H4v4M16 4h4v4M20 16v4h-4M8 20H4v-4" />
+          <rect x="8.5" y="8.5" width="7" height="7" rx="1" />
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" /></symbol>
+        <symbol id="i-keyboard" viewBox="0 0 24 24">
+          <rect x="2.5" y="6" width="19" height="12" rx="2" />
+          <path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 14h10" />
+        </symbol>
+        <symbol id="i-database" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="6" rx="7.5" ry="3" />
+          <path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3" />
+        </symbol>
+        <symbol id="i-sparkle" viewBox="0 0 24 24">
+          <path
+            d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#mainPane" data-i18n="a11y.skip">跳到正文</a>
+
+    <div id="app" class="app" data-pane="list" data-view="loading">
+      <div id="banner" class="banner" role="status" hidden></div>
+      <div class="layout">
+        <nav id="sidebar" class="sidebar" data-i18n-aria-label="sidebar.label" aria-label="导航">
+          <div class="sidebar-head">
+            <div class="brand">
+              <img src="assets/icon.svg" alt="" width="26" height="26" />
+              <span id="kbName" class="brand-name">知识库</span>
+            </div>
+            <button
+              type="button"
+              class="icon-btn only-drawer"
+              data-action="close-drawer"
+              data-i18n-aria-label="common.close"
+              aria-label="关闭"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+          </div>
+          <div class="sidebar-actions">
+            <button type="button" class="btn btn-primary btn-block" data-action="new-note">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg
+              ><span data-i18n="action.newNote">新建笔记</span>
+            </button>
+            <button type="button" class="btn btn-block" data-action="open-daily">
+              <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg
+              ><span data-i18n="action.daily">今日笔记</span>
+            </button>
+          </div>
+          <div id="navList" class="nav"></div>
+          <div class="side-scroll">
+            <section class="side-section" data-section="folders">
+              <div class="side-section-head">
+                <button
+                  type="button"
+                  class="side-toggle"
+                  data-action="toggle-section"
+                  data-section="folders"
+                  aria-expanded="true"
+                >
+                  <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"></use></svg
+                  ><span data-i18n="sidebar.folders">文件夹</span>
+                </button>
+                <button
+                  type="button"
+                  class="icon-btn icon-btn-sm"
+                  data-action="new-folder"
+                  data-i18n-aria-label="action.newFolder"
+                  aria-label="新建文件夹"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                </button>
+              </div>
+              <div
+                id="folderTree"
+                class="tree"
+                role="tree"
+                data-i18n-aria-label="sidebar.folders"
+                aria-label="文件夹"
+              ></div>
+            </section>
+            <section class="side-section" data-section="tags">
+              <div class="side-section-head">
+                <button
+                  type="button"
+                  class="side-toggle"
+                  data-action="toggle-section"
+                  data-section="tags"
+                  aria-expanded="true"
+                >
+                  <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"></use></svg
+                  ><span data-i18n="sidebar.tags">标签</span>
+                </button>
+              </div>
+              <div id="tagTree" class="tree" role="tree" data-i18n-aria-label="sidebar.tags" aria-label="标签"></div>
+            </section>
+          </div>
+          <div class="sidebar-foot">
+            <button
+              type="button"
+              class="icon-btn"
+              data-action="open-import"
+              data-i18n-title="action.import"
+              data-i18n-aria-label="action.import"
+              aria-label="导入"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
+              data-action="open-export"
+              data-i18n-title="action.export"
+              data-i18n-aria-label="action.export"
+              aria-label="导出"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            </button>
+            <button
+              type="button"
+              id="themeBtn"
+              class="icon-btn"
+              data-action="cycle-theme"
+              data-i18n-title="action.theme"
+              data-i18n-aria-label="action.theme"
+              aria-label="主题"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+            </button>
+            <button
+              type="button"
+              id="langBtn"
+              class="icon-btn lang-btn"
+              data-action="toggle-lang"
+              data-i18n-title="action.language"
+              data-i18n-aria-label="action.language"
+              aria-label="语言"
+            >
+              <span class="lang-label">EN</span>
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
+              data-action="open-shortcuts"
+              data-i18n-title="action.shortcuts"
+              data-i18n-aria-label="action.shortcuts"
+              aria-label="快捷键"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-keyboard"></use></svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
+              data-action="open-settings"
+              data-i18n-title="action.settings"
+              data-i18n-aria-label="action.settings"
+              aria-label="设置"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+            </button>
+          </div>
+        </nav>
+
+        <section id="listPane" class="list-pane" data-i18n-aria-label="list.label" aria-label="笔记列表">
+          <div class="list-head">
+            <button
+              type="button"
+              class="icon-btn only-narrow"
+              data-action="open-drawer"
+              data-drawer="sidebar"
+              data-i18n-aria-label="action.menu"
+              aria-label="菜单"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+            </button>
+            <h1 id="listTitle" class="list-title">全部笔记</h1>
+            <span id="listCount" class="count-badge"></span>
+            <div class="spacer"></div>
+            <button
+              type="button"
+              id="sortBtn"
+              class="icon-btn"
+              data-action="sort-menu"
+              aria-haspopup="menu"
+              data-i18n-title="list.sort"
+              data-i18n-aria-label="list.sort"
+              aria-label="排序"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-sort"></use></svg>
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
+              data-action="new-note"
+              data-i18n-title="action.newNote"
+              data-i18n-aria-label="action.newNote"
+              aria-label="新建笔记"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            </button>
+          </div>
+          <div class="search-box" role="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input
+              id="searchInput"
+              type="search"
+              class="search-input"
+              autocomplete="off"
+              spellcheck="false"
+              data-i18n-placeholder="search.placeholder"
+              data-i18n-aria-label="search.label"
+              placeholder="搜索"
+              aria-label="搜索"
+            />
+            <button
+              type="button"
+              class="icon-btn icon-btn-sm"
+              data-action="search-help"
+              data-i18n-title="search.help"
+              data-i18n-aria-label="search.help"
+              aria-label="搜索语法"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg>
+            </button>
+          </div>
+          <div id="listInfo" class="list-info" hidden></div>
+          <div id="noteList" class="note-list" role="list"></div>
+        </section>
+
+        <main id="mainPane" class="main-pane" tabindex="-1">
+          <div id="loadingView" class="state-view">
+            <div class="spinner" aria-hidden="true"></div>
+            <p data-i18n="state.loading">正在打开知识库…</p>
+          </div>
+
+          <div id="errorView" class="state-view" hidden>
+            <span class="state-icon is-danger"
+              ><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg
+            ></span>
+            <h2 data-i18n="state.errorTitle">知识库打开失败</h2>
+            <p id="errorText" class="muted"></p>
+            <button type="button" class="btn btn-primary" data-action="reload">
+              <span data-i18n="common.retry">重试</span>
+            </button>
+          </div>
+
+          <div id="welcomeView" class="state-view welcome" hidden>
+            <img src="assets/icon.svg" alt="" width="64" height="64" />
+            <h2 data-i18n="welcome.title">开始你的知识库</h2>
+            <p class="muted" data-i18n="welcome.text">
+              用 Markdown 写笔记，用 [[双向链接]] 串起来。数据只存在这台设备的浏览器里，可以随时导出为普通的 .md 文件。
+            </p>
+            <div class="welcome-actions">
+              <button type="button" class="btn btn-primary btn-lg" data-action="load-demo">
+                <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg
+                ><span data-i18n="welcome.demo">载入示例知识库</span>
+              </button>
+              <button type="button" class="btn btn-lg" data-action="new-note">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg
+                ><span data-i18n="welcome.blank">新建空白笔记</span>
+              </button>
+              <button type="button" class="btn btn-lg" data-action="open-import">
+                <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg
+                ><span data-i18n="welcome.import">导入 Markdown / 备份</span>
+              </button>
+            </div>
+            <p class="muted small" data-i18n="welcome.privacy">不联网、不上传、没有账号。</p>
+          </div>
+
+          <div id="emptyView" class="state-view" hidden>
+            <span class="state-icon"
+              ><svg class="icon" aria-hidden="true"><use href="#i-note"></use></svg
+            ></span>
+            <h2 id="emptyTitle" data-i18n="empty.title">没有打开的笔记</h2>
+            <p class="muted" id="emptyText" data-i18n="empty.text">从左侧列表选一篇，或者新建一篇。</p>
+            <button type="button" class="btn btn-primary" data-action="new-note">
+              <span data-i18n="action.newNote">新建笔记</span>
+            </button>
+          </div>
+
+          <div id="noteView" class="note-view" data-mode="split" hidden>
+            <div class="note-head">
+              <div class="note-head-row">
+                <button
+                  type="button"
+                  class="icon-btn only-mobile"
+                  data-action="back-to-list"
+                  data-i18n-aria-label="action.back"
+                  aria-label="返回"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>
+                </button>
+                <button
+                  type="button"
+                  id="listToggle"
+                  class="icon-btn hide-mobile"
+                  data-action="toggle-list"
+                  aria-pressed="false"
+                  data-i18n-title="action.toggleList"
+                  data-i18n-aria-label="action.toggleList"
+                  aria-label="显示 / 隐藏列表"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-panel-left"></use></svg>
+                </button>
+                <nav id="crumbs" class="crumbs" data-i18n-aria-label="note.location" aria-label="位置"></nav>
+                <div class="spacer"></div>
+                <div class="seg" role="group" data-i18n-aria-label="note.viewMode" aria-label="视图">
+                  <button
+                    type="button"
+                    class="seg-btn"
+                    data-action="set-mode"
+                    data-mode="edit"
+                    aria-pressed="false"
+                    data-i18n-title="mode.edit"
+                    data-i18n-aria-label="mode.edit"
+                    aria-label="编辑"
+                  >
+                    <svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="seg-btn split-only"
+                    data-action="set-mode"
+                    data-mode="split"
+                    aria-pressed="true"
+                    data-i18n-title="mode.split"
+                    data-i18n-aria-label="mode.split"
+                    aria-label="并排"
+                  >
+                    <svg class="icon" aria-hidden="true"><use href="#i-split"></use></svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="seg-btn"
+                    data-action="set-mode"
+                    data-mode="preview"
+                    aria-pressed="false"
+                    data-i18n-title="mode.preview"
+                    data-i18n-aria-label="mode.preview"
+                    aria-label="预览"
+                  >
+                    <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  id="starBtn"
+                  class="icon-btn"
+                  data-action="toggle-star"
+                  aria-pressed="false"
+                  data-i18n-title="note.star"
+                  data-i18n-aria-label="note.star"
+                  aria-label="收藏"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+                </button>
+                <button
+                  type="button"
+                  id="focusBtn"
+                  class="icon-btn hide-mobile"
+                  data-action="toggle-focus"
+                  aria-pressed="false"
+                  data-i18n-title="action.focus"
+                  data-i18n-aria-label="action.focus"
+                  aria-label="专注模式"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-focus"></use></svg>
+                </button>
+                <button
+                  type="button"
+                  id="noteMenuBtn"
+                  class="icon-btn"
+                  data-action="note-menu"
+                  aria-haspopup="menu"
+                  data-i18n-title="note.more"
+                  data-i18n-aria-label="note.more"
+                  aria-label="更多"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg>
+                </button>
+                <button
+                  type="button"
+                  id="rightToggle"
+                  class="icon-btn right-toggle"
+                  data-action="toggle-right"
+                  aria-pressed="false"
+                  data-i18n-title="action.toggleRight"
+                  data-i18n-aria-label="action.toggleRight"
+                  aria-label="链接面板"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-panel-right"></use></svg
+                  ><span id="rightBadge" class="mini-badge" hidden></span>
+                </button>
+              </div>
+              <input
+                id="titleInput"
+                class="title-input"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                data-i18n-aria-label="note.title"
+                aria-label="标题"
+              />
+              <p id="titleError" class="field-error" role="alert" hidden></p>
+              <div id="noteMeta" class="note-meta"></div>
+            </div>
+            <div id="toolbar" class="toolbar" role="toolbar" data-i18n-aria-label="toolbar.label" aria-label="格式">
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="heading"
+                data-i18n-title="toolbar.heading"
+                data-i18n-aria-label="toolbar.heading"
+                aria-label="标题"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-heading"></use></svg>
+              </button>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="bold"
+                data-i18n-title="toolbar.bold"
+                data-i18n-aria-label="toolbar.bold"
+                aria-label="粗体"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-bold"></use></svg>
+              </button>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="italic"
+                data-i18n-title="toolbar.italic"
+                data-i18n-aria-label="toolbar.italic"
+                aria-label="斜体"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-italic"></use></svg>
+              </button>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="strike"
+                data-i18n-title="toolbar.strike"
+                data-i18n-aria-label="toolbar.strike"
+                aria-label="删除线"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-strike"></use></svg>
+              </button>
+              <span class="tool-sep" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="wikilink"
+                data-i18n-title="toolbar.wikilink"
+                data-i18n-aria-label="toolbar.wikilink"
+                aria-label="笔记链接"
+              >
+                <span class="tool-text">[[ ]]</span>
+              </button>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="link"
+                data-i18n-title="toolbar.link"
+                data-i18n-aria-label="toolbar.link"
+                aria-label="链接"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg>
+              </button>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="code"
+                data-i18n-title="toolbar.code"
+                data-i18n-aria-label="toolbar.code"
+                aria-label="代码"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>
+              </button>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="codeblock"
+                data-i18n-title="toolbar.codeblock"
+                data-i18n-aria-label="toolbar.codeblock"
+                aria-label="代码块"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-code-block"></use></svg>
+              </button>
+              <span class="tool-sep" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="bullet"
+                data-i18n-title="toolbar.bullet"
+                data-i18n-aria-label="toolbar.bullet"
+                aria-label="列表"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>
+              </button>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="ordered"
+                data-i18n-title="toolbar.ordered"
+                data-i18n-aria-label="toolbar.ordered"
+                aria-label="有序列表"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-list-ordered"></use></svg>
+              </button>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="task"
+                data-i18n-title="toolbar.task"
+                data-i18n-aria-label="toolbar.task"
+                aria-label="任务"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-task"></use></svg>
+              </button>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="quote"
+                data-i18n-title="toolbar.quote"
+                data-i18n-aria-label="toolbar.quote"
+                aria-label="引用"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-quote"></use></svg>
+              </button>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="table"
+                data-i18n-title="toolbar.table"
+                data-i18n-aria-label="toolbar.table"
+                aria-label="表格"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg>
+              </button>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="fmt"
+                data-cmd="hr"
+                data-i18n-title="toolbar.hr"
+                data-i18n-aria-label="toolbar.hr"
+                aria-label="分割线"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-hr"></use></svg>
+              </button>
+              <button
+                type="button"
+                class="tool-btn"
+                data-action="insert-image"
+                data-i18n-title="toolbar.image"
+                data-i18n-aria-label="toolbar.image"
+                aria-label="图片"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>
+              </button>
+            </div>
+            <div class="note-body">
+              <div class="editor-pane">
+                <textarea
+                  id="editor"
+                  class="editor"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  data-i18n-aria-label="note.editor"
+                  aria-label="正文"
+                ></textarea>
+              </div>
+              <div class="preview-pane" id="previewPane">
+                <article
+                  id="preview"
+                  class="markdown-body"
+                  tabindex="0"
+                  data-i18n-aria-label="note.preview"
+                  aria-label="预览"
+                ></article>
+              </div>
+            </div>
+            <div class="statusbar">
+              <span id="saveStatus" class="save-status" aria-live="polite"></span>
+              <span class="spacer"></span>
+              <span id="noteStats" class="muted"></span>
+            </div>
+          </div>
+
+          <div id="graphView" class="graph-view" hidden>
+            <div class="graph-bar">
+              <button
+                type="button"
+                class="icon-btn only-mobile"
+                data-action="back-to-list"
+                data-i18n-aria-label="action.back"
+                aria-label="返回"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>
+              </button>
+              <h2 class="graph-title" data-i18n="graph.title">关系图谱</h2>
+              <span id="graphStats" class="muted small"></span>
+              <div class="spacer"></div>
+              <form id="graphLocate" class="graph-locate" role="search">
+                <svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>
+                <input
+                  id="graphLocateInput"
+                  type="search"
+                  class="input input-sm"
+                  list="graphTitles"
+                  autocomplete="off"
+                  data-i18n-placeholder="graph.locate"
+                  data-i18n-aria-label="graph.locate"
+                  placeholder="定位笔记"
+                  aria-label="定位笔记"
+                />
+                <datalist id="graphTitles"></datalist>
+              </form>
+              <button
+                type="button"
+                id="graphSettingsBtn"
+                class="btn btn-sm"
+                data-action="graph-panel"
+                aria-expanded="false"
+                aria-controls="graphPanel"
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg
+                ><span data-i18n="graph.settings">显示</span>
+              </button>
+            </div>
+            <div class="graph-stage">
+              <canvas
+                id="graphCanvas"
+                class="graph-canvas"
+                tabindex="0"
+                data-i18n-aria-label="graph.canvas"
+                aria-label="关系图谱"
+              ></canvas>
+              <div id="graphLegend" class="graph-legend"></div>
+              <div class="graph-zoom">
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="graph-zoom"
+                  data-dir="in"
+                  data-i18n-aria-label="graph.zoomIn"
+                  aria-label="放大"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-zoom-in"></use></svg>
+                </button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="graph-zoom"
+                  data-dir="out"
+                  data-i18n-aria-label="graph.zoomOut"
+                  aria-label="缩小"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-zoom-out"></use></svg>
+                </button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="graph-fit"
+                  data-i18n-aria-label="graph.fit"
+                  aria-label="适应窗口"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-fit"></use></svg>
+                </button>
+                <button
+                  type="button"
+                  class="icon-btn"
+                  data-action="graph-relayout"
+                  data-i18n-aria-label="graph.relayout"
+                  aria-label="重新布局"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+                </button>
+              </div>
+              <div id="graphTip" class="graph-tip" hidden></div>
+              <div id="graphEmpty" class="state-view graph-empty" hidden>
+                <p class="muted" data-i18n="graph.empty">没有可以显示的笔记。</p>
+              </div>
+              <div id="graphPanel" class="graph-panel" hidden>
+                <label class="field">
+                  <span class="field-label" data-i18n="graph.colorBy">着色</span>
+                  <select id="graphColorBy" class="input input-sm">
+                    <option value="folder" data-i18n="graph.byFolder">按文件夹</option>
+                    <option value="tag" data-i18n="graph.byTag">按标签</option>
+                    <option value="none" data-i18n="graph.byNone">不着色</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label" data-i18n="graph.filterFolder">文件夹</span>
+                  <select id="graphFolder" class="input input-sm"></select>
+                </label>
+                <label class="field">
+                  <span class="field-label" data-i18n="graph.filterTag">标签</span>
+                  <select id="graphTag" class="input input-sm"></select>
+                </label>
+                <label class="check"
+                  ><input id="graphOrphans" type="checkbox" /><span data-i18n="graph.orphans">显示孤立笔记</span></label
+                >
+                <label class="check"
+                  ><input id="graphGhosts" type="checkbox" /><span data-i18n="graph.ghosts"
+                    >显示未创建的笔记</span
+                  ></label
+                >
+                <label class="field">
+                  <span class="field-label"
+                    ><span data-i18n="graph.repulsion">斥力</span> <output id="graphRepulsionOut"></output
+                  ></span>
+                  <input id="graphRepulsion" type="range" min="40" max="1200" step="20" />
+                </label>
+                <label class="field">
+                  <span class="field-label"
+                    ><span data-i18n="graph.linkDistance">连线长度</span> <output id="graphLinkOut"></output
+                  ></span>
+                  <input id="graphLink" type="range" min="20" max="200" step="5" />
+                </label>
+                <label class="field">
+                  <span class="field-label"
+                    ><span data-i18n="graph.gravity">向心力</span> <output id="graphGravityOut"></output
+                  ></span>
+                  <input id="graphGravity" type="range" min="0" max="0.2" step="0.005" />
+                </label>
+                <button type="button" class="btn btn-sm" data-action="graph-reset">
+                  <span data-i18n="graph.reset">恢复默认</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <aside id="rightPane" class="right-pane" data-i18n-aria-label="right.label" aria-label="链接面板">
+          <div class="right-head">
+            <div class="tabs" role="tablist" data-i18n-aria-label="right.label" aria-label="链接面板">
+              <button
+                type="button"
+                role="tab"
+                class="tab"
+                data-action="right-tab"
+                data-tab="backlinks"
+                aria-selected="true"
+                aria-controls="rightBody"
+              >
+                <span data-i18n="right.backlinks">反向链接</span><span class="tab-count" data-count="backlinks"></span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="tab"
+                data-action="right-tab"
+                data-tab="mentions"
+                aria-selected="false"
+                aria-controls="rightBody"
+              >
+                <span data-i18n="right.mentions">提及</span><span class="tab-count" data-count="mentions"></span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="tab"
+                data-action="right-tab"
+                data-tab="local"
+                aria-selected="false"
+                aria-controls="rightBody"
+              >
+                <span data-i18n="right.local">局部图谱</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="tab"
+                data-action="right-tab"
+                data-tab="outline"
+                aria-selected="false"
+                aria-controls="rightBody"
+              >
+                <span data-i18n="right.outline">大纲</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="icon-btn"
+              data-action="toggle-right"
+              data-i18n-aria-label="common.close"
+              aria-label="关闭"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+            </button>
+          </div>
+          <div id="rightBody" class="right-body" role="tabpanel"></div>
+          <div id="localGraphBox" class="local-graph" hidden>
+            <div class="local-graph-bar">
+              <span class="muted small" data-i18n="right.depth">深度</span>
+              <div class="seg seg-sm" role="group" data-i18n-aria-label="right.depth" aria-label="深度">
+                <button type="button" class="seg-btn" data-action="local-depth" data-depth="1" aria-pressed="true">
+                  1
+                </button>
+                <button type="button" class="seg-btn" data-action="local-depth" data-depth="2" aria-pressed="false">
+                  2
+                </button>
+                <button type="button" class="seg-btn" data-action="local-depth" data-depth="3" aria-pressed="false">
+                  3
+                </button>
+              </div>
+            </div>
+            <canvas
+              id="localCanvas"
+              class="graph-canvas"
+              tabindex="0"
+              data-i18n-aria-label="right.local"
+              aria-label="局部图谱"
+            ></canvas>
+            <p class="muted small local-hint" data-i18n="right.localHint">点击节点打开笔记，拖动可以调整位置。</p>
+          </div>
+        </aside>
+      </div>
+      <div id="scrim" class="scrim" hidden></div>
+    </div>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <input
+      type="file"
+      id="fileMd"
+      class="sr-only"
+      multiple
+      accept=".md,.markdown,.mdown,.txt,text/markdown,text/plain,image/*"
+      tabindex="-1"
+      aria-hidden="true"
+    />
+    <input type="file" id="fileDir" class="sr-only" multiple webkitdirectory tabindex="-1" aria-hidden="true" />
+    <input type="file" id="fileJson" class="sr-only" accept=".json,application/json" tabindex="-1" aria-hidden="true" />
+    <input type="file" id="fileImage" class="sr-only" multiple accept="image/*" tabindex="-1" aria-hidden="true" />
+
+    <script src="js/core/kb-util.js"></script>
+    <script src="js/core/kb-frontmatter.js"></script>
+    <script src="js/core/kb-markdown.js"></script>
+    <script src="js/core/kb-links.js"></script>
+    <script src="js/core/kb-index.js"></script>
+    <script src="js/core/kb-search.js"></script>
+    <script src="js/core/kb-fuzzy.js"></script>
+    <script src="js/core/kb-zip.js"></script>
+    <script src="js/core/kb-diff.js"></script>
+    <script src="js/core/kb-history.js"></script>
+    <script src="js/core/kb-graph.js"></script>
+    <script src="js/core/kb-notes.js"></script>
+    <script src="js/core/kb-io.js"></script>
+    <script src="js/core/kb-migrate.js"></script>
+    <script src="js/core/kb-i18n.js"></script>
+    <script src="js/core/kb-demo.js"></script>
+    <script src="js/i18n/zh-CN.js"></script>
+    <script src="js/i18n/en.js"></script>
+    <script src="js/ui/dom.js"></script>
+    <script src="js/ui/store.js"></script>
+    <script src="js/ui/editor.js"></script>
+    <script src="js/ui/graph-view.js"></script>
+    <script src="js/ui/app.js"></script>
+    <script src="js/ui/views.js"></script>
+    <script src="js/ui/dialogs.js"></script>
+  </body>
+</html>
