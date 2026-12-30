@@ -1,0 +1,32 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="lab">{{t.lengthPre}}{{length}}{{t.lengthPost}}</view>
+      <slider min="4" max="64" step="1" value="{{length}}" activeColor="#FF7A1A" block-size="20" bindchanging="onLenChanging" bindchange="onLenChange" />
+      <view class="lab">{{t.include}}</view>
+      <view class="opts">
+        <view class="chip press {{opts[item.key] ? 'active' : ''}}" wx:for="{{switches}}" wx:key="key" data-key="{{item.key}}" bindtap="onToggle">{{item.name}}</view>
+      </view>
+      <view class="hint">{{t.hint}}</view>
+      <view class="acts">
+        <button class="btn" disabled="{{locks.gen}}" bindtap="onGenerate">{{t.generate}}</button>
+      </view>
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+    </view>
+
+    <view class="card" wx:if="{{password}}">
+      <view class="lab">{{t.resultLabel}}</view>
+      <text class="out mono pwd" user-select>{{password}}</text>
+      <view class="hint">{{t.strength}}{{strength}}</view>
+      <view class="warnbox" wx:if="{{sourceNote}}">{{sourceNote}}</view>
+      <view class="acts">
+        <button class="btn" bindtap="onCopy">{{t.copyPwd}}</button>
+        <button class="btn ghost" disabled="{{locks.gen}}" bindtap="onGenerate">{{t.another}}</button>
+      </view>
+    </view>
+    <view class="hint">{{t.foot}}</view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

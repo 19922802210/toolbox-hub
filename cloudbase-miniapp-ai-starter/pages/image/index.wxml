@@ -1,0 +1,72 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner has-tabbar">
+    <demo-banner theme="{{theme}}" />
+    <view class="body-state" wx:if="{{state === 'loading'}}">
+      <dl-skeleton rows="4" theme="{{theme}}" />
+    </view>
+
+    <!-- 基础库太旧或读取失败 -->
+    <view class="body-state" wx:elif="{{state === 'error'}}">
+      <dl-error theme="{{theme}}" title="{{t.errorTitle}}" code="{{errorInfo.code}}" desc="{{errorInfo.message}}" bindretry="onReload" />
+    </view>
+
+    <block wx:else>
+      <!-- 输入区 -->
+      <view class="card">
+        <view class="row between">
+          <text class="title">{{t.promptTitle}}</text>
+          <view class="link press" wx:if="{{prompt}}" bindtap="onClearPrompt">{{t.clear}}</view>
+        </view>
+        <textarea class="field img-input" value="{{prompt}}" placeholder="{{t.placeholder}}" placeholder-class="ph" maxlength="{{maxChars}}" show-confirm-bar="{{false}}" disable-default-padding bindinput="onInput" />
+        <view class="hint count">{{prompt.length}} / {{maxChars}}</view>
+
+        <view class="group">{{t.styleLabel}}</view>
+        <view class="chips">
+          <view class="chip press {{item.selected ? 'active' : ''}}" wx:for="{{styles}}" wx:key="key" data-key="{{item.key}}" bindtap="onPickStyle">{{item.name}}</view>
+        </view>
+
+        <view class="group">{{t.sizeLabel}}</view>
+        <view class="chips">
+          <view class="chip press {{item.selected ? 'active' : ''}}" wx:for="{{sizes}}" wx:key="ratio" data-ratio="{{item.ratio}}" bindtap="onPickSize">{{item.ratio}}</view>
+        </view>
+
+        <button class="btn press" disabled="{{!canGenerate || generating || locks.generate}}" loading="{{generating}}" bindtap="onGenerate">{{generating ? t.generating : genError ? t.retryGenerate : t.generate}}</button>
+        <view class="hint pad-top" wx:if="{{generating}}">{{t.waitHint}}</view>
+        <view class="hint pad-top warn" wx:if="{{slow}}">{{t.slowHint}}</view>
+        <view class="gen-err" wx:if="{{genError}}">{{genError.text}}{{genError.retryable ? t.retryTail : ''}}</view>
+      </view>
+
+      <!-- 生成中的占位 -->
+      <view class="card" wx:if="{{generating}}">
+        <dl-skeleton image="{{true}}" ratio="{{skeletonRatio}}" rows="1" theme="{{theme}}" />
+      </view>
+
+      <!-- 画廊 -->
+      <view class="row between gal-head">
+        <text class="title">{{t.galleryTitle}}</text>
+        <text class="hint" wx:if="{{gallery.length}}">{{t.galleryHint}}</text>
+      </view>
+      <dl-empty wx:if="{{!gallery.length}}" theme="{{theme}}" icon="image" title="{{t.emptyTitle}}" desc="{{t.emptyDesc}}" />
+      <view class="grid" wx:else>
+        <view class="cell" wx:for="{{gallery}}" wx:key="id">
+          <view class="thumb press" data-id="{{item.id}}" bindtap="onTapItem" bindlongpress="onLongPressItem">
+            <image class="pic" wx:if="{{item.usable}}" src="{{item.src}}" mode="aspectFill" lazy-load />
+            <view class="lost" wx:else>
+              <dl-icon name="image" size="56" color="text-3" theme="{{theme}}" />
+              <text class="lost-text">{{item.notice}}</text>
+            </view>
+            <view class="tag-remote" wx:if="{{item.remote}}">{{t.remoteTag}}</view>
+            <view class="tag-remote" wx:if="{{item.demo}}">{{t.demoTag}}</view>
+          </view>
+          <view class="cap">
+            <text class="cap-text">{{item.prompt}}</text>
+            <view class="more press" data-id="{{item.id}}" bindtap="onItemMore">···</view>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

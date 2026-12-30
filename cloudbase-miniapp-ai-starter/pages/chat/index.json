@@ -1,0 +1,14 @@
+{
+  "navigationBarTitleText": "AI Chat",
+  "usingComponents": {
+    "dl-icon": "/components/dl-icon/index",
+    "dl-toast": "/components/dl-toast/index",
+    "dl-menu": "/components/dl-menu/index",
+    "dl-loading": "/components/dl-loading/index",
+    "dl-empty": "/components/dl-empty/index",
+    "dl-error": "/components/dl-error/index",
+    "dl-skeleton": "/components/dl-skeleton/index",
+    "dl-markdown": "/components/dl-markdown/index",
+    "session-drawer": "./session-drawer/index"
+  }
+}

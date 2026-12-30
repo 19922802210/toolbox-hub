@@ -1,0 +1,45 @@
+<template name="inline">
+  <block wx:for="{{nodes}}" wx:key="index">
+    <text wx:if="{{item.t === 'link'}}" class="link" data-url="{{item.url}}" data-text="{{item.text}}" bindtap="onTapLink">{{item.text}}</text>
+    <text wx:else class="t-{{item.t}}" user-select>{{item.text}}</text>
+  </block>
+</template>
+
+<view class="md theme-{{theme}}">
+  <block wx:for="{{blocks}}" wx:for-item="block" wx:for-index="bi" wx:key="index">
+    <view wx:if="{{block.type === 'heading'}}" class="h h{{block.level}}"><template is="inline" data="{{nodes: block.inline}}" /></view>
+    <view wx:elif="{{block.type === 'paragraph'}}" class="p"><template is="inline" data="{{nodes: block.inline}}" /></view>
+    <view wx:elif="{{block.type === 'quote'}}" class="quote"><template is="inline" data="{{nodes: block.inline}}" /></view>
+    <view wx:elif="{{block.type === 'hr'}}" class="hr" />
+    <view wx:elif="{{block.type === 'list'}}" class="list">
+      <block wx:for="{{block.items}}" wx:for-item="li" wx:key="index">
+        <view class="li">
+          <text class="marker">{{block.ordered ? li.index + '.' : '•'}}</text>
+          <view class="body"><template is="inline" data="{{nodes: li.inline}}" /></view>
+        </view>
+        <view class="li sub" wx:for="{{li.children}}" wx:for-item="child" wx:key="index">
+          <text class="marker">◦</text>
+          <view class="body"><template is="inline" data="{{nodes: child.inline}}" /></view>
+        </view>
+      </block>
+    </view>
+    <view wx:elif="{{block.type === 'code'}}" class="code">
+      <view class="code-head">
+        <text>{{block.lang || t.codeFallback}}{{block.open ? t.generating : ''}}</text>
+        <text class="copy" data-index="{{bi}}" bindtap="onCopyCode">{{t.copyCode}}</text>
+      </view>
+      <scroll-view scroll-x class="code-scroll"><text class="code-text" user-select>{{block.text}}</text></scroll-view>
+    </view>
+    <scroll-view wx:elif="{{block.type === 'table'}}" scroll-x class="table-scroll">
+      <view class="table">
+        <view class="tr head">
+          <view class="td" wx:for="{{block.head}}" wx:for-item="cell" wx:for-index="ci" wx:key="index" style="text-align:{{block.align[ci]}}"><template is="inline" data="{{nodes: cell}}" /></view>
+        </view>
+        <view class="tr" wx:for="{{block.rows}}" wx:for-item="row" wx:key="index">
+          <view class="td" wx:for="{{row}}" wx:for-item="cell" wx:for-index="ci" wx:key="index" style="text-align:{{block.align[ci]}}"><template is="inline" data="{{nodes: cell}}" /></view>
+        </view>
+      </view>
+    </scroll-view>
+  </block>
+  <text class="cursor" wx:if="{{streaming}}">▍</text>
+</view>

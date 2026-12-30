@@ -1,0 +1,74 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner has-tabbar">
+    <demo-banner theme="{{theme}}" />
+    <view class="hello">
+      <view class="hello-title">{{greeting}}</view>
+      <view class="hint">{{dateText}}</view>
+    </view>
+
+    <dl-skeleton wx:if="{{state === 'loading'}}" rows="5" theme="{{theme}}" />
+    <dl-error wx:elif="{{state === 'error'}}" theme="{{theme}}" title="{{t.errorTitle}}" code="{{errorInfo.code}}" desc="{{errorInfo.message}}" bindretry="onRetry" />
+
+    <block wx:else>
+      <!-- 额度概览 -->
+      <view class="card quota press" bindtap="onOpenUsage">
+        <view class="row between">
+          <text class="title">{{t.overviewTitle}}</text>
+          <view class="row more"><text class="hint">{{t.usageDetail}}</text><dl-icon name="chevron-right" size="28" color="text-3" theme="{{theme}}" /></view>
+        </view>
+        <view class="stats">
+          <view class="stat"><view class="num">{{overview.tokens}}</view><view class="hint">{{t.tokensLabel}}</view></view>
+          <view class="stat"><view class="num">{{overview.images}}</view><view class="hint">{{t.imagesLabel}}</view></view>
+          <view class="stat"><view class="num">{{overview.calls}}</view><view class="hint">{{t.callsLabel}}</view></view>
+        </view>
+        <view class="hint">{{overview.note}}</view>
+        <view class="hint" wx:if="{{overview.estimateHint}}">{{overview.estimateHint}}</view>
+      </view>
+
+      <!-- 功能入口 -->
+      <view class="sec-title">{{t.entriesTitle}}</view>
+      <view class="grid">
+        <view class="cell press" wx:for="{{mainEntries}}" wx:key="id" data-path="{{item.path}}" bindtap="onOpenEntry">
+          <view class="cell-ico big"><dl-icon name="{{item.icon}}" size="48" color="primary" theme="{{theme}}" /></view>
+          <view class="cell-name">{{item.name}}</view>
+        </view>
+      </view>
+      <view class="sec-title">{{t.toolsTitle}}</view>
+      <view class="grid">
+        <view class="cell press" wx:for="{{tools}}" wx:key="id" data-path="{{item.path}}" bindtap="onOpenEntry">
+          <view class="cell-ico"><dl-icon name="{{item.icon}}" size="40" color="text-2" theme="{{theme}}" /></view>
+          <view class="cell-name small">{{item.name}}</view>
+        </view>
+      </view>
+
+      <!-- 最近使用 -->
+      <view class="sec-title">{{t.recentTitle}}</view>
+      <dl-empty wx:if="{{!recent.length}}" theme="{{theme}}" icon="clock" title="{{t.recentEmptyTitle}}" desc="{{t.recentEmptyDesc}}" />
+      <view class="card list" wx:else>
+        <view class="li press" wx:for="{{recent}}" wx:key="key" data-path="{{item.path}}" data-key="{{item.key}}" bindtap="onOpenEntry" bindlongpress="onRecentLong">
+          <dl-icon name="{{item.icon}}" size="36" color="text-2" theme="{{theme}}" />
+          <text class="li-text">{{item.title}}</text>
+          <dl-icon name="chevron-right" size="28" color="text-3" theme="{{theme}}" />
+        </view>
+        <view class="hint tip">{{t.recentTip}}</view>
+      </view>
+
+      <!-- 收藏的提示词 -->
+      <view class="row between sec-title">
+        <text>{{t.favTitle}}</text>
+        <text class="link" bindtap="onOpenFavorites">{{t.allFavs}}</text>
+      </view>
+      <dl-empty wx:if="{{!prompts.length}}" theme="{{theme}}" icon="star" title="{{t.favEmptyTitle}}" desc="{{t.favEmptyDesc}}" />
+      <view class="card list" wx:else>
+        <view class="li press" wx:for="{{prompts}}" wx:key="id" data-id="{{item.id}}" bindtap="onUsePrompt">
+          <dl-icon name="star-fill" size="32" color="primary" theme="{{theme}}" />
+          <text class="li-text">{{item.title}}</text>
+          <text class="badge">{{item.targetName}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

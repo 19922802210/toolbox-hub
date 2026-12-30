@@ -1,0 +1,33 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner has-tabbar">
+    <demo-banner theme="{{theme}}" />
+    <view class="head">
+      <view class="avatar"><dl-icon name="user" size="56" color="primary" theme="{{theme}}" /></view>
+      <view>
+        <view class="head-title">CloudBase AI Starter</view>
+        <view class="hint">{{t.version}} {{version}}</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="title">{{t.themeTitle}}</view>
+      <view class="seg">
+        <view class="seg-item press {{item.selected ? 'on' : ''}}" wx:for="{{themes}}" wx:key="key" data-key="{{item.key}}" bindtap="onPickTheme">{{item.name}}</view>
+      </view>
+    </view>
+
+    <view class="card list">
+      <view class="li press" wx:for="{{entries}}" wx:key="id" data-path="{{item.path}}" bindtap="onOpenEntry">
+        <view class="li-ico"><dl-icon name="{{item.icon}}" size="40" color="primary" theme="{{theme}}" /></view>
+        <view class="li-main">
+          <view>{{item.name}}</view>
+          <view class="hint">{{item.desc}}</view>
+        </view>
+        <dl-icon name="chevron-right" size="32" color="text-3" theme="{{theme}}" />
+      </view>
+    </view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

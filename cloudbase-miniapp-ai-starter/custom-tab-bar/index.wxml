@@ -1,0 +1,8 @@
+<view class="bar theme-{{theme}}">
+  <view class="inner">
+    <view class="item {{selected === index ? 'on' : ''}}" wx:for="{{list}}" wx:key="path" data-path="{{item.path}}" bindtap="onTap">
+      <view class="pill"><dl-icon name="{{item.icon}}" color="{{selected === index ? 'primary' : 'text-3'}}" theme="{{theme}}" size="44" /></view>
+      <text class="label">{{item.text}}</text>
+    </view>
+  </view>
+</view>

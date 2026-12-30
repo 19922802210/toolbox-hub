@@ -1,0 +1,27 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="lab">{{t.inputLabel}}</view>
+      <textarea class="field area" value="{{input}}" maxlength="-1" show-confirm-bar="{{false}}" placeholder="{{t.placeholder}}" placeholder-class="ph" bindinput="onInput" />
+      <view class="hint">{{t.hint}}</view>
+      <view class="acts">
+        <button class="btn" bindtap="onEncode">{{t.encode}}</button>
+        <button class="btn" bindtap="onDecode">{{t.decode}}</button>
+        <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+      </view>
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+    </view>
+
+    <view class="card" wx:if="{{output}}">
+      <view class="lab">{{t.result}}</view>
+      <text class="out mono" user-select>{{output}}</text>
+      <view class="acts">
+        <button class="btn" bindtap="onCopy">{{t.copyResult}}</button>
+        <button class="btn ghost" bindtap="onUseOutput">{{t.useOutput}}</button>
+      </view>
+    </view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

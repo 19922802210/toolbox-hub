@@ -1,0 +1,24 @@
+<view class="mask theme-{{theme}}" wx:if="{{visible}}" bindtap="onClose" catchtouchmove="noop">
+  <view class="drawer" catchtap="noop">
+    <view class="head">
+      <text class="head-title">{{t.sessions}} ({{sessions.length}}/50)</text>
+      <view class="new press" bindtap="onCreate">
+        <dl-icon name="plus" size="32" color="on-primary" theme="{{theme}}" />
+        <text class="new-text">{{t.newSession}}</text>
+      </view>
+    </view>
+    <scroll-view class="list" scroll-y>
+      <view wx:if="{{sessions.length === 0}}" class="none">{{t.noSessions}}</view>
+      <view wx:for="{{sessions}}" wx:key="id" class="item {{item.current ? 'current' : ''}}" data-id="{{item.id}}" bindtap="onSelect" bindlongpress="onLongPress">
+        <view class="info">
+          <view class="name">{{item.title}}</view>
+          <view class="preview">{{item.preview}}</view>
+        </view>
+        <view class="ops">
+          <view class="op" data-id="{{item.id}}" catchtap="onRename"><dl-icon name="edit" size="36" color="text-2" theme="{{theme}}" /></view>
+          <view class="op" data-id="{{item.id}}" catchtap="onRemove"><dl-icon name="trash" size="36" color="danger" theme="{{theme}}" /></view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

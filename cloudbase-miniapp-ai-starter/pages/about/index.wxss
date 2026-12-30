@@ -1,0 +1,36 @@
+/* 关于页 */
+.info {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1px solid var(--border);
+}
+.label {
+  width: 220rpx;
+  flex-shrink: 0;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+.value {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+}
+.copy {
+  padding: 8rpx;
+}
+.para {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+.para.warn {
+  color: var(--warn);
+}
+.lib {
+  margin-top: 16rpx;
+}
+.lib-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}

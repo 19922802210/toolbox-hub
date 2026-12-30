@@ -1,0 +1,21 @@
+{
+  "name": "cloudbase-miniapp-ai-starter",
+  "version": "0.2.0",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.js",
+    "lint": "eslint .",
+    "pack": "node scripts/pack.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  },
+  "description": "Native WeChat Mini Program template for CloudBase AI (chat, image, copywriting, local tools) with demo mode and zh/en UI.",
+  "engines": {
+    "node": ">=22.13"
+  }
+}

@@ -1,0 +1,36 @@
+@import '../../styles/theme.wxss';
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 56rpx 32rpx;
+}
+.title {
+  margin-top: 20rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+.desc {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+.code {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--text-3);
+}
+.action {
+  margin-top: 28rpx;
+  padding: 16rpx 48rpx;
+  border-radius: 999rpx;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 28rpx;
+}
+.hover {
+  opacity: 0.85;
+  transform: scale(0.96);
+}

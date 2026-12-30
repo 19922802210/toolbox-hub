@@ -1,0 +1,18 @@
+/* 日期间隔 */
+@import '../tools.wxss';
+.pick {
+  flex: 1;
+  min-width: 0;
+}
+.pick-box {
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  font-size: 30rpx;
+}
+.pick-box.empty {
+  color: var(--text-3);
+}
+.tdy {
+  margin: 0 0 0 16rpx;
+}
