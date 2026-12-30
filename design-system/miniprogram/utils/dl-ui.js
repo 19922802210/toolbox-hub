@@ -38,7 +38,8 @@ const MESSAGES = {
     back: '返回',
     home: '首页',
     search: '搜索',
-    clear: '清除'
+    clear: '清除',
+    pageError: '页面打不开'
   },
   en: {
     ok: 'OK',
@@ -60,7 +61,8 @@ const MESSAGES = {
     back: 'Back',
     home: 'Home',
     search: 'Search',
-    clear: 'Clear'
+    clear: 'Clear',
+    pageError: "Couldn't open the page"
   }
 };
 let locale = 'zh';
@@ -245,11 +247,17 @@ function haptic(type) {
 }
 
 /** 节流：同一函数 wait 毫秒内只执行一次（防重复点击） */
+/**
+ * 节流：wait 毫秒内只执行第一次（默认 500；传 0 不节流）。
+ * 系统时间被往回调（例如自动校时）时重新计时，不会因为「时间倒流」长时间点不动。
+ * Throttle: only the first call within `wait` ms runs (default 500, 0 disables); a clock moved backwards resets the timer.
+ */
 function throttle(fn, wait) {
-  let last = 0;
+  const gap = wait == null ? 500 : Math.max(0, Number(wait) || 0);
+  let last = null;
   return function () {
     const now = Date.now();
-    if (now - last < (wait || 500)) return undefined;
+    if (last !== null && now >= last && now - last < gap) return undefined;
     last = now;
     return fn.apply(this, arguments);
   };

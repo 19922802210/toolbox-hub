@@ -4,6 +4,8 @@
  * 点遮罩或右上角关闭都会触发 close；由页面把 show 设回 false（受控）。mask-closable="{{false}}" 时点遮罩不关。
  * 关闭时先播放下滑动画再卸载。大屏上限宽居中。
  */
+const ui = require('../../utils/dl-ui');
+
 Component({
   options: { multipleSlots: true },
   properties: {
@@ -12,7 +14,7 @@ Component({
     closable: { type: Boolean, value: true },
     maskClosable: { type: Boolean, value: true }
   },
-  data: { mounted: false, leaving: false },
+  data: { mounted: false, leaving: false, dlt: ui.messages() },
   observers: {
     show(v) {
       clearTimeout(this._t);
@@ -24,8 +26,12 @@ Component({
     }
   },
   lifetimes: {
+    attached() {
+      this._offLocale = ui.onLocaleChange(() => this.setData({ dlt: ui.messages() }));
+    },
     detached() {
       clearTimeout(this._t);
+      if (this._offLocale) this._offLocale();
     }
   },
   methods: {

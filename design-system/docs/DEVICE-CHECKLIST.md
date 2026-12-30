@@ -1,6 +1,6 @@
 # 真机与开发者工具验证清单（待办）
 
-> English: things that were only checked in the wx-preview renderer or headless Chromium, and still need a pass in WeChat DevTools, on real phones, or in other browsers. None of them block merging.
+[English](DEVICE-CHECKLIST.en.md)
 
 本环境没有微信开发者工具和真机，下面这些只在 [wx-preview](../../tools/wx-preview/README.md)（Chromium 近似渲染）或无头 Chromium 里验证过。它们不阻塞合并，但在模块正式发布前应该逐项过一遍。
 
@@ -27,6 +27,8 @@
 | M13 | 大屏 | iPad 或 PC 微信打开（`app.json` 已开 `resizable`） | 内容限宽 680px 居中；总览的 8 个常用功能一行排完；旋转屏幕后布局正常 | 待验证 |
 | M14 | 字体与窄屏 | iPhone SE（375 宽）或同尺寸安卓 | 苹方 / 系统字体下，数据卡片的标题和涨跌标签不换行、不重叠；头图金额不被趋势线挤压 | 待验证 |
 | M15 | 低基础库 | 开发者工具把基础库调到 2.9.2 | 页面和主题切换正常（Page 的 behaviors、`page-meta` 从 2.9.2 起支持，这是最低要求；`project.config.json` 默认 3.7.0） | 待验证 |
+| M16 | 语言 | 微信切成英文后第一次打开示例；再到「我的 → 语言」切回中文，重启小程序 | 没选过语言时跟随微信语言；切换后页面文案、组件内置按钮、tabBar、原生导航栏标题一起换；重启后记住选择 | 待验证 |
+| M17 | 英文长文案 | 英文界面下浏览全部页面 | 真机字体下宫格、tabBar、数据卡片、列表标题不重叠，太长时用省略号截断 | 待验证 |
 
 ## 网页（组件展示页与网页模块）
 
@@ -39,6 +41,7 @@
 | W3 | 手机浏览器与微信内置浏览器 | 用手机打开展示页（可以先放到本机局域网静态服务上） | 手机布局：顶栏 + 浮动底部 tab；点底部 tab 跳到分区时标题不被顶栏挡住，tab 高亮跟着滚动 | 待验证 |
 | W4 | 旧浏览器降级 | 不支持 `:has()` 的浏览器（例如 Safari 15.3 及更早） | 只是锚点跳转时标题可能停在顶栏下面，其余功能正常 | 待验证 |
 | W5 | 减少动态效果 | 系统打开「减少动态效果」后刷新展示页 | 列表依次淡入、数字滚动、趋势线展开都直接显示最终状态 | 待验证 |
+| W6 | 英文界面 | 浏览器语言设成英文后第一次打开展示页（没选过语言） | 自动显示英文；切到中文后记住选择；读屏读出的 `aria-label` 也是对应语言 | 待验证 |
 
 ## 可访问性
 

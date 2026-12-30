@@ -11,8 +11,31 @@
  * 图片宽度不固定（width: 100%）时传 stretch: true，见 sparklineSvg。
  */
 
+// 只取真正的数：null、空字符串、布尔值在 Number() 里会变成 0 / 1，图上会多出一个假的「跌到 0」，这里当成缺失值去掉
+// Only real numbers: Number(null) / Number('') / Number(true) would turn missing values into 0 or 1.
+function chartNumbers(values) {
+  const out = [];
+  for (const v of values || []) {
+    if (v === null || v === '' || typeof v === 'boolean' || (typeof v === 'string' && !v.trim())) continue;
+    const n = Number(v);
+    if (isFinite(n)) out.push(n);
+  }
+  return out;
+}
+// 用循环求最小最大：Math.min.apply 在十几万个点时会超出调用栈
+function chartRange(list) {
+  let min = Infinity;
+  let max = -Infinity;
+  for (const v of list) {
+    if (v < min) min = v;
+    if (v > max) max = v;
+  }
+  return { min, max };
+}
+
 /**
  * 把一组数值换算成折线坐标。数值全部相同时画在中线；少于 2 个点时返回空数组。
+ * null、空字符串、非数字按缺失值去掉（不当成 0）。
  * @param {number[]} values
  * @param {number} width
  * @param {number} height
@@ -20,10 +43,9 @@
  * @returns {{x:number,y:number}[]}
  */
 function points(values, width, height, pad) {
-  const list = (values || []).map(Number).filter((v) => isFinite(v));
+  const list = chartNumbers(values);
   if (list.length < 2) return [];
-  const min = Math.min.apply(null, list);
-  const max = Math.max.apply(null, list);
+  const { min, max } = chartRange(list);
   const span = max - min;
   const step = width / (list.length - 1);
   return list.map((v, i) => ({

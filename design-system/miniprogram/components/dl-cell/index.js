@@ -7,6 +7,8 @@
  * 右侧放开关等控件用 slot="right"；标题区自定义用默认 slot。
  * tone：图标底色（orange / amber / green / teal / blue / violet / pink / slate），不填就不画底块。
  */
+const ui = require('../../utils/dl-ui');
+
 Component({
   options: { multipleSlots: true },
   properties: {
@@ -34,7 +36,7 @@ Component({
       this.triggerEvent('tap', {});
       if (!url) return;
       const go = wx[linkType] || wx.navigateTo;
-      go({ url, fail: () => wx.showToast({ title: '页面打不开', icon: 'none' }) });
+      go({ url, fail: () => wx.showToast({ title: ui.t('pageError'), icon: 'none' }) });
     }
   }
 });

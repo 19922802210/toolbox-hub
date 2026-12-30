@@ -70,6 +70,39 @@
   W.theme = params.get('theme') === 'dark' ? 'dark' : 'light';
   W.shotMode = params.get('shot') === '1';
   W.lang = params.get('lang') || 'zh_CN';
+  // 模拟的微信原生界面（弹窗按钮、操作菜单、复制提示……）跟着 lang 参数走：lang=en 时相当于英文版微信
+  const N = /^en/i.test(W.lang)
+    ? {
+        cancel: 'Cancel',
+        ok: 'OK',
+        back: 'Back',
+        home: 'Home',
+        pickDate: 'Select date',
+        pickTime: 'Select time',
+        copied: 'Copied',
+        shared: 'Preview: share simulated',
+        openType: 'Preview: open-type=',
+        openApp: 'Preview: open another mini program',
+        call: 'Preview: call ',
+        previewImage: 'Preview: image preview',
+        menu: ['Forward', 'Add to My Mini Programs', 'Settings', 'Restart']
+      }
+    : {
+        cancel: '取消',
+        ok: '确定',
+        back: '返回',
+        home: '首页',
+        pickDate: '选择日期',
+        pickTime: '选择时间',
+        copied: '内容已复制',
+        shared: '预览器：已模拟分享',
+        openType: '预览器：open-type=',
+        openApp: '预览器：打开其他小程序',
+        call: '预览器：拨打 ',
+        previewImage: '预览器：预览图片',
+        menu: ['转发给朋友', '添加到我的小程序', '设置', '重新进入小程序']
+      };
+  W.nativeText = N;
   document.documentElement.style.setProperty('--wxp-w', dev.width + 'px');
   document.documentElement.style.setProperty('--wxp-h', dev.height + 'px');
   document.documentElement.setAttribute('data-theme', W.theme);
@@ -231,11 +264,9 @@
     const left = navEl.querySelector('.wxp-nav-left');
     const idx = stack.indexOf(entry);
     if (idx > 0)
-      left.innerHTML =
-        '<span class="wxp-back" title="返回"><svg viewBox="0 0 12 24" width="12" height="24"><path d="M10 3L2 12l8 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      left.innerHTML = `<span class="wxp-back" title="${N.back}"><svg viewBox="0 0 12 24" width="12" height="24"><path d="M10 3L2 12l8 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
     else if (!isTab(entry.route) && entry.route !== (appJson.entryPagePath || appJson.pages[0]))
-      left.innerHTML =
-        '<span class="wxp-home" title="首页"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>';
+      left.innerHTML = `<span class="wxp-home" title="${N.home}"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>`;
     else left.innerHTML = '';
     const back = left.querySelector('.wxp-back');
     if (back) back.onclick = () => W.globals.wx.navigateBack({});
@@ -584,7 +615,7 @@
             : o.content
               ? `<div class="wxp-modal-content">${esc(o.content)}</div>`
               : '') +
-          `</div><div class="wxp-modal-ft">${showCancel ? `<a class="c" style="color:${esc(o.cancelColor || '')}">${esc(o.cancelText || '取消')}</a>` : ''}<a class="o" style="color:${esc(o.confirmColor || '')}">${esc(o.confirmText || '确定')}</a></div></div>`,
+          `</div><div class="wxp-modal-ft">${showCancel ? `<a class="c" style="color:${esc(o.cancelColor || '')}">${esc(o.cancelText || N.cancel)}</a>` : ''}<a class="o" style="color:${esc(o.confirmColor || '')}">${esc(o.confirmText || N.ok)}</a></div></div>`,
         (mask, close) => {
           const done = (confirm) => {
             close();
@@ -606,7 +637,7 @@
         .map((t, i) => `<a data-i="${i}" style="color:${esc(o.itemColor || '')}">${esc(t)}</a>`)
         .join('');
       dialog(
-        `<div class="wxp-sheet">${o.alertText ? `<div class="wxp-sheet-title">${esc(o.alertText)}</div>` : ''}<div class="wxp-sheet-list">${items}</div><a class="wxp-sheet-cancel">取消</a></div>`,
+        `<div class="wxp-sheet">${o.alertText ? `<div class="wxp-sheet-title">${esc(o.alertText)}</div>` : ''}<div class="wxp-sheet-list">${items}</div><a class="wxp-sheet-cancel">${N.cancel}</a></div>`,
         (mask, close) => {
           mask.querySelectorAll('[data-i]').forEach((a) => {
             a.onclick = () => {
@@ -640,7 +671,7 @@
       input.type = mode;
       input.value = p.value || '';
       dialog(
-        `<div class="wxp-sheet"><div class="wxp-sheet-title">${esc(p['header-text'] || (mode === 'date' ? '选择日期' : '选择时间'))}</div><div class="wxp-sheet-list wxp-sheet-native"></div><a class="wxp-sheet-ok">确定</a><a class="wxp-sheet-cancel">取消</a></div>`,
+        `<div class="wxp-sheet"><div class="wxp-sheet-title">${esc(p['header-text'] || (mode === 'date' ? N.pickDate : N.pickTime))}</div><div class="wxp-sheet-list wxp-sheet-native"></div><a class="wxp-sheet-ok">${N.ok}</a><a class="wxp-sheet-cancel">${N.cancel}</a></div>`,
         (mask, close) => {
           mask.querySelector('.wxp-sheet-native').appendChild(input);
           mask.querySelector('.wxp-sheet-ok').onclick = () => {
@@ -667,7 +698,7 @@
       .map((v, i) => `<a data-i="${i}" class="${+p.value === i ? 'on' : ''}">${esc(label(v))}</a>`)
       .join('');
     dialog(
-      `<div class="wxp-sheet">${p['header-text'] ? `<div class="wxp-sheet-title">${esc(p['header-text'])}</div>` : ''}<div class="wxp-sheet-list">${items}</div><a class="wxp-sheet-cancel">取消</a></div>`,
+      `<div class="wxp-sheet">${p['header-text'] ? `<div class="wxp-sheet-title">${esc(p['header-text'])}</div>` : ''}<div class="wxp-sheet-list">${items}</div><a class="wxp-sheet-cancel">${N.cancel}</a></div>`,
       (mask, close) => {
         mask.querySelectorAll('[data-i]').forEach((a) => {
           a.onclick = () => {
@@ -689,29 +720,33 @@
   }
 
   /* ---------------- 存储 ---------------- */
+  // 规则（大小上限、Date、副本、缺省值）在 runtime/storage.js，这里只负责存进浏览器的 sessionStorage。
+  // 保存格式 { v: 2, items: { key: JSON 文本 } }；旧版直接存值的格式照常读取
   const STORE_KEY = 'wxp-storage';
-  let store = {};
+  let saved = {};
   if (params.get('fresh') !== '1') {
     try {
-      store = JSON.parse(sessionStorage.getItem(STORE_KEY) || '{}');
+      saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || '{}') || {};
     } catch (e) {
-      store = {};
+      W.warn('上次保存的本地存储读不出来，已清空 / saved storage was unreadable and has been cleared');
+      saved = {};
     }
   }
+  let preset = {};
   if (params.get('storage')) {
     try {
-      Object.assign(store, JSON.parse(params.get('storage')));
+      preset = JSON.parse(params.get('storage'));
     } catch (e) {
-      W.warn('storage 参数不是 JSON');
+      W.warn('storage 参数不是 JSON / the storage URL parameter is not JSON');
     }
   }
-  const persist = () => {
-    try {
-      sessionStorage.setItem(STORE_KEY, JSON.stringify(store));
-    } catch (e) {
-      /* 忽略 */
-    }
-  };
+  const isV2 = saved && saved.v === 2 && saved.items && typeof saved.items === 'object';
+  const storage = window.__wxStorage.createStorage({
+    texts: isV2 ? saved.items : {},
+    values: Object.assign({}, isV2 ? {} : saved, preset),
+    save: (items) => sessionStorage.setItem(STORE_KEY, JSON.stringify({ v: 2, items })),
+    warn: (msg) => W.warn(msg)
+  });
 
   /* ---------------- 选择器查询 ---------------- */
   function scopeOf(inst) {
@@ -924,14 +959,14 @@
     const top = stack[stack.length - 1];
     if (type === 'share' && top) {
       const r = top.ctl.callMethod('onShareAppMessage', [{ from: 'button', target: el.__wxData }]);
-      showToast({ title: '预览器：已模拟分享', icon: 'none' });
+      showToast({ title: N.shared, icon: 'none' });
       return r;
     }
     if (type === 'chooseAvatar') return W.emit(el, 'chooseavatar', { avatarUrl: '' });
     if (type === 'getPhoneNumber' || type === 'getRealtimePhoneNumber')
       return W.emit(el, type.toLowerCase(), { errMsg: 'getPhoneNumber:fail 预览器不支持' });
     if (type === 'agreePrivacyAuthorization') return W.emit(el, 'agreeprivacyauthorization', {});
-    showToast({ title: `预览器：open-type=${type}`, icon: 'none' });
+    showToast({ title: N.openType + type, icon: 'none' });
   };
 
   /* ---------------- wx 对象 ---------------- */
@@ -985,7 +1020,7 @@
     reLaunch: api('reLaunch', reLaunch),
     navigateToMiniProgram: api('navigateToMiniProgram', (o) => {
       W.record('navigateToMiniProgram', { appId: o.appId });
-      showToast({ title: '预览器：打开其他小程序', icon: 'none' });
+      showToast({ title: N.openApp, icon: 'none' });
     }),
     // 界面
     showToast: api('showToast', (o) => showToast(o)),
@@ -1103,29 +1138,22 @@
     getNetworkType: api('getNetworkType', () => ok('getNetworkType', { networkType: 'wifi', signalStrength: 4 })),
     // 存储
     setStorageSync: (k, v) => {
-      store[k] = JSON.parse(JSON.stringify(v === undefined ? null : v));
-      persist();
+      storage.set(k, v);
       W.record('storage', { op: 'set', key: k });
     },
-    getStorageSync: (k) => (Object.prototype.hasOwnProperty.call(store, k) ? JSON.parse(JSON.stringify(store[k])) : ''),
+    getStorageSync: (k) => storage.get(k),
     removeStorageSync: (k) => {
-      delete store[k];
-      persist();
+      storage.remove(k);
       W.record('storage', { op: 'remove', key: k });
     },
     clearStorageSync: () => {
-      store = {};
-      persist();
+      storage.clear();
       W.record('storage', { op: 'clear' });
     },
-    getStorageInfoSync: () => ({
-      keys: Object.keys(store),
-      currentSize: Math.ceil(JSON.stringify(store).length / 1024),
-      limitSize: 10240
-    }),
+    getStorageInfoSync: () => storage.info(),
     setStorage: api('setStorage', (o) => wxImpl.setStorageSync(o.key, o.data)),
     getStorage: api('getStorage', (o) =>
-      Object.prototype.hasOwnProperty.call(store, o.key)
+      storage.has(o.key)
         ? ok('getStorage', { data: wxImpl.getStorageSync(o.key) })
         : rej('getStorage', 'data not found')
     ),
@@ -1136,14 +1164,14 @@
     setClipboardData: api('setClipboardData', (o) => {
       W.clipboard = String(o.data);
       W.record('clipboard', { length: String(o.data).length });
-      showToast({ title: '内容已复制', icon: 'none' });
+      showToast({ title: N.copied, icon: 'none' });
     }),
     getClipboardData: api('getClipboardData', () => ok('getClipboardData', { data: W.clipboard || '' })),
     vibrateShort: api('vibrateShort', () => W.record('vibrate', {})),
     vibrateLong: api('vibrateLong', () => W.record('vibrate', {})),
     makePhoneCall: api('makePhoneCall', (o) => {
       W.record('phoneCall', {});
-      showToast({ title: '预览器：拨打 ' + o.phoneNumber, icon: 'none' });
+      showToast({ title: N.call + o.phoneNumber, icon: 'none' });
     }),
     setKeepScreenOn: api('setKeepScreenOn', () => {}),
     setScreenBrightness: api('setScreenBrightness', () => {}),
@@ -1163,7 +1191,7 @@
     // 媒体与文件：预览器里一律失败或提示
     previewImage: api('previewImage', (o) => {
       W.record('previewImage', { count: (o.urls || []).length });
-      showToast({ title: '预览器：预览图片', icon: 'none' });
+      showToast({ title: N.previewImage, icon: 'none' });
     }),
     saveImageToPhotosAlbum: api('saveImageToPhotosAlbum', () => W.record('saveImage', {})),
     chooseImage: api('chooseImage', () => rej('chooseImage', 'cancel')),
@@ -1390,7 +1418,7 @@
   );
   capsule.addEventListener('click', () => {
     W.record('capsule', {});
-    showActionSheet({ itemList: ['转发给朋友', '添加到我的小程序', '设置', '重新进入小程序'] }).then(
+    showActionSheet({ itemList: N.menu }).then(
       (r) => {
         if (r.tapIndex === 3) wxImpl.reLaunch({ url: '/' + (stack[0] ? stack[0].route : appJson.pages[0]) });
       },
@@ -1449,10 +1477,8 @@
       overlay.innerHTML = '';
     },
     topPage: () => (stack.length ? stack[stack.length - 1] : null),
-    storage: () => JSON.parse(JSON.stringify(store)),
-    resetStorage: (s) => {
-      store = s || {};
-      persist();
-    }
+    // 调试用：当前存储的全部内容（读出来的副本，Date 仍是 Date）
+    storage: () => Object.fromEntries(storage.info().keys.map((k) => [k, storage.get(k)])),
+    resetStorage: (s) => storage.reset(s || {})
   };
 })();

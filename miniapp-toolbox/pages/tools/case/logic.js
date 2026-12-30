@@ -41,7 +41,10 @@ function convertLine(line, mode) {
     case 'lower':
       return line.toLowerCase();
     case 'title':
-      return line.toLowerCase().replace(/(^|[\s_.,;:!?"“”()[\]/-])([a-z])/g, (m, p, c) => p + c.toUpperCase());
+      // 分隔符后的第一个字符转大写。不能只认 a-z：先整体转小写后，École、Über 的首字母会变成小写且不再改回
+      return line
+        .toLowerCase()
+        .replace(/(^|[\s_.,;:!?"“”()[\]/-])([^\s_.,;:!?"“”()[\]/-])/g, (m, p, c) => p + c.toUpperCase());
     case 'camel':
       return splitWords(line)
         .map((w, i) => (i === 0 ? w.toLowerCase() : cap(w)))

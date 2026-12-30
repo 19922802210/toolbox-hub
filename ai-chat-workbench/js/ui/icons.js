@@ -80,7 +80,7 @@
   /** 页面左上角的标志（渐变方块 + 两个对话气泡） */
   const LOGO =
     '<svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
-    '<defs><linearGradient id="aiwb-logo-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>' +
+    '<defs><linearGradient id="aiwb-logo-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9548"/><stop offset="1" stop-color="#e5560a"/></linearGradient></defs>' +
     '<rect width="32" height="32" rx="9" fill="url(#aiwb-logo-g)"/>' +
     '<path d="M8 10.5h9.5a2.5 2.5 0 0 1 2.5 2.5v4.5a2.5 2.5 0 0 1-2.5 2.5H13l-3.2 2.6V20H8a2.5 2.5 0 0 1-2.5-2.5V13A2.5 2.5 0 0 1 8 10.5z" fill="#fff"/>' +
     '<path d="M13 7.5h11a2.5 2.5 0 0 1 2.5 2.5v5a2.5 2.5 0 0 1-2.5 2.5h-1v2.3L20.5 17.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>' +

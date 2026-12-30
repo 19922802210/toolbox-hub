@@ -1,6 +1,6 @@
 <page-meta page-style="{{dlThemeStyle}}" />
 <view class="dl-page dl-page--tab">
-  <dl-section title="三种状态" desc="每个列表都要设计这几种样子；下拉页面可以刷新" />
+  <dl-section title="{{L.states}}" desc="{{L.statesDesc}}" />
   <dl-segmented block items="{{statusItems}}" value="{{status}}" bind:change="onStatus" />
   <view class="dl-card dl-card--flush state-card">
     <dl-state
@@ -8,11 +8,11 @@
       skeleton="list"
       skeleton-count="4"
       empty-icon="calendar-duo"
-      empty-title="今天没有待办"
-      empty-desc="新建一条，或者从排班里导入交接事项"
-      empty-action="新建待办"
-      error-title="待办加载失败"
-      error-desc="本机存储空间已满。先导出备份，再清理旧照片。"
+      empty-title="{{L.emptyTitle}}"
+      empty-desc="{{L.emptyDesc}}"
+      empty-action="{{L.emptyAction}}"
+      error-title="{{L.errorTitle}}"
+      error-desc="{{L.errorDesc}}"
       error-code="E_QUOTA_EXCEEDED"
       bind:action="onCreate"
       bind:retry="onRetry"
@@ -32,26 +32,26 @@
     </dl-state>
   </view>
 
-  <dl-section title="反馈" desc="提示、确认、菜单、面板、遮罩加载" />
+  <dl-section title="{{L.feedback}}" desc="{{L.feedbackDesc}}" />
   <view class="dl-card">
     <view class="feedback">
-      <dl-button block type="secondary" icon="check-circle" bind:tap="onToastSuccess">成功提示</dl-button>
-      <dl-button block type="secondary" icon="x-circle" bind:tap="onToastError">错误提示</dl-button>
-      <dl-button block type="secondary" icon="hourglass" bind:tap="onToastLoading">处理中提示</dl-button>
-      <dl-button block type="danger-soft" icon="warning" bind:tap="onConfirm">危险确认</dl-button>
-      <dl-button block type="secondary" icon="list" bind:tap="onMenu">操作菜单</dl-button>
-      <dl-button block type="secondary" icon="filter" bind:tap="onSheet">底部面板</dl-button>
-      <dl-button block type="soft" icon="sync" bind:tap="onOverlay">遮罩加载</dl-button>
+      <dl-button block type="secondary" icon="check-circle" bind:tap="onToastSuccess">{{L.btnSuccess}}</dl-button>
+      <dl-button block type="secondary" icon="x-circle" bind:tap="onToastError">{{L.btnError}}</dl-button>
+      <dl-button block type="secondary" icon="hourglass" bind:tap="onToastLoading">{{L.btnLoading}}</dl-button>
+      <dl-button block type="danger-soft" icon="warning" bind:tap="onConfirm">{{L.btnDanger}}</dl-button>
+      <dl-button block type="secondary" icon="list" bind:tap="onMenu">{{L.btnMenu}}</dl-button>
+      <dl-button block type="secondary" icon="filter" bind:tap="onSheet">{{L.btnSheet}}</dl-button>
+      <dl-button block type="soft" icon="sync" bind:tap="onOverlay">{{L.btnOverlay}}</dl-button>
     </view>
   </view>
 </view>
 
-<dl-sheet show="{{sheetOpen}}" title="筛选待办" bind:close="onCloseSheet">
+<dl-sheet show="{{sheetOpen}}" title="{{L.sheetTitle}}" bind:close="onCloseSheet">
   <view class="sheet-body">
-    <view class="sheet-label">状态</view>
+    <view class="sheet-label">{{L.sheetLabel}}</view>
     <dl-segmented block items="{{filters}}" value="{{filter}}" bind:change="onFilter" />
     <view class="dl-mt-6">
-      <dl-button block size="lg" bind:tap="onApplyFilter">应用筛选</dl-button>
+      <dl-button block size="lg" bind:tap="onApplyFilter">{{L.apply}}</dl-button>
     </view>
   </view>
 </dl-sheet>
