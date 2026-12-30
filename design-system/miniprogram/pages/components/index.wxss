@@ -69,14 +69,8 @@
 .kpis .kpi + .kpi {
   margin-top: 0;
 }
-.kpi-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-1);
-}
+/* 标题单独一行（英文标题更长），数值和涨跌标签同一行 */
 .kpi-label {
-  min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -102,8 +96,15 @@
   background: var(--c-success-soft);
   color: var(--c-success-text);
 }
-.kpi-value {
+.kpi-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-1);
   margin-top: var(--sp-1);
+}
+.kpi-value {
+  min-width: 0;
   font-size: var(--fs-title1);
   line-height: var(--lh-title1);
   font-weight: var(--fw-bold);

@@ -1,34 +1,43 @@
 /* global Page, wx */
 // AI 助手：对话页模板。演示模式下回复来自本地预置文本，用打字机效果模拟流式输出，可以中途停止。
+// AI assistant: chat template. In demo mode replies are canned local text streamed with a typewriter effect; you can stop midway.
 const ui = require('../../utils/dl-ui');
 const dlTheme = require('../../behaviors/dl-theme');
+const demoLang = require('../../behaviors/demo-lang');
+const i18n = require('../../data/i18n');
 const REPLIES = require('./replies');
 
-const PROMPTS = [
-  { key: 'weekly', text: '写周报' },
-  { key: 'notice', text: '改通知' },
-  { key: 'translate', text: '翻译' },
-  { key: 'title', text: '起标题' }
-];
-const MODELS = ['混元 4 Flash', '混元 4', 'DeepSeek V4.1'];
+const PROMPT_KEYS = ['weekly', 'notice', 'translate', 'title'];
 
 let seq = 0;
 const nextId = () => 'm' + ++seq;
 const textOf = (blocks) => blocks.map((b) => (b.t === 'li' ? '· ' : '') + b.s).join('\n');
 
 Page({
-  behaviors: [dlTheme],
+  behaviors: [dlTheme, demoLang],
   data: {
+    i18n: 'chat',
     messages: [],
-    prompts: PROMPTS,
+    prompts: [],
     input: '',
     generating: false,
-    model: MODELS[0],
+    modelIndex: 0,
     scrollTop: 0
   },
 
   onLoad() {
-    this.push({ role: 'ai', blocks: REPLIES.welcome, done: true });
+    this.push({ role: 'ai', blocks: this.replies().welcome, done: true, welcome: true });
+  },
+
+  replies() {
+    return REPLIES[i18n.normalize(this.data.lang)];
+  },
+
+  // 语言变了：快捷提问换成对应语言；对话还没开始时，欢迎语也换掉（已经聊过的内容保持原样）
+  onLangChange(lang, L) {
+    this.setData({ prompts: PROMPT_KEYS.map((key, i) => ({ key, text: L.prompts[i] })) });
+    const msgs = this.data.messages;
+    if (msgs.length === 1 && msgs[0].welcome) this.update(msgs[0].id, { blocks: REPLIES[lang].welcome });
   },
 
   onUnload() {
@@ -74,14 +83,14 @@ Page({
   },
 
   onPrompt(e) {
-    const p = PROMPTS.find((x) => x.key === e.currentTarget.dataset.key);
+    const p = this.data.prompts.find((x) => x.key === e.currentTarget.dataset.key);
     this.ask(p.text, p.key);
   },
 
   onSend() {
     const text = this.data.input.trim();
     if (!text) {
-      ui.toast(this, '先输入想问的内容', 'info');
+      ui.toast(this, this.data.L.emptyInput, 'info');
       return;
     }
     this.ask(text, '');
@@ -93,7 +102,8 @@ Page({
     this.push({ role: 'me', text });
     const id = this.push({ role: 'ai', blocks: [], typing: true, done: false });
     this.setData({ generating: true });
-    const reply = REPLIES[key] || REPLIES.fallback;
+    const replies = this.replies();
+    const reply = replies[key] || replies.fallback;
     // 先显示「正在输入」，再逐字输出
     this._t = setTimeout(() => this.stream(id, reply), 700);
   },
@@ -135,7 +145,7 @@ Page({
       if (last) this.update(last.id, { typing: false, done: true, stopped: true });
       this.setData({ generating: false });
     }
-    if (!silent) ui.toast(this, '已停止生成', 'info');
+    if (!silent) ui.toast(this, this.data.L.stoppedToast, 'info');
   },
 
   onStop() {
@@ -153,7 +163,7 @@ Page({
     const m = this.data.messages.find((x) => x.id === id);
     this.update(id, { blocks: [], typing: true, done: false, stopped: false });
     this.setData({ generating: true });
-    const reply = m.blocks.length ? m.blocks.map((b) => ({ t: b.t, s: b.s })) : REPLIES.fallback;
+    const reply = m.blocks.length ? m.blocks.map((b) => ({ t: b.t, s: b.s })) : this.replies().fallback;
     this._t = setTimeout(() => this.stream(id, reply), 600);
   },
 
@@ -162,40 +172,41 @@ Page({
     const m = this.data.messages.find((x) => x.id === id);
     this.update(id, { starred: !m.starred });
     ui.haptic();
-    ui.toast(this, m.starred ? '已取消收藏' : '已收藏', m.starred ? 'info' : 'success');
+    const C = this.data.L.common;
+    ui.toast(this, m.starred ? C.unstarred : C.starred, m.starred ? 'info' : 'success');
   },
 
+  // 模型按序号记，切换语言后选中的还是同一个
   onModel() {
+    const L = this.data.L;
     this.selectComponent('#dl-menu')
       .open({
-        title: '选择模型（演示）',
-        items: MODELS.map((name) => ({
-          key: name,
-          text: name + (name === this.data.model ? '（当前）' : ''),
+        title: L.modelTitle,
+        items: L.models.map((name, i) => ({
+          key: String(i),
+          text: name + (i === this.data.modelIndex ? L.common.current : ''),
           icon: 'robot'
         }))
       })
       .then((key) => {
-        if (!key || key === this.data.model) return;
-        this.setData({ model: key });
-        ui.toast(this, '已切换到 ' + key, 'success');
+        const i = Number(key);
+        if (key === null || key === undefined || i === this.data.modelIndex) return;
+        this.setData({ modelIndex: i });
+        ui.toast(this, i18n.fmt(L.modelSwitched, { name: L.models[i] }), 'success');
       });
   },
 
   onNew() {
+    const L = this.data.L;
     if (this.data.messages.length <= 1) {
-      ui.toast(this, '已经是新对话了', 'info');
+      ui.toast(this, L.alreadyNew, 'info');
       return;
     }
-    ui.confirm(this, {
-      title: '开始新对话？',
-      content: '当前对话会被清空（演示数据，不会保存）。',
-      confirmText: '新对话'
-    }).then((ok) => {
+    ui.confirm(this, { title: L.newTitle, content: L.newContent, confirmText: L.newChat }).then((ok) => {
       if (!ok) return;
       this.stop(true);
       this.setData({ messages: [] });
-      this.push({ role: 'ai', blocks: REPLIES.welcome, done: true });
+      this.push({ role: 'ai', blocks: this.replies().welcome, done: true, welcome: true });
     });
   }
 });

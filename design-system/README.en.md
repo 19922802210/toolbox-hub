@@ -16,17 +16,17 @@ The shared UI foundation for every web module and mini program module in this re
 
 | Desktop · light | Desktop · dark |
 |---|---|
-| ![Gallery, desktop, light](docs/screenshots/gallery-desktop-light.png) | ![Gallery, desktop, dark](docs/screenshots/gallery-desktop-dark.png) |
+| ![Gallery, desktop, light](docs/screenshots/gallery-desktop-light-en.png) | ![Gallery, desktop, dark](docs/screenshots/gallery-desktop-dark-en.png) |
 
 | Mobile · light | Mobile · dark |
 |---|---|
-| ![Gallery, mobile, light](docs/screenshots/gallery-mobile-light.png) | ![Gallery, mobile, dark](docs/screenshots/gallery-mobile-dark.png) |
+| ![Gallery, mobile, light](docs/screenshots/gallery-mobile-light-en.png) | ![Gallery, mobile, dark](docs/screenshots/gallery-mobile-dark-en.png) |
 
-Mini program demo (rendered with [wx-preview](../tools/wx-preview/README.en.md)):
+Mini program demo in English (rendered with [wx-preview](../tools/wx-preview/README.en.md); switch the language under Me → Language, or it follows WeChat's language):
 
 | Home · light | Home · dark | States · error | Detail |
 |---|---|---|---|
-| ![Mini program home, light](docs/screenshots/mp-overview-light.png) | ![Mini program home, dark](docs/screenshots/mp-overview-dark.png) | ![Mini program error state](docs/screenshots/mp-states-error-dark.png) | ![Mini program detail](docs/screenshots/mp-detail-light.png) |
+| ![Mini program home, light](docs/screenshots/mp-en-overview-light.png) | ![Mini program home, dark](docs/screenshots/mp-en-overview-dark.png) | ![Mini program error state](docs/screenshots/mp-en-states-error-dark.png) | ![Mini program detail](docs/screenshots/mp-en-detail-light.png) |
 
 ## Quick start
 

@@ -1,28 +1,30 @@
 /* global Page */
 // 组件：按钮、分段控件、数据卡片、搜索、列表行、标签、头像、表单
+// Components: buttons, segmented control, data cards, search, list rows, tags, avatars, form
 const ui = require('../../utils/dl-ui');
 const chart = require('../../utils/dl-chart');
 const dlTheme = require('../../behaviors/dl-theme');
+const demoLang = require('../../behaviors/demo-lang');
+const i18n = require('../../data/i18n');
 const demo = require('../../data/demo');
 
+const SIZES = ['sm', 'md', 'lg'];
+
 Page({
-  behaviors: [dlTheme],
+  behaviors: [dlTheme, demoLang],
   data: {
+    i18n: 'components',
     size: 'md',
-    sizes: [
-      { text: '小', value: 'sm' },
-      { text: '中', value: 'md' },
-      { text: '大', value: 'lg' }
-    ],
+    sizes: [],
     saving: false,
     kpis: [],
     keyword: '',
+    noMatch: '',
     people: demo.PEOPLE,
     shown: demo.PEOPLE,
     remind: true,
     switchColor: ui.color('primary', 'light'),
     form: { name: '', area: 0 },
-    areas: ['A 区 · 一楼', 'B 区 · 二楼', 'C 区 · 地下车库'],
     nameError: ''
   },
 
@@ -32,9 +34,28 @@ Page({
 
   // 趋势图和 switch 只认色值，主题变了重新取色（dl-theme 行为会调用）
   onDlThemeChange(theme) {
+    this._theme = theme;
+    this.buildKpis();
+    this.setData({ switchColor: ui.color('primary', theme) });
+  },
+
+  // 语言变了：分段文字、人员、数据卡片换成对应语言（demo-lang 行为会调用）
+  onLangChange(lang, L) {
+    this._lang = lang;
+    const people = demo.localized(lang).PEOPLE;
     this.setData({
-      switchColor: ui.color('primary', theme),
-      kpis: demo.KPIS.map((k) =>
+      sizes: SIZES.map((value, i) => ({ text: L.sizes[i], value })),
+      people,
+      nameError: this.data.nameError ? L.onDutyError : ''
+    });
+    this.filter(this.data.keyword);
+    this.buildKpis();
+  },
+
+  buildKpis() {
+    const theme = this._theme || ui.currentTheme();
+    this.setData({
+      kpis: demo.localized(this._lang).KPIS.map((k) =>
         Object.assign({}, k, {
           // 卡片宽度随屏幕变，stretch 让线条横向铺满且线宽不变
           spark: chart.sparklineUri(k.trend, { width: 140, height: 36, color: ui.color(k.tone, theme), stretch: true })
@@ -43,24 +64,35 @@ Page({
     });
   },
 
+  // 搜索不分大小写（英文人名）
+  filter(keyword) {
+    const kw = String(keyword || '').trim();
+    const low = kw.toLowerCase();
+    this.setData({
+      keyword: kw,
+      noMatch: i18n.fmt(this.data.L.noMatch, { keyword: kw }),
+      shown: kw ? this.data.people.filter((p) => (p.name + p.role).toLowerCase().includes(low)) : this.data.people
+    });
+  },
+
   onSize(e) {
     this.setData({ size: e.detail.value });
   },
 
   onPrimary() {
-    ui.toast(this, '主按钮：每屏只放一个最重要的操作', 'info');
+    ui.toast(this, this.data.L.primaryToast, 'info');
   },
 
   onSoft() {
-    ui.toast(this, '浅色按钮：次要但常用的操作', 'info');
+    ui.toast(this, this.data.L.softToast, 'info');
   },
 
   onSecondary() {
-    ui.toast(this, '描边按钮：取消、返回这类中性操作', 'info');
+    ui.toast(this, this.data.L.secondaryToast, 'info');
   },
 
   onGhost() {
-    ui.toast(this, '文字按钮：放在卡片角落的轻操作', 'info');
+    ui.toast(this, this.data.L.ghostToast, 'info');
   },
 
   // 模拟保存 1.2 秒：处理中按钮转圈且不能重复点
@@ -69,24 +101,21 @@ Page({
     this.setData({ saving: true });
     setTimeout(() => {
       this.setData({ saving: false });
-      ui.toast(this, '已保存到本机', 'success');
+      ui.toast(this, this.data.L.common.saved, 'success');
     }, 1200);
   },
 
   onDelete() {
-    ui.confirm(this, { title: '删除这条记录？', content: '删除后无法恢复。', confirmText: '删除', danger: true }).then(
+    const L = this.data.L;
+    ui.confirm(this, { title: L.deleteTitle, content: L.deleteContent, confirmText: L.deleteOk, danger: true }).then(
       (ok) => {
-        ui.toast(this, ok ? '已删除（演示，不会真的删除）' : '已取消', ok ? 'success' : 'info');
+        ui.toast(this, ok ? L.deleted : L.common.cancelled, ok ? 'success' : 'info');
       }
     );
   },
 
   onKeyword(e) {
-    const kw = String(e.detail.value || '').trim();
-    this.setData({
-      keyword: kw,
-      shown: kw ? this.data.people.filter((p) => (p.name + p.role).includes(kw)) : this.data.people
-    });
+    this.filter(e.detail.value);
   },
 
   onPerson(e) {
@@ -105,7 +134,7 @@ Page({
 
   setRemind(on) {
     this.setData({ remind: on });
-    ui.toast(this, on ? '已开启提前提醒' : '已关闭提前提醒', 'info');
+    ui.toast(this, on ? this.data.L.remindOn : this.data.L.remindOff, 'info');
   },
 
   onName(e) {
@@ -117,11 +146,12 @@ Page({
   },
 
   onSubmit() {
+    const L = this.data.L;
     const name = this.data.form.name.trim();
     if (!name || name.length > 10) {
-      this.setData({ nameError: '请填写值班人（最多 10 个字）' });
+      this.setData({ nameError: L.onDutyError });
       return;
     }
-    ui.toast(this, `已保存：${name} · ${this.data.areas[this.data.form.area]}`, 'success');
+    ui.toast(this, i18n.fmt(L.submitted, { name, area: L.areas[this.data.form.area] }), 'success');
   }
 });
