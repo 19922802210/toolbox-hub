@@ -55,7 +55,10 @@ It listens on `127.0.0.1` only. Query parameters:
 
 ```bash
 node tools/wx-preview/shoot.js --config <config-file>
+node tools/wx-preview/shoot.js --config <config-file> --only home,chat   # only shots whose name contains one of these parts
 ```
+
+If `--only` matches nothing, it exits with code 2 and lists the available names.
 
 Example config (keep it inside the module, e.g. `miniapp-toolbox/docs/shots.config.js`):
 
@@ -110,7 +113,7 @@ Compiled templates use `with` and `new Function`. That is limited to this dev to
 
 | Verified | Simulated | Not verified |
 |---|---|---|
-| `npm test`, 34 tests: WXML parsing and rendering (for / if / template / wxs / events), WXSS transforms (prefixing, @import, @media, import cycles), bundling and running the bundle in an isolated context, local server security regressions (path traversal, bad encoding, directory requests, Host check), audit classification and report; rendered the open-source dinglaoban-toolbox template's home, tools and chat pages and checked the screenshots against the page structure; audited 106 tappable elements on the design-system demo app's 5 pages, 0 missing handlers, 0 exceptions | — | Pixel comparison with WeChat DevTools or real devices |
+| `npm test`, 36 tests: WXML parsing and rendering (for / if / template / wxs / events), WXSS transforms (prefixing, @import, @media, import cycles), bundling and running the bundle in an isolated context, local server security regressions (path traversal, bad encoding, directory requests, Host check), audit classification and report, the `--only` filter for batch screenshots; rendered the dinglaoban-toolbox mini program template's home, tools and chat pages and checked the screenshots against the page structure; audited 116 tappable elements on the design-system demo app's 6 pages, 0 missing handlers, 0 exceptions | — | Pixel comparison with WeChat DevTools or real devices |
 
 ## Third-party
 

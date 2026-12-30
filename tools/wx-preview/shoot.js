@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * 批量截图：node tools/wx-preview/shoot.js [--config tools/wx-preview/shots.config.js] [--only 名称片段]
+ * 批量截图：node tools/wx-preview/shoot.js [--config tools/wx-preview/shots.config.js] [--only 名称片段[,名称片段…]]
+ *   --only 只截名称包含任一片段的截图，逗号分隔；一个都没匹配上时退出码 2（防止拼错名字却显示成功）。
  *
  * 配置文件导出 { root, out, device, scale, now, shots: [{ name, page, q?, themes?, actions?, full?, wait? }] }
  *   actions：截图前在页面里执行的步骤，例如 [{ tap: '.dl-tab:nth-child(2)' }, { wait: 300 }, { scroll: 400 }, { eval: '...' }]
@@ -61,7 +62,22 @@ async function runActions(page, actions) {
   }
 }
 
+/** --only 的取值拆成片段；名称包含任一片段就截 */
+function matchOnly(only) {
+  const parts = String(only || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return (name) => !parts.length || parts.some((p) => name.includes(p));
+}
+
 async function shootAll(config, only) {
+  const wanted = matchOnly(only);
+  if (!config.shots.some((s) => wanted(s.name))) {
+    const err = new Error(`--only ${only} 没有匹配任何截图，可选：${config.shots.map((s) => s.name).join('、')}`);
+    err.code = 'NO_MATCH';
+    throw err;
+  }
   const root = path.resolve(config.root);
   const out = path.resolve(config.out);
   fs.mkdirSync(out, { recursive: true });
@@ -71,7 +87,7 @@ async function shootAll(config, only) {
   const results = [];
   try {
     for (const shot of config.shots) {
-      if (only && !shot.name.includes(only)) continue;
+      if (!wanted(shot.name)) continue;
       const device = shot.device || config.device || 'iphone14';
       const d = DEVICES[device];
       for (const theme of shot.themes || config.themes || ['light', 'dark']) {
@@ -124,9 +140,9 @@ if (require.main === module) {
   if (arg('root')) config.root = arg('root');
   if (arg('out')) config.out = arg('out');
   shootAll(config, arg('only')).catch((e) => {
-    console.error(e);
-    process.exit(1);
+    console.error(e.code === 'NO_MATCH' ? e.message : e);
+    process.exit(e.code === 'NO_MATCH' ? 2 : 1);
   });
 }
 
-module.exports = { shootAll, runActions, FIND, DEVICES };
+module.exports = { shootAll, runActions, matchOnly, FIND, DEVICES };

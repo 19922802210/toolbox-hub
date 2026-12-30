@@ -55,7 +55,10 @@ node tools/wx-preview/serve.js <小程序根目录>
 
 ```bash
 node tools/wx-preview/shoot.js --config <配置文件>
+node tools/wx-preview/shoot.js --config <配置文件> --only home,chat   # 只截名称包含这些片段的截图
 ```
+
+`--only` 一个都没匹配上时退出码 2，并列出可选的名称。
 
 配置文件示例（放在模块自己的目录里，例如 `miniapp-toolbox/docs/shots.config.js`）：
 
@@ -110,7 +113,7 @@ node tools/wx-preview/web-shot.js <模块>/index.html --out <模块>/docs/screen
 
 | 已验证 | 模拟验证 | 未验证 |
 |---|---|---|
-| `npm test` 34 项：WXML 解析与渲染（for / if / template / wxs / 事件）、WXSS 转换（前缀、@import、@media、循环引用）、打包与在隔离环境里执行、本地服务的安全回归（路径穿越、坏编码、目录请求、Host 校验）、巡检结果分类与报告；用 dinglaoban-toolbox 的开源模板做对照，首页、工具箱、对话页截图与页面结构一致；设计系统示例小程序 5 个页面巡检 106 个可点元素，0 缺方法 0 报错 | — | 与微信开发者工具、真机逐像素对比 |
+| `npm test` 36 项：WXML 解析与渲染（for / if / template / wxs / 事件）、WXSS 转换（前缀、@import、@media、循环引用）、打包与在隔离环境里执行、本地服务的安全回归（路径穿越、坏编码、目录请求、Host 校验）、巡检结果分类与报告、批量截图的 `--only` 过滤；用 dinglaoban-toolbox 的小程序模板做对照，首页、工具箱、对话页截图与页面结构一致；设计系统示例小程序 6 个页面巡检 116 个可点元素，0 缺方法 0 报错 | — | 与微信开发者工具、真机逐像素对比 |
 
 ## 第三方
 
