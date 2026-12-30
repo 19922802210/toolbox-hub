@@ -1,0 +1,25 @@
+/* 单位换算 */
+@import '../tools.wxss';
+input.num {
+  flex: 1;
+  min-width: 0;
+  margin-right: 16rpx;
+}
+.pick {
+  width: 220rpx;
+  flex-shrink: 0;
+}
+.pick-box {
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  font-size: 28rpx;
+}
+.swap-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 16rpx;
+}
+.swap {
+  margin: 0;
+}

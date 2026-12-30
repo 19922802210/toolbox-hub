@@ -1,0 +1,44 @@
+/* 收藏页 */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 8rpx;
+}
+.fav-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 30rpx;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tag {
+  margin-left: 12rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  background: var(--primary-soft);
+  color: var(--text-2);
+}
+.fav-text {
+  margin: 12rpx 0 16rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+  word-break: break-all;
+}
+.act {
+  margin-left: 8rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  background: var(--primary-soft);
+  color: var(--text);
+}
+.act.danger {
+  color: var(--danger);
+}
+.foot {
+  text-align: center;
+  padding: 8rpx 0;
+}

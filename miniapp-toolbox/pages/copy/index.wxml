@@ -1,0 +1,54 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <demo-banner theme="{{theme}}" />
+    <!-- 搜索框 -->
+    <view class="search">
+      <dl-icon name="search" size="36" color="text-3" theme="{{theme}}" />
+      <input class="search-input" value="{{keyword}}" placeholder="{{t.searchPlaceholder}}" placeholder-class="ph" confirm-type="search" bindinput="onSearch" />
+      <view class="clear press" wx:if="{{keyword}}" bindtap="onClearSearch"><dl-icon name="close" size="32" color="text-3" theme="{{theme}}" /></view>
+    </view>
+
+    <view class="chips">
+      <view class="chip press {{item.selected ? 'active' : ''}}" wx:for="{{categories}}" wx:key="key" data-key="{{item.key}}" bindtap="onPickCategory">{{item.name}}</view>
+    </view>
+
+    <!-- 从首页的模板包入口进来：只看这个包 -->
+    <view class="focus row between" wx:if="{{focus}}">
+      <text class="focus-text">{{t.focusPre}}{{focusName}}</text>
+      <text class="link press" bindtap="onClearFocus">{{t.focusAll}}</text>
+    </view>
+
+    <dl-empty wx:if="{{state === 'empty'}}" theme="{{theme}}" icon="search" title="{{t.emptyTitle}}" desc="{{t.emptyDesc}}" actionText="{{t.clearFilter}}" bindaction="onResetFilter" />
+
+    <!-- 按模板包分组 -->
+    <view class="group" wx:for="{{groups}}" wx:key="key" wx:for-item="g">
+      <view class="group-head row between">
+        <text class="group-name">{{g.name}}</text>
+        <text class="hint">{{g.count}}</text>
+      </view>
+      <view class="card item press" wx:for="{{g.items}}" wx:key="id" data-id="{{item.id}}" bindtap="onOpen">
+        <view class="ico"><dl-icon name="{{item.icon}}" size="44" color="primary" theme="{{theme}}" /></view>
+        <view class="main">
+          <view class="name">{{item.name}}</view>
+          <view class="hint">{{item.desc}}</view>
+        </view>
+        <text class="tag">{{item.category}}</text>
+        <dl-icon name="chevron-right" size="32" color="text-3" theme="{{theme}}" />
+      </view>
+    </view>
+
+    <view class="manage card press row between" bindtap="onManagePacks">
+      <view class="row">
+        <dl-icon name="layers" size="40" color="primary" theme="{{theme}}" />
+        <view class="manage-main">
+          <view class="name">{{t.managePacks}}</view>
+          <view class="hint">{{packSummary}}</view>
+        </view>
+      </view>
+      <dl-icon name="chevron-right" size="32" color="text-3" theme="{{theme}}" />
+    </view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

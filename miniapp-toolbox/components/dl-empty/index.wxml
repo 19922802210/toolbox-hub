@@ -1,0 +1,6 @@
+<view class="state theme-{{theme}}">
+  <dl-icon name="{{icon}}" color="text-3" theme="{{theme}}" size="120" />
+  <view class="title">{{title || t.emptyTitle}}</view>
+  <view class="desc" wx:if="{{desc}}">{{desc}}</view>
+  <view class="action" wx:if="{{actionText}}" hover-class="hover" bindtap="onAction">{{actionText}}</view>
+</view>

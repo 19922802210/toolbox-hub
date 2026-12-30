@@ -1,0 +1,33 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="lab">{{t.inputLabel}}</view>
+      <textarea class="field area" value="{{input}}" maxlength="-1" show-confirm-bar="{{false}}" placeholder="{{t.placeholder}}" placeholder-class="ph" bindinput="onInput" />
+      <view class="lab">{{t.levelLabel}}</view>
+      <view class="opts">
+        <view class="chip press {{level === item.id ? 'active' : ''}}" wx:for="{{levels}}" wx:key="id" data-id="{{item.id}}" bindtap="onPickLevel">{{item.name}}</view>
+      </view>
+      <view class="hint">{{t.hint}}</view>
+      <view class="acts">
+        <button class="btn" disabled="{{locks.make}}" bindtap="onMake">{{t.make}}</button>
+        <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+      </view>
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+      <view class="warnbox" wx:if="{{warning}}">{{warning}}</view>
+    </view>
+
+    <!-- 画布始终在页面里（canvas 2d 需要节点存在），没生成时移出屏幕 -->
+    <view class="card qr-card {{hasQr ? '' : 'qr-off'}}">
+      <view class="qr-box"><canvas id="qr" type="2d" class="qr-canvas"></canvas></view>
+      <view class="hint qr-info">{{info}}</view>
+      <view class="acts">
+        <button class="btn" disabled="{{locks.save}}" bindtap="onSave">{{t.save}}</button>
+        <button class="btn ghost" bindtap="onCopy">{{t.copyContent}}</button>
+      </view>
+    </view>
+    <view class="hint" wx:if="{{!hasQr}}">{{t.emptyHint}}</view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

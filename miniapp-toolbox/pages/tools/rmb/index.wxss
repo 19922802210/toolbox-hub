@@ -1,0 +1,13 @@
+/* 人民币大写 */
+@import '../tools.wxss';
+.amount {
+  font-size: 34rpx;
+}
+.big {
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.rule {
+  padding: 0 8rpx;
+}

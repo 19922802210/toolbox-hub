@@ -1,0 +1,33 @@
+@import '../../styles/theme.wxss';
+.wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 20%;
+  z-index: 1200;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  max-width: 80%;
+  padding: 20rpx 32rpx;
+  border-radius: 20rpx;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  animation: up 180ms ease;
+}
+.text {
+  margin-left: 16rpx;
+  font-size: 28rpx;
+  word-break: break-all;
+}
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(16rpx);
+  }
+}

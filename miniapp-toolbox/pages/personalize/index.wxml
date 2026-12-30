@@ -1,0 +1,65 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <dl-skeleton wx:if="{{state === 'loading'}}" rows="5" theme="{{theme}}" />
+    <dl-error wx:elif="{{state === 'error'}}" theme="{{theme}}" title="{{t.errorTitle}}" code="{{errorInfo.code}}" desc="{{errorInfo.message}}" bindretry="onRetry" />
+
+    <block wx:else>
+      <!-- 称呼 -->
+      <view class="card">
+        <view class="title">{{t.nameTitle}}</view>
+        <view class="hint gap">{{t.nameHint}}</view>
+        <input class="field" value="{{nameInput}}" maxlength="20" placeholder="{{t.namePh}}" placeholder-class="ph" aria-label="{{t.nameTitle}}" bindinput="onNameInput" />
+        <view class="preview">{{t.previewPre}}{{preview}}</view>
+        <view class="acts">
+          <button class="btn" disabled="{{locks.name}}" bindtap="onSaveName">{{t.saveName}}</button>
+          <button class="btn ghost" wx:if="{{nickname}}" disabled="{{locks.name}}" bindtap="onClearName">{{t.clearName}}</button>
+        </view>
+      </view>
+
+      <!-- 已固定的常用 -->
+      <view class="card">
+        <view class="row between">
+          <text class="title">{{t.pinsTitle}}</text>
+          <text class="hint">{{countText}}</text>
+        </view>
+        <view class="hint gap">{{t.pinsHint}}</view>
+        <dl-empty wx:if="{{!pins.length}}" theme="{{theme}}" icon="grid" title="{{t.pinsEmptyTitle}}" desc="{{t.pinsEmptyDesc}}" />
+        <view class="pin {{item.hidden ? 'off' : ''}}" wx:for="{{pins}}" wx:key="key">
+          <view class="pin-ico"><dl-icon name="{{item.icon}}" size="36" color="primary" theme="{{theme}}" /></view>
+          <view class="pin-main">
+            <view class="pin-name">{{item.name}}</view>
+            <view class="hint">{{item.hidden ? t.hiddenNote : item.kindText}}</view>
+          </view>
+          <view class="icon-btn press {{item.first ? 'dim' : ''}}" data-key="{{item.key}}" aria-label="{{t.moveUp}}" bindtap="onMoveUp"><dl-icon name="arrow-up" size="32" color="text-2" theme="{{theme}}" /></view>
+          <view class="icon-btn press {{item.last ? 'dim' : ''}}" data-key="{{item.key}}" aria-label="{{t.moveDown}}" bindtap="onMoveDown"><dl-icon name="arrow-down" size="32" color="text-2" theme="{{theme}}" /></view>
+          <view class="icon-btn press" data-key="{{item.key}}" aria-label="{{t.remove}}" bindtap="onRemove"><dl-icon name="close" size="32" color="danger" theme="{{theme}}" /></view>
+        </view>
+        <view class="acts">
+          <button class="btn ghost" disabled="{{locks.reset}}" bindtap="onReset">{{t.reset}}</button>
+        </view>
+      </view>
+
+      <!-- 添加 -->
+      <view class="card">
+        <view class="title">{{t.addTitle}}</view>
+        <view class="hint gap">{{full ? t.fullHint : t.addHint}}</view>
+        <view class="seg">
+          <view class="seg-item press {{tab === item.key ? 'on' : ''}}" wx:for="{{tabs}}" wx:key="key" data-key="{{item.key}}" aria-role="tab" aria-selected="{{tab === item.key}}" bindtap="onPickTab">{{item.name}}</view>
+        </view>
+        <view class="group" wx:for="{{groups}}" wx:key="key" wx:for-item="g">
+          <view class="group-title">{{g.title}}</view>
+          <view class="opts">
+            <view class="chip press {{item.on ? 'active' : ''}}" wx:for="{{g.items}}" wx:key="key" data-key="{{item.key}}" aria-role="checkbox" aria-checked="{{item.on}}" bindtap="onToggleCandidate">{{item.name}}</view>
+          </view>
+        </view>
+        <view class="link-row press" wx:if="{{tab === 'copy'}}" bindtap="onOpenPacks">
+          <text class="link">{{t.morePacks}}</text>
+          <dl-icon name="chevron-right" size="28" color="text-3" theme="{{theme}}" />
+        </view>
+      </view>
+    </block>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

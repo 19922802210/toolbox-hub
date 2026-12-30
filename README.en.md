@@ -12,13 +12,13 @@ A collection of ready-to-use open-source tools by Xiaoding Studio: two WeChat Mi
 - **No keys in the repository.** Configuration goes through committed `config.example.*` templates or in-app settings; real values stay on your machine.
 - **Look first, configure later.** Every module has a demo mode with fictional sample data. Real calls happen only after you configure them.
 
-Most user interfaces are Chinese-first; modules that ship an English UI say so in their own README.
+Every module ships a Chinese / English interface and bilingual documentation.
 
 ## Modules
 
 | Module | Folder | Type | What it does | Status |
 |---|---|---|---|---|
-| All-in-one Toolbox | `miniapp-toolbox/` | WeChat Mini Program | AI chat, image generation and copywriting, plus local utilities and optional industry template packs | Planned |
+| All-in-one Toolbox | [`miniapp-toolbox/`](miniapp-toolbox/) | WeChat Mini Program | AI chat, image generation and copywriting, 19 local tools, optional industry template packs, home personalization | In review |
 | CloudBase AI Mini Program Starter | `cloudbase-miniapp-ai-starter/` | Mini Program template | Clone it, fill in your CloudBase environment ID, and you have a working AI mini program | Planned |
 | Property Office Desk | `property-office-desk/` | Offline web app | Rosters, attendance, archive-box ledger and night checks, with Excel export and A4 printing | Planned |
 | Shift Scheduler | `shift-scheduler/` | Offline web app | Constraint-based rostering that explains which constraints conflict when no schedule exists; Excel export | Planned |
@@ -63,7 +63,7 @@ The quality bar is in [docs/QUALITY.md](docs/QUALITY.md); check failures, saniti
 - **This project does not provide, and will not accept,** API gateways, reverse proxies, access-token forwarding, or anything that repackages mini program quota as an external OpenAI-compatible API.
 - The tokens and image credits gifted by the Mini Program Growth Plan count only for three sources: the mini program base library, cloud functions / CloudBase Run invoked by the mini program, and the CloudBase console. Other sources (for example HTTP API calls with an API key) do not consume the gifted quota; they are billed against your CloudBase plan or fail.
 - Web modules such as the AI Chat Workbench call third-party endpoints with keys you provide. They have nothing to do with the Growth Plan quota; the provider bills you under its own terms.
-- Rules change. The official Tencent Cloud docs are authoritative: [Mini Program Growth Plan](https://docs.cloudbase.net/ai/ai-inspire-plan), [usage guide](https://docs.cloudbase.net/ai/ai-inspire-plan-guide). More detail in [docs/COMPLIANCE.md](docs/COMPLIANCE.md) (Chinese).
+- Rules change. The official Tencent Cloud docs are authoritative: [Mini Program Growth Plan](https://docs.cloudbase.net/ai/ai-inspire-plan), [usage guide](https://docs.cloudbase.net/ai/ai-inspire-plan-guide). More detail in [docs/COMPLIANCE.en.md](docs/COMPLIANCE.en.md).
 
 ## Privacy
 
@@ -98,7 +98,7 @@ The quality bar is in [docs/QUALITY.md](docs/QUALITY.md); check failures, saniti
 
 ## Contributing
 
-Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/CONVENTIONS.md](docs/CONVENTIONS.md), and follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/CONVENTIONS.en.md](docs/CONVENTIONS.en.md), and follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

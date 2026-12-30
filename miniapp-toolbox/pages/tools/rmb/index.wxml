@@ -1,0 +1,35 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="lab">{{t.inputLabel}}</view>
+      <input class="field amount" type="digit" value="{{input}}" maxlength="40" placeholder="{{t.placeholder}}" placeholder-class="ph" aria-label="{{t.inputLabel}}" bindinput="onInput" />
+      <view class="opts">
+        <view class="chip press {{negative ? 'active' : ''}}" aria-role="checkbox" aria-checked="{{negative}}" bindtap="onToggleSign">{{t.negative}}</view>
+        <view class="chip press {{prefix ? 'active' : ''}}" aria-role="checkbox" aria-checked="{{prefix}}" bindtap="onTogglePrefix">{{t.prefix}}</view>
+      </view>
+      <view class="lab">{{t.examples}}</view>
+      <view class="opts">
+        <view class="chip press mono" wx:for="{{examples}}" wx:key="*this" data-value="{{item}}" bindtap="onExample">{{item}}</view>
+      </view>
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+      <view class="hint" wx:if="{{!rows.length && !error}}">{{t.hint}}</view>
+    </view>
+
+    <view class="card" wx:if="{{rows.length}}">
+      <view class="kv" wx:for="{{rows}}" wx:key="key">
+        <view class="kv-k">{{item.label}}</view>
+        <text class="kv-v {{item.big ? 'big' : 'mono'}}" user-select>{{item.value}}</text>
+        <view class="kv-act press" data-value="{{item.value}}" aria-label="{{t.copy}} {{item.label}}" bindtap="onCopyRow">{{t.copy}}</view>
+      </view>
+      <view class="warnbox" wx:if="{{upperError}}">{{upperError}}</view>
+      <view class="acts">
+        <button class="btn" bindtap="onCopy">{{t.copyAll}}</button>
+        <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+      </view>
+    </view>
+    <view class="hint rule">{{t.rule}}</view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

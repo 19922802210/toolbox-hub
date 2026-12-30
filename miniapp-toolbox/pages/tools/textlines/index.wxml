@@ -1,0 +1,33 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="lab">{{t.inputLabel}}</view>
+      <textarea class="field area tall" value="{{input}}" maxlength="-1" show-confirm-bar="{{false}}" placeholder="{{t.placeholder}}" placeholder-class="ph" bindinput="onInput" />
+      <view class="opts">
+        <view class="chip press {{opts[item.key] ? 'active' : ''}}" wx:for="{{switches}}" wx:key="key" data-key="{{item.key}}" bindtap="onToggle">{{item.name}}</view>
+      </view>
+      <view class="opts">
+        <view class="chip press {{opts.sort === item.key ? 'active' : ''}}" wx:for="{{sorts}}" wx:key="key" data-key="{{item.key}}" bindtap="onPickSort">{{item.name}}</view>
+      </view>
+      <view class="hint">{{t.hint}}</view>
+      <view class="acts">
+        <button class="btn" bindtap="onRun">{{t.run}}</button>
+        <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+      </view>
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+    </view>
+
+    <view class="card" wx:if="{{output || note}}">
+      <view class="lab">{{t.result}}</view>
+      <view class="note">{{note}}</view>
+      <text class="out" wx:if="{{output}}" user-select>{{output}}</text>
+      <view class="hint" wx:else>{{t.emptyOut}}</view>
+      <view class="acts">
+        <button class="btn" bindtap="onCopy">{{t.copyResult}}</button>
+      </view>
+    </view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

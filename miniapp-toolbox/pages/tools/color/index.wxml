@@ -1,0 +1,42 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="lab">{{t.inputLabel}}</view>
+      <input class="field mono" value="{{input}}" maxlength="64" placeholder="{{t.placeholder}}" placeholder-class="ph" aria-label="{{t.inputLabel}}" bindinput="onInput" />
+      <view class="lab">{{t.samples}}</view>
+      <view class="opts">
+        <view class="chip press sample mono" wx:for="{{samples}}" wx:key="*this" data-value="{{item}}" bindtap="onSample"><view class="dot" style="background-color: {{item}}" />{{item}}</view>
+      </view>
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+      <view class="hint" wx:if="{{!hex && !error}}">{{t.hint}}</view>
+    </view>
+
+    <view class="card" wx:if="{{hex}}">
+      <view class="swatch" style="background-color: {{hex}}" aria-label="{{t.preview}} {{hex}}">
+        <text class="sw on-white">{{t.sampleWhite}}</text>
+        <text class="sw on-black">{{t.sampleBlack}}</text>
+      </view>
+      <view class="kv" wx:for="{{rows}}" wx:key="key">
+        <view class="kv-k">{{item.label}}</view>
+        <text class="kv-v mono" user-select>{{item.value}}</text>
+        <view class="kv-act press" data-value="{{item.value}}" aria-label="{{t.copy}} {{item.label}}" bindtap="onCopyRow">{{t.copy}}</view>
+      </view>
+      <view class="lab gap">{{t.contrastTitle}}</view>
+      <view class="kv" wx:for="{{contrast}}" wx:key="key">
+        <view class="kv-k">{{item.label}}</view>
+        <view class="kv-v mono">{{item.ratio}}</view>
+        <text class="level {{item.pass ? 'pass' : 'fail'}}">{{item.level}}</text>
+      </view>
+      <view class="note">{{better}}</view>
+      <view class="warnbox" wx:if="{{note}}">{{note}}</view>
+      <view class="hint gap">{{t.wcagHint}}</view>
+      <view class="acts">
+        <button class="btn" bindtap="onCopy">{{t.copyAll}}</button>
+        <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+      </view>
+    </view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

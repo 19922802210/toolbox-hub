@@ -1,0 +1,4 @@
+<view class="skeleton theme-{{theme}}">
+  <view class="block shimmer" wx:if="{{image}}" style="padding-top:{{pad}}%" />
+  <view class="line shimmer" wx:for="{{list}}" wx:key="*this" />
+</view>

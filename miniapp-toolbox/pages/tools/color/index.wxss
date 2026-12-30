@@ -1,0 +1,53 @@
+/* 颜色转换 */
+@import '../tools.wxss';
+.sample {
+  align-items: center;
+}
+.dot {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+}
+.swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 220rpx;
+  padding: 0 32rpx;
+  margin-bottom: 12rpx;
+  border-radius: 20rpx;
+  border: 1px solid var(--border);
+}
+/* 色块上的示例文字固定用纯白和纯黑：对比度就是按这两个颜色算的，不能跟着主题变 */
+.sw {
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.sw.on-white {
+  color: #ffffff;
+}
+.sw.on-black {
+  color: #000000;
+}
+.gap {
+  margin-top: 20rpx;
+}
+.level {
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  border: 1px solid var(--border);
+}
+.level.pass {
+  color: var(--success);
+  border-color: var(--success);
+}
+.level.fail {
+  color: var(--warn);
+  border-color: var(--warn);
+}

@@ -1,0 +1,34 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="lab">{{t.fromLabel}}</view>
+      <view class="opts">
+        <view class="chip press {{from === item.base ? 'active' : ''}}" wx:for="{{bases}}" wx:key="base" data-base="{{item.base}}" aria-role="radio" aria-checked="{{from === item.base}}" bindtap="onPickFrom">{{item.name}}</view>
+      </view>
+      <view class="lab">{{t.inputLabel}}</view>
+      <input class="field mono" value="{{input}}" maxlength="1200" placeholder="{{placeholder}}" placeholder-class="ph" aria-label="{{t.inputLabel}}" bindinput="onInput" />
+      <view class="opts">
+        <view class="chip press {{upper ? 'active' : ''}}" aria-role="checkbox" aria-checked="{{upper}}" bindtap="onToggleUpper">{{t.upper}}</view>
+      </view>
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+      <view class="hint" wx:if="{{!rows.length && !error}}">{{t.hint}}</view>
+    </view>
+
+    <view class="card" wx:if="{{rows.length}}">
+      <view class="kv" wx:for="{{rows}}" wx:key="base">
+        <view class="kv-k">{{item.label}}</view>
+        <text class="kv-v mono" user-select>{{item.value}}</text>
+        <view class="kv-act press" data-value="{{item.value}}" aria-label="{{t.copy}} {{item.label}}" bindtap="onCopyRow">{{t.copy}}</view>
+      </view>
+      <view class="hint gap">{{bitsText}}</view>
+      <view class="acts">
+        <button class="btn" bindtap="onCopy">{{t.copyAll}}</button>
+        <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+      </view>
+    </view>
+    <view class="hint foot">{{t.foot}}</view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>
