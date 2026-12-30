@@ -27,6 +27,8 @@ Built for mall security teams, office-building and residential property offices,
 
 Printing (renders of the A4 landscape PDF): [roster](docs/screenshots/print-schedule-a4.png) · [night checks](docs/screenshots/print-inspection-a4.png) · [print preview](docs/screenshots/print-preview-schedule.png); also [setup wizard](docs/screenshots/wizard-desktop-light.png) · [settings](docs/screenshots/settings-desktop-light.png) · [English UI](docs/screenshots/schedule-desktop-en.png). Screenshots come from headless Chromium.
 
+The colors come from the repository design system, [`design-system`](../design-system/README.en.md) (warm grey background with orange accents, light and dark). This module requires 4.5:1 contrast for all text (`test/contrast.test.js`), so the primary color is the design system's text-safe orange. `npm run test:e2e` checks that every button on 37 views has a click handler, so there are no dead buttons.
+
 ## Quick start
 
 1. Download the repository (`git clone`, or **Code → Download ZIP** on GitHub) and open `property-office-desk/`.
