@@ -36,7 +36,12 @@ Double-click `design-system/gallery/index.html`. Use the controls at the top rig
 
 ### Use it in a web module
 
-1. Copy the four files under `web/` into the module's `vendor/dl-ui/` (a sync script is on the roadmap): `dl-tokens.css`, `dl-ui.css`, `dl-icons.css`, `dl-ui.js`.
+1. Copy the outputs into the module's `vendor/dl-ui/`:
+
+   ```bash
+   node design-system/scripts/sync.js web <module-dir>          # copies dl-tokens.css, dl-ui.css, dl-icons.css, dl-ui.js, license, VERSION
+   node design-system/scripts/sync.js web <module-dir> --check  # only verify they are current (can go into the module's npm test)
+   ```
 2. In `index.html`, load the design system first, then the module's own styles:
 
    ```html
@@ -62,7 +67,12 @@ All base styles are wrapped in `:where()` (zero specificity), so module styles o
 
 ### Use it in a mini program
 
-See [`miniprogram/README.md`](miniprogram/README.md): copy `styles/`, `utils/`, `behaviors/`, `components/` and `theme.json`, import the two stylesheets in `app.wxss`, then add `behaviors: [dlTheme]` and `<page-meta page-style="{{dlThemeStyle}}" />` to each page.
+```bash
+node design-system/scripts/sync.js mp <mini-program-root>                               # all components
+node design-system/scripts/sync.js mp <mini-program-root> --components dl-empty,dl-toast  # some components (dependencies included)
+```
+
+Then import the two stylesheets in `app.wxss` and add `behaviors: [dlTheme]` plus `<page-meta page-style="{{dlThemeStyle}}" />` to each page; see [`miniprogram/README.md`](miniprogram/README.md). `theme.json` is not overwritten unless you pass `--theme-json`.
 
 ### Change the tokens
 
@@ -89,19 +99,18 @@ node design-system/scripts/build.js --check  # only verify outputs are fresh and
 
 ## Roadmap
 
-- `scripts/sync.js`: sync outputs into each module's `vendor/dl-ui/` with one command.
 - Bring each module onto the design system, with screenshots and a dead-button audit.
 
 ## Known issues
 
-- White text on the dark-theme primary button is 3.02:1, which meets the 3:1 bar for UI components and large text only (see [D-02](docs/DECISIONS.md)).
+- White text on the dark-theme primary button is 3.02:1 (danger button 3.37:1), which meets the 3:1 bar for UI components and large text only (see [D-02](docs/DECISIONS.md)).
 - `dl-icons.css` is about 150 KB (227 icons). Size-sensitive modules can drop unused icon classes.
 
 ## Test results
 
 | Verified | Simulated | Not verified |
 |---|---|---|
-| `npm test`, 25 tests: outputs match the tokens, all 32 contrast pairs pass, icon paths are structurally valid, every icon name used in code exists, `dl-ui.js` pure functions, mini program pages and components are complete, every event binding has a handler, every component event is triggered, component styles use class selectors only, old component APIs stay compatible; ESLint, Prettier and the sanitization scan pass; headless Chromium opened the gallery over `file://` at 1280 and 390 wide, light and dark, with no console errors | The demo mini program's 5 pages rendered, clicked through and captured in wx-preview (light / dark) | WeChat DevTools and real devices; Safari, Firefox and real mobile browsers; screen reader output |
+| `npm test`, 30 tests: outputs match the tokens, all 32 contrast pairs pass, icon paths are structurally valid, every icon name used in code exists, `dl-ui.js` pure functions, mini program pages and components are complete, every event binding has a handler, every component event is triggered, component styles use class selectors only, old component APIs stay compatible, the sync script (copy, `--check`, dependency closure, exit code 2 on bad arguments); ESLint, Prettier and the sanitization scan pass; headless Chromium opened the gallery over `file://` at 1280 and 390 wide, light and dark, with no console errors | The demo mini program's 5 pages rendered, clicked through and captured in wx-preview (light / dark) | WeChat DevTools and real devices; Safari, Firefox and real mobile browsers; screen reader output |
 
 ## Third-party
 

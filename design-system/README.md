@@ -36,7 +36,12 @@
 
 ### 网页模块接入
 
-1. 把 `web/` 下的四个文件复制进模块的 `vendor/dl-ui/`（以后用同步脚本，见路线图）：`dl-tokens.css`、`dl-ui.css`、`dl-icons.css`、`dl-ui.js`。
+1. 把产物复制进模块的 `vendor/dl-ui/`：
+
+   ```bash
+   node design-system/scripts/sync.js web <模块目录>          # 复制 dl-tokens.css、dl-ui.css、dl-icons.css、dl-ui.js、许可证、VERSION
+   node design-system/scripts/sync.js web <模块目录> --check  # 只检查是否最新（可以放进模块的 npm test）
+   ```
 2. 在 `index.html` 里先引设计系统，再引模块自己的样式：
 
    ```html
@@ -62,7 +67,12 @@
 
 ### 小程序接入
 
-见 [`miniprogram/README.md`](miniprogram/README.md)：复制 `styles/`、`utils/`、`behaviors/`、`components/`、`theme.json`，`app.wxss` 引入两份样式，页面加 `behaviors: [dlTheme]` 和 `<page-meta page-style="{{dlThemeStyle}}" />`。
+```bash
+node design-system/scripts/sync.js mp <小程序根目录>                          # 全部组件
+node design-system/scripts/sync.js mp <小程序根目录> --components dl-empty,dl-toast   # 只要部分组件（依赖自动带上）
+```
+
+然后 `app.wxss` 引入两份样式，页面加 `behaviors: [dlTheme]` 和 `<page-meta page-style="{{dlThemeStyle}}" />`，详见 [`miniprogram/README.md`](miniprogram/README.md)。`theme.json` 默认不覆盖，需要时加 `--theme-json`。
 
 ### 改令牌
 
@@ -77,7 +87,7 @@ node design-system/scripts/build.js --check  # 只检查产物是否过期、对
 design-system/
 ├── tokens.js            设计令牌（唯一来源）
 ├── icons.js             图标源（Phosphor 子集，scripts/icons-pick.js 生成）
-├── scripts/             build.js 构建、icons-pick.js 挑图标
+├── scripts/             build.js 构建、sync.js 同步进模块、icons-pick.js 挑图标
 ├── web/                 网页产物：dl-tokens.css、dl-icons.css（生成），dl-ui.css、dl-ui.js（手写）
 ├── miniprogram/         小程序组件库 + 示例小程序（可直接导入开发者工具）
 ├── gallery/             组件展示页
@@ -104,19 +114,18 @@ design-system/
 
 ## 路线图
 
-- `scripts/sync.js`：一条命令把产物同步进各模块的 `vendor/dl-ui/`。
 - 逐个模块接入设计系统、补截图和无假按钮检查记录。
 
 ## 已知问题
 
-- 深色主按钮白字对比度 3.02:1，只满足界面元素和大号文字的 3:1（取舍见 [D-02](docs/DECISIONS.md)）。
+- 深色主按钮白字对比度 3.02:1、深色危险按钮 3.37:1，只满足界面元素和大号文字的 3:1（取舍见 [D-02](docs/DECISIONS.md)）。
 - `dl-icons.css` 约 150KB（227 个图标）；对体积敏感的模块可以删掉用不到的图标类。
 
 ## 自测结果
 
 | 已验证 | 模拟验证 | 未验证 |
 |---|---|---|
-| `npm test` 25 项：令牌产物与源一致、32 组对比度全部达标、图标路径结构正确、代码里引用的图标名都存在、`dl-ui.js` 纯函数、小程序页面与组件文件齐全、事件绑定都有方法、组件事件都有 `triggerEvent`、组件样式只用类选择器、旧组件接口兼容；ESLint、Prettier、脱敏扫描通过；Chromium 无头浏览器以 `file://` 打开展示页，1280 / 390 宽、浅色 / 深色截图，控制台无报错 | 示例小程序 5 个页面在 wx-preview 里渲染、点击、截图（浅色 / 深色） | 微信开发者工具与真机；Safari、Firefox 与真机浏览器的外观；屏幕阅读器朗读效果 |
+| `npm test` 30 项：令牌产物与源一致、32 组对比度全部达标、图标路径结构正确、代码里引用的图标名都存在、`dl-ui.js` 纯函数、小程序页面与组件文件齐全、事件绑定都有方法、组件事件都有 `triggerEvent`、组件样式只用类选择器、旧组件接口兼容、同步脚本（复制、`--check`、依赖自动带上、参数错误退出码 2）；ESLint、Prettier、脱敏扫描通过；Chromium 无头浏览器以 `file://` 打开展示页，1280 / 390 宽、浅色 / 深色截图，控制台无报错 | 示例小程序 5 个页面在 wx-preview 里渲染、点击、截图（浅色 / 深色） | 微信开发者工具与真机；Safari、Firefox 与真机浏览器的外观；屏幕阅读器朗读效果 |
 
 ## 第三方
 

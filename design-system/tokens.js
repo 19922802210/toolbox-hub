@@ -90,7 +90,7 @@ const color = {
   warning: ['#E09B00', '#F2B53A'],
   'warning-soft': ['#FFF5D9', '#33290F'],
   'warning-text': ['#8C6000', '#F5C462'],
-  danger: ['#E2383E', '#FF5C61'],
+  danger: ['#E2383E', '#F2555A'],
   'danger-soft': ['#FDECEC', '#3A1D1E'],
   'danger-text': ['#BC2328', '#FF8589'],
   info: ['#2F7BF5', '#5A9BFF'],
@@ -289,6 +289,7 @@ const contrastRules = [
   ['danger-text', 'danger-soft', 4.5, '错误标签 AA'],
   ['info-text', 'info-soft', 4.5, '信息标签 AA'],
   ['danger', 'bg-card', 3, '危险图标 / 描边'],
+  ['text-on-primary', 'danger', 3, '危险按钮白字（同主按钮标准）'],
   ['text-inverse', 'bg-inverse', 7, 'toast 文字']
 ];
 

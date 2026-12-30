@@ -38,7 +38,7 @@
 | `--c-warning` | `#E09B00` | `#F2B53A` |
 | `--c-warning-soft` | `#FFF5D9` | `#33290F` |
 | `--c-warning-text` | `#8C6000` | `#F5C462` |
-| `--c-danger` | `#E2383E` | `#FF5C61` |
+| `--c-danger` | `#E2383E` | `#F2555A` |
 | `--c-danger-soft` | `#FDECEC` | `#3A1D1E` |
 | `--c-danger-text` | `#BC2328` | `#FF8589` |
 | `--c-info` | `#2F7BF5` | `#5A9BFF` |
@@ -229,7 +229,9 @@
 | `info-text` | `info-soft` | 浅色 | 5.25 | 4.5 | 通过 | 信息标签 AA |
 | `info-text` | `info-soft` | 深色 | 7.34 | 4.5 | 通过 | 信息标签 AA |
 | `danger` | `bg-card` | 浅色 | 4.31 | 3 | 通过 | 危险图标 / 描边 |
-| `danger` | `bg-card` | 深色 | 5.79 | 3 | 通过 | 危险图标 / 描边 |
+| `danger` | `bg-card` | 深色 | 5.18 | 3 | 通过 | 危险图标 / 描边 |
+| `text-on-primary` | `danger` | 浅色 | 4.31 | 3 | 通过 | 危险按钮白字（同主按钮标准） |
+| `text-on-primary` | `danger` | 深色 | 3.37 | 3 | 通过 | 危险按钮白字（同主按钮标准） |
 | `text-inverse` | `bg-inverse` | 浅色 | 17.29 | 7 | 通过 | toast 文字 |
 | `text-inverse` | `bg-inverse` | 深色 | 14.99 | 7 | 通过 | toast 文字 |
 
