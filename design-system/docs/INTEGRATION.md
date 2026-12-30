@@ -2,6 +2,14 @@
 
 给各模块的作者（以及界面线自己）用的操作清单。每一步都能单独提交、单独回退。
 
+先体检，看还差哪几步（只读，不改文件；有「✗」时退出码 1，可以放进模块的检查脚本）：
+
+```bash
+node design-system/scripts/doctor.js <模块目录>
+```
+
+小程序检查组件库是否同步且最新、`app.wxss` 是否引入 `dl-tokens.wxss`、`darkmode`、原生导航栏和窗口颜色、自定义 tabBar；网页检查 `vendor/dl-ui/` 是否最新、样式引入顺序、适配层位置、`dl-ui.js` 与 `DlUI.theme.init()`、CSP 的 `img-src` 是否允许 `data:`（图标要用）。写死的颜色、没接主题行为的页面作为提示列出。
+
 ## 小程序模块（以 dinglaoban-toolbox 系列为例）
 
 在 dinglaoban-toolbox 小程序模板的本地副本上完整走过一遍（见下方「验证记录」）。

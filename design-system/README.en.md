@@ -65,6 +65,14 @@ Double-click `design-system/gallery/index.html`. Use the controls at the top rig
 
 All base styles are wrapped in `:where()` (zero specificity), so module styles override them without `!important`.
 
+### Integration doctor
+
+```bash
+node design-system/scripts/doctor.js <module-dir>   # lists what is still missing for a module to use the design system; read-only
+```
+
+The rules and the steps behind each item are in the [integration guide](docs/INTEGRATION.md) (Chinese).
+
 ### Use it in a mini program
 
 ```bash
@@ -130,7 +138,7 @@ The 1280×640 social preview required by `docs/repo-settings.md`: [`docs/social-
 
 | Verified | Simulated | Not verified |
 |---|---|---|
-| `npm test`, 48 tests: outputs match the tokens, all 36 contrast pairs pass, icon paths are structurally valid, every icon name used in code exists, `dl-ui.js` pure functions, mini program pages and components are complete, every event binding has a handler, every component event is triggered, component styles use class selectors only, every component animation has a reduced-motion override, old component APIs stay compatible, the tab bar falls back to the outline icon when no fill icon exists, when the theme behavior calls `onDlThemeChange`, the sparkline helper (coordinates, base64, color and size filtering), the sync script (copy, `--check`, dependency closure, component name validation, exit code 2 on bad arguments), web and mini program sparklines draw the same line, every gallery string has an English translation, the screenshot script covers every screenshot the README uses; ESLint, Prettier and the sanitization scan pass; headless Chromium opened the gallery over `file://` at 1280 and 390 wide, light and dark, with no console errors | `npm run test:e2e`: 55 gallery buttons clicked at 1280 and 360 wide (the 200+ icon tiles behave the same, so the first 6 are sampled), 0 without a reaction, 0 errors; demo mini program's 6 pages audited (116 tappable elements), 0 missing handlers, 0 exceptions; wx-preview screenshots in light / dark | WeChat DevTools and real devices; Safari, Firefox and real mobile browsers; screen reader output (item-by-item list in [DEVICE-CHECKLIST.md](docs/DEVICE-CHECKLIST.md)) |
+| `npm test`, 52 tests: outputs match the tokens, all 36 contrast pairs pass, icon paths are structurally valid, every icon name used in code exists, `dl-ui.js` pure functions, mini program pages and components are complete, every event binding has a handler, every component event is triggered, component styles use class selectors only, every component animation has a reduced-motion override, old component APIs stay compatible, the tab bar falls back to the outline icon when no fill icon exists, when the theme behavior calls `onDlThemeChange`, the sparkline helper (coordinates, base64, color and size filtering), the sync script (copy, `--check`, dependency closure, component name validation, exit code 2 on bad arguments), web and mini program sparklines draw the same line, every gallery string has an English translation, the screenshot script covers every screenshot the README uses, the integration doctor (not integrated / fully integrated / adapter mode / bad arguments); ESLint, Prettier and the sanitization scan pass; headless Chromium opened the gallery over `file://` at 1280 and 390 wide, light and dark, with no console errors | `npm run test:e2e`: 55 gallery buttons clicked at 1280 and 360 wide (the 200+ icon tiles behave the same, so the first 6 are sampled), 0 without a reaction, 0 errors; demo mini program's 6 pages audited (116 tappable elements), 0 missing handlers, 0 exceptions; wx-preview screenshots in light / dark | WeChat DevTools and real devices; Safari, Firefox and real mobile browsers; screen reader output (item-by-item list in [DEVICE-CHECKLIST.md](docs/DEVICE-CHECKLIST.md)) |
 
 ## Third-party
 
