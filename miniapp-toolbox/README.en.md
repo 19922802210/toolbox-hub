@@ -2,7 +2,7 @@
 
 English | [简体中文](README.md)
 
-All-in-one Toolbox is a **ready-to-use native WeChat mini program**: 19 offline tools, 26 copy templates, AI chat and image generation out of the box. Turn on the template packs for your line of work and pin the tools you use most to the home screen. An optional, experimental **phase-2 cloud sync** (off by default, deployed manually) keeps chats, favorites and settings in step across devices; see [Phase 2: cloud sync](#phase-2-cloud-sync-experimental-optional).
+All-in-one Toolbox is a **ready-to-use native WeChat mini program**: 19 offline tools, 26 copy templates, AI chat and image generation out of the box. Turn on the template packs for your line of work and pin the tools you use most to the home screen.
 
 It shares its base code (page framework, AI service, dated model list, storage, backup, demo mode, Chinese/English UI) with the open-source template [cloudbase-miniapp-ai-starter](../cloudbase-miniapp-ai-starter/) in the same repository. The differences:
 
