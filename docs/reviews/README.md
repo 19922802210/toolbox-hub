@@ -5,7 +5,7 @@
 | 编号 | 对象 | 分支 / PR | 报告 | 状态 |
 |---|---|---|---|---|
 | 0 | 仓库开源底座 | `hub/00-foundation` / #1 | [00-foundation.md](00-foundation.md) | 已审查，修复在 `core-quality` |
-| UI | 界面线：设计系统、小程序预览器 | `ui-polish` / #2 | [ui-polish.md](ui-polish.md) | 已审查，`serve.js` 补丁与建议在 PR #2 评论 |
+| UI | 界面线：设计系统、小程序预览器 | `ui-polish` / #2 | [ui-polish.md](ui-polish.md) | 两轮审查：U-01～U-10 已修复并复查；U-11、U-12 待界面线处理 |
 
 ## 故障复盘
 
