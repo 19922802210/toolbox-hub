@@ -71,7 +71,7 @@ Then:
 
    Tab pages add `dl-page--tab` to leave room for the floating tab bar and call `require('../../utils/dl-ui').selectTab(this, index)` in `onShow`.
 
-Existing pages that use the dinglaoban-toolbox variable names (`--bg`, `--card`, `--text`, `--primary` …) get the new palette without code changes, thanks to the aliases in `dl-tokens.wxss`.
+Existing pages that use the earlier All-in-One Toolbox variable names (`--bg`, `--card`, `--text`, `--primary` …) get the new palette without code changes, thanks to the aliases in `dl-tokens.wxss`.
 
 ## Components
 
@@ -96,7 +96,7 @@ Existing pages that use the dinglaoban-toolbox variable names (`--bg`, `--card`,
 | `dl-tabbar` | Floating bottom tabs (for `custom-tab-bar`) | `list`, `selected` | `change`, `reselect` |
 | `dl-demo-banner` | Demo-mode bar | `show` (reads `globalData.demo` by default), `text`, `url`, `action-text` | `action` |
 
-`dl-empty`, `dl-error`, `dl-loading`, `dl-toast`, `dl-skeleton`, `dl-menu` and `dl-icon` keep the property, method and event names of the dinglaoban-toolbox components, so they can be swapped in directly. Built-in labels (OK / Cancel / Retry …) switch language with `require('utils/dl-ui').setLocale('en' | 'zh')`.
+`dl-empty`, `dl-error`, `dl-loading`, `dl-toast`, `dl-skeleton`, `dl-menu` and `dl-icon` keep the property, method and event names of the earlier All-in-One Toolbox components, so they can be swapped in directly. Built-in labels (OK / Cancel / Retry …) switch language with `require('utils/dl-ui').setLocale('en' | 'zh')`.
 
 ## Sparklines
 

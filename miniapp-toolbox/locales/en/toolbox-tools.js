@@ -1,4 +1,4 @@
-// English strings: the 8 local tools added by the All-in-one Toolbox (names and descriptions merge into the tools section)
+// English strings: the 8 local tools added by the All-in-One Toolbox (names and descriptions merge into the tools section)
 module.exports = {
   tools: {
     rmb: { name: 'RMB in words', desc: 'Chinese amount & commas' },

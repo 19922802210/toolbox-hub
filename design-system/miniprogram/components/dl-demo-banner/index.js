@@ -2,7 +2,7 @@
 /**
  * 演示模式提示条：<dl-demo-banner url="/pages/setup/index" />
  * show 不填时读 getApp().globalData.demo；填了 url 或 action-text 才显示右侧入口（不留点了没反应的入口）。
- * 兼容 dinglaoban-toolbox 的 demo-banner（同样按 globalData.demo 自动显示）。
+ * 兼容旧版综合工具箱的 demo-banner（同样按 globalData.demo 自动显示）。
  */
 const ui = require('../../utils/dl-ui');
 

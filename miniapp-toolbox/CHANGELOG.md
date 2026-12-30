@@ -26,7 +26,7 @@
 - 通过仓库更严格的 ESLint 规则（不抛字面量、循环条件可变）。/ Passes the stricter repository ESLint rules.
 - 新增中英文设计文档与 README 截图（近似渲染）。/ English design docs and README screenshots (approximate renderings).
 
-「综合工具箱」首个版本 / First release of All-in-one Toolbox.
+「综合工具箱」首个版本 / First release of All-in-One Toolbox.
 
 ### 新增 / Added
 
@@ -40,7 +40,7 @@
 
 ### 变更 / Changed
 
-- 品牌：小程序显示名「综合工具箱 / All-in-one Toolbox」，`project.config.json` 的 `projectname` 为 `miniapp-toolbox`，`appid` 为游客模式 `touristappid`，关于页增加品牌卡片；备份标识改为 `miniapp-toolbox`，导出文件名 `toolbox-backup-<时间>.json`。
+- 品牌：小程序显示名「综合工具箱 / All-in-One Toolbox」，`project.config.json` 的 `projectname` 为 `miniapp-toolbox`，`appid` 为游客模式 `touristappid`，关于页增加品牌卡片；备份标识改为 `miniapp-toolbox`，导出文件名 `toolbox-backup-<时间>.json`。
 - 模块不再自带 LICENSE、CONTRIBUTING、`.github/`、ESLint 配置和 `package-lock.json`，统一使用仓库根的文件与配置；为通过根 ESLint 配置，把 4 处只赋值一次的 `let` 改为 `const`（不影响逻辑）。
 
 ### 已知问题 / Known issues

@@ -530,7 +530,7 @@
   'export.compare.chars': '输出字数',
   'export.compare.colMeta': '参数：{params} · 评分：{rating}',
   'export.compare.note': '首字 = 从发出请求到收到第一个字的时间；带「≈」的用量是估算值；统计取每栏最近一次回复。',
-  'export.footer': '由 AI 聊天工作台（dinglaoban-hub / ai-chat-workbench）导出，不含任何 Key。',
+  'export.footer': '由 AI 聊天工作台（工具箱中枢 / ai-chat-workbench）导出，不含任何 Key。',
 
   'demo.group': '演示模型（本地预置回复）',
   'demo.model.fast': '演示 · 快速',

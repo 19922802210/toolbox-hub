@@ -1,6 +1,6 @@
 /* global wx, getCurrentPages */
 /**
- * 丁老板设计系统 · 小程序工具：主题、内置文案、提示。
+ * 工具箱中枢设计系统 · 小程序工具：主题、内置文案、提示。
  *
  *   const ui = require('../../utils/dl-ui');
  *   ui.setThemePref('dark')      // system / light / dark，会保存并通知所有页面和组件

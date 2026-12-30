@@ -8,7 +8,7 @@
     "pages/detail/index"
   ],
   "window": {
-    "navigationBarTitleText": "丁老板设计系统",
+    "navigationBarTitleText": "工具箱中枢设计系统",
     "navigationBarBackgroundColor": "@navBg",
     "navigationBarTextStyle": "@navText",
     "backgroundColor": "@bg",
