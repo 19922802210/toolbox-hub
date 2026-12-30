@@ -142,6 +142,8 @@
 cd mall-tycoon
 npm test                          # 单测，零依赖（约 2 秒）
 npm run test:e2e                  # 浏览器冒烟测试，并重新生成 docs/screenshots/
+
+界面配色取自仓库的设计系统 [`design-system`](../design-system/README.md)（暖灰底、橙色点缀，深浅两套，色值在 `css/app.css` 开头），图标也换成了设计系统的品牌橙。文字和按钮的对比度都在 4.5:1 以上。
 node tools/balance.js --games 200 # 平衡模拟：4 种策略 × 200 局（约 5 秒）
 node tools/docs.js --write        # 改了数值后，重新生成文档里的表格
 ```
