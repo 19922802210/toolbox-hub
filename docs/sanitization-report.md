@@ -1,8 +1,9 @@
-# 脱敏自查报告
+# 脱敏自查报告 / Sanitization report
 
 每个 PR 合并前都会重新跑一遍，结果追加在下面。命中内容在报告里一律掩码，不写出真实值。
+The scan runs again before every PR is merged and results are appended below. Hits are always masked; real values are never written here.
 
-## 怎么查
+## 怎么查 / How to run
 
 ```bash
 npm run sanitize                                     # 规则扫描（CI 也会跑）
@@ -14,15 +15,18 @@ node scripts/sanitize-scan.js --deny-file <私有词表>  # 加上私有精确�
 - 私有词表：真实环境 ID、小程序原始 ID、账号名、邮箱等精确词，保存在仓库之外，不提交；二进制文件和第三方压缩文件也会查这张表。
 - 第三方原文（`package-lock.json`、`lib/*.min.js` 等）只查私有词表，登记在 `.sanitize-allow.json`。
 
-## 记录
+English: the scan covers every file that would be committed (tracked files plus new files not ignored by `.gitignore`). Rules cover mini program original IDs, AppIDs, environment-ID shapes, common API keys and tokens, private keys, JWTs, password / token assignments, phone numbers, ID numbers (checksum-validated), non-reserved email domains and local user paths (`--list-rules` prints them). A private exact-match word list (real IDs, account names) is kept outside the repository and is also applied to binary and vendored files.
 
-### 2026-12-30 · 开源底座（`hub/00-foundation`）
+## 记录 / Log
 
-| 项 | 结果 |
+### 2026-12-30 · 开源底座 / Foundation（`hub/00-foundation`）
+
+| 项 / Item | 结果 / Result |
 |---|---|
-| 规则扫描 | 31 个文件，0 命中 |
-| 私有词表（7 个词：环境 ID 片段、原始 ID、账号名、邮箱前缀、本地路径） | 0 命中 |
-| 登记放过 | 0 处 |
-| 仅查词表的文件 | `package-lock.json` |
+| 规则扫描 / Rule scan | 0 命中 / 0 hits |
+| 私有词表（7 个词：环境 ID 片段、原始 ID、账号名、邮箱前缀、本地路径）/ Private word list (7 entries) | 0 命中 / 0 hits |
+| 登记放过 / Allow-listed | 0 |
+| 仅查词表的文件 / Word-list only | `package-lock.json` |
 
 仓库外的问题（不在文件内容里，需要所有者决定）：仓库首个提交由 GitHub 网页创建，提交作者信息是创建者账号的邮箱；账号用户名本身形似手机号。处理建议见 [repo-settings.md](repo-settings.md) 的「公开前检查清单」。
+Outside the file contents (owner's decision): the first commit, created on the GitHub website, carries the creator account's email in its author metadata, and the account name itself looks like a phone number. See the pre-publication checklist in [repo-settings.en.md](repo-settings.en.md).

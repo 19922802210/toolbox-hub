@@ -48,6 +48,7 @@
 - 纯逻辑和界面分开写，纯逻辑必须有 `node:test` 单测。
 - 网页模块不引入构建步骤，不加载 CDN；确实需要第三方库时，把库文件和许可证一起放进模块的 `lib/`，并在 README 写明名称、版本、用途、许可证、来源。
 - 更细的约定见 [docs/CONVENTIONS.md](docs/CONVENTIONS.md)。
+- 文档中英双语（分两份或中英对照），界面文案提供中英切换。
 
 ## 脱敏与示例数据
 
@@ -71,7 +72,8 @@
 - **Issues:** search first, use the bug or feature template, and never paste keys, AppIDs, CloudBase environment IDs, phone numbers, real names or private chat logs. Report vulnerabilities privately per [SECURITY.md](SECURITY.md).
 - **Pull requests:** branch from `main` (`type/module-short-name`), keep one change per PR, run `npm ci && npm run check` at the repository root, and fill in the PR template (what changed, how it was tested, what was not tested, redacted screenshots).
 - **Commits:** [Conventional Commits](https://www.conventionalcommits.org/), e.g. `fix(patrol-pwa): keep photos when import fails`.
-- **Style:** Prettier and ESLint configs live at the root. Comments are in Chinese. Keep pure logic separate from UI and cover it with `node:test`. Web modules have no build step and load nothing from CDNs; vendored libraries go into the module's `lib/` with their license and are listed in its README. Details in [docs/CONVENTIONS.md](docs/CONVENTIONS.md).
+- **Style:** Prettier and ESLint configs live at the root. Comments are in Chinese. Keep pure logic separate from UI and cover it with `node:test`. Web modules have no build step and load nothing from CDNs; vendored libraries go into the module's `lib/` with their license and are listed in its README. Details in [docs/CONVENTIONS.en.md](docs/CONVENTIONS.en.md).
 - **Sample data:** fictional only. `npm run sanitize` must pass.
-- **Compliance:** no gateways, reverse proxies, token forwarding or quota repackaging. See [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
+- **Compliance:** no gateways, reverse proxies, token forwarding or quota repackaging. See [docs/COMPLIANCE.en.md](docs/COMPLIANCE.en.md).
+- **Bilingual:** docs come in Chinese and English (two files or side by side), and user-facing UI text has a zh / en switch.
 - **License:** contributions are accepted under the [MIT License](LICENSE).

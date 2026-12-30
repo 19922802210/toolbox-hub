@@ -19,7 +19,8 @@ const miniprogram = {
   getDate: 'readonly'
 };
 
-const MINIAPPS = ['miniapp-toolbox', 'cloudbase-miniapp-ai-starter'];
+// 小程序目录（含预览工具的示例小程序）
+const MINIAPPS = ['miniapp-toolbox', 'cloudbase-miniapp-ai-starter', 'tools/miniapp-preview/examples/demo-miniapp'];
 
 module.exports = [
   {

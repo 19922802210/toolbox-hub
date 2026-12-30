@@ -349,8 +349,9 @@ function main() {
   } else {
     for (const f of result.findings) console.log(`${f.file}:${f.line}  [${f.rule}] ${f.desc}  ${f.snippet}`);
     console.log(
-      `\n脱敏扫描：${result.scanned} 个文件，命中 ${result.findings.length} 处，已登记放过 ${result.allowed} 处，` +
-        `仅查词表 ${result.skipped.length} 个${args.denyFile ? '，已启用私有词表' : '，未启用私有词表'}。`
+      `\n脱敏扫描 / Sanitization scan: ${result.scanned} 个文件 files, 命中 hits ${result.findings.length}, ` +
+        `已登记放过 allow-listed ${result.allowed}, 仅查词表 word-list only ${result.skipped.length}, ` +
+        `${args.denyFile ? '已启用私有词表 / private word list on' : '未启用私有词表 / private word list off'}`
     );
     if (result.skipped.length) result.skipped.forEach((s) => console.log('  - ' + s));
   }

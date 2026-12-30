@@ -6,7 +6,8 @@
   "arrowParens": "always",
   "endOfLine": "lf",
   "overrides": [
-    { "files": "*.wxss", "options": { "parser": "css" } },
+    { "files": "*.wxss", "options": { "parser": "css", "singleQuote": false } },
+    { "files": "*.css", "options": { "singleQuote": false } },
     { "files": "*.webmanifest", "options": { "parser": "json" } }
   ]
 }

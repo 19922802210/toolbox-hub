@@ -57,7 +57,7 @@ function main() {
     projects = projects.filter((p) => only.includes(p));
   }
   if (!projects.length) {
-    console.log('没有发现带测试的子项目。');
+    console.log('没有发现带测试的子项目。/ No module with tests found.');
     return 0;
   }
 
@@ -74,10 +74,14 @@ function main() {
     results.push({ project: p, ok: r.status === 0, seconds: ((Date.now() - started) / 1000).toFixed(1) });
   }
 
-  console.log('\n=== 汇总 ===');
-  for (const r of results) console.log(`${r.ok ? '通过' : '失败'}  ${r.project}  (${r.seconds}s)`);
+  console.log('\n=== 汇总 / Summary ===');
+  for (const r of results) console.log(`${r.ok ? '通过 / passed' : '失败 / FAILED'}  ${r.project}  (${r.seconds}s)`);
   const failed = results.filter((r) => !r.ok);
-  console.log(failed.length ? `\n${failed.length} 个子项目测试失败。` : `\n全部 ${results.length} 个子项目测试通过。`);
+  console.log(
+    failed.length
+      ? `\n${failed.length} 个子项目测试失败 / ${failed.length} module(s) failed.`
+      : `\n全部 ${results.length} 个子项目测试通过 / all ${results.length} module(s) passed.`
+  );
   return failed.length ? 1 : 0;
 }
 

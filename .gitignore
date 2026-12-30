@@ -18,7 +18,8 @@ project.private.config.json
 .sanitize-deny*
 *.deny.txt
 
-# 测试与临时产物
+# 测试与临时产物（含小程序预览工具的默认输出目录）
+miniapp-preview-out/
 test-results/
 playwright-report/
 .tmp/
