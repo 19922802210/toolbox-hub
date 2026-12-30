@@ -33,7 +33,7 @@ On the evening of 12-30 the owner merged #21–#25, #28, #29, #32 and #33. The r
 |---|---|
 | ESLint (`--max-warnings=0`) | 0 errors, 0 warnings |
 | Prettier | all files pass |
-| Sanitization scan (files + private word list) | 1480 files, 0 hits |
+| Sanitization scan (files + private word list) | 1479 files, 0 hits |
 | Module checks | 10 modules, 0 errors, 0 warnings |
 | Root script tests | 148 pass (with coverage thresholds) |
 
