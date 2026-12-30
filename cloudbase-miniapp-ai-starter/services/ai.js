@@ -244,7 +244,7 @@ function createAi(deps = {}) {
     }
 
     async function run(id) {
-      let t = temperatureFor(id, temperature);
+      const t = temperatureFor(id, temperature);
       let first;
       let streamError = null;
       try {

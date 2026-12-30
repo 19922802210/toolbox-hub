@@ -65,9 +65,8 @@ test('对话：演示模式不碰 wx.cloud，流式输出预置回复，不计�
 
 test('对话：可停止，保留已生成内容', async () => {
   const { ai } = newAi({ demoDelay: 2 });
-  let task;
   let seen = '';
-  task = ai.stream({
+  const task = ai.stream({
     model: 'hy4-flash',
     messages: [{ role: 'user', content: '你好' }],
     onText: (d, full) => {

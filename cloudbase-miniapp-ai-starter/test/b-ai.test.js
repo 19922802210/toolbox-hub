@@ -105,8 +105,7 @@ test('stream：停止后保留已生成文本并调用 iterator.return', async (
         }
       })
   });
-  let t;
-  t = ai.stream({
+  const t = ai.stream({
     model: 'hy4-flash',
     messages: msgs,
     onText: (d, full) => {
