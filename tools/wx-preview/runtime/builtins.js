@@ -620,7 +620,8 @@
     'type',
     'span'
   ]);
-  const safeUrl = (v) => !/^\s*(javascript|vbscript|data:text\/html)/i.test(String(v));
+  // 协议白名单见 runtime/safe-url.js（U-11：交给 URL 解析器判断，不用正则匹配协议）
+  const safeUrl = (v, attr) => window.__wxSafeUrl(v, attr, location.href);
   function buildRich(parent, nodes) {
     for (const n of nodes || []) {
       if (!n) continue;
@@ -639,7 +640,7 @@
         const key = k.toLowerCase();
         const v = n.attrs[k];
         if (!RICH_ATTRS.has(key)) continue;
-        if ((key === 'href' || key === 'src') && !safeUrl(v)) continue;
+        if ((key === 'href' || key === 'src') && !safeUrl(v, key)) continue;
         el.setAttribute(key, key === 'style' ? W.convertCss(String(v)) : String(v));
       }
       buildRich(el, n.children);

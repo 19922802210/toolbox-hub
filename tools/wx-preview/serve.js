@@ -41,6 +41,7 @@ const INDEX = `<!doctype html>
 </div>
 <div id="wxp-toolbar"></div>
 <script src="/__wxp/core.js"></script>
+<script src="/__wxp/safe-url.js"></script>
 <script src="/__wxp/builtins.js"></script>
 <script src="/__wxp/styles.js"></script>
 <script src="/__bundle.js"></script>
