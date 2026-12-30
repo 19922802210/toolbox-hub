@@ -33,6 +33,8 @@ simulation-game, vanilla-javascript, chinese, open-source
 | Actions | On, default read-only permissions | CI only runs lint, format, sanitization scan and unit tests |
 | Branch protection on `main` | Require PRs and passing CI | Prevent accidental pushes |
 | Automatically delete head branches | On | Clean up after merges |
+| Pull Requests → Allow merge commits → Default commit message | "Pull request title" | The default "Default message" writes the title as `Merge pull request #N from <account>/<branch>`, which puts the account name into every merge commit. When the account name looks like a phone number, the CI history scan warns about it (a warning, not a failure; see Q-15 in [QUALITY.en.md](QUALITY.en.md)) |
+| Personal settings → Emails → Keep my email addresses private | On | When you click "Merge" on the website, the merge commit uses your account email as the author email; with this on, GitHub uses a noreply address |
 
 ## Social preview
 
@@ -42,7 +44,7 @@ Settings → Social preview: upload a 1280×640 PNG with the project name "Toolb
 
 - [ ] All module PRs are merged and CI passes on `main`.
 - [ ] `npm run sanitize -- --deny-file <your private word list>` at the repository root reports zero hits. The word list holds your real environment IDs, mini program original ID, AppID, name, phone number and email, one per line, and **lives outside the repository**.
-- [ ] Check the **author metadata in the git history**: the first commit was created on the GitHub website and carries the creator account's email. If you do not want it public, enable "Keep my email addresses private" in GitHub settings and decide whether to rewrite history or push to a fresh repository (rewriting history is irreversible; confirm before doing it).
+- [ ] Check the **author metadata in the git history**: the first commit and the merge commits created by clicking "Merge" on the website carry the account email as the author email, and the merge commit titles also contain the account name (`npm run sanitize:history` lists both kinds of warnings). If you do not want them public, enable "Keep my email addresses private" in GitHub settings and decide whether to rewrite history or push to a fresh repository (rewriting history is irreversible; confirm before doing it).
 - [ ] Check whether the account name itself contains anything you do not want public (for example a phone number); if so, consider transferring the repository to an organization first.
 - [ ] Screenshots contain no real data.
 - [ ] The CI badge in the README renders after the repository becomes public.

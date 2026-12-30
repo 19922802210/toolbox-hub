@@ -18,7 +18,11 @@ test('--only 可以写多次，--timeout 只接受正整数', () => {
   assert.strictEqual(parseArgs(['--timeout', '30'], found).timeoutSeconds, 30);
   assert.strictEqual(parseArgs(['--timeout=5'], found).timeoutSeconds, 5);
   for (const bad of [['--timeout'], ['--timeout', '0'], ['--timeout', '1.5'], ['--timeout', 'abc']]) {
-    assert.throws(() => parseArgs(bad, found), /--timeout 后面要跟正整数/, bad.join(' '));
+    assert.throws(
+      () => parseArgs(bad, found),
+      /--timeout 后面要跟正整数.* \/ --timeout needs a positive/,
+      bad.join(' ')
+    );
   }
 });
 
@@ -28,15 +32,18 @@ test('--only 支持逗号分隔、--only= 写法，并容忍结尾的斜杠', ()
 });
 
 test('--only 指定了不存在的子项目时报错，并列出现有子项目', () => {
-  assert.throws(() => parseArgs(['--only', 'app-b'], found), /app-b.*现有：app-a, tools\/preview/);
+  assert.throws(
+    () => parseArgs(['--only', 'app-b'], found),
+    /不存在或没有 scripts\.test \/ subprojects in --only not found .*: app-b（现有 \/ available: app-a, tools\/preview）/
+  );
   assert.throws(() => parseArgs(['--only', 'app-a,typo'], found), /typo/);
-  assert.throws(() => parseArgs(['--only', 'x'], []), /现有：无/);
+  assert.throws(() => parseArgs(['--only', 'x'], []), /（现有 \/ available: 无 \/ none）/);
 });
 
 test('--only 缺少值、不认识的参数都报错', () => {
   assert.throws(() => parseArgs(['--only'], found), /--only 后面要跟/);
   assert.throws(() => parseArgs(['--only', ','], found), /--only 后面要跟/);
-  assert.throws(() => parseArgs(['--onyl', 'app-a'], found), /不认识的参数/);
+  assert.throws(() => parseArgs(['--onyl', 'app-a'], found), /不认识的参数 \/ unknown argument: --onyl$/);
 });
 
 test('命令行：参数错误时退出码为 2', () => {
@@ -67,14 +74,14 @@ test('汇总：子项目失败或 package.json 写坏时退出码为 1，全部�
 
     assert.strictEqual(await main([], io), 1);
     const summary = lines.join('\n');
-    assert.match(summary, /失败 {2}broken/);
-    assert.match(summary, /失败 {2}fail/);
-    assert.match(summary, /通过 {2}pass/);
-    assert.match(summary, /2 个子项目测试失败/);
+    assert.match(summary, /失败 \/ failed {2}broken/);
+    assert.match(summary, /失败 \/ failed {2}fail/);
+    assert.match(summary, /通过 \/ passed {2}pass/);
+    assert.match(summary, /2 个子项目测试失败。 \/ 2 subprojects failed\./);
 
     lines.length = 0;
     assert.strictEqual(await main(['--only', 'pass'], io), 0);
-    assert.match(lines.join('\n'), /全部 1 个子项目测试通过/);
+    assert.match(lines.join('\n'), /全部 1 个子项目测试通过。 \/ all 1 subproject passed\./);
 
     lines.length = 0;
     assert.strictEqual(await main(['--only', 'nope'], io), 2);
@@ -91,7 +98,9 @@ test('没有任何子项目时提示并返回 0', async () => {
   try {
     const lines = [];
     assert.strictEqual(await main([], { root, out: (s) => lines.push(s), err: (s) => lines.push(s) }), 0);
-    assert.deepStrictEqual(lines, ['没有发现带测试的子项目。']);
+    assert.strictEqual(lines.length, 1);
+    assert.match(lines[0], /没有发现带测试的子项目/);
+    assert.match(lines[0], /no subprojects with tests/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -116,8 +125,9 @@ test('子项目卡住时按超时终止并算失败，后面的子项目照常�
     assert.ok(Date.now() - started < 30000, '超时后要继续往下跑');
     const text = lines.join('\n');
     assert.match(text, /a-stuck 的测试超过 2 秒没有结束/);
-    assert.match(text, /失败 {2}a-stuck/);
-    assert.match(text, /通过 {2}b-after/);
+    assert.match(text, /the tests of a-stuck did not finish within 2 seconds/);
+    assert.match(text, /失败 \/ failed {2}a-stuck/);
+    assert.match(text, /通过 \/ passed {2}b-after/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
@@ -144,8 +154,8 @@ test('子项目留下的后台进程（孙进程）不会让汇总卡住：超�
     assert.strictEqual(code, 1);
     assert.ok(Date.now() - started < 30000, `用了 ${Date.now() - started}ms`);
     const text = lines.join('\n');
-    assert.match(text, /失败 {2}a-hang/);
-    assert.match(text, /通过 {2}b-leak/);
+    assert.match(text, /失败 \/ failed {2}a-hang/);
+    assert.match(text, /通过 \/ passed {2}b-leak/);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

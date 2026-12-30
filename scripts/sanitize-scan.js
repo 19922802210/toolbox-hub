@@ -132,6 +132,27 @@ class GitError extends Error {
 }
 
 // ---------------------------------------------------------------------------
+// 中英双语输出（约定 §0）：中文在前，英文在后，用「 / 」隔开。路径、列表、参数这类结尾只写一次，放在英文后面；
+// 说明以位置（文件路径、提交号）开头时，位置也只写一次。
+// ---------------------------------------------------------------------------
+
+/** 一条说明的中英两种写法；两种写法一样时（例如 AWS Access Key）只写一遍 */
+function bi(zh, en) {
+  return zh === en ? zh : `${zh} / ${en}`;
+}
+
+/** 英文的数量写法：1 file、2 files */
+const count = (n, noun) => `${n} ${noun}${n === 1 ? '' : 's'}`;
+
+/** 带中英两种说明的错误：嵌进别的说明里时（例如压缩包为什么展开不了），中文、英文各放各的位置 */
+function biError(zh, en) {
+  return Object.assign(new Error(bi(zh, en)), { zh, en });
+}
+
+// 压缩包展开后超过大小上限：[中文, 英文]
+const TOO_LARGE = ['展开后超过大小上限', 'over the size limit once unpacked'];
+
+// ---------------------------------------------------------------------------
 // 值的判断
 // ---------------------------------------------------------------------------
 
@@ -397,6 +418,38 @@ const RULES = [
 ];
 const RULE_IDS = new Set(RULES.map((r) => r.id));
 
+// 规则说明的英文写法，和 RULES 里的 desc 一一对应（单测检查每条规则都有）
+const RULE_DESC_EN = {
+  'wechat-original-id': 'Mini Program original ID (starts with gh_)',
+  'wechat-appid': 'Mini Program or Official Account AppID (18 characters, starts with wx)',
+  'cloudbase-env-assign': 'environment ID in a config that is not a placeholder',
+  'cloudbase-env-shape': 'string that looks like a CloudBase environment ID',
+  'openai-style-key': 'API key starting with sk-',
+  'tencent-secret-id': 'Tencent Cloud SecretId (starts with AKID)',
+  'aliyun-access-key': 'Alibaba Cloud AccessKey ID (starts with LTAI)',
+  'aws-access-key': 'AWS Access Key',
+  'github-token': 'GitHub token',
+  'slack-token': 'Slack token',
+  'google-api-key': 'Google API Key',
+  'private-key': 'private key block',
+  jwt: 'JWT',
+  'secret-assign': 'password, key or token set to a real-looking value',
+  'secret-assign-unquoted': 'unquoted password, key or token in a config file',
+  'url-credentials': 'user name and password in a URL',
+  'chat-webhook': 'WeCom, DingTalk, Feishu or Slack group bot webhook (with a real key)',
+  'npm-token': 'npm access token',
+  'bearer-token': 'Authorization: Bearer followed by a real token',
+  'cn-mobile': 'Chinese mainland phone number',
+  'cn-id-card': 'Chinese ID card number (18 digits, valid check digit)',
+  email: 'email address (reserved domains such as example.com excluded)',
+  'windows-user-path': 'local user folder path'
+};
+
+/** 英文里提到规则：the rule "A"，多条时 the rules "A", "B" */
+function rulesEn(rules) {
+  return `the rule${rules.length > 1 ? 's' : ''} ${rules.map((r) => `"${RULE_DESC_EN[r.id]}"`).join(', ')}`;
+}
+
 /** 一条规则在一行里的全部命中（已过二次校验）：[{ index, text }] */
 function ruleHits(rule, line) {
   const hits = [];
@@ -527,31 +580,50 @@ const ALLOW_ENTRY_KEYS = new Set(['file', 'rule', 'text', 'reason']);
  * 写错的登记项要么让扫描失效，要么让人以为已经放过。
  */
 function compileAllowConfig(raw, source = '.sanitize-allow.json') {
-  const fail = (msg) => {
-    throw new UsageError(`${source}：${msg}`);
+  const fail = (zh, en) => {
+    throw new UsageError(`${source}：${zh} / ${en}`);
   };
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) fail('顶层必须是对象');
-  for (const key of Object.keys(raw)) if (!ALLOW_TOP_KEYS.has(key)) fail(`不认识的字段「${key}」`);
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) fail('顶层必须是对象', 'the top level must be an object');
+  for (const key of Object.keys(raw)) {
+    if (!ALLOW_TOP_KEYS.has(key)) fail(`不认识的字段「${key}」`, `unknown field "${key}"`);
+  }
   const skip = raw.skipPatternRules === undefined ? [] : raw.skipPatternRules;
   if (!Array.isArray(skip) || skip.some((g) => typeof g !== 'string' || !g.trim())) {
-    fail('skipPatternRules 必须是非空字符串数组');
+    fail('skipPatternRules 必须是非空字符串数组', 'skipPatternRules must be an array of non-empty strings');
   }
   const allow = raw.allow === undefined ? [] : raw.allow;
-  if (!Array.isArray(allow)) fail('allow 必须是数组');
+  if (!Array.isArray(allow)) fail('allow 必须是数组', 'allow must be an array');
   const entries = allow.map((a, i) => {
     const where = `allow[${i}]`;
-    if (!a || typeof a !== 'object' || Array.isArray(a)) fail(`${where} 必须是对象`);
-    for (const key of Object.keys(a)) if (!ALLOW_ENTRY_KEYS.has(key)) fail(`${where} 不认识的字段「${key}」`);
-    if (typeof a.file !== 'string' || !a.file.trim()) fail(`${where}.file 必填（文件路径或 glob）`);
-    if (typeof a.reason !== 'string' || !a.reason.trim()) fail(`${where}.reason 必填，写明为什么是误报`);
-    if (a.rule !== undefined) {
-      if (a.rule === 'deny-list') fail(`${where}.rule 不能放过私有词表命中`);
-      if (!RULE_IDS.has(a.rule))
-        fail(`${where}.rule「${a.rule}」不是已知规则（node scripts/sanitize-scan.js --list-rules）`);
+    if (!a || typeof a !== 'object' || Array.isArray(a)) fail(`${where} 必须是对象`, `${where} must be an object`);
+    for (const key of Object.keys(a)) {
+      if (!ALLOW_ENTRY_KEYS.has(key)) fail(`${where} 不认识的字段「${key}」`, `${where}: unknown field "${key}"`);
     }
-    if (a.text !== undefined && (typeof a.text !== 'string' || !a.text)) fail(`${where}.text 必须是非空字符串`);
+    if (typeof a.file !== 'string' || !a.file.trim()) {
+      fail(`${where}.file 必填（文件路径或 glob）`, `${where}.file is required (a file path or glob)`);
+    }
+    if (typeof a.reason !== 'string' || !a.reason.trim()) {
+      fail(`${where}.reason 必填，写明为什么是误报`, `${where}.reason is required: say why this is a false positive`);
+    }
+    if (a.rule !== undefined) {
+      if (a.rule === 'deny-list') {
+        fail(`${where}.rule 不能放过私有词表命中`, `${where}.rule cannot allow hits on the private word list`);
+      }
+      if (!RULE_IDS.has(a.rule)) {
+        fail(
+          `${where}.rule「${a.rule}」不是已知规则（node scripts/sanitize-scan.js --list-rules）`,
+          `${where}.rule "${a.rule}" is not a known rule (see --list-rules)`
+        );
+      }
+    }
+    if (a.text !== undefined && (typeof a.text !== 'string' || !a.text)) {
+      fail(`${where}.text 必须是非空字符串`, `${where}.text must be a non-empty string`);
+    }
     if (a.rule === undefined && a.text === undefined) {
-      fail(`${where} 至少要写 rule 或 text 之一；整份文件不查规则请放进 skipPatternRules`);
+      fail(
+        `${where} 至少要写 rule 或 text 之一；整份文件不查规则请放进 skipPatternRules`,
+        `${where} needs rule or text; to skip the rules for a whole file, use skipPatternRules`
+      );
     }
     return { ...a, fileRe: globToRegExp(a.file) };
   });
@@ -559,14 +631,14 @@ function compileAllowConfig(raw, source = '.sanitize-allow.json') {
 }
 
 /** 读文本配置：认 UTF-8 / UTF-16 的 BOM；没有 BOM 时必须是合法 UTF-8 */
-function readTextConfig(file, what) {
+function readTextConfig(file, what, whatEn) {
   let st;
   try {
     st = fs.statSync(file);
   } catch (e) {
-    throw new UsageError(`${what}不存在：${file}`);
+    throw new UsageError(`${what}不存在 / ${whatEn} not found: ${file}`);
   }
-  if (!st.isFile()) throw new UsageError(`${what}不是普通文件：${file}`);
+  if (!st.isFile()) throw new UsageError(`${what}不是普通文件 / ${whatEn} is not a regular file: ${file}`);
   const buf = fs.readFileSync(file);
   if (buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf) return UTF8_LOSSY.decode(buf.subarray(3));
   if (buf[0] === 0xff && buf[1] === 0xfe) return decodeUtf16(buf.subarray(2), false);
@@ -574,19 +646,22 @@ function readTextConfig(file, what) {
   try {
     return UTF8.decode(buf);
   } catch (e) {
-    throw new UsageError(`${what}不是 UTF-8 编码（例如用 GBK 保存的）：请另存为 UTF-8 后再用：${file}`);
+    throw new UsageError(
+      `${what}不是 UTF-8 编码（例如用 GBK 保存的）：请另存为 UTF-8 后再用 / ` +
+        `${whatEn} is not UTF-8 (for example saved as GBK); save it as UTF-8 and try again: ${file}`
+    );
   }
 }
 
 function loadAllowConfig(root) {
   const file = path.join(root, '.sanitize-allow.json');
   if (!fs.existsSync(file)) return { skipPatterns: [], allow: [] };
-  const text = readTextConfig(file, '放过清单');
+  const text = readTextConfig(file, '放过清单', 'allow list');
   let raw;
   try {
     raw = JSON.parse(text);
   } catch (e) {
-    throw new UsageError(`.sanitize-allow.json 不是合法的 JSON：${e.message}`);
+    throw new UsageError(`.sanitize-allow.json 不是合法的 JSON / .sanitize-allow.json is not valid JSON: ${e.message}`);
   }
   return compileAllowConfig(raw);
 }
@@ -597,13 +672,22 @@ function loadAllowConfig(root) {
  */
 function loadDenyList(file) {
   if (!file) return [];
-  const words = readTextConfig(file, '私有词表')
+  const words = readTextConfig(file, '私有词表', 'private word list')
     .split(/\r\n|\r|\n/)
     .map((s) => s.trim())
     .filter((s) => s && !s.startsWith('#'));
-  if (!words.length) throw new UsageError(`私有词表里一个词都没有（空文件或全是注释）：${file}`);
+  if (!words.length) {
+    throw new UsageError(
+      `私有词表里一个词都没有（空文件或全是注释） / the private word list has no words (empty file or only comments): ${file}`
+    );
+  }
   const bad = words.findIndex((w) => /[\0\uFFFD]/.test(w));
-  if (bad >= 0) throw new UsageError(`私有词表第 ${bad + 1} 个词里有无法识别的字符，请检查文件编码：${file}`);
+  if (bad >= 0) {
+    throw new UsageError(
+      `私有词表第 ${bad + 1} 个词里有无法识别的字符，请检查文件编码 / ` +
+        `word ${bad + 1} of the private word list has characters that cannot be read; check the file encoding: ${file}`
+    );
+  }
   return words;
 }
 
@@ -740,20 +824,25 @@ function decodeZipName(raw, utf8Flag) {
  */
 function readZip(buf, budget) {
   const need = (offset, length) => {
-    if (offset < 0 || offset + length > buf.length) throw new Error('文件不完整或已损坏');
+    if (offset < 0 || offset + length > buf.length)
+      throw biError('文件不完整或已损坏', 'the file is incomplete or damaged');
   };
   const eocd = findEndOfCentralDirectory(buf);
-  if (eocd < 0) throw new Error('找不到 zip 目录，文件不完整或已损坏');
+  if (eocd < 0) {
+    throw biError('找不到 zip 目录，文件不完整或已损坏', 'zip directory not found; the file is incomplete or damaged');
+  }
   const total = buf.readUInt16LE(eocd + 10);
   const cdOffset = buf.readUInt32LE(eocd + 16);
-  if (total === 0xffff || cdOffset === 0xffffffff) throw new Error('zip64 格式暂不支持');
-  if (total > ARCHIVE_LIMITS.entries) throw new Error(`条目超过 ${ARCHIVE_LIMITS.entries} 个`);
+  if (total === 0xffff || cdOffset === 0xffffffff) throw biError('zip64 格式暂不支持', 'zip64 is not supported');
+  if (total > ARCHIVE_LIMITS.entries) {
+    throw biError(`条目超过 ${ARCHIVE_LIMITS.entries} 个`, `more than ${ARCHIVE_LIMITS.entries} entries`);
+  }
   const entries = [];
   const problems = [];
   let p = cdOffset;
   for (let i = 0; i < total; i++) {
     need(p, 46);
-    if (buf.readUInt32LE(p) !== 0x02014b50) throw new Error('zip 目录损坏');
+    if (buf.readUInt32LE(p) !== 0x02014b50) throw biError('zip 目录损坏', 'damaged zip directory');
     const flags = buf.readUInt16LE(p + 8);
     const method = buf.readUInt16LE(p + 10);
     const compressed = buf.readUInt32LE(p + 20);
@@ -766,16 +855,19 @@ function readZip(buf, budget) {
     p += 46 + nameLength + extraLength + commentLength;
     if (name.endsWith('/')) continue;
     if (flags & 0x1) {
-      problems.push(`${name}：加密条目，无法检查`);
+      problems.push(`${name}：加密条目，无法检查 / encrypted entry, cannot be checked`);
       continue;
     }
     need(local, 30);
-    if (buf.readUInt32LE(local) !== 0x04034b50) throw new Error('zip 条目损坏');
+    if (buf.readUInt32LE(local) !== 0x04034b50) throw biError('zip 条目损坏', 'damaged zip entry');
     const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
     need(start, compressed);
     const raw = buf.subarray(start, start + compressed);
     if (budget.left <= 0) {
-      problems.push(`${name} 及之后的条目：展开后的总大小超过上限，没有检查`);
+      problems.push(
+        `${name} 及之后的条目：展开后的总大小超过上限，没有检查 / ` +
+          `${name} and later entries: the total unpacked size is over the limit, not checked`
+      );
       break;
     }
     let data;
@@ -784,13 +876,17 @@ function readZip(buf, budget) {
       try {
         data = zlib.inflateRawSync(raw, { maxOutputLength: budget.left });
       } catch (e) {
-        problems.push(
-          `${name}：${e.code === 'ERR_BUFFER_TOO_LARGE' ? '展开后超过大小上限' : '解压失败（' + e.message + '）'}，没有检查`
-        );
+        const [zh, en] =
+          e.code === 'ERR_BUFFER_TOO_LARGE'
+            ? TOO_LARGE
+            : [`解压失败（${e.message}）`, `cannot be decompressed (${e.message})`];
+        problems.push(`${name}：${zh}，没有检查 / ${en}, not checked`);
         continue;
       }
     } else {
-      problems.push(`${name}：压缩方式 ${method} 不支持，无法检查`);
+      problems.push(
+        `${name}：压缩方式 ${method} 不支持，无法检查 / compression method ${method} is not supported, cannot be checked`
+      );
       continue;
     }
     budget.left -= data.length;
@@ -818,8 +914,9 @@ function createContext({ denyList = [], allowConfig = { skipPatterns: [], allow:
  * 私有精确词表：命中只报序号，不露出词本身的任何字符。
  * @param {string[]} hay 要查的文本（可以是同一份内容的多种解码）
  * @param {string[] | null} lines 文本行，用来报行号；传 null 时行号记 0
+ * @param {[string, string]} [suffix] 说明后面补充的位置：[中文, 英文]，例如「（文件路径里）」
  */
-function denyListFindings(ctx, display, hay, lines, extra = {}) {
+function denyListFindings(ctx, display, hay, lines, extra = {}, suffix = ['', '']) {
   const findings = [];
   if (!ctx.denyLower.length) return findings;
   const lowered = hay.map((h) => h.toLowerCase());
@@ -830,7 +927,7 @@ function denyListFindings(ctx, display, hay, lines, extra = {}) {
       file: display,
       line,
       rule: 'deny-list',
-      desc: '命中私有词表第 ' + (idx + 1) + ' 项',
+      desc: bi(`命中私有词表第 ${idx + 1} 项${suffix[0]}`, `hits item ${idx + 1} of the private word list${suffix[1]}`),
       snippet: '***',
       ...extra
     });
@@ -854,11 +951,13 @@ function allowListed(ctx, file, ruleId, hit) {
  * 按规则扫描若干行文字。
  * @param {string} file 真实路径（判断规则适用范围、放过清单用）
  * @param {string} display 输出用的路径（已掩码）
- * @param {{inlineAllow?: boolean, lineNumbers?: boolean, descSuffix?: string, filter?: (ruleId: string, hit: string) => boolean}} [opts]
+ * @param {{inlineAllow?: boolean, lineNumbers?: boolean, descSuffix?: [string, string], filter?: (ruleId: string, hit: string) => boolean}} [opts]
+ *   descSuffix：说明后面补充的位置，[中文, 英文]
  */
 function scanLines(ctx, file, display, lines, extra = {}, opts = {}) {
   const findings = [];
   const rules = RULES.filter((r) => !r.appliesTo || r.appliesTo(file));
+  const [suffixZh, suffixEn] = opts.descSuffix || ['', ''];
   lines.forEach((line, i) => {
     // 行内放过只管写在注释前面的命中：同一行里注释后面的内容（例如单行压缩文件的其余部分）照常查
     const marker = opts.inlineAllow === false ? null : /sanitize-allow:\s*\S.{3,}/.exec(line);
@@ -876,7 +975,7 @@ function scanLines(ctx, file, display, lines, extra = {}, opts = {}) {
           file: display,
           line: opts.lineNumbers === false ? 0 : i + 1,
           rule: rule.id,
-          desc: rule.desc + (opts.descSuffix || ''),
+          desc: bi(rule.desc + suffixZh, RULE_DESC_EN[rule.id] + suffixEn),
           // 命中和私有词重叠时不露出任何字符（Q-12）
           snippet: overlaps(ranges, hit.index, end) ? '***' : mask(hit.text),
           ...extra
@@ -887,18 +986,28 @@ function scanLines(ctx, file, display, lines, extra = {}, opts = {}) {
   return findings;
 }
 
+// 命中在文件路径里、在分支或标签名里：说明后面补上位置 [中文, 英文]
+const IN_PATH = ['（文件路径里）', ' (in a file path)'];
+const IN_REF = ['（分支或标签名里）', ' (in a branch or tag name)'];
+
 /** 扫描路径本身：文件名、目录名里出现手机号、私有词等同样是泄露 */
 function scanPathName(ctx, file, extra = {}) {
   const display = maskSensitive(ctx, file);
   return [
-    ...denyListFindings(ctx, display, [file], null, extra).map((f) => ({ ...f, desc: f.desc + '（文件路径里）' })),
+    ...denyListFindings(ctx, display, [file], null, extra, IN_PATH),
     ...scanLines(ctx, file, display, [file], extra, {
       inlineAllow: false,
       lineNumbers: false,
-      descSuffix: '（文件路径里）'
+      descSuffix: IN_PATH
     })
   ];
 }
+
+// skipPatternRules 登记的第三方文件跳过时的说明
+const SKIP_LISTED = bi(
+  '.sanitize-allow.json 登记的第三方文件，仅查私有词表',
+  'third-party file listed in .sanitize-allow.json; only the private word list was checked'
+);
 
 /**
  * 扫描一份内容（工作区文件、历史里的某个版本、压缩包里的条目、提交说明都走这里）。
@@ -926,9 +1035,17 @@ function scanContent(ctx, file, buf, extra = {}, options = {}) {
     let entries = [];
     let problems = [];
     let reason = '';
-    if (!['zip', 'gzip'].includes(decoded.archive)) reason = `${decoded.archive} 格式无法展开，只查了私有词表`;
-    else if (depth >= ARCHIVE_LIMITS.depth) reason = `压缩包嵌套超过 ${ARCHIVE_LIMITS.depth} 层，只查了私有词表`;
-    else {
+    if (!['zip', 'gzip'].includes(decoded.archive)) {
+      reason = bi(
+        `${decoded.archive} 格式无法展开，只查了私有词表`,
+        `${decoded.archive} files cannot be unpacked; only the private word list was checked`
+      );
+    } else if (depth >= ARCHIVE_LIMITS.depth) {
+      reason = bi(
+        `压缩包嵌套超过 ${ARCHIVE_LIMITS.depth} 层，只查了私有词表`,
+        `archives nested more than ${ARCHIVE_LIMITS.depth} levels deep; only the private word list was checked`
+      );
+    } else {
       try {
         if (decoded.archive === 'zip') ({ entries, problems } = readZip(buf, budget));
         else {
@@ -937,7 +1054,12 @@ function scanContent(ctx, file, buf, extra = {}, options = {}) {
           entries = [{ name: path.posix.basename(file).replace(/\.t?gz$/i, '') || '(gunzip)', data }];
         }
       } catch (e) {
-        reason = `${decoded.archive} 无法展开（${e.code === 'ERR_BUFFER_TOO_LARGE' ? '展开后超过大小上限' : e.message}），只查了私有词表`;
+        // readZip 的错误带中英两种说明；zlib 自己的错误只有英文，两边都用它
+        const [zh, en] = e.code === 'ERR_BUFFER_TOO_LARGE' ? TOO_LARGE : [e.zh || e.message, e.en || e.message];
+        reason = bi(
+          `${decoded.archive} 无法展开（${zh}），只查了私有词表`,
+          `${decoded.archive} cannot be unpacked (${en}); only the private word list was checked`
+        );
       }
     }
     if (reason) {
@@ -964,7 +1086,12 @@ function scanContent(ctx, file, buf, extra = {}, options = {}) {
     if (buf.length > MAX_BINARY_BYTES) {
       if (checkDeny)
         findings.push(...denyListFindings(ctx, display, [buf.toString('latin1'), UTF8_LOSSY.decode(buf)], null, extra));
-      return result(`二进制文件超过 ${MAX_BINARY_BYTES / 1024 / 1024}MB，只查了私有词表`);
+      return result(
+        bi(
+          `二进制文件超过 ${MAX_BINARY_BYTES / 1024 / 1024}MB，只查了私有词表`,
+          `binary file larger than ${MAX_BINARY_BYTES / 1024 / 1024}MB; only the private word list was checked`
+        )
+      );
     }
     const decodings = binaryDecodings(buf);
     if (checkDeny) {
@@ -973,7 +1100,7 @@ function scanContent(ctx, file, buf, extra = {}, options = {}) {
       );
     }
     if (ctx.allowConfig.skipPatterns.some((re) => re.test(file))) {
-      return result('.sanitize-allow.json 登记的第三方文件，仅查私有词表');
+      return result(SKIP_LISTED);
     }
     const runs = decodings.flatMap((d) => textRuns(d, file));
     findings.push(
@@ -988,9 +1115,16 @@ function scanContent(ctx, file, buf, extra = {}, options = {}) {
 
   const lines = decoded.text.split(/\r\n|\r|\n/);
   if (checkDeny) findings.push(...denyListFindings(ctx, display, [decoded.text, ...decoded.denyTexts], lines, extra));
-  if (buf.length > MAX_TEXT_BYTES) return result(`超过 ${MAX_TEXT_BYTES / 1024 / 1024}MB，仅查私有词表`);
+  if (buf.length > MAX_TEXT_BYTES) {
+    return result(
+      bi(
+        `超过 ${MAX_TEXT_BYTES / 1024 / 1024}MB，仅查私有词表`,
+        `larger than ${MAX_TEXT_BYTES / 1024 / 1024}MB; only the private word list was checked`
+      )
+    );
+  }
   if (ctx.allowConfig.skipPatterns.some((re) => re.test(file))) {
-    return result('.sanitize-allow.json 登记的第三方文件，仅查私有词表');
+    return result(SKIP_LISTED);
   }
   findings.push(...scanLines(ctx, file, display, lines, extra));
   return result();
@@ -1086,7 +1220,9 @@ function listEntries(root, targets, useGit) {
         const prefix = t.replace(/\/+$/, '') + '/';
         if (st.isDirectory()) {
           if (!entries.some((e) => e.path.startsWith(prefix)))
-            notes.push(`${t}（目录里的文件都被 .gitignore 忽略，没有扫描）`);
+            notes.push(
+              `${t}（目录里的文件都被 .gitignore 忽略，没有扫描 / every file in this folder is ignored by .gitignore, not scanned）`
+            );
         } else if (!entries.some((e) => e.path === t)) entries.push({ path: t });
       }
       return { entries, notes };
@@ -1095,13 +1231,13 @@ function listEntries(root, targets, useGit) {
   const walk = (rel) => {
     const st = lstatOrNull(path.join(root, rel));
     const shown = rel.split(path.sep).join('/');
-    if (!st) notes.push(`${shown}（读取失败）`);
+    if (!st) notes.push(`${shown}（读取失败 / could not be read）`);
     else if (st.isDirectory()) {
       const base = path.basename(path.join(root, rel));
       if (base === 'node_modules' || base === '.git') return;
       for (const name of fs.readdirSync(path.join(root, rel))) walk(rel ? path.join(rel, name) : name);
     } else if (st.isFile() || st.isSymbolicLink()) entries.push({ path: shown });
-    else notes.push(`${shown}（不是普通文件，没有扫描）`);
+    else notes.push(`${shown}（不是普通文件，没有扫描 / not a regular file, not scanned）`);
   };
   for (const t of targets.length ? targets : ['']) walk(t === '.' ? '' : t);
   return { entries, notes };
@@ -1120,8 +1256,8 @@ function readEntry(root, entry) {
   const abs = entryAbs(root, entry);
   const st = fs.lstatSync(abs);
   if (st.isSymbolicLink()) return { buf: fs.readlinkSync(abs, { encoding: 'buffer' }) };
-  if (st.isDirectory()) return { skip: '子模块或目录，内容没有扫描' };
-  if (!st.isFile()) return { skip: '不是普通文件，没有扫描' };
+  if (st.isDirectory()) return { skip: '子模块或目录，内容没有扫描 / submodule or folder, contents not scanned' };
+  if (!st.isFile()) return { skip: '不是普通文件，没有扫描 / not a regular file, not scanned' };
   return { buf: fs.readFileSync(abs) };
 }
 
@@ -1153,7 +1289,7 @@ function scan({ root, files, denyList = [], allowConfig = { skipPatterns: [], al
     try {
       read = readEntry(root, entry);
     } catch (e) {
-      skipped.push(maskSensitive(ctx, file) + '（读取失败）');
+      skipped.push(maskSensitive(ctx, file) + '（读取失败 / could not be read）');
       continue;
     }
     if (read.skip) {
@@ -1214,7 +1350,7 @@ function git(root, args, opts = {}) {
     const stderr = String(e.stderr || '')
       .trim()
       .split('\n')[0];
-    throw new GitError(`git ${args[0]} 失败${stderr ? '：' + stderr : ''}`, e.status);
+    throw new GitError(`git ${args[0]} 失败 / git ${args[0]} failed${stderr ? ': ' + stderr : ''}`, e.status);
   }
 }
 
@@ -1413,14 +1549,12 @@ class WarningSet {
  * 输出里的名字和邮箱一律掩码。
  */
 function checkIdentity(ctx, label, short, people, findings, warnings) {
-  for (const [field, name, email] of people) {
+  // field 是中文的「作者」「提交者」「打标签的人」（JSON 里原样输出），fieldEn 是对应的英文
+  for (const [field, fieldEn, name, email] of people) {
     for (const value of [name, email]) {
       if (!value) continue;
       findings.push(
-        ...denyListFindings(ctx, label, [value], null, { commit: short }).map((f) => ({
-          ...f,
-          desc: `${f.desc}（${field}信息）`
-        }))
+        ...denyListFindings(ctx, label, [value], null, { commit: short }, [`（${field}信息）`, ` (${fieldEn} info)`])
       );
     }
     if (email && email.includes('@')) {
@@ -1428,27 +1562,48 @@ function checkIdentity(ctx, label, short, people, findings, warnings) {
         const shown = maskSensitive(ctx, maskEmail(email), { rules: false });
         warnings.add(
           `email\0${field}\0${email.toLowerCase()}`,
-          () => ({ type: 'commit-email', field, email: shown, what: `${field}邮箱不是 noreply 地址` }),
+          () =>
+            warningText(
+              { type: 'commit-email', field, email: shown },
+              `${field}邮箱不是 noreply 地址`,
+              `the ${fieldEn} email is not a noreply address`
+            ),
           short
         );
       }
     } else if (email && matchingRules(email).length) {
-      warnings.add(`id\0${field}\0${email}`, () => identityWarning(ctx, field, '邮箱', email), short);
+      warnings.add(
+        `id\0${field}\0${email}`,
+        () => identityWarning(ctx, [field, fieldEn], ['邮箱', 'email'], email),
+        short
+      );
     }
     if (name && matchingRules(name).length) {
-      warnings.add(`id\0${field}\0name\0${name}`, () => identityWarning(ctx, field, '名字', name), short);
+      warnings.add(
+        `id\0${field}\0name\0${name}`,
+        () => identityWarning(ctx, [field, fieldEn], ['名字', 'name'], name),
+        short
+      );
     }
   }
 }
 
-function identityWarning(ctx, field, part, value) {
-  const rules = matchingRules(value).map((r) => r.desc);
-  return {
-    type: 'commit-identity',
-    field,
-    value: maskSensitive(ctx, value),
-    what: `${field}${part}会命中「${rules.join('、')}」规则`
-  };
+/** field、part 都是 [中文, 英文] */
+function identityWarning(ctx, [field, fieldEn], [part, partEn], value) {
+  const rules = matchingRules(value);
+  return warningText(
+    { type: 'commit-identity', field, value: maskSensitive(ctx, value) },
+    `${field}${part}会命中「${rules.map((r) => r.desc).join('、')}」规则`,
+    `the ${fieldEn} ${partEn} hits ${rulesEn(rules)}`
+  );
+}
+
+/**
+ * 警告的说明：what 是中英双语（JSON 里输出），whatZh / whatEn 只用来拼 desc，输出前去掉。
+ * desc 要把次数拼进去，中文、英文的次数位置不一样，所以两种写法分开存。
+ */
+function warningText(warning, whatZh, whatEn) {
+  return { ...warning, what: bi(whatZh, whatEn), whatZh, whatEn };
 }
 
 /**
@@ -1471,7 +1626,9 @@ function scanHistory({
   const shallow = git(root, ['rev-parse', '--is-shallow-repository'], { encoding: 'utf8' }).trim() === 'true';
   if (shallow && !allowShallow) {
     throw new UsageError(
-      '当前是浅克隆，历史不完整。CI 里请给 actions/checkout 加 fetch-depth: 0，或加 --allow-shallow'
+      '当前是浅克隆，历史不完整。CI 里请给 actions/checkout 加 fetch-depth: 0，或加 --allow-shallow / ' +
+        'this is a shallow clone, so the history is incomplete. In CI, give actions/checkout fetch-depth: 0, ' +
+        'or pass --allow-shallow'
     );
   }
   const ctx = context;
@@ -1491,11 +1648,17 @@ function scanHistory({
   if (missing.length && !allowShallow) {
     throw new UsageError(
       `历史里有 ${missing.length} 个文件版本在本地缺失（部分克隆或对象损坏），无法完整扫描。` +
-        '请用完整克隆（不要加 --filter），或运行 git fetch --refetch；确实只想扫描已有部分时加 --allow-shallow'
+        '请用完整克隆（不要加 --filter），或运行 git fetch --refetch；确实只想扫描已有部分时加 --allow-shallow / ' +
+        `the history has ${count(missing.length, 'file version')} missing locally (partial clone or damaged objects), ` +
+        'so it cannot be fully scanned. Use a full clone (without --filter) or run git fetch --refetch; ' +
+        'to scan only what is there, pass --allow-shallow'
     );
   }
   for (const m of missing) {
-    skipped.push(`${maskSensitive(ctx, m.paths[0])} @${m.id.slice(0, 12)}（本地缺少这个文件版本，没有检查）`);
+    skipped.push(
+      `${maskSensitive(ctx, m.paths[0])} @${m.id.slice(0, 12)}` +
+        '（本地缺少这个文件版本，没有检查 / this file version is missing locally, not checked）'
+    );
   }
   const pending = blobs
     .map((b) => ({ ...b, paths: b.paths.filter((p) => !skipKeys.has(b.id + '\0' + p)) }))
@@ -1516,7 +1679,10 @@ function scanHistory({
       }
     },
     (blob) =>
-      skipped.push(`${maskSensitive(ctx, blob.paths[0])} @${blob.id.slice(0, 12)}（读不到这个文件版本，没有检查）`)
+      skipped.push(
+        `${maskSensitive(ctx, blob.paths[0])} @${blob.id.slice(0, 12)}` +
+          '（读不到这个文件版本，没有检查 / this file version could not be read, not checked）'
+      )
   );
   // 文件路径本身
   const pathsSeen = new Set(skipPaths);
@@ -1551,25 +1717,41 @@ function scanHistory({
   const commits = listCommits(root, revs);
   for (const c of commits) {
     const short = c.id.slice(0, 12);
-    const label = `提交说明 ${short}`;
+    // where 决定规则的适用范围、放过清单怎么匹配，保持原来的写法；label 是输出用的中英双语写法
+    const where = `提交说明 ${short}`;
+    const label = `提交说明 / commit message ${short}`;
+    const display = maskSensitive(ctx, label);
     const merge = githubMergeLogin(c);
     if (!merge) {
-      findings.push(...scanContent(ctx, label, Buffer.from(c.message, 'utf8'), { commit: short }).findings);
+      findings.push(
+        ...scanContent(ctx, where, Buffer.from(c.message, 'utf8'), { commit: short }, { display }).findings
+      );
     } else {
       // 私有词表照常查原文：账号名在词表里时，公开前必须知道历史里有它，由所有者决定怎么处理（D-04）
       findings.push(...denyListFindings(ctx, label, [c.message], c.message.split(/\r\n|\r|\n/), { commit: short }));
       // 规则查换掉账号名之后的说明：标题里的分支名、PR 标题和正文照常查
-      const res = scanContent(ctx, label, Buffer.from(merge.message, 'utf8'), { commit: short }, { denyList: false });
+      const res = scanContent(
+        ctx,
+        where,
+        Buffer.from(merge.message, 'utf8'),
+        { commit: short },
+        { denyList: false, display }
+      );
       findings.push(...res.findings);
       const rules = matchingRules(merge.login);
       if (rules.length) {
         warnings.add(
           `login\0${merge.login}`,
           () => ({
-            type: 'merge-login',
-            login: mask(merge.login),
-            what: `GitHub 合并提交的标题里，账号名会命中「${rules.map((r) => r.desc).join('、')}」规则`,
-            hint: '这是 GitHub 按账号名自动生成的，PR 里改不了；处理办法见 docs/repo-settings.md'
+            ...warningText(
+              { type: 'merge-login', login: mask(merge.login) },
+              `GitHub 合并提交的标题里，账号名会命中「${rules.map((r) => r.desc).join('、')}」规则`,
+              `the account name hits ${rulesEn(rules)}`
+            ),
+            hint:
+              '这是 GitHub 按账号名自动生成的，PR 里改不了；处理办法见 / ' +
+              'GitHub generates the title from the account name, so no PR can change it; how to fix: ' +
+              'docs/repo-settings.md (docs/repo-settings.en.md)'
           }),
           short
         );
@@ -1577,11 +1759,11 @@ function scanHistory({
     }
     checkIdentity(
       ctx,
-      `提交者信息 ${short}`,
+      `提交者信息 / author and committer ${short}`,
       short,
       [
-        ['作者', c.authorName, c.authorEmail],
-        ['提交者', c.committerName, c.committerEmail]
+        ['作者', 'author', c.authorName, c.authorEmail],
+        ['提交者', 'committer', c.committerName, c.committerEmail]
       ],
       findings,
       warnings
@@ -1592,40 +1774,48 @@ function scanHistory({
   if (allRefs) {
     for (const t of listTagObjects(root)) {
       const short = t.id.slice(0, 12);
+      const display = maskSensitive(ctx, `标签说明 / tag message ${short}`);
       findings.push(
-        ...scanContent(ctx, `标签说明 ${short}`, Buffer.from(t.message, 'utf8'), { commit: short }).findings
+        ...scanContent(ctx, `标签说明 ${short}`, Buffer.from(t.message, 'utf8'), { commit: short }, { display })
+          .findings
       );
-      checkIdentity(ctx, `标签信息 ${short}`, short, [['打标签的人', t.taggerName, t.taggerEmail]], findings, warnings);
+      checkIdentity(
+        ctx,
+        `标签信息 / tagger ${short}`,
+        short,
+        [['打标签的人', 'tagger', t.taggerName, t.taggerEmail]],
+        findings,
+        warnings
+      );
     }
     const refs = git(root, ['for-each-ref', '--format=%(refname)'], { encoding: 'utf8' }).split('\n').filter(Boolean);
     for (const ref of refs) {
-      const shown = maskSensitive(ctx, ref);
+      const label = `引用名 / ref name ${maskSensitive(ctx, ref)}`;
       findings.push(
-        ...denyListFindings(ctx, `引用名 ${shown}`, [ref], null).map((f) => ({
-          ...f,
-          desc: f.desc + '（分支或标签名里）'
-        })),
-        ...scanLines(
-          ctx,
-          ref,
-          `引用名 ${shown}`,
-          [ref],
-          {},
-          { inlineAllow: false, lineNumbers: false, descSuffix: '（分支或标签名里）' }
-        )
+        ...denyListFindings(ctx, label, [ref], null, {}, IN_REF),
+        ...scanLines(ctx, ref, label, [ref], {}, { inlineAllow: false, lineNumbers: false, descSuffix: IN_REF })
       );
     }
   }
 
-  const list = warnings.values().map((w) => {
+  const list = warnings.values().map(({ whatZh, whatEn, ...w }) => {
     const shown = w.email || w.value || w.login;
+    const merge = w.type === 'merge-login';
     return {
       ...w,
-      desc: w.type === 'merge-login' ? `${w.count} 个 ${w.what}` : `${w.count} 个提交的${w.what}`,
-      detail: `${shown}（例如 ${w.example}）${w.hint ? '。' + w.hint : ''}`
+      desc: bi(
+        merge ? `${w.count} 个 ${whatZh}` : `${w.count} 个提交的${whatZh}`,
+        `${whatEn} in ${count(w.count, merge ? 'GitHub merge commit title' : 'commit')}`
+      ),
+      detail: `${shown}（例如 / e.g. ${w.example}）${w.hint ? '。' + w.hint : ''}`
     };
   });
-  if (shallow) list.push({ type: 'shallow', desc: '浅克隆：只扫描了已下载的部分历史' });
+  if (shallow) {
+    list.push({
+      type: 'shallow',
+      desc: '浅克隆：只扫描了已下载的部分历史 / shallow clone: only the downloaded part of the history was scanned'
+    });
+  }
   return { findings, warnings: list, commits: commits.length, blobs: blobs.length, skipped };
 }
 
@@ -1666,7 +1856,20 @@ const HELP = `用法：node scripts/sanitize-scan.js [选项] [路径...]
   --list-rules       列出全部规则
   -h, --help         显示帮助
 
-退出码：0 没有命中，1 有命中，2 用法或配置错误、或扫描没能完成。`;
+退出码：0 没有命中，1 有命中，2 用法或配置错误、或扫描没能完成。
+
+Usage: node scripts/sanitize-scan.js [options] [paths...]
+
+  --history          also scan git history (every file version in every commit, commit messages, author and committer info)
+  --all-refs         with --history: scan all branches and tags
+  --allow-shallow    allow history scans in shallow or partial clones (only the downloaded part is scanned)
+  --deny-file <file> private word list, matched exactly (or use the SANITIZE_DENY_FILE environment variable)
+  --json             print JSON
+  --no-git           walk directories instead of listing files with git
+  --list-rules       list all rules
+  -h, --help         show this help
+
+Exit codes: 0 no hits, 1 hits found, 2 usage or configuration error, or the scan did not finish.`;
 
 function parseArgs(argv, env = process.env) {
   const args = {
@@ -1693,19 +1896,30 @@ function parseArgs(argv, env = process.env) {
     const a = argv[i];
     if (a === '--deny-file' || a.startsWith('--deny-file=')) {
       const value = a === '--deny-file' ? argv[++i] : a.slice('--deny-file='.length);
-      if (!value || value.startsWith('-')) throw new UsageError('--deny-file 后面要跟词表文件路径');
+      if (!value || value.startsWith('-')) {
+        throw new UsageError('--deny-file 后面要跟词表文件路径 / --deny-file needs the path of a word list file');
+      }
       args.denyFile = value;
     } else if (a === '--no-git') args.git = false;
     else if (Object.prototype.hasOwnProperty.call(flags, a)) args[flags[a]] = true;
     else if (a === '--') {
       args.targets.push(...argv.slice(i + 1));
       break;
-    } else if (a.startsWith('-')) throw new UsageError(`不认识的参数：${a}（--help 查看用法）`);
-    else args.targets.push(a);
+    } else if (a.startsWith('-')) {
+      throw new UsageError(`不认识的参数：${a}（--help 查看用法） / unknown argument: ${a} (see --help)`);
+    } else args.targets.push(a);
   }
-  if (args.allRefs && !args.history) throw new UsageError('--all-refs 需要和 --history 一起用');
-  if (args.allowShallow && !args.history) throw new UsageError('--allow-shallow 需要和 --history 一起用');
-  if (args.history && !args.git) throw new UsageError('--history 需要 git，不能与 --no-git 同时使用');
+  if (args.allRefs && !args.history) {
+    throw new UsageError('--all-refs 需要和 --history 一起用 / --all-refs only works with --history');
+  }
+  if (args.allowShallow && !args.history) {
+    throw new UsageError('--allow-shallow 需要和 --history 一起用 / --allow-shallow only works with --history');
+  }
+  if (args.history && !args.git) {
+    throw new UsageError(
+      '--history 需要 git，不能与 --no-git 同时使用 / --history needs git and cannot be used with --no-git'
+    );
+  }
   return args;
 }
 
@@ -1715,17 +1929,25 @@ function printText(out, result, args) {
     out(`${where}  [${f.rule}] ${f.desc}  ${f.snippet}`);
   }
   const h = result.history;
-  out(
-    `\n脱敏扫描：${result.scanned} 个文件，命中 ${result.findings.length} 处，已登记放过 ${result.allowed} 处，` +
-      `跳过或未完整检查 ${result.skipped.length} 项${args.denyFile ? '，已启用私有词表' : '，未启用私有词表'}` +
-      (h ? `；历史：${h.commits} 个提交、${h.blobs} 个文件版本。` : '。')
-  );
+  const zh =
+    `${result.scanned} 个文件，命中 ${result.findings.length} 处，已登记放过 ${result.allowed} 处，` +
+    `跳过或未完整检查 ${result.skipped.length} 项${args.denyFile ? '，已启用私有词表' : '，未启用私有词表'}` +
+    (h ? `；历史：${h.commits} 个提交、${h.blobs} 个文件版本。` : '。');
+  const en =
+    `${count(result.scanned, 'file')}, ${count(result.findings.length, 'hit')}, ${result.allowed} allowed, ` +
+    `${result.skipped.length} skipped or not fully checked, ` +
+    `private word list ${args.denyFile ? 'enabled' : 'not enabled'}` +
+    (h ? `; history: ${count(h.commits, 'commit')}, ${count(h.blobs, 'file version')}.` : '.');
+  out(`\n脱敏扫描 / sanitize scan: ${zh} / ${en}`);
   result.skipped.forEach((s) => out('  - ' + s));
   for (const w of result.warnings) {
-    out(`警告：${w.desc}${w.detail ? `：${w.detail}` : ''}`);
+    out(`警告 / warning: ${w.desc}${w.detail ? `: ${w.detail}` : ''}`);
   }
   for (const u of result.unusedAllow) {
-    out(`提示：.sanitize-allow.json 的登记项没有再用到，可以删除：file=${u.file} rule=${u.rule || '*'}`);
+    out(
+      '提示 / note: .sanitize-allow.json 的登记项没有再用到，可以删除 / ' +
+        `this .sanitize-allow.json entry is no longer used and can be removed: file=${u.file} rule=${u.rule || '*'}`
+    );
   }
 }
 
@@ -1746,18 +1968,24 @@ function main(argv = process.argv.slice(2), io = {}) {
       return 0;
     }
     if (args.listRules) {
-      RULES.forEach((r) => out(r.id.padEnd(24) + r.desc));
-      out('deny-list'.padEnd(24) + '私有精确词表（--deny-file）');
+      RULES.forEach((r) => out(r.id.padEnd(24) + bi(r.desc, RULE_DESC_EN[r.id])));
+      out(
+        'deny-list'.padEnd(24) + bi('私有精确词表（--deny-file）', 'private word list, matched exactly (--deny-file)')
+      );
       return 0;
     }
     const gitRoot = args.git ? findGitRoot(cwd) : null;
-    if (args.history && !gitRoot) throw new UsageError('--history 只能在 git 仓库里使用');
+    if (args.history && !gitRoot) {
+      throw new UsageError('--history 只能在 git 仓库里使用 / --history only works inside a git repository');
+    }
     const root = gitRoot || cwd;
     const targets = args.targets.map((t) => {
       const abs = path.resolve(cwd, t);
-      if (!lstatOrNull(abs)) throw new UsageError(`路径不存在：${t}`);
+      if (!lstatOrNull(abs)) throw new UsageError(`路径不存在 / path not found: ${t}`);
       const rel = path.relative(root, abs);
-      if (rel.startsWith('..') || path.isAbsolute(rel)) throw new UsageError(`路径不在仓库里：${t}`);
+      if (rel.startsWith('..') || path.isAbsolute(rel)) {
+        throw new UsageError(`路径不在仓库里 / path is outside the repository: ${t}`);
+      }
       return rel.split(path.sep).join('/') || '.';
     });
     const denyList = loadDenyList(args.denyFile ? path.resolve(cwd, args.denyFile) : '');
@@ -1796,13 +2024,16 @@ function main(argv = process.argv.slice(2), io = {}) {
     return result.findings.length ? 1 : 0;
   } catch (e) {
     if (e instanceof UsageError) {
-      err('脱敏扫描：' + e.message);
+      err('脱敏扫描 / sanitize scan: ' + e.message);
       return 2;
     }
     // 其他错误（git 失败、读文件出错、程序缺陷）：扫描没有完成，结果不可信。
     // 只打印一行说明；需要调用栈时设置 SANITIZE_DEBUG=1
     const first = String((e && e.message) || e).split('\n')[0];
-    err(`脱敏扫描：扫描没有完成，结果不可信：${first}`);
+    err(
+      '脱敏扫描 / sanitize scan: 扫描没有完成，结果不可信 / ' +
+        `the scan did not finish, so the result cannot be trusted: ${first}`
+    );
     if (env.SANITIZE_DEBUG) err(String(e && e.stack));
     return 2;
   }
