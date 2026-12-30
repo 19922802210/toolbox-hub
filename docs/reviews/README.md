@@ -1,5 +1,7 @@
 # 审查报告
 
+简体中文 | [English](README.en.md)
+
 内核质量线（`core-quality` 分支）对各模块的审查结果。审查方法和合格标准见 [QUALITY.md](../QUALITY.md)。
 
 | 编号 | 对象 | 分支 / PR | 报告 | 状态 |
@@ -7,6 +9,8 @@
 | 0 | 仓库开源底座 | `hub/00-foundation` / #1 | [00-foundation.md](00-foundation.md) | 已审查，修复在 `core-quality` |
 | UI | 界面线：设计系统、小程序预览器 | `ui-polish` / #2 | [ui-polish.md](ui-polish.md) | 三轮审查：U-01～U-12 全部已修复并复查 |
 | 3 | 仓库工具自审（独立审查） | `core-quality` | [round3-tooling.md](round3-tooling.md) | 26 项，修复 25 项，1 项为已知限制 |
+| 4-UI | 界面线第四轮：预览器解析与运行时、存储模拟、设计系统 | `ui-polish` / #8 → #9 | [round4-ui.md](round4-ui.md) | 25 项全部修复，30 项回归测试 |
+| 4-A | 综合工具箱（A1）与 CloudBase AI 小程序模板（A2） | `hub/a1…`、`hub/a2…` / #18、#19 | [round4-a1-a2.md](round4-a1-a2.md) | 20 项：修复 17 项，部分修复 1 项，2 项待产品决定 |
 
 ## 故障复盘
 

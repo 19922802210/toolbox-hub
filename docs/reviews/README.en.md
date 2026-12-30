@@ -1,0 +1,21 @@
+# Review reports
+
+[简体中文](README.md) | English
+
+Review results from the core-quality line (the `core-quality` branch). Methods and pass criteria are in [QUALITY.en.md](../QUALITY.en.md).
+
+| ID | Subject | Branch / PR | Report | Status |
+|---|---|---|---|---|
+| 0 | Open-source foundation of the repository | `hub/00-foundation` / #1 | [00-foundation.en.md](00-foundation.en.md) | Reviewed; fixes on `core-quality` |
+| UI | UI line: design system and mini program previewer | `ui-polish` / #2 | [ui-polish.en.md](ui-polish.en.md) | Three rounds: U-01 to U-12 all fixed and re-checked |
+| 3 | Self-review of the repository tooling (independent reviewers) | `core-quality` | [round3-tooling.en.md](round3-tooling.en.md) | 26 findings: 25 fixed, 1 known limitation |
+| 4-UI | UI line, round 4: previewer parsers and runtime, storage emulation, design system | `ui-polish` / #8 → #9 | [round4-ui.en.md](round4-ui.en.md) | All 25 fixed, 30 regression tests |
+| 4-A | All-in-One Toolbox (A1) and CloudBase AI Starter (A2) | `hub/a1…`, `hub/a2…` / #18, #19 | [round4-a1-a2.en.md](round4-a1-a2.en.md) | 20 findings: 17 fixed, 1 partly fixed, 2 left for product decisions |
+
+## Incident reviews
+
+| Date | Event | Report |
+|---|---|---|
+| 2026-12-30 | CI history scan failed: an account name in GitHub merge-commit titles looks like a phone number | [incident-2026-12-30-ci.en.md](incident-2026-12-30-ci.en.md) |
+
+Each report covers the scope and method, the findings (severity, how to reproduce, what was done), the sanitization check, and items left for the owner to decide.
