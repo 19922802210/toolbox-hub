@@ -30,7 +30,7 @@
 | F-14 | 低 | 带 BOM 的 UTF-16 文本（Excel、记事本另存的 CSV / TXT）被当成二进制，只查私有词表 | 见左 | 按 UTF-16 解码后正常扫描 |
 | F-15 | 低 | 在子目录里直接运行脚本，只扫描子目录，且读不到根目录的 `.sanitize-allow.json` | `cd docs && node ../scripts/sanitize-scan.js` | 以 git 仓库根目录为准 |
 | F-16 | 高 | `run-tests.js --only` 拼错文件夹名时「一个测试都没跑」，退出码 0 | `node scripts/run-tests.js --only nope` | 报错并列出现有子项目，退出码 2；`npm` 启动失败、被信号终止时打出原因 |
-| F-17 | 中 | `npm run lint` 有警告时退出码仍是 0，「lint 清零」只能靠人看 | ESLint 默认行为 | `--max-warnings=0`；另加一组只抓真错误的规则（`no-throw-literal`、`no-template-curly-in-string`、`array-callback-return`、`no-promise-executor-return` 等，完整列表见 `eslint.config.js`） |
+| F-17 | 中 | `npm run lint` 有警告时退出码仍是 0，「lint 清零」只能靠人看 | ESLint 默认行为 | `--max-warnings=0`；另加一组只抓真错误的规则（`no-throw-literal`、`no-template-curly-in-string`、`array-callback-return`、`no-unmodified-loop-condition` 等，完整列表见 `eslint.config.js`） |
 | F-18 | 中 | CI 里的 Action 用可变标签（`@v7`）；`actions/checkout` 默认把令牌写进 `.git/config` | 见 `ci.yml` | 固定到提交 SHA（注释写版本号），`persist-credentials: false`，Node 版本读 `.nvmrc`；新增 `.github/dependabot.yml` 每月合并升级 |
 | F-19 | 中 | 只有一道自研规则扫描，没有覆盖更多服务商令牌格式的第二道检查 | — | CI 增加 gitleaks（官方二进制，校验 SHA256，扫描这次要合并的全部历史） |
 | F-20 | 中 | CONVENTIONS 里能机器判定的规则（README、package.json 字段、单测、不加载 CDN、不用 `type="module"`、CSP）没有自动检查，模块合并后才靠人工发现 | — | 新增 `scripts/check-modules.js`（`npm run check:modules`），接入 `npm run check` 与 CI；规则与级别见文件头 |

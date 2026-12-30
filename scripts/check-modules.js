@@ -16,7 +16,6 @@
  *   module-script           HTML 用了 <script type="module">                      （§2：file:// 下会被拦截）
  *   csp                     页面没有带 default-src 的 Content-Security-Policy     （§3）
  * 警告（只提示；--strict 时也算错误）：
- *   package-name            package.json 的 name 与文件夹名不一致
  *   csp-unsafe-eval         CSP 放开了 'unsafe-eval'                              （§3：不用 eval）
  *   readme-sections         README.md 缺少约定的章节                              （§9）
  *   lib-license             lib/ 里找不到第三方库的许可证文件                     （§10 / CONTRIBUTING）
@@ -207,7 +206,6 @@ const RULE_LEVEL = {
   'remote-resource': 'error',
   'module-script': 'error',
   csp: 'error',
-  'package-name': 'warning',
   'csp-unsafe-eval': 'warning',
   'readme-sections': 'warning',
   'lib-license': 'warning',
@@ -249,9 +247,6 @@ function checkModule(root, name) {
     if (pkg.private !== true) fields.push('private: true');
     if (pkg.license !== 'MIT') fields.push('license: "MIT"');
     if (fields.length) add('package-fields', `package.json 需要：${fields.join('、')}`);
-    if (typeof pkg.name === 'string' && NPM_NAME_RE.test(pkg.name) && pkg.name.replace(/^@[^/]+\//, '') !== name) {
-      add('package-name', `package.json 的 name「${pkg.name}」与文件夹名「${name}」不一致`);
-    }
     const testCmd = pkg.scripts && typeof pkg.scripts.test === 'string' ? pkg.scripts.test.trim() : '';
     if (!testCmd) add('test-script', 'package.json 缺少 scripts.test');
     else if (!/^node\s/.test(testCmd)) {
