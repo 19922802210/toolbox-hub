@@ -302,8 +302,20 @@ function overlapping(alts) {
   return alts.some((seq) => seq.length > 1 && seq.every((x) => x.kind === 'atom' && intersects(x.set, any)));
 }
 
+// 只包着一个原子、本身不带量词的分组（例如捕获组 (\w+)）按里面的原子算，否则 (\w+)\s*(\w+)$ 会漏掉
+const unwrap = (x) =>
+  x.kind === 'group' &&
+  x.min === 1 &&
+  x.max === 1 &&
+  x.alts.length === 1 &&
+  x.alts[0].length === 1 &&
+  x.alts[0][0].kind === 'atom'
+    ? x.alts[0][0]
+    : x;
+
 // 一个序列里相邻（中间只隔着可选原子）的两个无上限原子能匹配同样的字符
-function adjacentOverlap(seq) {
+function adjacentOverlap(items) {
+  const seq = items.map(unwrap);
   for (let a = 0; a < seq.length; a += 1) {
     const x = seq[a];
     if (x.kind !== 'atom' || x.max !== Infinity) continue;
@@ -335,10 +347,10 @@ function walk(node, found) {
     if (!found.length && adjacentOverlap(seq)) found.push('adjacent');
     seq.forEach((x) => {
       if (found.length || !x.alts) return;
-      if (x.kind === 'group' && repeatsMany(x)) {
-        if (nestedRisk(x)) found.push('nested');
-        else if (x.alts.length > 1 && overlapping(x.alts)) found.push('overlap');
-      }
+      // 嵌套量词：外层只要能重复 2 次就有风险，(a+){2}$ 和 a+a+$ 一样，3000 个字符就要几秒；
+      // 分支重叠的回溯随次数指数增长，次数少时不明显，仍按「重复很多次」判断
+      if (x.kind === 'group' && x.max >= 2 && nestedRisk(x)) found.push('nested');
+      else if (x.kind === 'group' && repeatsMany(x) && x.alts.length > 1 && overlapping(x.alts)) found.push('overlap');
       if (!found.length) walk(x, found);
     });
   });
