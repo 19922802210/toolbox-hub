@@ -71,3 +71,10 @@ Outside the file contents (owner's decision): the first commit, created on the G
 |---|---|
 | 规则扫描 / Rule scan | 0 命中 / 0 hits（`lib/xlsx.full.min.js` 只查私有词表 / word list only） |
 | 私有词表 / Private word list | 0 命中 / 0 hits |
+
+### 2026-12-30 · B12 巡检 PWA / Patrol PWA（`hub/b12-patrol-pwa`）
+
+| 项 / Item | 结果 / Result |
+|---|---|
+| 规则扫描 / Rule scan | 0 命中 / 0 hits（`lib/` 第三方原文只查私有词表 / vendored files: word list only） |
+| 私有词表 / Private word list | 0 命中 / 0 hits |
