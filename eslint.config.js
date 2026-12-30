@@ -58,7 +58,27 @@ module.exports = [
       eqeqeq: ['error', 'smart'],
       'no-eval': 'error',
       'no-implied-eval': 'error',
-      'no-new-func': 'error'
+      'no-new-func': 'error',
+      // 下面这些只抓真错误、几乎没有误报：抛出非 Error、把模板写成普通引号、
+      // 回调忘了 return、Promise 构造函数里 return、循环条件永远不变、只跑一次的循环等
+      'no-throw-literal': 'error',
+      'prefer-promise-reject-errors': 'error',
+      'no-template-curly-in-string': 'error',
+      'array-callback-return': 'error',
+      'no-promise-executor-return': 'error',
+      'no-unmodified-loop-condition': 'error',
+      'no-unreachable-loop': 'error',
+      'no-self-compare': 'error',
+      'no-constructor-return': 'error',
+      'no-sequences': 'error',
+      'no-return-assign': 'error',
+      'no-new-wrappers': 'error',
+      'no-extend-native': 'error',
+      'no-caller': 'error',
+      'no-proto': 'error',
+      'no-script-url': 'error',
+      'default-case-last': 'error',
+      radix: 'error'
     }
   },
   {
