@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <meta name="theme-color" content="#F6F4F1" />
+    <title>丁老板设计系统 · 组件展示</title>
+    <link rel="stylesheet" href="../web/dl-tokens.css" />
+    <link rel="stylesheet" href="../web/dl-ui.css" />
+    <link rel="stylesheet" href="../web/dl-icons.css" />
+    <link rel="stylesheet" href="gallery.css" />
+  </head>
+  <body>
+    <a class="dl-skip" href="#main" data-i18n="skip">跳到正文</a>
+    <div class="dl-app dl-app--sidebar">
+      <aside class="dl-sidebar" aria-label="组件目录">
+        <div class="dl-sidebar__brand">
+          <a class="dl-brand" href="#top"
+            ><span class="dl-brand__mark"><i class="dl-icon i-lightning-fill" aria-hidden="true"></i></span
+            ><span data-i18n="brand">丁老板设计系统</span></a
+          >
+        </div>
+        <nav class="g-nav" aria-label="组件目录">
+          <a class="dl-nav-item" href="#colors"
+            ><i class="dl-icon i-palette" aria-hidden="true"></i><span data-i18n="nav.colors">颜色</span></a
+          >
+          <a class="dl-nav-item" href="#type"
+            ><i class="dl-icon i-type" aria-hidden="true"></i><span data-i18n="nav.type">文字</span></a
+          >
+          <a class="dl-nav-item" href="#buttons"
+            ><i class="dl-icon i-lightning" aria-hidden="true"></i><span data-i18n="nav.buttons">按钮</span></a
+          >
+          <a class="dl-nav-item" href="#forms"
+            ><i class="dl-icon i-sliders" aria-hidden="true"></i><span data-i18n="nav.forms">表单</span></a
+          >
+          <a class="dl-nav-item" href="#cards"
+            ><i class="dl-icon i-apps" aria-hidden="true"></i><span data-i18n="nav.cards">卡片与指标</span></a
+          >
+          <a class="dl-nav-item" href="#lists"
+            ><i class="dl-icon i-list" aria-hidden="true"></i><span data-i18n="nav.lists">列表与表格</span></a
+          >
+          <a class="dl-nav-item" href="#states"
+            ><i class="dl-icon i-inbox" aria-hidden="true"></i><span data-i18n="nav.states">空 / 加载 / 错误</span></a
+          >
+          <a class="dl-nav-item" href="#overlays"
+            ><i class="dl-icon i-stack" aria-hidden="true"></i><span data-i18n="nav.overlays">浮层</span></a
+          >
+          <a class="dl-nav-item" href="#icons"
+            ><i class="dl-icon i-star" aria-hidden="true"></i><span data-i18n="nav.icons">图标</span></a
+          >
+        </nav>
+        <div class="g-sidebar-foot dl-caption">v0.1.0 · MIT</div>
+      </aside>
+
+      <header class="dl-topbar">
+        <a class="dl-brand" href="#top"
+          ><span class="dl-brand__mark"><i class="dl-icon i-lightning-fill" aria-hidden="true"></i></span
+          ><span data-i18n="brand">丁老板设计系统</span></a
+        >
+        <span class="dl-grow"></span>
+        <button class="dl-btn dl-btn--ghost dl-btn--icon" type="button" id="theme-toggle-top" aria-label="切换深浅色">
+          <i class="dl-icon i-moon" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <main id="main" class="dl-app__main dl-has-tabbar">
+        <div class="dl-container dl-container--wide" id="top">
+          <div class="dl-page-head">
+            <div>
+              <h1 class="dl-page-head__title" data-i18n="title">组件展示</h1>
+              <p class="dl-page-head__desc" data-i18n="subtitle">
+                暖橙主题，深浅双色，网页与小程序共用一套令牌。这一页的每个按钮都能点。
+              </p>
+            </div>
+            <div class="dl-row dl-row--wrap">
+              <div id="theme-slot"></div>
+              <div class="dl-segmented" id="lang-seg" role="group" aria-label="语言">
+                <button type="button" data-value="zh">中文</button>
+                <button type="button" data-value="en">EN</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="demo-slot"></div>
+
+          <section class="g-hero dl-card dl-card--hero" aria-labelledby="hero-title">
+            <div class="g-hero__text">
+              <span class="g-hero__eyebrow" data-i18n="hero.eyebrow">数字中枢 · 今日概览</span>
+              <h2 id="hero-title" class="g-hero__title" data-i18n="hero.title">早上好，丁老板</h2>
+              <p class="g-hero__desc" data-i18n="hero.desc">3 项待办今天到期，巡检完成率比昨天高 6%。</p>
+            </div>
+            <div class="g-hero__stats">
+              <div class="dl-stat">
+                <span class="dl-stat__label" data-i18n="hero.s1">本月营收（元）</span>
+                <span class="dl-stat__value" data-count="128460">0</span>
+              </div>
+              <div class="dl-stat">
+                <span class="dl-stat__label" data-i18n="hero.s2">巡检完成率</span>
+                <span class="dl-stat__value"><span data-count="96" data-suffix="">0</span><small>%</small></span>
+              </div>
+              <div class="dl-stat">
+                <span class="dl-stat__label" data-i18n="hero.s3">待办</span>
+                <span class="dl-stat__value" data-count="12">0</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 颜色 -->
+          <h2 class="dl-section-title" id="colors">
+            <span data-i18n="nav.colors">颜色</span
+            ><span class="dl-section-title__more" data-i18n="colors.more">点色块复制变量名</span>
+          </h2>
+          <div class="g-swatches" id="swatches"></div>
+
+          <!-- 文字 -->
+          <h2 class="dl-section-title" id="type"><span data-i18n="nav.type">文字</span></h2>
+          <div class="dl-card g-type">
+            <div class="g-type__row">
+              <span class="g-type__tag">hero 36</span><span class="g-type--hero dl-num">¥128,460</span>
+            </div>
+            <div class="g-type__row">
+              <span class="g-type__tag">title1 24</span
+              ><span class="g-type--t1" data-i18n="type.t1">页面标题：经营总览</span>
+            </div>
+            <div class="g-type__row">
+              <span class="g-type__tag">title2 20</span
+              ><span class="g-type--t2" data-i18n="type.t2">分组标题：本周排班</span>
+            </div>
+            <div class="g-type__row">
+              <span class="g-type__tag">title3 17</span
+              ><span class="g-type--t3" data-i18n="type.t3">卡片标题：夜间巡检</span>
+            </div>
+            <div class="g-type__row">
+              <span class="g-type__tag">body 15</span
+              ><span data-i18n="type.body">正文：张三负责 A 区，李四负责 B 区，交接时请核对钥匙与对讲机。</span>
+            </div>
+            <div class="g-type__row">
+              <span class="g-type__tag">sub 14</span
+              ><span class="dl-muted" data-i18n="type.sub">次要说明：最后更新于 09:41</span>
+            </div>
+            <div class="g-type__row">
+              <span class="g-type__tag">caption 12</span
+              ><span class="dl-caption" data-i18n="type.caption">辅助信息：数据仅保存在本机</span>
+            </div>
+          </div>
+
+          <!-- 按钮 -->
+          <h2 class="dl-section-title" id="buttons"><span data-i18n="nav.buttons">按钮</span></h2>
+          <div class="dl-card dl-stack">
+            <div class="dl-btn-group" data-demo-buttons>
+              <button class="dl-btn dl-btn--primary" type="button">
+                <i class="dl-icon i-plus" aria-hidden="true"></i><span data-i18n="btn.primary">新建排班</span>
+              </button>
+              <button class="dl-btn dl-btn--soft" type="button"><span data-i18n="btn.soft">导出 Excel</span></button>
+              <button class="dl-btn" type="button"><span data-i18n="btn.default">取消</span></button>
+              <button class="dl-btn dl-btn--ghost" type="button"><span data-i18n="btn.ghost">更多</span></button>
+              <button class="dl-btn dl-btn--danger-soft" type="button">
+                <i class="dl-icon i-trash" aria-hidden="true"></i><span data-i18n="btn.danger">删除</span>
+              </button>
+              <button class="dl-btn dl-btn--icon" type="button" aria-label="分享">
+                <i class="dl-icon i-share" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="dl-btn-group">
+              <button class="dl-btn dl-btn--primary dl-btn--lg dl-btn--pill" type="button" id="busy-demo">
+                <span data-i18n="btn.busy">提交（模拟 1.2 秒）</span>
+              </button>
+              <button class="dl-btn dl-btn--sm" type="button" data-demo-toast="success">
+                <span data-i18n="btn.sm">小按钮</span>
+              </button>
+              <button class="dl-btn" type="button" disabled><span data-i18n="btn.disabled">不可用</span></button>
+            </div>
+          </div>
+
+          <!-- 表单 -->
+          <h2 class="dl-section-title" id="forms"><span data-i18n="nav.forms">表单</span></h2>
+          <form class="dl-card g-form" id="demo-form" novalidate>
+            <div class="dl-field">
+              <label class="dl-label" for="f-name"
+                ><span data-i18n="form.name">值班人</span><span class="dl-label__req">*</span></label
+              >
+              <input class="dl-input" id="f-name" name="name" placeholder="例如：张三" autocomplete="off" />
+              <span class="dl-hint" id="f-name-hint" data-i18n="form.nameHint">必填，最多 10 个字</span>
+            </div>
+            <div class="dl-field">
+              <label class="dl-label" for="f-area" data-i18n="form.area">区域</label>
+              <select class="dl-select" id="f-area" name="area">
+                <option value="a">A 区 · 一楼</option>
+                <option value="b">B 区 · 二楼</option>
+                <option value="c">C 区 · 地下车库</option>
+              </select>
+            </div>
+            <div class="dl-field g-form__wide">
+              <label class="dl-label" for="f-note" data-i18n="form.note">备注</label>
+              <textarea class="dl-textarea" id="f-note" name="note" placeholder="交接时需要注意的事情"></textarea>
+            </div>
+            <div class="dl-field">
+              <span class="dl-label" data-i18n="form.shift">班次</span>
+              <div class="dl-row dl-row--wrap">
+                <label class="dl-check"
+                  ><input type="radio" name="shift" value="day" checked /><span data-i18n="form.day">白班</span></label
+                >
+                <label class="dl-check"
+                  ><input type="radio" name="shift" value="night" /><span data-i18n="form.night">夜班</span></label
+                >
+              </div>
+            </div>
+            <div class="dl-field">
+              <span class="dl-label" data-i18n="form.options">选项</span>
+              <div class="dl-row dl-row--wrap">
+                <label class="dl-check"
+                  ><input type="checkbox" name="key" checked /><span data-i18n="form.key">已交钥匙</span></label
+                >
+                <label class="dl-switch"
+                  ><input type="checkbox" role="switch" name="remind" checked /><span data-i18n="form.remind"
+                    >提前提醒</span
+                  ></label
+                >
+              </div>
+            </div>
+            <div class="g-form__actions">
+              <button class="dl-btn dl-btn--primary" type="submit"><span data-i18n="form.submit">保存</span></button>
+              <button class="dl-btn" type="reset"><span data-i18n="form.reset">重置</span></button>
+            </div>
+          </form>
+
+          <!-- 卡片与指标 -->
+          <h2 class="dl-section-title" id="cards"><span data-i18n="nav.cards">卡片与指标</span></h2>
+          <div class="dl-grid g-modules" id="modules"></div>
+          <div class="dl-grid g-stats">
+            <div class="dl-card">
+              <div class="dl-stat">
+                <span class="dl-stat__label" data-i18n="stat.visits">今日客流</span>
+                <span class="dl-stat__value">8,642</span>
+                <span class="dl-trend dl-trend--up"><i class="dl-icon i-trend-up" aria-hidden="true"></i>12.4%</span>
+                <div class="g-spark" id="spark-visits"></div>
+              </div>
+            </div>
+            <div class="dl-card">
+              <div class="dl-stat">
+                <span class="dl-stat__label" data-i18n="stat.repairs">待处理报修</span>
+                <span class="dl-stat__value">7<small data-i18n="stat.unit">件</small></span>
+                <span class="dl-trend dl-trend--down"><i class="dl-icon i-trend-down" aria-hidden="true"></i>2</span>
+                <div class="g-spark dl-spark--info" id="spark-repairs"></div>
+              </div>
+            </div>
+            <div class="dl-card">
+              <div class="dl-stat">
+                <span class="dl-stat__label" data-i18n="stat.patrol">巡检进度</span>
+                <span class="dl-stat__value">18/24</span>
+                <div class="dl-progress" id="patrol-progress"><span></span></div>
+                <span class="g-stat-note" data-i18n="stat.patrolLeft">还剩 6 个点位 · 预计 22:30 完成</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 列表与表格 -->
+          <h2 class="dl-section-title" id="lists"><span data-i18n="nav.lists">列表与表格</span></h2>
+          <div class="g-split">
+            <div class="dl-list" id="todo-list"></div>
+            <div class="dl-table-wrap">
+              <table class="dl-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="table.name">姓名</th>
+                    <th data-i18n="table.area">区域</th>
+                    <th data-i18n="table.shift">班次</th>
+                    <th data-i18n="table.status">状态</th>
+                    <th class="is-num" data-i18n="table.hours">本周工时</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>张三</td>
+                    <td>A 区</td>
+                    <td>白班</td>
+                    <td>
+                      <span class="dl-tag dl-tag--success dl-tag--pill"><span class="dl-tag__dot"></span>在岗</span>
+                    </td>
+                    <td class="is-num">40.0</td>
+                  </tr>
+                  <tr>
+                    <td>李四</td>
+                    <td>B 区</td>
+                    <td>夜班</td>
+                    <td>
+                      <span class="dl-tag dl-tag--warning dl-tag--pill"><span class="dl-tag__dot"></span>调休</span>
+                    </td>
+                    <td class="is-num">32.5</td>
+                  </tr>
+                  <tr>
+                    <td>王五</td>
+                    <td>C 区</td>
+                    <td>白班</td>
+                    <td>
+                      <span class="dl-tag dl-tag--info dl-tag--pill"><span class="dl-tag__dot"></span>培训</span>
+                    </td>
+                    <td class="is-num">36.0</td>
+                  </tr>
+                  <tr>
+                    <td>赵六</td>
+                    <td>A 区</td>
+                    <td>夜班</td>
+                    <td>
+                      <span class="dl-tag dl-tag--danger dl-tag--pill"><span class="dl-tag__dot"></span>缺勤</span>
+                    </td>
+                    <td class="is-num">24.0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dl-card g-tabs-card">
+            <div class="dl-tabs" role="tablist" id="demo-tabs" aria-label="排班视图">
+              <button role="tab" type="button" aria-selected="true" data-value="week" data-i18n="tabs.week">
+                按周
+              </button>
+              <button role="tab" type="button" aria-selected="false" data-value="month" data-i18n="tabs.month">
+                按月
+              </button>
+              <button role="tab" type="button" aria-selected="false" data-value="person" data-i18n="tabs.person">
+                按人
+              </button>
+            </div>
+            <p class="dl-muted g-tabs-out" id="tabs-out"></p>
+            <div class="dl-row dl-row--wrap">
+              <span class="dl-tag">默认</span>
+              <span class="dl-tag dl-tag--primary">主色</span>
+              <span class="dl-tag dl-tag--success">成功</span>
+              <span class="dl-tag dl-tag--warning">提醒</span>
+              <span class="dl-tag dl-tag--danger">异常</span>
+              <span class="dl-tag dl-tag--info">信息</span>
+              <span class="dl-badge">8</span>
+              <span class="dl-badge dl-badge--dot" aria-label="有新消息"></span>
+              <span class="dl-kbd">⌘</span><span class="dl-kbd">K</span>
+            </div>
+          </div>
+
+          <!-- 状态 -->
+          <h2 class="dl-section-title" id="states"><span data-i18n="nav.states">空 / 加载 / 错误</span></h2>
+          <div class="g-states">
+            <div class="dl-card" id="state-empty"></div>
+            <div class="dl-card" id="state-error"></div>
+            <div class="dl-card" id="state-loading"></div>
+          </div>
+
+          <!-- 浮层 -->
+          <h2 class="dl-section-title" id="overlays"><span data-i18n="nav.overlays">浮层</span></h2>
+          <div class="dl-card dl-btn-group">
+            <button class="dl-btn" type="button" data-demo-toast="success">
+              <i class="dl-icon i-check-circle" aria-hidden="true"></i><span data-i18n="ov.success">成功提示</span>
+            </button>
+            <button class="dl-btn" type="button" data-demo-toast="error">
+              <i class="dl-icon i-x-circle" aria-hidden="true"></i><span data-i18n="ov.error">错误提示</span>
+            </button>
+            <button class="dl-btn" type="button" id="confirm-demo">
+              <i class="dl-icon i-warning" aria-hidden="true"></i><span data-i18n="ov.confirm">危险操作确认</span>
+            </button>
+            <button class="dl-btn" type="button" id="sheet-demo">
+              <i class="dl-icon i-stack" aria-hidden="true"></i><span data-i18n="ov.sheet">底部面板</span>
+            </button>
+          </div>
+
+          <!-- 图标 -->
+          <h2 class="dl-section-title" id="icons">
+            <span data-i18n="nav.icons">图标</span><span class="dl-section-title__more" id="icon-count"></span>
+          </h2>
+          <div class="dl-input-group g-icon-search">
+            <i class="dl-icon i-search" aria-hidden="true"></i>
+            <input
+              class="dl-input dl-search"
+              id="icon-filter"
+              type="search"
+              placeholder="搜索图标，例如 chart"
+              aria-label="搜索图标"
+            />
+          </div>
+          <div class="g-icons" id="icon-grid"></div>
+        </div>
+      </main>
+
+      <nav class="dl-tabbar" aria-label="快速跳转">
+        <a class="dl-tabbar__item" href="#top" data-icon="home" aria-current="page"
+          ><i class="dl-icon i-home-fill" aria-hidden="true"></i><span data-i18n="tab.home">首页</span></a
+        >
+        <a class="dl-tabbar__item" href="#buttons" data-icon="apps"
+          ><i class="dl-icon i-apps" aria-hidden="true"></i><span data-i18n="tab.kit">组件</span></a
+        >
+        <a class="dl-tabbar__item" href="#states" data-icon="lightning"
+          ><i class="dl-icon i-lightning" aria-hidden="true"></i><span data-i18n="tab.states">状态</span></a
+        >
+        <a class="dl-tabbar__item" href="#icons" data-icon="star"
+          ><i class="dl-icon i-star" aria-hidden="true"></i><span data-i18n="nav.icons">图标</span></a
+        >
+      </nav>
+    </div>
+
+    <dialog class="dl-sheet" id="demo-sheet" aria-labelledby="sheet-title">
+      <div class="dl-sheet__grip" aria-hidden="true"></div>
+      <div class="dl-sheet__head">
+        <span class="dl-sheet__title" id="sheet-title" data-i18n="sheet.title">快速新建</span>
+        <button class="dl-btn dl-btn--ghost dl-btn--icon dl-btn--sm" type="button" data-dl-close aria-label="关闭">
+          <i class="dl-icon i-close" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="dl-sheet__body">
+        <div class="dl-list" id="sheet-list"></div>
+      </div>
+    </dialog>
+
+    <script src="../web/dl-ui.js"></script>
+    <script src="icon-names.js"></script>
+    <script src="gallery.js"></script>
+  </body>
+</html>

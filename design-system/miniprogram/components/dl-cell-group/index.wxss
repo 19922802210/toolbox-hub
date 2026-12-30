@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+.group {
+  margin-bottom: var(--sp-5);
+}
+.title {
+  padding: 0 var(--sp-1) var(--sp-2);
+  font-size: var(--fs-footnote);
+  line-height: var(--lh-footnote);
+  font-weight: var(--fw-semibold);
+  color: var(--c-text-3);
+}
+.body {
+  overflow: hidden;
+  background: var(--c-bg-card);
+}
+.inset .body {
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm), var(--shadow-edge);
+}
+/* 把第一行的顶部细线推到容器外面裁掉 */
+.inner {
+  margin-top: -1px;
+}
+.footer {
+  padding: var(--sp-2) var(--sp-1) 0;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-caption);
+  color: var(--c-text-3);
+}

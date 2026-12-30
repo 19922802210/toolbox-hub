@@ -1,0 +1,1 @@
+<view class="card" bindtap="onTap">你好 {{name}}（{{times}}）<slot name="extra"></slot></view>

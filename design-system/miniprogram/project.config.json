@@ -1,0 +1,22 @@
+{
+  "description": "丁老板设计系统 · 小程序组件示例（导入时把 appid 换成自己的，或用测试号 touristappid）",
+  "appid": "touristappid",
+  "projectname": "dinglaoban-design-system",
+  "compileType": "miniprogram",
+  "libVersion": "3.7.0",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": true,
+    "ignoreDevUnusedFiles": true,
+    "ignoreUploadUnusedFiles": true
+  },
+  "packOptions": {
+    "ignore": [{ "type": "suffix", "value": ".md" }],
+    "include": []
+  },
+  "condition": {},
+  "editorSetting": { "tabIndent": "insertSpaces", "tabSize": 2 }
+}

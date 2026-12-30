@@ -1,0 +1,85 @@
+<page-meta page-style="{{dlThemeStyle}}" />
+<view class="dl-glow"></view>
+<dl-navbar title="总览" background="transparent" scroll-top="{{scrollTop}}" back="{{false}}" />
+
+<view class="dl-page dl-page--tab dl-above">
+  <view class="greet dl-fade-up">
+    <view class="dl-grow">
+      <view class="hello">{{greeting}}，丁老板</view>
+      <view class="date">{{dateText}} · 示例公司</view>
+    </view>
+    <view class="dl-avatar avatar" hover-class="dl-pressed" hover-stay-time="80" bindtap="onAvatar" aria-label="我的">丁</view>
+  </view>
+
+  <dl-demo-banner class="banner" action-text="说明" bind:action="onDemoInfo" />
+
+  <view class="dl-card dl-card--hero hero dl-fade-up" hover-class="dl-pressed" hover-stay-time="80" bindtap="onHero">
+    <view class="hero-top">
+      <text class="hero-label">本月营收（元）</text>
+      <view class="hero-trend"><dl-icon name="trend-up" size="14px" /><text>12.4%</text></view>
+    </view>
+    <view class="hero-main">
+      <view class="hero-value dl-num">{{revenueText}}</view>
+      <view class="hero-spark-box" aria-label="近 7 个月营收趋势，总体上升">
+        <image class="hero-spark dl-draw-in" src="{{sparkUri}}" mode="scaleToFill" aria-hidden="true" />
+        <text class="hero-spark-caption">近 7 个月</text>
+      </view>
+    </view>
+    <view class="hero-stats">
+      <view wx:for="{{stats}}" wx:key="label" class="hero-stat">
+        <view class="hero-stat-value dl-num">{{item.value}}</view>
+        <view class="hero-stat-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <dl-section title="常用功能" more="全部" bind:more="onAllModules" />
+  <view class="dl-card modules">
+    <view class="dl-grid dl-grid--8">
+      <view
+        wx:for="{{modules}}"
+        wx:key="key"
+        class="dl-grid-item module dl-fade-up"
+        style="animation-delay: {{80 + index * 30}}ms"
+        hover-class="dl-pressed"
+        hover-stay-time="80"
+        data-key="{{item.key}}"
+        bindtap="onModule"
+      >
+        <view class="dl-tile dl-tile--{{item.tone}}"><dl-icon name="{{item.icon}}" size="26px" /></view>
+        <text class="module-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <dl-section title="今日待办" desc="已完成 {{doneCount}} / {{todos.length}}" more="查看全部" bind:more="onAllTodos" />
+  <view class="dl-list">
+    <view
+      wx:for="{{todos}}"
+      wx:key="id"
+      class="dl-list-item todo {{item.done ? 'done' : ''}}"
+      hover-class="dl-pressed-bg"
+      hover-stay-time="60"
+      data-id="{{item.id}}"
+      bindtap="onTodo"
+    >
+      <view class="check"><dl-icon name="{{item.done ? 'check-circle-fill' : 'circle'}}" size="22px" /></view>
+      <view class="dl-list-item__body">
+        <view class="dl-list-item__title todo-title">{{item.title}}</view>
+        <view class="dl-list-item__desc">{{item.desc}}</view>
+      </view>
+      <text class="dl-tag dl-tag--pill dl-tag--{{item.done ? 'success' : item.tagTone}}">{{item.done ? '已完成' : item.tag}}</text>
+    </view>
+  </view>
+</view>
+
+<dl-sheet show="{{sheetOpen}}" title="全部功能" bind:close="onCloseSheet">
+  <view class="dl-grid sheet-grid">
+    <view wx:for="{{allModules}}" wx:key="key" class="dl-grid-item" hover-class="dl-pressed" hover-stay-time="80" data-key="{{item.key}}" bindtap="onSheetModule">
+      <view class="dl-tile dl-tile--{{item.tone}}"><dl-icon name="{{item.icon}}" size="26px" /></view>
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+</dl-sheet>
+<dl-dialog id="dl-dialog" />
+<dl-toast id="dl-toast" />

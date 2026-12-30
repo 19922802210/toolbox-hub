@@ -1,0 +1,17 @@
+{
+  "name": "wx-preview",
+  "version": "0.1.0",
+  "private": true,
+  "description": "在浏览器里近似渲染原生微信小程序页面，用于截图、深浅主题对比和无假按钮巡检（开发工具，不进小程序包）",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "serve": "node serve.js",
+    "shots": "node shoot.js",
+    "fonts": "node setup-fonts.js",
+    "audit": "node audit.js"
+  },
+  "optionalDependencies": {
+    "playwright-core": "^1.57.0"
+  }
+}

@@ -1,0 +1,13 @@
+<view class="cell {{border ? 'border' : ''}} {{danger ? 'danger' : ''}}" hover-class="{{tappable ? 'is-pressed' : 'none'}}" hover-stay-time="80" bindtap="{{tappable ? 'onTap' : ''}}">
+  <view wx:if="{{icon}}" class="icon {{tone ? 'tile tone-' + tone : ''}}">
+    <dl-icon name="{{icon}}" size="{{tone ? '20px' : '22px'}}" />
+  </view>
+  <view class="body">
+    <view class="title" wx:if="{{title}}">{{title}}</view>
+    <slot></slot>
+    <view class="desc" wx:if="{{desc}}">{{desc}}</view>
+  </view>
+  <view class="value" wx:if="{{value}}">{{value}}</view>
+  <slot name="right"></slot>
+  <dl-icon wx:if="{{arrow || url}}" class="arrow" name="chevron-right" size="16px" color="text-4" />
+</view>

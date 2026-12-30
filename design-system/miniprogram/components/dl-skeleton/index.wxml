@@ -1,0 +1,41 @@
+<view class="sk {{animated ? 'animated' : ''}}" aria-busy="true" aria-label="加载中">
+  <block wx:if="{{preset === 'list'}}">
+    <view class="item" wx:for="{{items}}" wx:key="*this">
+      <view class="b circle avatar"></view>
+      <view class="grow">
+        <view class="b line w70"></view>
+        <view class="b line w40 sm"></view>
+      </view>
+    </view>
+  </block>
+  <block wx:elif="{{preset === 'card'}}">
+    <view class="card" wx:for="{{items}}" wx:key="*this">
+      <view class="b block" style="padding-top:{{pad}}%"></view>
+      <view class="b line w80"></view>
+      <view class="b line w50 sm"></view>
+    </view>
+  </block>
+  <block wx:elif="{{preset === 'grid'}}">
+    <view class="grid">
+      <view class="cell" wx:for="{{items}}" wx:key="*this">
+        <view class="b tile"></view>
+        <view class="b line w60 sm"></view>
+      </view>
+    </view>
+  </block>
+  <block wx:elif="{{preset === 'detail'}}">
+    <view class="b hero"></view>
+    <view class="b line w60 lg"></view>
+    <view class="b line" wx:for="{{rowList}}" wx:key="*this"></view>
+    <view class="b line w40"></view>
+  </block>
+  <block wx:elif="{{preset === 'chat'}}">
+    <view class="bubble-row {{index % 2 ? 'me' : ''}}" wx:for="{{items}}" wx:key="*this">
+      <view class="b bubble {{index % 2 ? 'short' : ''}}"></view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="b block" wx:if="{{image}}" style="padding-top:{{pad}}%"></view>
+    <view class="b line" wx:for="{{rowList}}" wx:key="*this"></view>
+  </block>
+</view>

@@ -1,0 +1,4 @@
+<view class="seg {{block ? 'block' : ''}} {{size}}" style="--count:{{count}};--index:{{index}}">
+  <view class="thumb"></view>
+  <view wx:for="{{list}}" wx:key="value" class="item {{index === idx ? 'on' : ''}}" wx:for-index="idx" data-index="{{idx}}" bindtap="onTap">{{item.text}}</view>
+</view>

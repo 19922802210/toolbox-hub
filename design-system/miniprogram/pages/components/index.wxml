@@ -1,0 +1,93 @@
+<page-meta page-style="{{dlThemeStyle}}" />
+<view class="dl-page dl-page--tab">
+  <dl-demo-banner />
+
+  <dl-section title="按钮" desc="主操作每屏只放一个">
+    <dl-segmented slot="extra" size="sm" items="{{sizes}}" value="{{size}}" bind:change="onSize" />
+  </dl-section>
+  <view class="dl-card">
+    <view class="btns">
+      <dl-button size="{{size}}" icon="plus" bind:tap="onPrimary">新建排班</dl-button>
+      <dl-button size="{{size}}" type="soft" bind:tap="onSoft">导出</dl-button>
+      <dl-button size="{{size}}" type="secondary" bind:tap="onSecondary">取消</dl-button>
+      <dl-button size="{{size}}" type="ghost" bind:tap="onGhost">更多</dl-button>
+      <dl-button size="{{size}}" type="danger-soft" icon="trash" bind:tap="onDelete">删除</dl-button>
+    </view>
+    <view class="dl-mt-4">
+      <dl-button block size="lg" round loading="{{saving}}" bind:tap="onSave">{{saving ? '保存中' : '保存（模拟 1.2 秒）'}}</dl-button>
+    </view>
+  </view>
+
+  <dl-section title="数据卡片" desc="趋势线由 utils/dl-chart.js 生成，跟随主题换色" />
+  <view class="kpis">
+    <view wx:for="{{kpis}}" wx:key="key" class="dl-card kpi">
+      <view class="kpi-head">
+        <text class="kpi-label">{{item.label}}</text>
+        <view class="kpi-delta kpi-delta--{{item.tone}}" aria-label="环比{{item.up ? '上升' : '下降'}} {{item.delta}}">
+          <dl-icon name="{{item.up ? 'trend-up' : 'trend-down'}}" size="12px" />
+          <text>{{item.delta}}</text>
+        </view>
+      </view>
+      <view class="kpi-value dl-num">{{item.value}}</view>
+      <image class="kpi-spark dl-draw-in" src="{{item.spark}}" mode="scaleToFill" aria-hidden="true" />
+    </view>
+  </view>
+
+  <dl-section title="搜索与列表" desc="输入「李」试试" />
+  <dl-search value="{{keyword}}" placeholder="搜索人员或岗位" bind:input="onKeyword" />
+  <view class="dl-list dl-mt-3">
+    <view wx:for="{{shown}}" wx:key="id" class="dl-list-item" hover-class="dl-pressed-bg" hover-stay-time="60" data-id="{{item.id}}" bindtap="onPerson">
+      <view class="dl-avatar dl-tile--{{item.tone}} person-avatar">{{item.initial}}</view>
+      <view class="dl-list-item__body">
+        <view class="dl-list-item__title">{{item.name}}</view>
+        <view class="dl-list-item__desc">{{item.role}}</view>
+      </view>
+      <text class="dl-tag dl-tag--pill dl-tag--{{item.statusTone}}">{{item.status}}</text>
+    </view>
+    <dl-empty wx:if="{{!shown.length}}" compact icon="search" title="没有找到「{{keyword}}」" desc="换个关键词，或者清空搜索" />
+  </view>
+
+  <dl-section title="设置行" />
+  <dl-cell-group footer="开关、箭头、数值都放在右侧，标题保持左对齐。">
+    <dl-cell icon="bell" tone="orange" title="提前提醒" desc="交班前 15 分钟" clickable bind:tap="onRemindRow">
+      <switch slot="right" checked="{{remind}}" color="{{switchColor}}" bindchange="onRemind" />
+    </dl-cell>
+    <dl-cell icon="calendar-check" tone="blue" title="排班规则" value="连续夜班 ≤ 2" arrow url="/pages/detail/index?key=shift" />
+    <dl-cell icon="shield" tone="green" title="巡检路线" value="8 个点位" arrow url="/pages/detail/index?key=patrol" />
+  </dl-cell-group>
+
+  <dl-section title="表单" />
+  <view class="dl-card form">
+    <view class="field">
+      <view class="label">值班人<text class="req">*</text></view>
+      <input class="input {{nameError ? 'invalid' : ''}}" value="{{form.name}}" placeholder="例如：张三" placeholder-class="ph" maxlength="20" bindinput="onName" />
+      <view class="hint {{nameError ? 'error' : ''}}">{{nameError || '必填，最多 10 个字'}}</view>
+    </view>
+    <view class="field">
+      <view class="label">区域</view>
+      <picker range="{{areas}}" value="{{form.area}}" bindchange="onArea">
+        <view class="input picker">
+          <text>{{areas[form.area]}}</text>
+          <dl-icon name="chevron-down" size="16px" color="text-3" />
+        </view>
+      </picker>
+    </view>
+    <dl-button block bind:tap="onSubmit">保存</dl-button>
+  </view>
+
+  <dl-section title="标签与徽标" />
+  <view class="dl-card">
+    <view class="dl-row dl-row--wrap dl-gap-2">
+      <text class="dl-tag">默认</text>
+      <text class="dl-tag dl-tag--primary">主色</text>
+      <text class="dl-tag dl-tag--success">已完成</text>
+      <text class="dl-tag dl-tag--warning">待确认</text>
+      <text class="dl-tag dl-tag--danger">紧急</text>
+      <text class="dl-tag dl-tag--info">信息</text>
+      <text class="dl-badge">8</text>
+      <text class="dl-badge">99+</text>
+    </view>
+  </view>
+</view>
+<dl-dialog id="dl-dialog" />
+<dl-toast id="dl-toast" />

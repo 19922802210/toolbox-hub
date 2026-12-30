@@ -1,0 +1,15 @@
+/* 页面区域（每个页面一个 shadow root）里的滚动容器 */
+:host {
+  contain: strict;
+}
+.wxp-scroller {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.wxp-scroller::-webkit-scrollbar {
+  display: none;
+}

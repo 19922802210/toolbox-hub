@@ -1,0 +1,8 @@
+<view wx:if="{{visible}}" class="banner" role="note">
+  <view class="icon"><dl-icon name="sparkle-fill" size="15px" /></view>
+  <view class="text"><text class="strong">{{title || dlt.demo}}</text>{{text || dlt.demoText}}</view>
+  <view wx:if="{{url || actionText}}" class="action" hover-class="is-pressed" hover-stay-time="80" bindtap="onAction">
+    <text>{{actionText || dlt.demoAction}}</text>
+    <dl-icon name="chevron-right" size="14px" />
+  </view>
+</view>

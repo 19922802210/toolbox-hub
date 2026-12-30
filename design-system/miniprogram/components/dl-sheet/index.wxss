@@ -1,0 +1,115 @@
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-sheet);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--c-bg-mask);
+  animation: dl-sheet-fade var(--dur-base) var(--ease-out) both;
+}
+.panel {
+  width: 100%;
+  max-width: var(--content-max);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-3xl) var(--r-3xl) 0 0;
+  background: var(--c-bg-elevated);
+  box-shadow: var(--shadow-xl);
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: dl-sheet-up var(--dur-slow) var(--ease-out) both;
+}
+.leaving {
+  animation: dl-sheet-fade-out var(--dur-base) var(--ease-in) both;
+}
+.leaving .panel {
+  animation: dl-sheet-down var(--dur-base) var(--ease-in) both;
+}
+.grip {
+  width: 36px;
+  height: 5px;
+  margin: var(--sp-2) auto 0;
+  border-radius: 3px;
+  background: var(--c-border-strong);
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-5);
+  min-height: 48px;
+}
+.title {
+  font-size: var(--fs-title3);
+  line-height: var(--lh-title3);
+  font-weight: var(--fw-semibold);
+  color: var(--c-text-1);
+}
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--c-bg-sunken);
+}
+.is-pressed {
+  opacity: 0.6;
+}
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 70vh;
+  padding: 0 var(--sp-5) var(--sp-5);
+  box-sizing: border-box;
+}
+@keyframes dl-sheet-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes dl-sheet-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dl-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes dl-sheet-down {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* 系统开了「减少动态效果」：动画和过渡缩到 1ms，不再循环（规范 §6） */
+@media (prefers-reduced-motion: reduce) {
+  .mask,
+  .panel,
+  .leaving {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}

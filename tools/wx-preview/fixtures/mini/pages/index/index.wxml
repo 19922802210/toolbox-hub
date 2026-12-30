@@ -1,0 +1,10 @@
+<wxs module="fmt">module.exports = { twice: function (n) { return n * 2; } };</wxs>
+<view class="box {{show ? 'on' : ''}}">
+  <text class="greet">{{greet}}</text>
+  <view wx:for="{{list}}" wx:key="id" class="row" data-id="{{item.id}}">{{index + 1}}. {{item.name}}</view>
+  <view wx:if="{{count > 1}}" class="state">多</view>
+  <view wx:elif="{{count === 1}}" class="state">一</view>
+  <view wx:else class="state">零</view>
+  <view class="count" bindtap="onAdd">{{count}} / {{fmt.twice(count)}}</view>
+  <hello-card name="李四" bind:hello="onHello"><text slot="extra">额外</text></hello-card>
+</view>

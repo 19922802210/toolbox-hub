@@ -1,0 +1,5 @@
+<view class="group {{inset ? 'inset' : ''}}">
+  <view class="title" wx:if="{{title}}">{{title}}</view>
+  <view class="body"><view class="inner"><slot></slot></view></view>
+  <view class="footer" wx:if="{{footer}}">{{footer}}</view>
+</view>

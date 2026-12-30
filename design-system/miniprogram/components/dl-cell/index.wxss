@@ -1,0 +1,113 @@
+:host {
+  display: block;
+}
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 56px;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--c-bg-card);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+/* 顶部细线：放在 dl-cell-group 里时，第一行的线被容器裁掉 */
+.border::before {
+  content: '';
+  position: absolute;
+  left: var(--sp-4);
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--c-divider);
+  transform: scaleY(0.5);
+  transform-origin: 0 0;
+}
+.is-pressed {
+  background: var(--c-bg-sunken);
+}
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--c-text-2);
+}
+.tile {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+.tone-orange {
+  background: var(--c-accent-orange-soft);
+  color: var(--c-accent-orange);
+}
+.tone-amber {
+  background: var(--c-accent-amber-soft);
+  color: var(--c-accent-amber);
+}
+.tone-green {
+  background: var(--c-accent-green-soft);
+  color: var(--c-accent-green);
+}
+.tone-teal {
+  background: var(--c-accent-teal-soft);
+  color: var(--c-accent-teal);
+}
+.tone-blue {
+  background: var(--c-accent-blue-soft);
+  color: var(--c-accent-blue);
+}
+.tone-violet {
+  background: var(--c-accent-violet-soft);
+  color: var(--c-accent-violet);
+}
+.tone-pink {
+  background: var(--c-accent-pink-soft);
+  color: var(--c-accent-pink);
+}
+.tone-slate {
+  background: var(--c-accent-slate-soft);
+  color: var(--c-accent-slate);
+}
+.body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.title {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text-1);
+}
+.danger .title {
+  color: var(--c-danger-text);
+}
+.desc {
+  margin-top: 2px;
+  font-size: var(--fs-footnote);
+  line-height: var(--lh-footnote);
+  color: var(--c-text-3);
+}
+.value {
+  flex-shrink: 0;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-sub);
+  color: var(--c-text-3);
+}
+.arrow {
+  margin-left: -4px;
+}
+
+/* 系统开了「减少动态效果」：动画和过渡缩到 1ms，不再循环（规范 §6） */
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}

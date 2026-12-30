@@ -1,0 +1,7 @@
+<view wx:if="{{visible}}" class="wrap" role="status" aria-live="polite">
+  <view class="toast {{type}} {{leaving ? 'leaving' : ''}}" bindtap="hide">
+    <view wx:if="{{type === 'loading'}}" class="spin"></view>
+    <view wx:elif="{{icon}}" class="ic"><dl-icon name="{{icon}}" size="20px" /></view>
+    <text class="text">{{text}}</text>
+  </view>
+</view>

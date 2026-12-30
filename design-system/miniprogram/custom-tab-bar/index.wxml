@@ -1,0 +1,1 @@
+<dl-tabbar list="{{list}}" selected="{{selected}}" bind:change="onChange" bind:reselect="onReselect" />

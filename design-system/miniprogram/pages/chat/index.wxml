@@ -1,0 +1,56 @@
+<page-meta page-style="{{dlThemeStyle}}" />
+<view class="chat">
+  <view class="toolbar">
+    <view class="model" hover-class="dl-pressed" hover-stay-time="80" bindtap="onModel">
+      <dl-icon name="robot" size="16px" />
+      <text>{{model}}</text>
+      <dl-icon name="chevron-down" size="14px" color="text-3" />
+    </view>
+    <view class="new" hover-class="dl-pressed" hover-stay-time="80" bindtap="onNew" aria-label="新对话">
+      <dl-icon name="note" size="18px" />
+      <text>新对话</text>
+    </view>
+  </view>
+
+  <dl-demo-banner class="banner" />
+
+  <scroll-view class="list" scroll-y enhanced show-scrollbar="{{false}}" scroll-top="{{scrollTop}}" scroll-with-animation bindscroll="onScroll">
+    <view class="list-inner">
+      <view wx:for="{{messages}}" wx:key="id" id="{{item.id}}" class="row {{item.role}}">
+        <view wx:if="{{item.role === 'ai'}}" class="avatar"><dl-icon name="sparkle-fill" size="16px" /></view>
+        <view class="bubble-wrap">
+          <view class="bubble {{item.role}} {{item.typing ? 'is-typing' : ''}}">
+            <block wx:if="{{item.role === 'me'}}">{{item.text}}</block>
+            <view wx:elif="{{item.typing}}" class="typing"><view class="dot"></view><view class="dot"></view><view class="dot"></view></view>
+            <block wx:else>
+              <view wx:for="{{item.blocks}}" wx:for-item="b" wx:for-index="bi" wx:key="bi" class="blk blk-{{b.t}}">{{b.s}}</view>
+              <text wx:if="{{!item.done}}" class="caret"></text>
+              <view wx:if="{{item.stopped}}" class="stopped">已停止</view>
+            </block>
+          </view>
+          <view wx:if="{{item.role === 'ai' && item.done && item.blocks.length}}" class="actions">
+            <view class="act" hover-class="dl-pressed" hover-stay-time="60" data-id="{{item.id}}" bindtap="onCopy"><dl-icon name="copy" size="14px" /><text>复制</text></view>
+            <view class="act" hover-class="dl-pressed" hover-stay-time="60" data-id="{{item.id}}" bindtap="onRegenerate"><dl-icon name="refresh" size="14px" /><text>重新生成</text></view>
+            <view class="act {{item.starred ? 'on' : ''}}" hover-class="dl-pressed" hover-stay-time="60" data-id="{{item.id}}" bindtap="onStar"><dl-icon name="{{item.starred ? 'star-fill' : 'star'}}" size="14px" /><text>{{item.starred ? '已收藏' : '收藏'}}</text></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="composer">
+    <scroll-view class="prompts" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="prompts-inner">
+        <view wx:for="{{prompts}}" wx:key="key" class="chip" hover-class="dl-pressed" hover-stay-time="60" data-key="{{item.key}}" bindtap="onPrompt">{{item.text}}</view>
+      </view>
+    </scroll-view>
+    <view class="input-row">
+      <textarea class="input" value="{{input}}" placeholder="问点什么…" placeholder-class="ph" auto-height maxlength="2000" fixed show-confirm-bar="{{false}}" cursor-spacing="24" bindinput="onInput" />
+      <view wx:if="{{generating}}" class="send stop" hover-class="dl-pressed" hover-stay-time="60" bindtap="onStop" aria-label="停止生成"><dl-icon name="stop-fill" size="18px" /></view>
+      <view wx:else class="send {{input ? '' : 'idle'}}" hover-class="dl-pressed" hover-stay-time="60" bindtap="onSend" aria-label="发送"><dl-icon name="arrow-up" size="20px" /></view>
+    </view>
+  </view>
+</view>
+<dl-menu id="dl-menu" />
+<dl-dialog id="dl-dialog" />
+<dl-toast id="dl-toast" />

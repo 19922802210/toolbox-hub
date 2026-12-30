@@ -1,0 +1,83 @@
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: dl-loading-fade var(--dur-fast) var(--ease-out);
+}
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 112px;
+  max-width: 220px;
+  padding: var(--sp-5) var(--sp-5) var(--sp-4);
+  border-radius: var(--r-xl);
+  background: var(--c-bg-inverse);
+  color: var(--c-text-inverse);
+  box-shadow: var(--shadow-xl);
+}
+.inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-6) 0;
+  color: var(--c-text-3);
+  font-size: var(--fs-sub);
+}
+.spin {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--c-primary-soft-2);
+  border-top-color: var(--c-primary-vivid);
+  animation: dl-loading-spin 0.8s linear infinite;
+}
+.spin.big {
+  width: 30px;
+  height: 30px;
+  border-width: 3px;
+  border-color: rgba(255, 255, 255, 0.22);
+  border-top-color: var(--c-primary-vivid);
+}
+.text {
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+  text-align: center;
+}
+.slow {
+  font-size: var(--fs-caption);
+  opacity: 0.7;
+}
+@keyframes dl-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes dl-loading-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 系统开了「减少动态效果」：动画和过渡缩到 1ms，不再循环（规范 §6） */
+@media (prefers-reduced-motion: reduce) {
+  .mask,
+  .spin {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}

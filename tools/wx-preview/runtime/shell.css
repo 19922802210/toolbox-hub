@@ -1,0 +1,524 @@
+/* 预览器外壳：模拟微信的状态栏、导航栏、胶囊按钮与原生弹窗 */
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('/__wxp/fonts/NotoSansSC.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: block;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #2b2b2b;
+}
+body {
+  font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif;
+}
+html[data-shot] body {
+  background: transparent;
+}
+#wxp-screen {
+  position: relative;
+  width: var(--wxp-w);
+  height: var(--wxp-h);
+  overflow: hidden;
+  background: #fff;
+  margin: 0 auto;
+}
+html[data-theme='dark'] #wxp-screen {
+  background: #111;
+}
+
+.wxp-frame {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background: inherit;
+}
+.wxp-frame.top {
+  visibility: visible;
+  z-index: 2;
+}
+.wxp-frame.enter {
+  animation: wxp-push 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes wxp-push {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.wxp-area {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.wxp-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  box-sizing: border-box;
+  z-index: 3;
+}
+.wxp-nav-inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wxp-nav-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+}
+.wxp-back,
+.wxp-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+}
+.wxp-nav-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 56%;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wxp-nav-loading {
+  display: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: wxp-spin 0.8s linear infinite;
+}
+.wxp-nav.loading .wxp-nav-loading {
+  display: inline-block;
+}
+
+#wxp-status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px 0 36px;
+  box-sizing: border-box;
+  color: #000;
+  pointer-events: none;
+  font-family: -apple-system, 'SF Pro Text', 'Noto Sans', sans-serif;
+}
+#wxp-status.light {
+  color: #fff;
+}
+#wxp-status .wxp-time {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  padding-top: 4px;
+}
+#wxp-status .wxp-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+#wxp-status svg {
+  fill: currentColor;
+}
+#wxp-status .wxp-battery {
+  position: relative;
+  width: 25px;
+  height: 12px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  opacity: 0.95;
+  box-sizing: border-box;
+}
+#wxp-status .wxp-battery::after {
+  content: '';
+  position: absolute;
+  right: -3.5px;
+  top: 3.5px;
+  width: 2px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: currentColor;
+  opacity: 0.5;
+}
+#wxp-status .wxp-battery > span {
+  position: absolute;
+  inset: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+}
+#wxp-status.android {
+  padding: 0 16px;
+}
+#wxp-status.android .wxp-time {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#wxp-capsule {
+  position: absolute;
+  z-index: 60;
+  width: 87px;
+  height: 32px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.6);
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  color: #000;
+}
+#wxp-capsule.light {
+  background: rgba(0, 0, 0, 0.15);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+#wxp-capsule .dots,
+#wxp-capsule .close {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#wxp-capsule .sep {
+  width: 0.5px;
+  height: 19px;
+  background: currentColor;
+  opacity: 0.2;
+}
+#wxp-capsule .dots i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  margin: 0 2px;
+}
+#wxp-capsule .dots i:nth-child(2) {
+  width: 6px;
+  height: 6px;
+}
+#wxp-capsule .close i {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2.4px solid currentColor;
+  box-sizing: border-box;
+  position: relative;
+}
+#wxp-capsule .close i::after {
+  content: '';
+  position: absolute;
+  inset: 2.8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+#wxp-overlay,
+#wxp-toast-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+#wxp-overlay > * {
+  pointer-events: auto;
+}
+#wxp-toast-mask {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: auto;
+}
+.wxp-toast {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%) scale(0.96);
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+  background: rgba(76, 76, 76, 0.95);
+  color: #fff;
+  border-radius: 12px;
+  text-align: center;
+  box-sizing: border-box;
+  font-size: 17px;
+  pointer-events: none;
+}
+html[data-theme='dark'] .wxp-toast {
+  background: rgba(60, 60, 60, 0.96);
+}
+.wxp-toast.show {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+.wxp-toast.with-icon {
+  width: 136px;
+  min-height: 136px;
+  padding: 26px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.wxp-toast.with-icon .t {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.wxp-toast.text-only {
+  max-width: 260px;
+  padding: 12px 18px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.wxp-toast .i {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wxp-spinner {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: wxp-spin 0.9s linear infinite;
+}
+
+.wxp-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wxp-mask.show {
+  background: rgba(0, 0, 0, 0.6);
+}
+.wxp-modal {
+  width: 320px;
+  max-width: 80%;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  transform: scale(0.94);
+  opacity: 0;
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+.wxp-mask.show .wxp-modal {
+  transform: none;
+  opacity: 1;
+}
+.wxp-modal-body {
+  padding: 32px 24px 28px;
+}
+.wxp-modal-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.9);
+  margin-bottom: 12px;
+}
+.wxp-modal-content {
+  font-size: 17px;
+  line-height: 1.4;
+  color: rgba(0, 0, 0, 0.5);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.wxp-modal-title + .wxp-modal-content {
+  font-size: 15px;
+}
+.wxp-modal-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 60px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  padding: 8px;
+  font: inherit;
+  font-size: 15px;
+}
+.wxp-modal-ft {
+  display: flex;
+  border-top: 0.5px solid rgba(0, 0, 0, 0.1);
+}
+.wxp-modal-ft a {
+  flex: 1;
+  height: 56px;
+  line-height: 56px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #576b95;
+  cursor: pointer;
+}
+.wxp-modal-ft a.c {
+  color: rgba(0, 0, 0, 0.9);
+  border-right: 0.5px solid rgba(0, 0, 0, 0.1);
+}
+.wxp-modal-ft a:empty,
+.wxp-modal-ft a[style*='color:;'] {
+}
+.wxp-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #f7f7f7;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  transform: translateY(100%);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.wxp-mask.show .wxp-sheet {
+  transform: none;
+}
+.wxp-sheet-title {
+  padding: 16px 24px;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.5);
+  text-align: center;
+  background: #fff;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.1);
+}
+.wxp-sheet-list {
+  background: #fff;
+  max-height: 50vh;
+  overflow: auto;
+}
+.wxp-sheet-list a,
+.wxp-sheet-cancel,
+.wxp-sheet-ok {
+  display: block;
+  height: 56px;
+  line-height: 56px;
+  text-align: center;
+  font-size: 17px;
+  color: rgba(0, 0, 0, 0.9);
+  background: #fff;
+  cursor: pointer;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+}
+.wxp-sheet-list a.on {
+  color: #07c160;
+  font-weight: 600;
+}
+.wxp-sheet-cancel {
+  margin-top: 8px;
+  border: 0;
+}
+.wxp-sheet-native {
+  padding: 16px;
+  text-align: center;
+}
+.wxp-sheet-native input {
+  font-size: 18px;
+  padding: 6px 10px;
+}
+html[data-theme='dark'] .wxp-modal,
+html[data-theme='dark'] .wxp-sheet-list,
+html[data-theme='dark'] .wxp-sheet-list a,
+html[data-theme='dark'] .wxp-sheet-cancel,
+html[data-theme='dark'] .wxp-sheet-title,
+html[data-theme='dark'] .wxp-sheet-ok {
+  background: #2c2c2c;
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+html[data-theme='dark'] .wxp-sheet {
+  background: #1e1e1e;
+}
+html[data-theme='dark'] .wxp-modal-title {
+  color: rgba(255, 255, 255, 0.85);
+}
+html[data-theme='dark'] .wxp-modal-content {
+  color: rgba(255, 255, 255, 0.5);
+}
+html[data-theme='dark'] .wxp-modal-ft {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+html[data-theme='dark'] .wxp-modal-ft a {
+  color: #7d90a9;
+}
+html[data-theme='dark'] .wxp-modal-ft a.c {
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+html[data-shot] .wxp-mask,
+html[data-shot] .wxp-modal,
+html[data-shot] .wxp-sheet,
+html[data-shot] .wxp-toast {
+  transition: none !important;
+}
+
+#wxp-toolbar {
+  position: fixed;
+  right: 12px;
+  top: 12px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font:
+    12px/1.4 -apple-system,
+    'Noto Sans SC',
+    sans-serif;
+}
+#wxp-toolbar a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #eee;
+  text-decoration: none;
+  cursor: pointer;
+}
+#wxp-toolbar a:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+html[data-shot] #wxp-toolbar {
+  display: none;
+}
+@keyframes wxp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

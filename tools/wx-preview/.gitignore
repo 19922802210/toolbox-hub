@@ -1,0 +1,4 @@
+# 本地缓存：下载的中文字体、fontconfig 配置与缓存
+.cache/
+node_modules/
+package-lock.json

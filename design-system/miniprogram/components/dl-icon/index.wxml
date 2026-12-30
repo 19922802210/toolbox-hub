@@ -1,0 +1,1 @@
+<view class="dl-i i-{{name}} {{spin ? 'spin' : ''}}" style="{{style}}" aria-hidden="true"></view>

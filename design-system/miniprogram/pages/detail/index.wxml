@@ -1,0 +1,28 @@
+<page-meta page-style="{{dlThemeStyle}}" />
+<dl-navbar title="{{mod.name}}" background="transparent" placeholder="{{false}}" scroll-top="{{scrollTop}}" fade-at="120" home-url="/pages/overview/index" />
+<view class="hero hero--{{mod.tone}}">
+  <view class="hero-inner dl-fade-up">
+    <view class="hero-icon"><dl-icon name="{{mod.icon}}" size="40px" /></view>
+    <view class="hero-title">{{mod.name}}</view>
+    <view class="hero-desc">{{mod.desc}}</view>
+  </view>
+</view>
+<view class="dl-page body">
+  <view class="dl-card dl-fade-up">
+    <view class="dl-card__title">能做什么</view>
+    <view class="features">
+      <view wx:for="{{mod.features}}" wx:key="*this" class="feature">
+        <view class="tick"><dl-icon name="check" size="14px" /></view>
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="dl-card">
+    <view class="dl-card__title">示例说明</view>
+    <view class="dl-sub dl-mt-2">这一页展示「透明导航栏 + 头图」的详情页写法：往上滑，导航栏会变成毛玻璃底并显示标题；底部操作栏避开了 iPhone 的底部横条。</view>
+  </view>
+</view>
+<view class="action-bar">
+  <dl-button type="secondary" icon="{{starred ? 'star-fill' : 'star'}}" custom-class="star-btn" bind:tap="onStar">{{starred ? '已收藏' : '收藏'}}</dl-button>
+  <dl-button custom-class="share-btn" open-type="share" icon="share">分享给同事</dl-button>
+</view>

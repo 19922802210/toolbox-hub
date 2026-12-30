@@ -1,0 +1,19 @@
+<view class="nav {{fixed ? 'fixed' : ''}} mode-{{mode}} {{solid ? 'solid' : 'clear'}} {{border ? 'border' : ''}}" style="padding-top:{{statusBar}}px;{{bgStyle}}">
+  <view class="bar" style="height:{{navH}}px;padding-left:{{side}}px;padding-right:{{side}}px">
+    <view class="left" style="height:{{navH}}px">
+      <view wx:if="{{showBack}}" class="btn" hover-class="is-pressed" hover-stay-time="80" bindtap="onBack" aria-label="返回">
+        <dl-icon name="chevron-left" size="22px" />
+      </view>
+      <view wx:if="{{showHome}}" class="btn" hover-class="is-pressed" hover-stay-time="80" bindtap="onHome" aria-label="首页">
+        <dl-icon name="home" size="20px" />
+      </view>
+      <slot name="left"></slot>
+    </view>
+    <view class="title">
+      <view wx:if="{{loading}}" class="spin"></view>
+      <text class="text">{{title}}</text>
+      <slot name="title"></slot>
+    </view>
+  </view>
+</view>
+<view wx:if="{{fixed && placeholder}}" class="placeholder" style="height:{{statusBar + navH}}px"></view>
