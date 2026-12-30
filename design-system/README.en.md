@@ -74,6 +74,15 @@ node design-system/scripts/sync.js mp <mini-program-root> --components dl-empty,
 
 Then import the two stylesheets in `app.wxss` and add `behaviors: [dlTheme]` plus `<page-meta page-style="{{dlThemeStyle}}" />` to each page; see [`miniprogram/README.md`](miniprogram/README.md). `theme.json` is not overwritten unless you pass `--theme-json`.
 
+### Browser smoke test
+
+```bash
+cd tools/wx-preview && npm install && cd ../..   # once: installs playwright-core
+npm --prefix design-system run test:e2e
+```
+
+Opens the gallery over `file://`, clicks every button at 1280 and 360 wide, and asserts no errors, no horizontal overflow and a visible reaction for every button; then audits the demo mini program with `audit.js`. Not part of the default `npm test` (it needs a browser).
+
 ### Change the tokens
 
 ```bash
@@ -118,7 +127,7 @@ node tools/wx-preview/web-shot.js design-system/social/index.html --out design-s
 
 | Verified | Simulated | Not verified |
 |---|---|---|
-| `npm test`, 30 tests: outputs match the tokens, all 32 contrast pairs pass, icon paths are structurally valid, every icon name used in code exists, `dl-ui.js` pure functions, mini program pages and components are complete, every event binding has a handler, every component event is triggered, component styles use class selectors only, old component APIs stay compatible, the sync script (copy, `--check`, dependency closure, exit code 2 on bad arguments); ESLint, Prettier and the sanitization scan pass; headless Chromium opened the gallery over `file://` at 1280 and 390 wide, light and dark, with no console errors | The demo mini program's 5 pages rendered, clicked through and captured in wx-preview (light / dark) | WeChat DevTools and real devices; Safari, Firefox and real mobile browsers; screen reader output |
+| `npm test`, 30 tests: outputs match the tokens, all 32 contrast pairs pass, icon paths are structurally valid, every icon name used in code exists, `dl-ui.js` pure functions, mini program pages and components are complete, every event binding has a handler, every component event is triggered, component styles use class selectors only, old component APIs stay compatible, the sync script (copy, `--check`, dependency closure, exit code 2 on bad arguments); ESLint, Prettier and the sanitization scan pass; headless Chromium opened the gallery over `file://` at 1280 and 390 wide, light and dark, with no console errors | `npm run test:e2e`: 277 gallery buttons clicked at 1280 and 360 wide, 0 without a reaction, 0 errors; demo mini program's 5 pages audited, 0 missing handlers, 0 exceptions; wx-preview screenshots in light / dark | WeChat DevTools and real devices; Safari, Firefox and real mobile browsers; screen reader output |
 
 ## Third-party
 

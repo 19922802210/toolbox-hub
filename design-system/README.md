@@ -74,6 +74,15 @@ node design-system/scripts/sync.js mp <小程序根目录> --components dl-empty
 
 然后 `app.wxss` 引入两份样式，页面加 `behaviors: [dlTheme]` 和 `<page-meta page-style="{{dlThemeStyle}}" />`，详见 [`miniprogram/README.md`](miniprogram/README.md)。`theme.json` 默认不覆盖，需要时加 `--theme-json`。
 
+### 浏览器冒烟测试
+
+```bash
+cd tools/wx-preview && npm install && cd ../..   # 只需一次：安装 playwright-core
+npm --prefix design-system run test:e2e
+```
+
+以 `file://` 打开展示页，在 1280 与 360 宽下点遍所有按钮，断言没有报错、没有横向溢出、每个按钮都有反应；再用 `audit.js` 巡检示例小程序。不进默认的 `npm test`（需要浏览器）。
+
 ### 改令牌
 
 ```bash
@@ -134,7 +143,7 @@ design-system/
 
 | 已验证 | 模拟验证 | 未验证 |
 |---|---|---|
-| `npm test` 30 项：令牌产物与源一致、32 组对比度全部达标、图标路径结构正确、代码里引用的图标名都存在、`dl-ui.js` 纯函数、小程序页面与组件文件齐全、事件绑定都有方法、组件事件都有 `triggerEvent`、组件样式只用类选择器、旧组件接口兼容、同步脚本（复制、`--check`、依赖自动带上、参数错误退出码 2）；ESLint、Prettier、脱敏扫描通过；Chromium 无头浏览器以 `file://` 打开展示页，1280 / 390 宽、浅色 / 深色截图，控制台无报错 | 示例小程序 5 个页面在 wx-preview 里渲染、点击、截图（浅色 / 深色） | 微信开发者工具与真机；Safari、Firefox 与真机浏览器的外观；屏幕阅读器朗读效果 |
+| `npm test` 30 项：令牌产物与源一致、32 组对比度全部达标、图标路径结构正确、代码里引用的图标名都存在、`dl-ui.js` 纯函数、小程序页面与组件文件齐全、事件绑定都有方法、组件事件都有 `triggerEvent`、组件样式只用类选择器、旧组件接口兼容、同步脚本（复制、`--check`、依赖自动带上、参数错误退出码 2）；ESLint、Prettier、脱敏扫描通过；Chromium 无头浏览器以 `file://` 打开展示页，1280 / 390 宽、浅色 / 深色截图，控制台无报错 | `npm run test:e2e`：展示页 1280 / 360 宽各点 277 个按钮 0 个无反应 0 个错误；示例小程序 5 个页面巡检 0 缺方法 0 报错；wx-preview 截图浅色 / 深色 | 微信开发者工具与真机；Safari、Firefox 与真机浏览器的外观；屏幕阅读器朗读效果 |
 
 ## 第三方
 
