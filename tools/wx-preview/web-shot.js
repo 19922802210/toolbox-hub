@@ -3,7 +3,9 @@
 /**
  * 网页截图（给双击打开的网页模块用）：
  *   node tools/wx-preview/web-shot.js <index.html[#/路由] 或 URL> --out shot.png [--width 390] [--height 844]
- *        [--theme light|dark] [--scale 1] [--full] [--wait 800] [--scroll 像素或选择器] [--eval "JS 表达式"] [--click 选择器]
+ *        [--theme light|dark] [--locale zh-CN|en-US] [--scale 1] [--full] [--wait 800] [--scroll 像素或选择器] [--eval "JS 表达式"] [--click 选择器]
+ *
+ * --locale 是浏览器语言（navigator.language），跟随浏览器语言的页面会显示对应语言，默认 zh-CN。
  *
  * --scroll 写选择器（例如 "#lists"）时把那个元素滚到顶部（遵守 scroll-margin-top），页面内容变长变短也不用改数字。
  *
@@ -38,7 +40,7 @@ async function shoot(target, opts) {
       viewport: { width: +o.width, height: +o.height },
       deviceScaleFactor: +o.scale,
       colorScheme: o.theme === 'dark' ? 'dark' : 'light',
-      locale: 'zh-CN',
+      locale: o.locale || 'zh-CN',
       timezoneId: 'Asia/Shanghai',
       reducedMotion: o.motion ? 'no-preference' : 'reduce'
     });
@@ -105,7 +107,8 @@ if (require.main === module) {
     eval: arg('eval', ''),
     click: arg('click', ''),
     scroll: arg('scroll', 0),
-    motion: !!arg('motion', false)
+    motion: !!arg('motion', false),
+    locale: arg('locale', 'zh-CN')
   };
   shoot(target, opts).then(
     (errors) => {
