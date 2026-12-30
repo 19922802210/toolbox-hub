@@ -36,8 +36,6 @@
 
 ### 修复 / Fixed
 
-- 第四轮审查修复（报告见 `docs/reviews/`）：界面线预览器与设计系统 25 项（#8、#9）；综合工具箱与 CloudBase AI 小程序模板 17 项，含对话页清空后新消息不保存、备份导入原型键损坏图库、JSON 大数被改（#18、#19）；排班求解器 8 项，含锁定格被传播强制指派时有解项目被判成无解（#32）。
-- (EN) Review round 4 fixes (reports in `docs/reviews/`): 25 in the UI line's previewer and design system (#8, #9); 17 in the All-in-One Toolbox and the CloudBase AI Starter, including new chat messages lost after clearing history, gallery corruption from prototype keys in backups and big numbers changed by the JSON tool (#18, #19); 8 in the shift scheduler, including solvable projects reported as infeasible when propagation had already assigned a locked cell (#32).
 - 脱敏扫描：参数拼错、`--deny-file` 漏写路径、放过清单写错时不再「什么都没查就显示通过」，改为报错退出（退出码 2）；`**/` 不再匹配半个目录名；`+86` 前缀和带分隔符的手机号、带符号的密码不再漏报；私有词表命中不再露出词的头尾字符。
 - (EN) Sanitization scan: a misspelled argument, a missing path after `--deny-file` or a malformed allow list no longer "checks nothing and reports a pass"; the scan now stops with an error (exit code 2). `**/` no longer matches part of a folder name; phone numbers with a `+86` prefix or separators, and passwords with symbols, are no longer missed; private word list hits no longer show the first and last characters of the word.
 - `run-tests.js --only` 写错文件夹名时报错，不再显示通过。
@@ -54,3 +52,5 @@
 - (EN) Module conventions check: the CSP check looks at the values (`default-src` may only be `'self'` or `'none'`); HTML is tokenized the way browsers do it; `<base>`, SVG, `image-set()` and similar forms are now caught; a `scripts.test` that matches no files is an error; long pages are no longer slow.
 - `run-tests.js`：每个子项目默认 300 秒超时；显示 npm 自己的报错。
 - (EN) `run-tests.js`: each subproject has a 300-second timeout by default; npm's own errors are shown.
+- 第四轮审查修复（报告见 `docs/reviews/`）：界面线预览器与设计系统 25 项（#8、#9）；综合工具箱与 CloudBase AI 小程序模板 17 项，含对话页清空后新消息不保存、备份导入原型键损坏图库、JSON 大数被改（#18、#19）；排班求解器 8 项，含锁定格被传播强制指派时有解项目被判成无解（#32）。
+- (EN) Review round 4 fixes (reports in `docs/reviews/`): 25 in the UI line's previewer and design system (#8, #9); 17 in the All-in-One Toolbox and the CloudBase AI Starter, including new chat messages lost after clearing history, gallery corruption from prototype keys in backups and big numbers changed by the JSON tool (#18, #19); 8 in the shift scheduler, including solvable projects reported as infeasible when propagation had already assigned a locked cell (#32).
