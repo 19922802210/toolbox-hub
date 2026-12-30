@@ -202,15 +202,21 @@ test('导入前校验：模板包、常用、称呼、倒数日格式不对时�
 
 test('导出文件名与应用标识', async () => {
   const written = [];
+  const shared = [];
   global.wx = {
     env: { USER_DATA_PATH: 'wxfile://usr' },
     getFileSystemManager: () => ({ writeFileSync: (p) => written.push(p) }),
-    shareFileMessage: (o) => o.success()
+    shareFileMessage: (o) => {
+      shared.push(o.fileName);
+      o.success();
+    }
   };
   try {
     const r = await backup.exportToFile({ exportedAt: 123 });
     assert.ok(r.ok);
-    assert.deepStrictEqual(written, ['wxfile://usr/toolbox-backup-123.json']);
+    // 本地只写一个固定文件（每次覆盖），分享出去的文件名带时间
+    assert.deepStrictEqual(written, ['wxfile://usr/toolbox-backup.json']);
+    assert.deepStrictEqual(shared, ['toolbox-backup-123.json']);
   } finally {
     delete global.wx;
   }

@@ -71,8 +71,18 @@ createPage({
 
   onShow() {
     if (this.data.state === 'loading' || this.data.state === 'error') return;
+    this.reloadIfChanged();
     this.applySettings();
     this.takePendingPrompt();
+  },
+
+  // tab 页不会重新加载：在设置页清空对话、在备份页导入数据后回到这里，当前会话可能已被删除或内容已变。
+  // 不重读的话，新消息会写进不存在的会话（提示「会话不存在」，问题和回复都没保存），或用旧内容覆盖导入的消息
+  reloadIfChanged() {
+    const sid = this.data.currentId;
+    if (!sid || this.data.generating) return;
+    const exists = storage.listSessions().some((s) => s.id === sid);
+    if (!exists || storage.getMessages(sid).length !== this.list.length) this.loadSession(sid);
   },
 
   onUnload() {
@@ -603,7 +613,7 @@ createPage({
 
   // 切换模型：对下一次请求生效，写入会话和设置
   applyModel(id, sid) {
-    storage.patchSettings({ model: id });
+    this.saveSetting({ model: id });
     if (sid) storage.touchSession(sid, { model: id });
     this.setData({ model: id });
     this.syncDerived();
@@ -611,6 +621,13 @@ createPage({
 
   onCloseSheet() {
     this.setData({ sheet: '' });
+  },
+
+  // 写设置失败（例如存储已满）时要提示：界面上已经改了，不提示的话用户以为保存了，下次打开又变回去
+  saveSetting(patch) {
+    const res = storage.patchSettings(patch);
+    if (!res.ok) this.$toast(res.message || t('common.saveFailed'), 'error');
+    return res.ok;
   },
 
   // ---------- 提示词与参数 ----------
@@ -625,7 +642,7 @@ createPage({
   },
 
   applyPrompt(id) {
-    storage.patchSettings({ promptId: id });
+    this.saveSetting({ promptId: id });
     if (this.data.currentId) storage.touchSession(this.data.currentId, { promptId: id });
     this.setData({ promptId: id });
     this.syncDerived();
@@ -693,7 +710,7 @@ createPage({
 
   onRoundsChange(e) {
     const rounds = L.clampRounds(e.detail.value);
-    storage.patchSettings({ rounds });
+    this.saveSetting({ rounds });
     this.setData({ rounds });
   },
 
@@ -703,7 +720,7 @@ createPage({
 
   onTempChange(e) {
     const temperature = L.clampTemperature(e.detail.value / 10);
-    storage.patchSettings({ temperature });
+    this.saveSetting({ temperature });
     this.setData({ tempInt: Math.round(temperature * 10), tempText: temperature.toFixed(1) });
   },
 
