@@ -2,7 +2,7 @@
 
 [English](README.en.md) | 简体中文
 
-> **English summary.** All-in-one Toolbox is a ready-to-use native WeChat mini program for end users. It shares its base with the open-source template [cloudbase-miniapp-ai-starter](../cloudbase-miniapp-ai-starter/) (CloudBase AI chat, image generation, Copy Studio, demo mode, Chinese/English UI) and adds 8 more offline tools (19 in total), optional industry template packs, a personalized home screen and countdowns. AI calls go only through the mini program's built-in `wx.cloud.extend.AI`; there are no cloud functions, no gateway and no keys in the code. Without a config file it runs in demo mode. Full English docs: [README.en.md](README.en.md).
+> **English summary.** All-in-one Toolbox is a ready-to-use native WeChat mini program for end users. It shares its base with the open-source template [cloudbase-miniapp-ai-starter](../cloudbase-miniapp-ai-starter/) (CloudBase AI chat, image generation, Copy Studio, demo mode, Chinese/English UI) and adds 8 more offline tools (19 in total), optional industry template packs, a personalized home screen and countdowns. By default AI calls go only through the mini program's built-in `wx.cloud.extend.AI`, with no gateway and no keys in the code. An optional, experimental phase-2 cloud sync (off by default; three cloud functions that only the mini program can call; deployed manually, not deployed by this project) is described in [docs/phase2/](docs/phase2/design.en.md). Without a config file it runs in demo mode. Full English docs: [README.en.md](README.en.md).
 
 ## 项目定位
 
@@ -30,6 +30,7 @@
 | 文案工坊 | 按模板包分组显示；填空式表单、流式生成、结果可编辑、复制、收藏、自动保存草稿 |
 | 工具箱 | 19 个纯本地工具，见下表 |
 | 我的 / 设置 | 主题、语言、默认模型、对话参数、清空数据；**个性化**：模板包开关、首页称呼与常用工具；用量统计、收藏、数据备份与恢复、关于 |
+| 云同步（二期，实验） | 默认关闭。开启后把会话、收藏、画廊的提示词、文案草稿和设置同步到你自己的云开发环境，多台设备保持一致；按天统计云端用量；可导出或删除我的云端数据。需要先按[部署文档](docs/phase2/deploy.md)手动部署云函数，演示模式在本机模拟云端。详见下文「二期：云同步」 |
 | 演示模式 | 不填配置也能跑通全部页面：对话和文案用预置示例（行业模板也有示例成稿），生图用本地占位图，不访问云端 |
 | 中英双语 | 全部界面、工具提示、模板和预设都有中英文两套，英文界面发给模型的提示词也是英文 |
 
@@ -81,6 +82,10 @@
 | 文案工坊 | 工具箱 · 深色 | 人民币大写 | 模板包 | 设置 · English |
 |---|---|---|---|---|
 | ![文案工坊](docs/screenshots/copy-light.png) | ![工具箱](docs/screenshots/tools-dark.png) | ![人民币大写](docs/screenshots/tool-rmb-light.png) | ![模板包](docs/screenshots/packs-light.png) | ![英文设置](docs/screenshots/settings-en-light.png) |
+
+| 云同步 · 未开启 | 云同步 · 开启后（演示模式） | Cloud sync · English · 深色 |
+|---|---|---|
+| ![云同步未开启](docs/screenshots/cloud-light.png) | ![云同步已开启](docs/screenshots/cloud-on-light.png) | ![英文云同步](docs/screenshots/cloud-on-en-dark.png) |
 
 界面配色取自仓库的设计系统 [`design-system`](../design-system/README.md)（暖灰底、橙色点缀，深浅两套，色值在 `styles/theme.wxss`）。全部 34 个页面的无假按钮巡检见 [`docs/ui-audit.md`](docs/ui-audit.md)：310 个可点元素 0 缺方法 0 报错，8 个 ⚠ 已人工确认。
 
@@ -156,7 +161,7 @@ cd dinglaoban-hub/miniapp-toolbox
 
 ## 数据与备份
 
-所有数据都在本机的小程序本地存储里（key 统一带 `dl:` 前缀），没有服务器：
+默认所有数据都在本机的小程序本地存储里（key 统一带 `dl:` 前缀），没有服务器；只有开启「云同步（实验）」后，部分数据才会同步到本小程序自己的云开发环境（见下一节）：
 
 | 内容 | 存储 |
 |---|---|
@@ -170,6 +175,32 @@ cd dinglaoban-hub/miniapp-toolbox
 - **导入**：先校验格式与版本并显示摘要，确认后覆盖；校验失败不改动现有数据，写入中途失败会回滚。
 - **兼容**：旧备份没有模板包、常用、称呼、倒数日时按默认处理（只开通用办公包、默认常用、不显示称呼、倒数日为空）；开源模板 `cloudbase-miniapp-ai-starter` 导出的备份也能直接导入。
 - **不在备份里**：生图的图片文件（只备份提示词等元数据）、任何密钥。
+
+## 二期：云同步（实验，可选）
+
+> **状态**：代码和单测已完成，**没有部署到任何环境**，也没有在真实云开发环境里验证。部署步骤写在 [docs/phase2/deploy.md](docs/phase2/deploy.md)，需要仓库所有者确认后手动执行。不部署也能完整使用本小程序的其他功能。
+
+- **入口**：「我的 → 设置 → 云同步（实验）」。默认关闭，开启、关闭都要二次确认。
+- **同步什么**：会话（每个会话最近约 100KB 的消息）、收藏、画廊记录（只有提示词、尺寸等文字，不传图片文件）、文案草稿、设置（含模板包、首页常用和称呼，不含主题）。**不同步**：图片文件、倒数日、最近使用、对话输入框草稿、任何密钥。
+- **怎么同步**：先拉后推；断网时的修改下次同步时补传，不会丢；同一条在两台设备上都改过时，以较新的修改为准并在页面提示；一次删除 10 项以上先暂停，让你选「同步删除」或「从云端恢复」；失败按 30 秒起翻倍退避重试。
+- **云端用量**：按北京时间的天统计每个模型的调用次数和 Token，页面显示今天和最近 7 天。
+- **我的云端数据**：随时导出（复制 JSON 或分享文件）或删除（两次确认）。
+- **演示模式**：没有配置环境时，云端由本机模拟（同样的接口和返回格式，不发任何请求），可以完整体验开关、同步、冲突提示和用量页面。
+
+| 组成 | 位置 | 说明 |
+|---|---|---|
+| 云函数 `hub-sync` | `cloudfunctions/hub-sync/` | 拉取、推送（版本号比较并交换）、统计、导出、删除我的数据 |
+| 云函数 `hub-usage` | `cloudfunctions/hub-usage/` | 按天、按模型上报和查看用量（上报幂等） |
+| 云函数 `hub-ai`（可选） | `cloudfunctions/hub-ai/` | 以调用者的用户身份生文 / 生图：`cloud.createNewInstance({ env: cloud.DYNAMIC_CURRENT_ENV, user: { event, context } }).ai()`；模型白名单、每日上限、同一用户并发限制 |
+| 数据库安全规则 | `cloudfunctions/database-rules/` | 三个集合 `hub_items`、`hub_usage`、`hub_meta` 都是 `{"read": false, "write": false}`：小程序端不能直连数据库，只能经云函数读写 |
+| 小程序端 | `services/cloud-sync*.js`、`services/cloud-transport.js`、`pages/cloud/` | 同步逻辑、退避重试、演示模式的本机模拟云端、云同步页 |
+| 文档 | `docs/phase2/` | 方案设计、资源点估算、部署步骤、测试计划（中英文各一份） |
+
+**身份与隔离**：云函数只认 `getWXContext().OPENID`，只接受小程序发起的调用（`SOURCE` 为 `wx_client` / `wx_devtools` / `wx_localdebug`），所有读写都带当前用户条件。不开 HTTP 访问，没有网关、反向代理或 token 转发，代码里不需要任何密钥。云函数依赖 `wx-server-sdk` ^4.0.3（`hub-ai` 另加 `@cloudbase/ai` ^2.32.0），部署时在云端安装，不放进仓库。
+
+**资源点**：同步会消耗你环境的资源点（个人版每月 40,000 点）。按默认上限估算，轻度使用每人每月约 12–19 点（个人版约能支撑 2,000 日活），中度约 68 点，重度约 215 点，用 `hub-ai` 做服务端生成的重度用户约 477 点。默认的对话和生图仍走小程序端 `wx.cloud.extend.AI`，不占资源点。默认每人每天最多同步 200 次、写入 1,500 条，云端最多 10MB / 2,000 条，可以用云函数环境变量 `HUB_LIMIT_*` 调整。估算方法、假设和官方来源见 [docs/phase2/resource-estimate.md](docs/phase2/resource-estimate.md)。
+
+文档：[方案设计](docs/phase2/design.md) · [资源点估算](docs/phase2/resource-estimate.md) · [部署步骤](docs/phase2/deploy.md) · [测试计划](docs/phase2/test-plan.md)；英文版是同目录下的 `*.en.md`。
 
 ## 常见问题
 
@@ -206,6 +237,9 @@ cd dinglaoban-hub/miniapp-toolbox
 **11. 倒数日里 2 月 29 日的纪念日怎么算？**
 设为「每年」重复时，平年按 2 月 28 日计算，闰年按 2 月 29 日。
 
+**12. 云同步要花钱吗？不开会怎样？**
+不开就和以前一样，全部在本机，不调用任何云函数。开启后消耗你自己环境的资源点（估算见上文「二期：云同步」），不消耗 AI Token；只有「测试云端生成」和 `hub-ai` 服务端生成才用成长计划的 AI 额度。请不要为它开通超限按量计费或自动续费。
+
 ## 常见报错排查
 
 | 现象 | 处理 |
@@ -227,18 +261,22 @@ cd dinglaoban-hub/miniapp-toolbox
 - **正则的风险检查是启发式的**：拦下常见的高风险写法，但不保证覆盖所有会导致回溯的表达式。
 - **房贷结果是参考值**：取整方式可能与银行不同，不含 LPR 调整和提前还款。
 - **没有在微信开发者工具和真机上验证**：见「自测结果」。
+- **云同步（实验）没有在真实环境验证**：云函数没有部署过；`SOURCE` 的实际取值、以用户身份调用 AI 是否计入成长计划额度、数据库条件更新的原子性等 20 项要在真实环境确认，见 [docs/phase2/test-plan.md](docs/phase2/test-plan.md) §4。
+- **云同步按设备时钟判断新旧**：设备时间不准时，较旧的修改可能覆盖较新的；会话只同步最近约 100KB；删除记录会一直保留并计入每人 2,000 条的上限。
+- **倒数日不同步**：二期按开源模板的底座设计，倒数日是工具箱新增的数据，放进路线图。
+- **导入备份或清空全部数据后，云同步回到关闭**：重新开启即可，云端数据不受影响。
 
 ## 路线图
 
 - 在开发者工具和真机上走一遍全部页面，修渲染与交互问题；生成正式截图。
-- **二期：可选云同步**：在用户自己的云开发环境里同步设置、倒数日和收藏（由小程序调用云函数、以用户身份读写，默认关闭，纯本地仍然可用）。
+- **二期云同步**：实验版已经提供（见上文，默认关闭）。下一步：在真实环境按部署文档部署并逐项验证测试计划，补上倒数日同步。
 - 更多行业模板包（例如教育培训、餐饮门店），社区贡献的模板包按同一结构接入。
 - 房贷计算支持提前还款和利率调整；日期类工具支持节假日表。
 - 工具箱页按类别筛选。
 
 ## 合规声明
 
-- 本应用**只在小程序内正常调用**云开发 AI：小程序端用基础库自带的 `wx.cloud.extend.AI`，没有云函数、没有服务端代码。
+- 本应用**只在小程序内正常调用**云开发 AI：默认用基础库自带的 `wx.cloud.extend.AI`。二期可选的云函数只允许本小程序调用（不开 HTTP 访问）；`hub-ai` 以调用者的用户身份调用 AI（`createNewInstance({ user: { event, context } })`），属于「小程序调用的云函数」这一来源。
 - **不提供 API 网关、反向代理、access token 转发**，也不把小程序的 AI 额度包装成外部可调用的接口，源码中没有这类代码。
 - 小程序成长计划赠送的额度**只认三类来源**：小程序基础库、小程序调用的云函数 / 云托管（需以调用者的用户身份发起）、云开发控制台。其他来源不消耗赠送额度，改从云开发套餐扣除，套餐不能抵扣时调用失败。
 - 请勿把本项目用于违反微信、腾讯云平台规则或当地法律法规的用途；AI 生成的内容请自行审核后再使用。更多说明见仓库的 [docs/COMPLIANCE.md](../docs/COMPLIANCE.md)。
@@ -253,7 +291,7 @@ cd dinglaoban-hub/miniapp-toolbox
 | `wx.saveImageToPhotosAlbum` | 相册（仅写入） | 保存生成的图片、二维码 |
 | `wx.chooseMessageFile` | 选中的照片或文件 | 导入备份 JSON |
 
-对话内容和提示词会发送给你自己云开发环境的 AI 服务处理；其余数据（设置、倒数日、收藏、历史）只在本机。19 个工具全部在本机计算。
+对话内容和提示词会发送给你自己云开发环境的 AI 服务处理；其余数据（设置、倒数日、收藏、历史）默认只在本机。19 个工具全部在本机计算。开启「云同步（实验）」后，会话、收藏、画廊的提示词、文案草稿、设置和每日用量会保存到本小程序的云开发环境（按微信身份隔离，环境管理员可以在控制台看到），上线前需要在隐私指引里如实说明；用户随时可以关闭、导出或删除。
 
 ## 第三方库
 
@@ -261,7 +299,10 @@ cd dinglaoban-hub/miniapp-toolbox
 |---|---|---|---|
 | qrcode-generator 1.4.4（作者 Kazuhiko Arase） | MIT | 二维码生成，文件 `utils/qrcode.js`，只在文件头加了来源与许可说明 | [https://unpkg.com/qrcode-generator@1.4.4/qrcode.js](https://unpkg.com/qrcode-generator@1.4.4/qrcode.js) |
 
-新增的 8 个工具（大写金额、贷款、差分、进制、颜色、正则风险检查、随机数）都是自己实现的，没有引入新的第三方库。运行时没有 npm 依赖。
+| wx-server-sdk ^4.0.3 | MIT | 二期云函数 SDK（数据库、用户身份、以用户身份调用 AI）；只在云函数的 `package.json` 里声明，部署时在云端安装 | [npm](https://www.npmjs.com/package/wx-server-sdk) |
+| @cloudbase/ai ^2.32.0 | Apache-2.0 | 只有 `hub-ai` 声明：生图 `hy-image-v3.5-preview` 需要 2.32.0 以上 | [npm](https://www.npmjs.com/package/@cloudbase/ai) |
+
+新增的 8 个工具（大写金额、贷款、差分、进制、颜色、正则风险检查、随机数）都是自己实现的，没有引入新的第三方库。小程序运行时没有 npm 依赖；云函数的两个依赖不放进仓库，也不进小程序包。
 
 ## 开发与自检
 
@@ -271,6 +312,8 @@ cd dinglaoban-hub/miniapp-toolbox
 npm test               # node --test "test/*.test.js"：单元与页面流程测试（假 wx）
 node scripts/check.js  # 静态自检 12 条规则：页面文件、事件绑定、无假按钮、密钥、环境 ID、模型名、语言包 key 一致、WXML 无硬编码中文等
 node scripts/pack.js   # 可选：在上一级目录生成 zip（不提交）
+node scripts/sync-cloud-shared.js --check  # 二期：云函数里的共享模块复制品与 scripts/cloud-shared/ 一致
+node scripts/resource-estimate.js          # 二期：输出资源点估算表（与 docs/phase2/resource-estimate.md 一致）
 ```
 
 ESLint、Prettier 和脱敏扫描使用仓库根的统一配置，在仓库根运行：
@@ -283,7 +326,7 @@ node scripts/sanitize-scan.js miniapp-toolbox
 
 没有微信开发者工具时，可以用仓库里的小程序预览器 [`tools/wx-preview`](../tools/wx-preview/README.md) 渲染页面截图（近似渲染，以真机为准），截图配置见 `docs/shots.config.js`。
 
-目录：`pages/`（每页 `index.*` 加纯函数 `logic.js`；新工具在 `pages/tools/<id>/`，模板包页 `pages/packs/`，首页个性化 `pages/personalize/`）、`config/`（`template-packs.js` 模板包、`demo-packs.js` 行业模板的演示成稿、`tools.js` 工具清单）、`utils/`（`prefs.js` 个性化设置、`backup-ext.js` 备份扩展）、`locales/`（`toolbox-*.js` 是工具箱新增和覆盖的文案，见 `locales/merge.js`）。设计说明见 [docs/specs/](docs/specs/)。
+目录：`pages/`（每页 `index.*` 加纯函数 `logic.js`；新工具在 `pages/tools/<id>/`，模板包页 `pages/packs/`，首页个性化 `pages/personalize/`）、`config/`（`template-packs.js` 模板包、`demo-packs.js` 行业模板的演示成稿、`tools.js` 工具清单）、`utils/`（`prefs.js` 个性化设置、`backup-ext.js` 备份扩展）、`locales/`（`toolbox-*.js` 是工具箱新增和覆盖的文案，见 `locales/merge.js`）。二期：`cloudfunctions/`（3 个云函数和数据库安全规则）、`scripts/cloud-shared/`（云函数共享模块的权威版本，改完运行 `node scripts/sync-cloud-shared.js`）、`services/cloud-*.js`、`pages/cloud/`、`docs/phase2/`。设计说明见 [docs/specs/](docs/specs/) 和 [docs/phase2/](docs/phase2/design.md)。
 
 ## 许可证
 
@@ -295,6 +338,6 @@ node scripts/sanitize-scan.js miniapp-toolbox
 
 | 类别 | 内容 |
 |---|---|
-| **已验证**（Node 里真实执行） | `npm test` 442 项全部通过（模板底座 336 项 + 工具箱新增 102 项）：8 个新工具的纯函数（大写金额的官方示例与边界、贷款 0 利率 / 1 期 / 360 期 / 600 期、倒数日每年重复与 2 月 29 日、差分最短编辑与 LCS 对照、进制 BigInt 与逐位两条路径一致、颜色对比度、正则风险识别与上限、抽签不重复与卡方粗检）、模板包结构与中英文提示词、演示成稿、个性化设置规整、备份往返与旧备份兼容；`node scripts/check.js` 12 条规则通过；仓库根 ESLint、Prettier 检查通过；脱敏扫描（含私有词表）0 命中 |
+| **已验证**（Node 里真实执行） | `npm test` 552 项全部通过（模板底座与工具箱 453 项 + 二期云同步 99 项）。二期：云函数在内存假数据库上跑通拉取 / 推送 / 冲突 / 配额 / 空间上限 / 导出 / 删除、身份与来源校验、以用户身份调用 AI 的参数与每日额度退还，客户端的退避、断点续传、大批量删除确认、损坏状态另存、演示模式；`node scripts/sync-cloud-shared.js --check` 一致。工具箱：8 个新工具的纯函数（大写金额的官方示例与边界、贷款 0 利率 / 1 期 / 360 期 / 600 期、倒数日每年重复与 2 月 29 日、差分最短编辑与 LCS 对照、进制 BigInt 与逐位两条路径一致、颜色对比度、正则风险识别与上限、抽签不重复与卡方粗检）、模板包结构与中英文提示词、演示成稿、个性化设置规整、备份往返与旧备份兼容；`node scripts/check.js` 12 条规则通过；仓库根 ESLint、Prettier 检查通过；脱敏扫描（含私有词表）0 命中 |
 | **模拟验证**（假 `wx`、真实页面对象，不是真机） | 8 个新工具的「输入 → 结果 → 复制」流程、倒数日增删改与置顶上限、损坏数据另存、存储写满提示；模板包页开关与保存失败；首页个性化的称呼、排序、移除、添加、满 8 个、恢复默认；首页随设置变化；设置页摘要；文案工坊分组与只看某个包；行业模板在演示模式下生成；中英文切换后的文案。另用仓库的小程序近似预览器渲染了新页面的浅色 / 深色截图做排版自查（近似渲染） |
-| **未验证** | 导入微信开发者工具；WXML / WXSS 在真实渲染器里的外观；真机上的 `wx.getRandomValues`、剪贴板、`switch` 组件、`picker` 日期选择、`pageScrollTo`；`BigInt` 在各版本基础库上的可用性（不可用时有逐位计算兜底，未在真机验证）；真实的 AI 调用（同模板，见模板 README） |
+| **未验证** | 二期云函数没有部署，真实云开发环境里的 20 项待验证见 [docs/phase2/test-plan.md](docs/phase2/test-plan.md) §4；导入微信开发者工具；WXML / WXSS 在真实渲染器里的外观；真机上的 `wx.getRandomValues`、剪贴板、`switch` 组件、`picker` 日期选择、`pageScrollTo`；`BigInt` 在各版本基础库上的可用性（不可用时有逐位计算兜底，未在真机验证）；真实的 AI 调用（同模板，见模板 README） |

@@ -1,0 +1,151 @@
+<template name="costCard">
+  <view class="card">
+    <view class="title">{{t.costTitle}}</view>
+    <view class="para hint-2" wx:for="{{cost}}" wx:key="*this">{{item}}</view>
+  </view>
+</template>
+
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <dl-skeleton wx:if="{{state === 'loading'}}" rows="6" theme="{{theme}}" />
+    <dl-error wx:elif="{{state === 'error'}}" theme="{{theme}}" title="{{t.errorTitle}}" code="{{errorInfo.code}}" desc="{{errorInfo.message}}" bindretry="onRetry" />
+
+    <block wx:else>
+      <!-- 顶部：名称、状态、说明 -->
+      <view class="card hero">
+        <view class="hero-head">
+          <view class="hero-ico"><dl-icon name="backup" size="44" color="primary" theme="{{theme}}" /></view>
+          <view class="hero-main">
+            <view class="title">{{t.heroTitle}}</view>
+            <view class="badge {{badge.tone}}"><view class="dot" /><text>{{badge.text}}</text></view>
+          </view>
+        </view>
+        <view class="sub para">{{t.heroDesc}}</view>
+        <view class="tip" wx:if="{{demo}}">
+          <view>{{t.demoNote}}</view>
+          <view class="tip-action press" bindtap="onGoSetup" aria-role="link" aria-label="{{t.demoHow}}">{{t.demoHow}}</view>
+        </view>
+        <view class="tip warn" wx:if="{{!available}}">{{t.unavailable}}</view>
+        <view class="tip" wx:if="{{notice}}">
+          <view>{{notice}}</view>
+          <view class="tip-action press" bindtap="onDismissNotice" aria-role="button" aria-label="{{t.dismiss}}">{{t.dismiss}}</view>
+        </view>
+        <view class="tip warn" wx:if="{{saveFailed}}">{{t.saveFailed}}</view>
+      </view>
+
+      <!-- 开关 -->
+      <view class="card">
+        <view class="switch-row">
+          <view class="switch-main">
+            <view class="item-title">{{t.toggleTitle}}</view>
+            <view class="note">{{t.toggleHint}}</view>
+          </view>
+          <switch checked="{{enabled}}" disabled="{{!available || locks.toggle || locks.sync}}" color="#FF7A1A" bindchange="onToggle" aria-label="{{t.toggleLabel}}" />
+        </view>
+      </view>
+
+      <!-- 会消耗什么：未开启时放在开关下面，帮助决定要不要开；开启后挪到后面，让同步状态排在前面 -->
+      <block wx:if="{{!enabled}}"><template is="costCard" data="{{t, cost}}" /></block>
+
+      <block wx:if="{{enabled}}">
+        <!-- 同步状态 -->
+        <view class="card">
+          <view class="title">{{t.statusTitle}}</view>
+          <view class="kv" wx:for="{{statusRows}}" wx:key="label">
+            <text class="k">{{item.label}}</text>
+            <text class="v {{item.tone}}">{{item.value}}</text>
+          </view>
+          <button class="btn gap-top" disabled="{{locks.sync}}" bindtap="onSyncNow" aria-label="{{t.syncNow}}">{{locks.sync ? t.syncing : t.syncNow}}</button>
+          <button wx:if="{{demo}}" class="btn ghost gap-top" disabled="{{locks.demo || locks.sync}}" bindtap="onSimulateRemote" aria-label="{{t.demoRemoteBtn}}">{{t.demoRemoteBtn}}</button>
+        </view>
+
+        <!-- 大批量删除待确认 -->
+        <view class="card warn-card" wx:if="{{held}}">
+          <view class="title">{{t.heldTitle}}</view>
+          <view class="note para">{{held.text}}</view>
+          <view class="btn-row">
+            <button class="btn danger-line half" disabled="{{locks.held || locks.sync}}" bindtap="onConfirmHeld" aria-label="{{t.heldConfirm}}">{{t.heldConfirm}}</button>
+            <button class="btn ghost half" disabled="{{locks.held || locks.sync}}" bindtap="onRestoreHeld" aria-label="{{t.heldRestore}}">{{t.heldRestore}}</button>
+          </view>
+        </view>
+
+        <!-- 冲突提示 -->
+        <view class="card" wx:if="{{conflicts.length}}">
+          <view class="head-row">
+            <view class="title">{{t.conflictsTitle}}</view>
+            <button class="mini" size="mini" bindtap="onClearConflicts" aria-label="{{t.conflictsClear}}">{{t.conflictsClear}}</button>
+          </view>
+          <view class="line-item" wx:for="{{conflicts}}" wx:key="id">
+            <view>{{item.text}}</view>
+            <view class="note">{{item.time}}</view>
+          </view>
+        </view>
+
+        <!-- 我的云端用量 -->
+        <view class="card">
+          <view class="head-row">
+            <view class="title">{{t.usageTitle}}</view>
+            <button class="mini" size="mini" disabled="{{locks.usage}}" bindtap="onRefreshUsage" aria-label="{{t.usageRefresh}}">{{t.usageRefresh}}</button>
+          </view>
+          <view class="note para">{{t.usageHint}}</view>
+          <dl-loading wx:if="{{usage.state === 'loading'}}" show="{{true}}" mode="inline" theme="{{theme}}" />
+          <dl-error wx:elif="{{usage.state === 'error'}}" theme="{{theme}}" title="{{t.usageErrorTitle}}" desc="{{usage.error}}" bindretry="onRefreshUsage" />
+          <dl-empty wx:elif="{{usage.state === 'empty'}}" theme="{{theme}}" icon="inbox" title="{{t.usageEmptyTitle}}" desc="{{t.usageEmptyDesc}}" />
+          <block wx:elif="{{usage.state === 'ready'}}">
+            <view class="note demo-tag" wx:if="{{usage.demo}}">{{t.usageDemo}}</view>
+            <view class="sec">{{t.usageToday}}</view>
+            <view class="bar-row" wx:for="{{usage.bars}}" wx:key="key">
+              <view class="bar-text {{item.over ? 'bad' : ''}}">{{item.text}}</view>
+              <view class="bar" aria-hidden="true"><view class="bar-fill {{item.over ? 'over' : ''}}" style="width: {{item.pct}}%" /></view>
+            </view>
+            <view class="tip warn" wx:if="{{usage.over}}">{{t.usageOver}}</view>
+            <view class="sec" wx:if="{{usage.days.length}}">{{usage.daysTitle}}</view>
+            <view class="day-row" wx:for="{{usage.days}}" wx:key="day">{{item.text}}</view>
+          </block>
+          <view class="note para" wx:else>{{t.usageIdle}}</view>
+        </view>
+
+        <!-- 诊断 -->
+        <view class="card">
+          <view class="title">{{t.diagTitle}}</view>
+          <view class="note para">{{t.diagHint}}</view>
+          <button class="btn ghost gap-top" disabled="{{locks.diag}}" bindtap="onPing" aria-label="{{t.diagBtn}}">{{t.diagBtn}}</button>
+          <dl-loading wx:if="{{diag.state === 'loading'}}" show="{{true}}" mode="inline" theme="{{theme}}" />
+          <view class="kv" wx:for="{{diag.rows}}" wx:key="fn">
+            <text class="k mono">{{item.fn}}</text>
+            <text class="v {{item.ok ? 'good' : 'bad'}}">{{item.text}}</text>
+          </view>
+          <view class="note para gap-top">{{t.aiTestHint}}</view>
+          <button class="btn ghost gap-top" disabled="{{locks.ai}}" bindtap="onTestAi" aria-label="{{t.aiTestBtn}}">{{t.aiTestBtn}}</button>
+          <dl-loading wx:if="{{aiTest.state === 'loading'}}" show="{{true}}" mode="inline" theme="{{theme}}" />
+          <view class="para {{aiTest.state === 'error' ? 'bad' : ''}}" wx:if="{{aiTest.text}}">{{aiTest.text}}</view>
+        </view>
+      </block>
+
+      <block wx:if="{{enabled}}"><template is="costCard" data="{{t, cost}}" /></block>
+
+      <!-- 我的云端数据：开启过才显示；关闭后仍可导出、删除 -->
+      <view class="card" wx:if="{{everEnabled}}">
+        <view class="head-row">
+          <view class="title">{{t.dataTitle}}</view>
+          <button class="mini" size="mini" disabled="{{locks.stats}}" bindtap="onRefreshStats" aria-label="{{t.dataRefresh}}">{{t.dataRefresh}}</button>
+        </view>
+        <view class="note para">{{t.dataHint}}</view>
+        <view class="tip" wx:if="{{!enabled}}">{{t.dataManual}}</view>
+        <dl-loading wx:if="{{stats.state === 'loading'}}" show="{{true}}" mode="inline" theme="{{theme}}" />
+        <view class="para {{stats.state === 'error' ? 'bad' : ''}}" wx:else>{{stats.text || t.dataIdle}}</view>
+        <button class="btn ghost gap-top" disabled="{{locks.export || locks.delete}}" bindtap="onExport" aria-label="{{t.exportBtn}}">{{t.exportBtn}}</button>
+        <button class="btn danger-line gap-top" disabled="{{locks.export || locks.delete}}" bindtap="onDelete" aria-label="{{t.deleteBtn}}">{{t.deleteBtn}}</button>
+      </view>
+
+      <!-- 隐私说明 -->
+      <view class="card">
+        <view class="title">{{t.privacyTitle}}</view>
+        <view class="para hint-2" wx:for="{{privacy}}" wx:key="*this">{{item}}</view>
+      </view>
+    </block>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

@@ -18,13 +18,13 @@ Every module ships a Chinese / English interface and bilingual documentation.
 
 | Module | Folder | Type | What it does | Status |
 |---|---|---|---|---|
-| All-in-one Toolbox | [`miniapp-toolbox/`](miniapp-toolbox/) | WeChat Mini Program | AI chat, image generation and copywriting, 19 local tools, optional industry template packs, home personalization | In review |
-| CloudBase AI Mini Program Starter | [`cloudbase-miniapp-ai-starter/`](cloudbase-miniapp-ai-starter/) | Mini Program template | Clone it, fill in your CloudBase environment ID, and you have a working AI mini program; ready to split into its own repository | In review |
-| Property Office Desk | [`property-office-desk/`](property-office-desk/) | Offline web app | Rosters, attendance, archive-box ledger and night checks, Excel export, A4 landscape printing, 4 presets, zh / en UI | In review |
-| Shift Scheduler | [`shift-scheduler/`](shift-scheduler/) | Offline web app + CLI | Constraint-based rostering with minimal conflict sets and one-click relaxations when no roster exists; Excel export | In review |
+| All-in-one Toolbox | [`miniapp-toolbox/`](miniapp-toolbox/) | WeChat Mini Program | AI chat, image generation and copywriting, 19 local tools, optional industry template packs, home personalization; optional phase-2 cloud sync (experimental, off by default, cloud functions deployed by hand) | Available (phase 2 in review) |
+| CloudBase AI Mini Program Starter | [`cloudbase-miniapp-ai-starter/`](cloudbase-miniapp-ai-starter/) | Mini Program template | Clone it, fill in your CloudBase environment ID, and you have a working AI mini program; ready to split into its own repository | Available |
+| Property Office Desk | [`property-office-desk/`](property-office-desk/) | Offline web app | Rosters, attendance, archive-box ledger and night checks, Excel export, A4 landscape printing, 4 presets, zh / en UI | Available |
+| Shift Scheduler | [`shift-scheduler/`](shift-scheduler/) | Offline web app + CLI | Constraint-based rostering with minimal conflict sets and one-click relaxations when no roster exists; Excel export | Available |
 | Brand Studio | `brand-studio/` | Offline web app | SVG logo editor and brand color cards; export SVG / PNG | Planned |
-| AI Chat Workbench | [`ai-chat-workbench/`](ai-chat-workbench/) | Offline web app | Bring your own endpoint and key (stored locally, optionally session-only), compare 2–4 models side by side, demo mode, Markdown export | In review |
-| Patrol PWA | [`patrol-pwa/`](patrol-pwa/) | PWA | Offline patrol check-ins (QR / code / list), photo issues to work orders, SVG statistics, QR labels; data in IndexedDB | In review |
+| AI Chat Workbench | [`ai-chat-workbench/`](ai-chat-workbench/) | Offline web app | Bring your own endpoint and key (stored locally, optionally session-only), compare 2–4 models side by side, demo mode, Markdown export | Available |
+| Patrol PWA | [`patrol-pwa/`](patrol-pwa/) | PWA | Offline patrol check-ins (QR / code / list), photo issues to work orders, SVG statistics, QR labels; data in IndexedDB | Available |
 | Knowledge Base | [`knowledge-base/`](knowledge-base/) | Offline web app | Markdown notes, `[[wiki links]]` with backlinks, link graph, full-text search, version history, Obsidian-compatible import / export | In review |
 | Mall Tycoon | `mall-tycoon/` | Web game | Leasing, pricing, maintenance and security management loop, save slots, documented formulas | Planned |
 

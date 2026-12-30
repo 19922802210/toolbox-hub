@@ -1,0 +1,226 @@
+/* 云同步页：沿用全局卡片、按钮与主题变量 */
+/* 按钮铺满卡片宽度（style v2 的基础样式会把非 mini 按钮固定为 184px 宽） */
+.card .btn {
+  width: 100%;
+}
+.card .btn.half {
+  width: auto;
+}
+/* 本页用的红色文字：浅色主题加深一点，保证在白色卡片上对比度 ≥ 4.5:1 */
+.theme-light {
+  --danger-text: #c4373c;
+}
+.theme-dark {
+  --danger-text: #ff6b70;
+}
+/* 危险操作用描边按钮（实心红底白字对比度不足 4.5:1） */
+.btn.danger-line {
+  background: transparent;
+  color: var(--danger-text);
+  border: 1px solid var(--danger-text);
+}
+.hero-head {
+  display: flex;
+  align-items: center;
+}
+.hero-ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88rpx;
+  height: 88rpx;
+  margin-right: 24rpx;
+  border-radius: 24rpx;
+  background: var(--primary-soft);
+  flex-shrink: 0;
+}
+.hero-main {
+  flex: 1;
+  min-width: 0;
+}
+/* 状态标签：文字保持高对比度，用前面的小圆点区分状态 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8rpx;
+  padding: 4rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  background: var(--bg-2);
+  color: var(--text-2);
+}
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+.badge.ok,
+.badge.demo,
+.badge.busy,
+.badge.error {
+  color: var(--text);
+}
+.badge.ok .dot {
+  background: var(--success);
+}
+.badge.demo .dot,
+.badge.busy .dot {
+  background: var(--primary);
+}
+.badge.error .dot {
+  background: var(--danger);
+}
+.note {
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+.para {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+.hint-2 {
+  color: var(--text-2);
+}
+.tip {
+  margin-top: 20rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  background: var(--bg-2);
+  color: var(--text-2);
+}
+.tip.warn {
+  color: var(--text);
+  border: 1px solid var(--warn);
+  background: transparent;
+}
+.tip-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56rpx;
+  margin-top: 12rpx;
+  padding: 0 28rpx;
+  border-radius: 999rpx;
+  font-weight: 600;
+  background: var(--card);
+  color: var(--text);
+}
+.switch-row,
+.head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.switch-main {
+  flex: 1;
+  min-width: 0;
+  margin-right: 24rpx;
+}
+.item-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16rpx 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 26rpx;
+}
+.kv:last-of-type {
+  border-bottom: none;
+}
+.k {
+  flex-shrink: 0;
+  margin-right: 24rpx;
+  color: var(--text-2);
+}
+.v {
+  text-align: right;
+  word-break: break-all;
+}
+.good {
+  color: var(--text);
+}
+.bad {
+  color: var(--danger-text);
+}
+.warn {
+  color: var(--text-2);
+}
+.gap-top {
+  margin-top: 20rpx;
+}
+.btn-row {
+  display: flex;
+  margin-top: 20rpx;
+}
+.btn.half {
+  flex: 1;
+  min-width: 0;
+}
+.btn.half + .btn.half {
+  margin-left: 16rpx;
+}
+.warn-card {
+  border: 1px solid var(--warn);
+}
+.line-item {
+  padding: 16rpx 0;
+  border-top: 1px solid var(--border);
+  font-size: 26rpx;
+}
+.mini {
+  margin: 0;
+  background: var(--primary-soft);
+  color: var(--text);
+}
+.mini::after {
+  border: none;
+}
+.sec {
+  margin: 24rpx 0 8rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+.bar-row {
+  margin-top: 12rpx;
+}
+.bar-text {
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+.bar {
+  height: 14rpx;
+  margin-top: 8rpx;
+  border-radius: 999rpx;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: var(--primary);
+  transition: width var(--t-base) var(--ease);
+}
+.bar-fill.over {
+  background: var(--danger);
+}
+.day-row {
+  padding: 10rpx 0;
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+.demo-tag {
+  margin-top: 12rpx;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill {
+    transition: none;
+  }
+}

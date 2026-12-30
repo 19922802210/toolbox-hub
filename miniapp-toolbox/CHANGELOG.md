@@ -2,6 +2,19 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/)，版本号遵循语义化版本。本模块的底座来自开源模板 `cloudbase-miniapp-ai-starter` 0.2.0，底座本身的变更见模板的 CHANGELOG。
 
+## [Unreleased]
+
+### 新增 / Added
+
+- 二期云同步（实验，默认关闭）：「我的 → 设置 → 云同步（实验）」同步会话（每个会话最近约 100KB）、收藏、画廊记录（不含图片文件）、文案草稿和设置（含模板包、首页常用和称呼，不含主题）；先拉后推，断网修改下次补传；冲突以较新的修改为准并提示；一次删除 10 项以上先确认；按天的云端用量；导出 / 删除我的云端数据；演示模式在本机模拟云端。/ Phase-2 cloud sync (experimental, off by default): chats (latest ~100 KB each), favorites, gallery records (no image files), copy drafts and settings (packs, home tools and name, not the theme); pull then push, offline changes catch up; newer change wins with a note; bulk deletes need confirmation; daily cloud usage; export or delete my cloud data; demo mode simulates the cloud on the device.
+- 云函数 `hub-sync`、`hub-usage`、`hub-ai`（`wx-server-sdk` ^4.0.3，`hub-ai` 用 `cloud.createNewInstance({ env: cloud.DYNAMIC_CURRENT_ENV, user: { event, context } }).ai()` 以调用者身份调用 AI），三个集合的安全规则（全部禁止客户端直连），`docs/phase2/` 的方案设计、资源点估算、部署步骤和测试计划（中英文）。**没有部署**，部署需仓库所有者确认后按文档手动执行。/ Cloud functions `hub-sync`, `hub-usage` and `hub-ai` (`hub-ai` calls AI as the calling user), security rules for the three collections (no direct client access), and the design, resource estimate, deployment guide and test plan in `docs/phase2/` (Chinese and English). **Not deployed**; the owner deploys by hand after review.
+- 99 项二期单测（云函数用内存假数据库），云同步页截图 3 张（近似渲染）。/ 99 phase-2 unit tests (cloud functions on an in-memory fake database) and three cloud page screenshots (approximate renderings).
+
+### 变更 / Changed
+
+- 关于页隐私说明补充：只有手动开启云同步后，部分数据才会同步到本小程序自己的云开发环境。/ The About page privacy note now says data syncs to the mini program's own environment only after cloud sync is turned on.
+- 云函数的输入长度估算与小程序端 `utils/token.js` 的新规则一致（非 ASCII 字符按码点各算 1），单测比对。/ The cloud functions' input-token estimate follows the client's updated rule (each non-ASCII code point counts as 1); a test compares them.
+
 ## [0.1.0] - 2026-12-30
 
 ### 修复 / Fixed

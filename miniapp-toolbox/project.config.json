@@ -2,6 +2,7 @@
   "appid": "touristappid",
   "projectname": "miniapp-toolbox",
   "compileType": "miniprogram",
+  "cloudfunctionRoot": "cloudfunctions/",
   "libVersion": "3.17.4",
   "setting": {
     "es6": true,
@@ -14,7 +15,8 @@
     "ignore": [
       { "type": "folder", "value": "test" },
       { "type": "folder", "value": "scripts" },
-      { "type": "folder", "value": ".kiro" }
+      { "type": "folder", "value": ".kiro" },
+      { "type": "folder", "value": "cloudfunctions" }
     ]
   }
 }

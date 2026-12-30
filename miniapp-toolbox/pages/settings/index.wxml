@@ -72,6 +72,19 @@
           <button class="mini" size="mini" disabled="{{locks.clear}}" data-key="{{item.key}}" bindtap="onClear">{{t.clear}}</button>
         </view>
       </view>
+
+      <!-- 云同步（实验）：二期可选功能的入口，默认关闭 -->
+      <view class="card">
+        <view class="title">{{t.cloudEntryTitle}}</view>
+        <view class="hint gap">{{t.cloudEntryHint}}</view>
+        <view class="entry press" bindtap="onOpenCloud" aria-role="button" aria-label="{{t.cloudEntryTitle}}">
+          <view class="entry-main">
+            <view>{{t.cloudEntryName}}</view>
+            <view class="hint">{{cloudStatus}}</view>
+          </view>
+          <dl-icon name="chevron-right" size="32" color="text-3" theme="{{theme}}" />
+        </view>
+      </view>
     </block>
   </view>
   <dl-toast id="dl-toast" />

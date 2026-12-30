@@ -18,13 +18,13 @@
 
 | 模块 | 文件夹 | 类型 | 一句话介绍 | 状态 |
 |---|---|---|---|---|
-| 综合工具箱 | [`miniapp-toolbox/`](miniapp-toolbox/) | 微信小程序 | AI 对话、生图、文案工坊，19 个纯本地小工具，可选的行业模板包，首页个性化 | 评审中 |
-| CloudBase AI 小程序模板 | [`cloudbase-miniapp-ai-starter/`](cloudbase-miniapp-ai-starter/) | 微信小程序模板 | 给领了成长计划额度的开发者：克隆、填环境 ID，就有一个能用的 AI 小程序；可单独拆成仓库 | 评审中 |
-| 商场物业办公工具台 | [`property-office-desk/`](property-office-desk/) | 本地网页 | 排班、考勤、档案盒台账、夜间抽查，导出 Excel、A4 横向打印，4 套场景预设，中英界面 | 评审中 |
-| 智能排班求解器 | [`shift-scheduler/`](shift-scheduler/) | 本地网页 + 命令行 | 按约束自动排班，排不出来时给出极小冲突集和可一键应用的放宽建议，导出 Excel | 评审中 |
+| 综合工具箱 | [`miniapp-toolbox/`](miniapp-toolbox/) | 微信小程序 | AI 对话、生图、文案工坊，19 个纯本地小工具，可选的行业模板包，首页个性化；可选的二期云同步（实验，默认关闭，需手动部署云函数） | 可用（二期评审中） |
+| CloudBase AI 小程序模板 | [`cloudbase-miniapp-ai-starter/`](cloudbase-miniapp-ai-starter/) | 微信小程序模板 | 给领了成长计划额度的开发者：克隆、填环境 ID，就有一个能用的 AI 小程序；可单独拆成仓库 | 可用 |
+| 商场物业办公工具台 | [`property-office-desk/`](property-office-desk/) | 本地网页 | 排班、考勤、档案盒台账、夜间抽查，导出 Excel、A4 横向打印，4 套场景预设，中英界面 | 可用 |
+| 智能排班求解器 | [`shift-scheduler/`](shift-scheduler/) | 本地网页 + 命令行 | 按约束自动排班，排不出来时给出极小冲突集和可一键应用的放宽建议，导出 Excel | 可用 |
 | 品牌设计生成器 | `brand-studio/` | 本地网页 | Logo SVG 编辑器、品牌色卡，导出 SVG / PNG | 规划中 |
-| 多模型 AI 聊天工作台 | [`ai-chat-workbench/`](ai-chat-workbench/) | 本地网页 | 自己填接口和 Key（只存本机，可选只本次有效），2~4 个模型并排对比，演示模式，导出 Markdown | 评审中 |
-| 物业安全巡检 PWA | [`patrol-pwa/`](patrol-pwa/) | PWA | 离线巡检打卡（扫码 / 编码 / 列表）、异常拍照转工单、SVG 统计图表、二维码标签，数据存 IndexedDB | 评审中 |
+| 多模型 AI 聊天工作台 | [`ai-chat-workbench/`](ai-chat-workbench/) | 本地网页 | 自己填接口和 Key（只存本机，可选只本次有效），2~4 个模型并排对比，演示模式，导出 Markdown | 可用 |
+| 物业安全巡检 PWA | [`patrol-pwa/`](patrol-pwa/) | PWA | 离线巡检打卡（扫码 / 编码 / 列表）、异常拍照转工单、SVG 统计图表、二维码标签，数据存 IndexedDB | 可用 |
 | 个人知识库 | [`knowledge-base/`](knowledge-base/) | 本地网页 | Markdown 笔记、`[[双向链接]]` 与反向链接、关系图谱、全文搜索、历史版本、导入导出（兼容 Obsidian） | 评审中 |
 | 商场物业经营模拟 | `mall-tycoon/` | 网页游戏 | 招商、定价、维修、安保的经营循环，存档读档，数值公开 | 规划中 |
 

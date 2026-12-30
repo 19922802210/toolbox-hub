@@ -1,0 +1,11 @@
+{
+  "name": "hub-sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional cloud sync for the mini program. Called only through wx.cloud.callFunction; no HTTP trigger.",
+  "main": "index.js",
+  "license": "MIT",
+  "dependencies": {
+    "wx-server-sdk": "^4.0.3"
+  }
+}

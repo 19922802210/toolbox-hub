@@ -2,7 +2,7 @@
 
 English | [简体中文](README.md)
 
-All-in-one Toolbox is a **ready-to-use native WeChat mini program**: 19 offline tools, 26 copy templates, AI chat and image generation out of the box. Turn on the template packs for your line of work and pin the tools you use most to the home screen.
+All-in-one Toolbox is a **ready-to-use native WeChat mini program**: 19 offline tools, 26 copy templates, AI chat and image generation out of the box. Turn on the template packs for your line of work and pin the tools you use most to the home screen. An optional, experimental **phase-2 cloud sync** (off by default, deployed manually) keeps chats, favorites and settings in step across devices; see [Phase 2: cloud sync](#phase-2-cloud-sync-experimental-optional).
 
 It shares its base code (page framework, AI service, dated model list, storage, backup, demo mode, Chinese/English UI) with the open-source template [cloudbase-miniapp-ai-starter](../cloudbase-miniapp-ai-starter/) in the same repository. The differences:
 
@@ -26,6 +26,7 @@ Start from the template if you want to build your own product; import this modul
 | Copy Studio | Grouped by template pack; fill-in forms, streaming generation, editable result, copy, favorite, drafts saved automatically |
 | Toolbox | 19 local tools, see below |
 | Me / Settings | Theme, language, default model, chat parameters, clear data; **Personalize**: template pack switches, home name and tools; usage, favorites, backup and restore, about |
+| Cloud sync (phase 2, experimental) | Off by default. When on, chats, favorites, gallery prompts, copy drafts and settings sync to your own CloudBase environment so several devices stay the same; daily cloud usage; export or delete my cloud data. The cloud functions must first be deployed by hand per the [deployment guide](docs/phase2/deploy.en.md); demo mode simulates the cloud on the device. See "Phase 2: cloud sync" below |
 | Demo mode | Every page works without any config: chat and copy use canned samples (industry templates have their own samples), images use local placeholders, nothing goes to the cloud |
 | Two languages | All UI, tool messages, templates and presets exist in Chinese and English; in English the prompts sent to the model are English too |
 
@@ -76,6 +77,10 @@ Turning a pack off only hides it: drafts and favorites stay; pinned templates ar
 | Copy studio | Tools · dark | RMB in words | Template packs | Settings · English |
 |---|---|---|---|---|
 | ![Copy studio](docs/screenshots/copy-light.png) | ![Tools](docs/screenshots/tools-dark.png) | ![RMB in words](docs/screenshots/tool-rmb-light.png) | ![Template packs](docs/screenshots/packs-light.png) | ![English settings](docs/screenshots/settings-en-light.png) |
+
+| Cloud sync · off (Chinese UI) | Cloud sync · on, demo mode (Chinese UI) | Cloud sync · English · dark |
+|---|---|---|
+| ![Cloud sync off](docs/screenshots/cloud-light.png) | ![Cloud sync on](docs/screenshots/cloud-on-light.png) | ![Cloud sync in English](docs/screenshots/cloud-on-en-dark.png) |
 
 The colors come from the repository design system, [`design-system`](../design-system/README.en.md) (warm grey background with orange accents, light and dark; values in `styles/theme.wxss`). The dead-button audit of all 34 pages is in [`docs/ui-audit.md`](docs/ui-audit.md): 310 tappable elements, 0 missing handlers, 0 errors, and 8 ⚠ items checked by hand.
 
@@ -151,7 +156,7 @@ Summarized from Tencent Cloud documentation (checked 2026-12-30). **Rules change
 
 ## Data and backup
 
-Everything stays in the mini program's local storage on the device (keys are prefixed with `dl:`); there is no server:
+By default everything stays in the mini program's local storage on the device (keys are prefixed with `dl:`); there is no server. Only when "Cloud sync (beta)" is turned on does some data sync to this mini program's own CloudBase environment (next section):
 
 | Data | Storage |
 |---|---|
@@ -165,6 +170,32 @@ Everything stays in the mini program's local storage on the device (keys are pre
 - **Import**: validated first with a summary, then overwrites after you confirm; a failed check changes nothing and a failed write rolls back.
 - **Compatibility**: old backups without packs, tools, name or countdowns get the defaults (General office only, default tools, no name, no countdowns); backups exported by the `cloudbase-miniapp-ai-starter` template import directly.
 - **Not included**: generated image files (only their prompts and metadata) and any keys.
+
+## Phase 2: cloud sync (experimental, optional)
+
+> **Status**: code and unit tests are done. It has **not been deployed anywhere** and has not been verified in a real CloudBase environment. The deployment steps are in [docs/phase2/deploy.en.md](docs/phase2/deploy.en.md) and are to be run by hand after the repository owner confirms them. Everything else in the mini program works without deploying anything.
+
+- **Where**: Me → Settings → Cloud sync (beta). Off by default; turning it on or off asks for confirmation.
+- **What syncs**: chats (the latest ~100 KB of messages per chat), favorites, gallery records (text only, such as the prompt and size; no image files), copy drafts and settings (including template packs, home tools and your name, but not the theme). **Not synced**: image files, countdowns, recent items, the chat input draft and any keys.
+- **How**: pull first, then push. Changes made offline are uploaded on the next sync, so nothing is lost. When the same item was changed on two devices, the newer change wins and the page tells you. Deleting 10 or more items at once pauses sync and lets you choose "sync the deletion" or "restore from the cloud". Failures back off from 30 seconds, doubling each time.
+- **Cloud usage**: calls and tokens per model per day (Beijing time); the page shows today and the last 7 days.
+- **My cloud data**: export (copy the JSON or share a file) or delete (two confirmations) at any time.
+- **Demo mode**: without an environment configured, the cloud is simulated on the device (same interface and responses, no requests), so you can try the switch, syncing, conflict notes and the usage page.
+
+| Part | Where | What it does |
+|---|---|---|
+| Cloud function `hub-sync` | `cloudfunctions/hub-sync/` | Pull, push (version compare-and-swap), stats, export, delete my data |
+| Cloud function `hub-usage` | `cloudfunctions/hub-usage/` | Report and read usage per day and per model (reports are idempotent) |
+| Cloud function `hub-ai` (optional) | `cloudfunctions/hub-ai/` | Text and image generation as the calling user: `cloud.createNewInstance({ env: cloud.DYNAMIC_CURRENT_ENV, user: { event, context } }).ai()`; model allow-list, daily limits, per-user concurrency limit |
+| Database security rules | `cloudfunctions/database-rules/` | All three collections `hub_items`, `hub_usage` and `hub_meta` use `{"read": false, "write": false}`: the mini program cannot reach the database directly, only through the cloud functions |
+| Mini program side | `services/cloud-sync*.js`, `services/cloud-transport.js`, `pages/cloud/` | Sync logic, retry with backoff, the simulated cloud for demo mode, the cloud sync page |
+| Docs | `docs/phase2/` | Design, resource point estimate, deployment and test plan, each in Chinese and English |
+
+**Identity and isolation**: the cloud functions trust only `getWXContext().OPENID` and accept only calls made by the mini program (`SOURCE` is `wx_client`, `wx_devtools` or `wx_localdebug`). Every read and write is scoped to the calling user. There is no HTTP access, no gateway, no reverse proxy and no token forwarding, and the code needs no keys. The functions depend on `wx-server-sdk` ^4.0.3 (plus `@cloudbase/ai` ^2.32.0 for `hub-ai`), installed in the cloud at deployment time and not stored in the repository.
+
+**Resource points**: syncing uses your environment's resource points (40,000 a month on the personal plan). With the default limits, a light user costs about 12–19 points a month (the personal plan covers roughly 2,000 daily users), a medium user about 68, a heavy user about 215, and a heavy user of `hub-ai` server-side generation about 477. Chat and image generation still go through `wx.cloud.extend.AI` in the mini program by default and use no resource points. By default each user may sync 200 times and write 1,500 items a day and store at most 10 MB / 2,000 items; cloud function environment variables `HUB_LIMIT_*` change the limits. Method, assumptions and official sources: [docs/phase2/resource-estimate.en.md](docs/phase2/resource-estimate.en.md).
+
+Docs: [design](docs/phase2/design.en.md) · [resource estimate](docs/phase2/resource-estimate.en.md) · [deployment](docs/phase2/deploy.en.md) · [test plan](docs/phase2/test-plan.en.md); the Chinese originals are the files without `.en`.
 
 ## FAQ
 
@@ -201,6 +232,9 @@ The code is MIT licensed: use, modify and redistribute it, keeping the copyright
 **11. How are 29 February anniversaries counted?**
 With yearly repeat, 29 Feb counts as 28 Feb in common years and 29 Feb in leap years.
 
+**12. Does cloud sync cost money? What if I leave it off?**
+Left off, nothing changes: everything stays on the device and no cloud function is called. Turned on, it uses resource points of your own environment (estimates in "Phase 2: cloud sync" above) but no AI tokens; only "Test cloud generation" and `hub-ai` server-side generation use the Growth Plan AI quota. Do not turn on pay-as-you-go overage or auto-renewal for it.
+
 ## Troubleshooting
 
 | Symptom | Fix |
@@ -222,18 +256,22 @@ With yearly repeat, 29 Feb counts as 28 Feb in common years and 29 Feb in leap y
 - **The regex risk check is heuristic**: common risky patterns are blocked, but not every backtracking case is guaranteed to be caught.
 - **Loan results are for reference**: rounding may differ from your bank; LPR changes and early repayment are not modeled.
 - **Not verified in WeChat DevTools or on devices**: see Test results.
+- **Cloud sync (beta) is not verified in a real environment**: the cloud functions have never been deployed. 20 items, such as the real `SOURCE` values, whether AI calls made as the user count against the Growth Plan quota and the atomicity of conditional database updates, need a real environment; see [docs/phase2/test-plan.en.md](docs/phase2/test-plan.en.md) §4.
+- **Cloud sync trusts the device clock** to decide which change is newer, so a wrong clock can let an older change win. Chats sync only their latest ~100 KB, and deletion records are kept and count toward the 2,000-item limit per user.
+- **Countdowns do not sync**: phase 2 was designed on the open-source template's base, and countdowns are data this module added. They are on the roadmap.
+- **Importing a backup or clearing all data turns cloud sync off**: turn it on again; the cloud data is not affected.
 
 ## Roadmap
 
 - Walk through every page in DevTools and on devices, fix rendering and interaction issues, and generate real screenshots.
-- **Phase 2: optional cloud sync** of settings, countdowns and favorites in the user's own CloudBase environment (the mini program calls a cloud function that reads and writes as the calling user; off by default, local-only keeps working).
+- **Phase 2 cloud sync**: an experimental version is included (see above, off by default). Next: deploy it to a real environment per the deployment guide, work through the test plan, and add countdown sync.
 - More industry packs (for example training schools and restaurants); community packs plug into the same structure.
 - Early repayment and rate changes in the loan calculator; holiday tables for the date tools.
 - Category filters on the toolbox page.
 
 ## Compliance
 
-- The app **only makes normal calls inside the mini program**: CloudBase AI through the base library's `wx.cloud.extend.AI`, with no cloud functions and no server code.
+- The app **only makes normal calls inside the mini program**: by default CloudBase AI through the base library's `wx.cloud.extend.AI`. The optional phase-2 cloud functions can only be called by this mini program (no HTTP access); `hub-ai` calls AI as the calling user (`createNewInstance({ user: { event, context } })`), which is the "cloud functions called by the mini program" source.
 - It provides **no API gateway, reverse proxy or access token forwarding**, and does not wrap the mini program's AI quota as an externally callable API. There is no such code in the source.
 - The Growth Plan free quota **only counts three sources**: the mini program base library, cloud functions / CloudBase Run called by the mini program (as the calling user), and the CloudBase console. Other sources do not use the free quota; they are billed to the CloudBase plan or fail when the plan cannot cover them.
 - Do not use this project in ways that break WeChat or Tencent Cloud rules or local law, and review AI output before using it. See [docs/COMPLIANCE.md](../docs/COMPLIANCE.md) in the repository.
@@ -248,7 +286,7 @@ Declare in the console under "Settings → Service declaration → User privacy 
 | `wx.saveImageToPhotosAlbum` | Album (write only) | Save generated images and QR codes |
 | `wx.chooseMessageFile` | Chosen photos or files | Import backup JSON |
 
-Chat content and prompts go to the AI service of your own CloudBase environment; everything else (settings, countdowns, favorites, history) stays on the device. All 19 tools compute locally.
+Chat content and prompts go to the AI service of your own CloudBase environment; everything else (settings, countdowns, favorites, history) stays on the device by default. All 19 tools compute locally. With "Cloud sync (beta)" on, chats, favorites, gallery prompts, copy drafts, settings and daily usage are stored in this mini program's CloudBase environment (isolated per WeChat user, visible to the environment's administrators in the console). Say so truthfully in the privacy guide before going live; users can turn it off, export or delete the data at any time.
 
 ## Third-party libraries
 
@@ -256,7 +294,10 @@ Chat content and prompts go to the AI service of your own CloudBase environment;
 |---|---|---|---|
 | qrcode-generator 1.4.4 (Kazuhiko Arase) | MIT | QR codes, file `utils/qrcode.js`; only a source and license header was added | [https://unpkg.com/qrcode-generator@1.4.4/qrcode.js](https://unpkg.com/qrcode-generator@1.4.4/qrcode.js) |
 
-The 8 new tools (amount in words, loans, diff, number base, color, regex risk check, random numbers) are implemented here; no new third-party library was added. There are no npm runtime dependencies.
+| wx-server-sdk ^4.0.3 | MIT | Phase-2 cloud function SDK (database, user identity, AI as the calling user); declared only in the cloud functions' `package.json` and installed in the cloud at deployment | [npm](https://www.npmjs.com/package/wx-server-sdk) |
+| @cloudbase/ai ^2.32.0 | Apache-2.0 | Declared only by `hub-ai`: image model `hy-image-v3.5-preview` needs 2.32.0 or later | [npm](https://www.npmjs.com/package/@cloudbase/ai) |
+
+The 8 new tools (amount in words, loans, diff, number base, color, regex risk check, random numbers) are implemented here; no new third-party library was added. The mini program has no npm runtime dependencies; the two cloud function dependencies are not stored in the repository and do not go into the mini program package.
 
 ## Development and checks
 
@@ -266,6 +307,8 @@ Node.js 22.13 or later. In this folder:
 npm test               # node --test "test/*.test.js": unit and page-flow tests with a fake wx
 node scripts/check.js  # 12 static rules: page files, event bindings, no dead buttons, keys, env IDs, model names, locale keys, no hard-coded Chinese in WXML, ...
 node scripts/pack.js   # optional: zip into the parent folder (not committed)
+node scripts/sync-cloud-shared.js --check  # phase 2: the shared-module copies in the cloud functions match scripts/cloud-shared/
+node scripts/resource-estimate.js          # phase 2: print the resource point estimate (same as docs/phase2/resource-estimate.md)
 ```
 
 ESLint, Prettier and the sanitization scan use the repository-wide configuration; run them at the repository root:
@@ -278,7 +321,7 @@ node scripts/sanitize-scan.js miniapp-toolbox
 
 Without WeChat DevTools you can render approximate screenshots with the repository's preview tool [`tools/wx-preview`](../tools/wx-preview/README.md) (config: `docs/shots.config.js`) (an approximation; devices have the final say).
 
-Layout: `pages/` (each page is `index.*` plus pure functions in `logic.js`; new tools in `pages/tools/<id>/`, template packs in `pages/packs/`, home settings in `pages/personalize/`), `config/` (`template-packs.js`, `demo-packs.js` with demo results for industry templates, `tools.js`), `utils/` (`prefs.js` personalization, `backup-ext.js` backup extension), `locales/` (`toolbox-*.js` hold the strings this module adds or overrides, see `locales/merge.js`). Design notes: [docs/specs/](docs/specs/).
+Layout: `pages/` (each page is `index.*` plus pure functions in `logic.js`; new tools in `pages/tools/<id>/`, template packs in `pages/packs/`, home settings in `pages/personalize/`), `config/` (`template-packs.js`, `demo-packs.js` with demo results for industry templates, `tools.js`), `utils/` (`prefs.js` personalization, `backup-ext.js` backup extension), `locales/` (`toolbox-*.js` hold the strings this module adds or overrides, see `locales/merge.js`). Phase 2: `cloudfunctions/` (three cloud functions and the database security rules), `scripts/cloud-shared/` (the source of truth for the functions' shared modules; run `node scripts/sync-cloud-shared.js` after editing), `services/cloud-*.js`, `pages/cloud/`, `docs/phase2/`. Design notes: [docs/specs/](docs/specs/) and [docs/phase2/](docs/phase2/design.en.md).
 
 ## License
 
@@ -290,6 +333,6 @@ Tested on 2026-12-30 with Node 24, no WeChat DevTools and no device.
 
 | Category | Details |
 |---|---|
-| **Verified** (really executed in Node) | `npm test`: all 442 tests pass (336 from the template base + 102 added here): pure functions of the 8 new tools (official examples and edge cases of amounts in words, loans with 0% / 1 / 360 / 600 months, yearly countdowns and 29 Feb, minimal diffs checked against LCS, BigInt and digit-by-digit radix paths agreeing, contrast ratios, regex risk detection and limits, no-repeat draws and a rough chi-square check), template pack structure and bilingual prompts, demo results, personalization rules, backup round trips and old-backup compatibility; `node scripts/check.js` passes all 12 rules; root ESLint and Prettier checks pass; sanitization scan (with the private deny list) finds 0 hits |
+| **Verified** (really executed in Node) | `npm test`: all 552 tests pass (453 for the template base and the toolbox + 99 for phase-2 cloud sync). Phase 2: the cloud functions run pull / push / conflicts / quotas / space limits / export / delete against an in-memory fake database, plus identity and source checks, the parameters of AI calls made as the user and the refund of the daily quota on failure; on the client, backoff, resuming an interrupted pull, the bulk-delete confirmation, setting a damaged state aside and demo mode; `node scripts/sync-cloud-shared.js --check` passes. Toolbox: pure functions of the 8 new tools (official examples and edge cases of amounts in words, loans with 0% / 1 / 360 / 600 months, yearly countdowns and 29 Feb, minimal diffs checked against LCS, BigInt and digit-by-digit radix paths agreeing, contrast ratios, regex risk detection and limits, no-repeat draws and a rough chi-square check), template pack structure and bilingual prompts, demo results, personalization rules, backup round trips and old-backup compatibility; `node scripts/check.js` passes all 12 rules; root ESLint and Prettier checks pass; sanitization scan (with the private deny list) finds 0 hits |
 | **Simulated** (fake `wx`, real page objects, not a device) | Input → result → copy flows of the 8 new tools; countdown add / edit / delete, pin limit, saving damaged data aside, storage-full message; template pack switches and save failures; home screen settings (name, reorder, remove, add, full at 8, restore defaults); Home following the settings; settings summaries; Copy Studio grouping and pack filter; industry templates generating in demo mode; language switching. Light and dark screenshots of the new pages were also rendered with the repository's preview tool for a layout check (approximate rendering) |
-| **Not verified** | Importing into WeChat DevTools; WXML / WXSS in the real renderer; `wx.getRandomValues`, clipboard, the `switch` component, the date `picker` and `pageScrollTo` on devices; `BigInt` availability across base library versions (there is a digit-by-digit fallback, not verified on devices); real AI calls (same as the template, see its README) |
+| **Not verified** | The phase-2 cloud functions were never deployed; the 20 items that need a real CloudBase environment are listed in [docs/phase2/test-plan.en.md](docs/phase2/test-plan.en.md) §4; importing into WeChat DevTools; WXML / WXSS in the real renderer; `wx.getRandomValues`, clipboard, the `switch` component, the date `picker` and `pageScrollTo` on devices; `BigInt` availability across base library versions (there is a digit-by-digit fallback, not verified on devices); real AI calls (same as the template, see its README) |
