@@ -335,6 +335,38 @@ test('dl-theme 行为：第一次同步和每次换主题调用 onDlThemeChange�
   assert.deepEqual(calls, ['dark', 'light'], '页面卸载后不再收到通知');
 });
 
+test('dl-tabbar：选中态用实心图标，图标集里没有实心版时退回线性图标（不会显示成空白）', () => {
+  let def = null;
+  loadModule(
+    'components/dl-tabbar/index.js',
+    { Component: (d) => (def = d), setTimeout, clearTimeout },
+    {
+      '../../utils/dl-tokens': require(path.join(MP, 'utils', 'dl-tokens.js'))
+    }
+  );
+  let items = null;
+  const inst = {
+    data: {},
+    setData(d) {
+      if (d.items) items = d.items;
+    }
+  };
+  def.observers['list, selected'].call(
+    inst,
+    [
+      { pagePath: '/a', icon: 'home' },
+      { pagePath: '/b', icon: 'image' },
+      { pagePath: '/c', icon: 'calendar' },
+      { pagePath: '/d', icon: 'chat', iconActive: 'chat-text' }
+    ],
+    0
+  );
+  assert.deepEqual(
+    items.map((it) => it.iconActive),
+    ['home-fill', 'image-fill', 'calendar', 'chat-text']
+  );
+});
+
 test('趋势图：示例页用到的颜色令牌在两个主题里都存在', () => {
   const tokens = require(path.join(MP, 'utils', 'dl-tokens.js'));
   const demo = require(path.join(MP, 'data', 'demo.js'));

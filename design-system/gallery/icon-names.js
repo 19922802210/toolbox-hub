@@ -14,6 +14,8 @@ window.DL_ICON_NAMES = [
   'chat-fill',
   'briefcase',
   'briefcase-fill',
+  'image-fill',
+  'toolbox-fill',
   'chevron-right',
   'chevron-left',
   'chevron-down',

@@ -22,13 +22,19 @@
 
    旧变量名 `--bg`、`--card`、`--text`、`--primary`、`--code-bg`、`--bubble-user` 等在 `dl-tokens.wxss` 的每个主题块里都有别名，页面样式不用改。`app.wxss` 里 `page { background: #… }` 这类写死的颜色改成 `var(--c-bg-page)`。
 
+   **原生导航栏和窗口也要换色**，否则顶部会留一条旧底色：
+   - `sync.js mp <目录> --theme-json` 复制 `theme.json`，`app.json` 加 `"themeLocation": "theme.json"`，`window` 的颜色写成 `@navBg`、`@navText`、`@bg`、`@bgText`，`tabBar` 的 `color` / `selectedColor` 写成 `@tabColor` / `@tabSelected`（照抄本目录示例的 `app.json`）。
+   - 代码里写死导航栏颜色的地方（例如 `utils/theme.js` 里的 `BG = { light: '#FFF7EE', … }` 和 `wx.setNavigationBarColor`）改成调用 `require('./dl-ui').applyWindow(theme)`。
+
 3. **自定义 tabBar**：`custom-tab-bar/index.wxml` 换成
 
    ```xml
    <dl-tabbar list="{{list}}" selected="{{selected}}" bind:change="onChange" bind:reselect="onReselect" />
    ```
 
-   `list` 每项 `{ pagePath, text, icon }`（`icon` 用设计系统的图标名，选中态自动用 `-fill`），`onChange` 里 `wx.switchTab`。tab 页内容底部留白用 `--tabbar-space`。
+   `list` 每项 `{ pagePath, text, icon }`（`icon` 用设计系统的图标名，选中态自动用 `-fill`，图标集里没有实心版时继续用线性），`onChange` 里 `wx.switchTab(e.detail.item.pagePath)`。tab 页内容底部留白用 `--tabbar-space`。
+
+   模块如果是靠根节点上的 `.theme-dark` 类切主题（没有用 `page-meta`），tabBar 不在页面根节点里面，拿不到深色变量：在 `custom-tab-bar/index.wxml` 外面包一层 `<view class="theme-{{theme}}">`，`index.wxss` 只留 `@import "../styles/theme.wxss";`，`theme` 沿用模块原来的主题监听。
 
 4. **演示模式提示条**：`usingComponents` 里把 `demo-banner` 指向 `/components/dl-demo-banner/index`，页面上加 `url="/pages/setup/index"`（配置说明页）。
 
@@ -40,7 +46,9 @@
 
 ### 验证记录
 
-在 dinglaoban-toolbox 的小程序模板（`cloudbase-miniapp-ai-starter`）本地副本上做了第 1、2 步：首页、对话、工具箱、我的四个页面在 wx-preview 里渲染正常，浅色 / 深色都换成了新色板，聊天气泡、代码块、演示提示条通过旧变量别名生效，页面代码没有改动。副本不进仓库。
+- dinglaoban-toolbox 的小程序模板（`cloudbase-miniapp-ai-starter`）本地副本，第 1、2 步：首页、对话、工具箱、我的四个页面在 wx-preview 里渲染正常，浅色 / 深色都换成了新色板，聊天气泡、代码块、演示提示条通过旧变量别名生效，页面代码没有改动。
+- dinglaoban-toolbox 的综合工具箱本地副本（A1 `miniapp-toolbox` 的来源），第 1～3 步：页面里用到 24 个 CSS 变量，其中 21 个颜色、阴影变量在设计系统里都有别名，另外 3 个动效变量由模块自己的 `app.wxss` 定义、不受影响；按上面的做法换了原生导航栏颜色和 tabBar 后，首页、对话、工具箱、我的、设置、JSON 工具、文案页浅色 / 深色正常；三个 tab 页 52 个可点元素巡检 0 缺方法 0 报错。这次发现 tab 用的 `image`、`toolbox` 没有实心图标（已补进图标集，`dl-tabbar` 也改成缺实心版时用线性），以及导航栏颜色需要单独换（已写进第 2 步）。
+- 两份副本都不进仓库，也没有复制其中任何配置文件。
 
 ## 网页模块
 

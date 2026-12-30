@@ -162,6 +162,8 @@ module.exports = {
     'chat-fill',
     'briefcase',
     'briefcase-fill',
+    'image-fill',
+    'toolbox-fill',
     'chevron-right',
     'chevron-left',
     'chevron-down',

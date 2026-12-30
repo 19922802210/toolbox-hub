@@ -29,6 +29,9 @@ const PICK = {
   'chat-fill': 'chat-circle-dots-fill',
   briefcase: 'briefcase',
   'briefcase-fill': 'briefcase-fill',
+  // dinglaoban-toolbox 系列小程序的 tab 用 image / toolbox，选中态需要实心
+  'image-fill': 'image-fill',
+  'toolbox-fill': 'toolbox-fill',
   // 方向与基础操作
   'chevron-right': 'caret-right',
   'chevron-left': 'caret-left',
