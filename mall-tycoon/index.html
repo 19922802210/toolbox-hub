@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 只加载本目录的脚本和样式；图片只允许 data: / blob:；不发任何网络请求（connect-src 'none'） -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="商场物业经营模拟：回合制经营小游戏，接手示例广场经营 36 个月。Mall Tycoon: a turn-based mall management sim."
+    />
+    <title>商场物业经营模拟 · Mall Tycoon</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到主要内容</a>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="9" class="brand-bg" />
+            <path d="M7 24h18M9 24V13l7-5 7 5v11" class="brand-line" />
+            <path d="M13.5 24v-5h5v5" class="brand-line" />
+          </svg>
+          <span class="brand-name" data-i18n="app.name">商场物业经营模拟</span>
+        </div>
+        <div class="pill" id="monthPill" role="status" aria-live="polite"></div>
+        <div class="pill" id="cashPill" aria-live="polite" hidden></div>
+        <div class="toolbar" role="toolbar" data-i18n-aria="top.toolbar" aria-label="工具栏">
+          <button type="button" class="btn btn-ghost" data-action="new-game">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>
+            <span class="hide-sm" data-i18n="top.newGame">新游戏</span>
+          </button>
+          <button type="button" class="btn btn-ghost" data-action="open-saves" id="savesBtn">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M5 3.5h11l3.5 3.5v13H5z" />
+              <path d="M8 3.5v5h7v-5M8 20.5v-6h8v6" />
+            </svg>
+            <span class="hide-sm" data-i18n="top.saves">存档</span>
+          </button>
+          <button type="button" class="btn btn-ghost" data-action="open-help" id="helpBtn">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6M12 17h.01" />
+            </svg>
+            <span class="hide-sm" data-i18n="top.help">帮助</span>
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            data-action="open-shortcuts"
+            data-i18n-aria="top.shortcuts"
+            data-i18n-title="top.shortcuts"
+            aria-label="快捷键"
+          >
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="2.5" y="6" width="19" height="12" rx="2" />
+              <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            data-action="toggle-sound"
+            id="soundBtn"
+            aria-label="音效：关"
+          ></button>
+          <button type="button" class="icon-btn" data-action="cycle-theme" id="themeBtn" aria-label="主题"></button>
+          <button
+            type="button"
+            class="btn btn-ghost lang-btn"
+            data-action="toggle-lang"
+            id="langBtn"
+            data-i18n-aria="top.langAria"
+            data-i18n-title="top.langAria"
+            aria-label="切换到英文界面"
+          >
+            中 / EN
+          </button>
+        </div>
+        <button type="button" class="btn btn-primary btn-end" data-action="end-month" id="endMonthBtn" disabled>
+          <span data-i18n="top.endMonth">结束本月</span>
+        </button>
+      </header>
+      <div class="banner" id="storageBanner" role="alert" hidden>
+        <span id="storageBannerText"></span>
+        <button type="button" class="btn btn-sm" data-action="banner-dismiss" data-i18n="banner.dismiss">知道了</button>
+      </div>
+      <nav class="tabs" id="tabs" role="tablist" data-i18n-aria="tabs.label" aria-label="页面">
+        <button
+          type="button"
+          role="tab"
+          class="tab"
+          id="tab-dashboard"
+          data-action="tab"
+          data-tab="dashboard"
+          aria-controls="main"
+        >
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3.5" y="3.5" width="7" height="8" rx="1.5" />
+            <rect x="13.5" y="3.5" width="7" height="5" rx="1.5" />
+            <rect x="13.5" y="11.5" width="7" height="9" rx="1.5" />
+            <rect x="3.5" y="14.5" width="7" height="6" rx="1.5" />
+          </svg>
+          <span data-i18n="tab.dashboard">仪表盘</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="tab"
+          id="tab-floor"
+          data-action="tab"
+          data-tab="floor"
+          aria-controls="main"
+        >
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
+            <path d="M3.5 10h17M10 10v10.5M14 3.5V10" />
+          </svg>
+          <span data-i18n="tab.floor">平面图</span>
+        </button>
+        <button type="button" role="tab" class="tab" id="tab-ops" data-action="tab" data-tab="ops" aria-controls="main">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="9" cy="8" r="3.2" />
+            <path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.5a3 3 0 0 1 0 5.6M18 14.6c1.4.8 2.3 2.4 2.6 4.9" />
+          </svg>
+          <span data-i18n="tab.ops">人事与运营</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="tab"
+          id="tab-marketing"
+          data-action="tab"
+          data-tab="marketing"
+          aria-controls="main"
+        >
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z" />
+            <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" />
+          </svg>
+          <span data-i18n="tab.marketing">营销</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="tab"
+          id="tab-finance"
+          data-action="tab"
+          data-tab="finance"
+          aria-controls="main"
+        >
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 19.5h16M6 16l4-5 3.5 3L19 7M15 7h4v4" />
+          </svg>
+          <span data-i18n="tab.finance">财务</span>
+        </button>
+        <button type="button" role="tab" class="tab" id="tab-log" data-action="tab" data-tab="log" aria-controls="main">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" />
+          </svg>
+          <span data-i18n="tab.log">日志</span>
+        </button>
+      </nav>
+      <main id="main" class="main" role="tabpanel" tabindex="-1"></main>
+    </div>
+    <div id="dialogRoot"></div>
+    <div id="toastRoot" class="toasts" aria-live="polite"></div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden />
+    <noscript><p class="noscript">本游戏需要启用 JavaScript。This game requires JavaScript.</p></noscript>
+
+    <script src="js/core/util.js"></script>
+    <script src="js/core/rng.js"></script>
+    <script src="js/core/balance.js"></script>
+    <script src="js/core/events.js"></script>
+    <script src="js/core/engine.js"></script>
+    <script src="js/core/save.js"></script>
+    <script src="js/core/store.js"></script>
+    <script src="js/core/i18n.js"></script>
+    <script src="js/core/format.js"></script>
+    <script src="js/core/rules.js"></script>
+    <script src="js/i18n/zh.js"></script>
+    <script src="js/i18n/en.js"></script>
+    <script src="js/ui/dom.js"></script>
+    <script src="js/ui/charts.js"></script>
+    <script src="js/ui/sound.js"></script>
+    <script src="js/ui/views.js"></script>
+    <script src="js/ui/dialogs.js"></script>
+    <script src="js/ui/app.js"></script>
+  </body>
+</html>

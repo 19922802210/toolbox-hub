@@ -16,7 +16,7 @@ Rules: updated after every step. **Verified** = actually run; **simulated** = ru
 | B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | #12 | 评审中 / In review |
 | B12 | 物业安全巡检 PWA / Patrol PWA | `patrol-pwa/` | `hub/b12-patrol-pwa` | #15 | 评审中 / In review |
 | B13 | 个人知识库 / Knowledge Base | `knowledge-base/` | `hub/b13-knowledge-base` | #22 | 评审中 / In review |
-| B14 | 商场物业经营模拟游戏 / Mall Tycoon | `mall-tycoon/` | `hub/b14-mall-tycoon` | — | 开发中 / In progress |
+| B14 | 商场物业经营模拟游戏 / Mall Tycoon | `mall-tycoon/` | `hub/b14-mall-tycoon` | 见日志 / see log | 评审中 / In review |
 | C | 小程序二期方案（设计 + 云函数）/ Mini program phase 2 | `miniapp-toolbox/cloudfunctions/` 等 | `hub/c-miniapp-phase2` | 见日志 / see log | 评审中 / In review（未部署 / not deployed） |
 | D | 收尾：总览、风格统一、验收报告 / Wrap-up | 根目录 / root | `hub/d-wrap-up` | — | 未开始 / Not started |
 
@@ -83,3 +83,5 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
   C phase 2 (cloud sync, experimental): integrated into the latest toolbox on `main`; token estimate aligned with the client; lint fixes; bilingual README section, English phase-2 docs and three screenshots; About privacy note updated. 552 tests (99 for phase 2) and all checks pass. **Not deployed**; the owner runs `docs/phase2/deploy.en.md` after review.
 - B10 品牌设计生成器：上一位子代理被限流中断后由新的子代理接手补完：修双击编辑无效、ZIP 中文文件名在 Linux 上乱码、窄屏缩放按钮被挤出、缩略图缺失等问题，补 e2e、截图 9 张、中英 README 与设计文档；本会话复核并加 package.json。136 项单测、32 步 e2e（ZIP 用 Node 解析、Python `testzip()`、`unzip -t` 三重校验）、根目录检查通过。
   B10 Brand Studio: resumed after throttling; fixed double-click editing, garbled Chinese ZIP names on Linux, hidden zoom buttons and missing thumbnails; e2e, 9 screenshots, bilingual README and design docs. 136 unit tests and a 32-step e2e pass.
+- B14 商场物业经营模拟：前一位子代理写好核心逻辑后被限流中断，由新的子代理在其基础上补完界面、存档、语言包、平衡脚本、测试与文档，并修了核心里的问题（事件按错的月份触发、所有事件共用一个随机流、现金不足时重大事故两个选项都付不起导致无法结束本月、激进营销没有代价、开局几乎没有意向商户、主力店必亏）。107 项单测、19 步 e2e，`node tools/balance.js` 4 种策略各 200 局：均衡 99% 过关、只省钱 1% 过关且 47% 破产。
+  B14 Mall Tycoon: UI, saves, i18n, balance tool, tests and docs built on the earlier core; six core bugs fixed. 107 unit tests, a 19-step e2e; balance: balanced 99% pass, cost-cutting 1% pass and 47% bankrupt.
