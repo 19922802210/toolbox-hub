@@ -26,9 +26,9 @@
 
 ```bash
 cd tools/wx-preview
-npm install                          # 只装 playwright-core（截图用）；单测不需要
-npx playwright install chromium      # 或者设置环境变量 WXP_CHROMIUM 指向已有的 Chromium
-node setup-fonts.js                  # 下载 Noto Sans SC 到 .cache/（截图里的中文不会变方块）
+npm install                           # 只装 playwright-core（截图用）；单测不需要
+npx playwright-core install chromium  # 或者设置环境变量 WXP_CHROMIUM 指向已有的 Chromium
+node setup-fonts.js                   # 下载 Noto Sans SC 到 .cache/（截图里的中文不会变方块）
 ```
 
 ### 在浏览器里看

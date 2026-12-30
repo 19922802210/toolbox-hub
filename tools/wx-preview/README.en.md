@@ -26,9 +26,9 @@ Requires Node 22+.
 
 ```bash
 cd tools/wx-preview
-npm install                          # installs playwright-core only (for screenshots); unit tests need nothing
-npx playwright install chromium      # or point WXP_CHROMIUM at an existing Chromium
-node setup-fonts.js                  # downloads Noto Sans SC into .cache/ so Chinese text renders in screenshots
+npm install                           # installs playwright-core only (for screenshots); unit tests need nothing
+npx playwright-core install chromium  # or point WXP_CHROMIUM at an existing Chromium
+node setup-fonts.js                   # downloads Noto Sans SC into .cache/ so Chinese text renders in screenshots
 ```
 
 ### Browse

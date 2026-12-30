@@ -1,6 +1,6 @@
 /**
  * 启动无头 Chromium（playwright-core）。
- * 浏览器路径：环境变量 WXP_CHROMIUM 优先，否则用 playwright 自带的（先运行 npx playwright install chromium）。
+ * 浏览器路径：环境变量 WXP_CHROMIUM 优先，否则用 playwright 自带的（先运行 npx playwright-core install chromium）。
  * 中文字体：把 .cache/fonts 加进 fontconfig，截图里的中文不会变成方块（字体用 setup-fonts.js 下载）。
  */
 const fs = require('fs');
