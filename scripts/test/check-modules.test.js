@@ -125,7 +125,10 @@ test('scripts.test 必须直接用 node 运行，不能依赖 npm install 后才
   assert.deepStrictEqual(rulesOf(problemsOf({ ...goodModule(), 'package.json': pkg({ test: 'jest' }) })), [
     'test-script'
   ]);
-  assert.deepStrictEqual(problemsOf({ ...goodModule(), 'package.json': pkg({ test: 'node test/run.js' }) }), []);
+  assert.deepStrictEqual(
+    problemsOf({ ...goodModule(), 'package.json': pkg({ test: 'node test/run.js' }), 'test/run.js': '' }),
+    []
+  );
 });
 
 test('声明运行时 dependencies 报错，devDependencies 可以有', () => {
@@ -139,8 +142,16 @@ test('声明运行时 dependencies 报错，devDependencies 可以有', () => {
 test('test/ 下没有 *.test.js 时报错；子目录里的单测也算', () => {
   const files = goodModule();
   delete files['test/core.test.js'];
-  assert.deepStrictEqual(rulesOf(problemsOf({ ...files, 'test/helper.js': '' })), ['tests-exist']);
-  assert.deepStrictEqual(problemsOf({ ...files, 'test/unit/a.test.js': '' }), []);
+  // scripts.test 的 glob 也对不上任何文件，两条一起报
+  assert.deepStrictEqual(rulesOf(problemsOf({ ...files, 'test/helper.js': '' })), ['test-script', 'tests-exist']);
+  const nested = {
+    ...files,
+    'package.json': JSON.stringify({
+      ...JSON.parse(files['package.json']),
+      scripts: { test: 'node --test "test/**/*.test.js"' }
+    })
+  };
+  assert.deepStrictEqual(problemsOf({ ...nested, 'test/unit/a.test.js': '' }), []);
 });
 
 test('HTML 从网络加载脚本、样式、字体、图片时报错，并给出行号', () => {

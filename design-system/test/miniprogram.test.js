@@ -367,6 +367,73 @@ test('dl-tabbar：选中态用实心图标，图标集里没有实心版时退�
   );
 });
 
+const CJK = /[\u4e00-\u9fff]/;
+
+test('示例页面文案：中英 key 一一对应，占位符一致，英文里没有漏翻的中文', () => {
+  const i18n = require(path.join(MP, 'data', 'i18n.js'));
+  const problems = [];
+  const walkPair = (zh, en, at) => {
+    if (Array.isArray(zh)) {
+      if (!Array.isArray(en) || en.length !== zh.length) problems.push(at + '：数组长度不同');
+      else zh.forEach((v, i) => walkPair(v, en[i], `${at}[${i}]`));
+    } else if (zh && typeof zh === 'object') {
+      const a = Object.keys(zh).sort();
+      const b = Object.keys(en || {}).sort();
+      if (a.join() !== b.join()) problems.push(`${at}：key 不同（中文 ${a.length} / 英文 ${b.length}）`);
+      for (const k of a) if (en && k in en) walkPair(zh[k], en[k], at + '.' + k);
+    } else {
+      const holes = (s) => (String(s).match(/\{\w+\}/g) || []).sort().join();
+      // 日期格式两种语言用的字段本来就不同（英文用月份缩写 {monthName}），单独放过
+      if (holes(zh) !== holes(en) && at !== 'STRINGS.overview.date') problems.push(`${at}：占位符不同`);
+      if (CJK.test(String(en))) problems.push(`${at}：英文里有中文「${en}」`);
+    }
+  };
+  walkPair(i18n.STRINGS.zh, i18n.STRINGS.en, 'STRINGS');
+  assert.deepEqual(problems, []);
+});
+
+test('示例页面：WXML 里没有写死的中文，{{L.xxx}} 引用的文案都存在', () => {
+  const i18n = require(path.join(MP, 'data', 'i18n.js'));
+  const problems = [];
+  for (const page of app.pages) {
+    const wxml = read(page + '.wxml');
+    if (CJK.test(wxml.replace(/<!--[\s\S]*?-->/g, ''))) problems.push(page + '.wxml 里有写死的中文');
+    const group = (read(page + '.js').match(/i18n:\s*'(\w+)'/) || [])[1];
+    if (!group) {
+      problems.push(page + '.js 没有声明 i18n 文案分组');
+      continue;
+    }
+    const L = i18n.strings('zh', group);
+    for (const m of wxml.matchAll(/\bL\.([\w.]+)/g)) {
+      const value = m[1].split('.').reduce((o, k) => (o && k in o ? o[k] : undefined), L);
+      if (value === undefined) problems.push(`${page}.wxml：L.${m[1]} 不存在`);
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('示例数据与对话回复：英文版和中文版结构一致、英文里没有中文（翻译示例除外）', () => {
+  const demo = require(path.join(MP, 'data', 'demo.js'));
+  const zh = demo.localized('zh');
+  const en = demo.localized('en');
+  for (const k of Object.keys(zh)) {
+    assert.equal(en[k].length, zh[k].length, k);
+    en[k].forEach((it, i) => {
+      assert.equal(it.key || it.id || i, zh[k][i].key || zh[k][i].id || i, k);
+      for (const f of ['name', 'desc', 'title', 'tag', 'label', 'role', 'status', 'initial']) {
+        if (f in it) assert.doesNotMatch(String(it[f]), CJK, `${k}[${i}].${f}`);
+      }
+      (it.features || []).forEach((s) => assert.doesNotMatch(s, CJK, `${k}[${i}].features`));
+    });
+  }
+  const replies = require(path.join(MP, 'pages', 'chat', 'replies.js'));
+  assert.deepEqual(Object.keys(replies.en).sort(), Object.keys(replies.zh).sort());
+  for (const [key, blocks] of Object.entries(replies.en)) {
+    if (key === 'translate') continue; // 翻译示例本来就带中文原文
+    blocks.forEach((b) => assert.doesNotMatch(b.s, CJK, 'replies.en.' + key));
+  }
+});
+
 test('趋势图：示例页用到的颜色令牌在两个主题里都存在', () => {
   const tokens = require(path.join(MP, 'utils', 'dl-tokens.js'));
   const demo = require(path.join(MP, 'data', 'demo.js'));

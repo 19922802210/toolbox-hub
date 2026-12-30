@@ -3,9 +3,10 @@
  * 批量截图：node tools/wx-preview/shoot.js [--config tools/wx-preview/shots.config.js] [--only 名称片段[,名称片段…]]
  *   --only 只截名称包含任一片段的截图，逗号分隔；一个都没匹配上时退出码 2（防止拼错名字却显示成功）。
  *
- * 配置文件导出 { root, out, device, scale, now, shots: [{ name, page, q?, themes?, actions?, full?, wait? }] }
+ * 配置文件导出 { root, out, device, scale, now, lang?, shots: [{ name, page, q?, themes?, lang?, storage?, actions?, full?, wait? }] }
+ *   lang：模拟的微信语言（zh_CN / en），决定 wx.getAppBaseInfo().language 和原生弹窗、菜单的文字
  *   actions：截图前在页面里执行的步骤，例如 [{ tap: '.dl-tab:nth-child(2)' }, { wait: 300 }, { scroll: 400 }, { eval: '...' }]
- * 输出 PNG 到 out 目录，文件名 <name>-<theme>.png；同时把控制台错误汇总打印出来。
+ * 输出 PNG 到 out 目录，文件名 <name>-<theme>.png；同时把控制台错误汇总打印出来，有报错时退出码 1。
  */
 const fs = require('fs');
 const path = require('path');
@@ -74,7 +75,9 @@ function matchOnly(only) {
 async function shootAll(config, only) {
   const wanted = matchOnly(only);
   if (!config.shots.some((s) => wanted(s.name))) {
-    const err = new Error(`--only ${only} 没有匹配任何截图，可选：${config.shots.map((s) => s.name).join('、')}`);
+    const err = new Error(
+      `--only ${only} 没有匹配任何截图 / matched no screenshot. 可选 / available: ${config.shots.map((s) => s.name).join(', ')}`
+    );
     err.code = 'NO_MATCH';
     throw err;
   }
@@ -109,6 +112,7 @@ async function shootAll(config, only) {
         if (shot.q) qs.set('q', shot.q);
         if (config.now) qs.set('now', config.now);
         if (shot.storage) qs.set('storage', JSON.stringify(shot.storage));
+        if (shot.lang || config.lang) qs.set('lang', shot.lang || config.lang);
         await page.goto(`http://127.0.0.1:${port}/?${qs}`);
         await page.waitForFunction(() => window.__wx && window.__wx.booted, null, { timeout: 15000 });
         await page.waitForTimeout(shot.wait || config.wait || 900);
@@ -139,10 +143,20 @@ if (require.main === module) {
   const config = require(cfgPath);
   if (arg('root')) config.root = arg('root');
   if (arg('out')) config.out = arg('out');
-  shootAll(config, arg('only')).catch((e) => {
-    console.error(e.code === 'NO_MATCH' ? e.message : e);
-    process.exit(e.code === 'NO_MATCH' ? 2 : 1);
-  });
+  shootAll(config, arg('only')).then(
+    (results) => {
+      // 有截图带了报错（页面异常、动作失败）时退出码 1，截图照常保存，方便对照
+      const bad = results.filter((r) => r.errors.length).length;
+      if (bad) {
+        console.error(`✗ ${bad} 张截图有报错，见上面的 ! 行 / ${bad} screenshot(s) had errors, see the ! lines above`);
+        process.exitCode = 1;
+      }
+    },
+    (e) => {
+      console.error(e.code === 'NO_MATCH' ? e.message : e);
+      process.exit(e.code === 'NO_MATCH' ? 2 : 1);
+    }
+  );
 }
 
 module.exports = { shootAll, runActions, matchOnly, FIND, DEVICES };

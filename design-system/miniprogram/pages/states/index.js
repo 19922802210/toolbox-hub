@@ -1,31 +1,26 @@
 /* global Page, wx */
 // 状态与反馈：三态切换演示（加载 / 空 / 错误 / 断网 / 正常）、下拉刷新，以及 toast、确认框、操作菜单、底部面板、遮罩加载
+// States & feedback: loading / empty / error / offline / ready, pull to refresh, toasts, confirm, action menu, sheet, overlay
 const ui = require('../../utils/dl-ui');
 const dlTheme = require('../../behaviors/dl-theme');
+const demoLang = require('../../behaviors/demo-lang');
+const i18n = require('../../data/i18n');
 const demo = require('../../data/demo');
 
-const STATUS = [
-  { text: '加载', value: 'loading' },
-  { text: '空', value: 'empty' },
-  { text: '出错', value: 'error' },
-  { text: '断网', value: 'offline' },
-  { text: '正常', value: 'ready' }
-];
+const STATUS = ['loading', 'empty', 'error', 'offline', 'ready'];
+const FILTERS = ['all', 'todo', 'done'];
 
 Page({
-  behaviors: [dlTheme],
+  behaviors: [dlTheme, demoLang],
   data: {
-    statusItems: STATUS,
+    i18n: 'states',
+    statusItems: [],
     status: 'loading',
     todos: demo.TODOS,
     retries: 0,
     sheetOpen: false,
     filter: 'all',
-    filters: [
-      { text: '全部', value: 'all' },
-      { text: '待办', value: 'todo' },
-      { text: '已完成', value: 'done' }
-    ]
+    filters: []
   },
 
   onLoad() {
@@ -48,6 +43,15 @@ Page({
     clearTimeout(this._t);
   },
 
+  // 语言变了：分段文字、筛选项和待办换成对应语言（demo-lang 行为会调用）
+  onLangChange(lang, L) {
+    this.setData({
+      statusItems: STATUS.map((value, i) => ({ text: L.status[i], value })),
+      filters: FILTERS.map((value, i) => ({ text: L.filters[i], value })),
+      todos: demo.localized(lang).TODOS
+    });
+  },
+
   onStatus(e) {
     clearTimeout(this._t);
     this.setData({ status: e.detail.value });
@@ -60,13 +64,13 @@ Page({
     this._t = setTimeout(() => {
       this.setData({ status: 'ready' });
       wx.stopPullDownRefresh();
-      ui.toast(this, '已刷新', 'success');
+      ui.toast(this, this.data.L.refreshed, 'success');
     }, 900);
   },
 
   onCreate() {
     this.setData({ status: 'ready' });
-    ui.toast(this, '已新建一条待办（演示）', 'success');
+    ui.toast(this, this.data.L.created, 'success');
   },
 
   onRetry() {
@@ -74,49 +78,52 @@ Page({
     this.setData({ status: 'loading', retries });
     this._t = setTimeout(() => {
       this.setData({ status: 'ready' });
-      ui.toast(this, `第 ${retries} 次重试成功`, 'success');
+      ui.toast(this, i18n.fmt(this.data.L.retried, { n: retries }), 'success');
     }, 900);
   },
 
   onToastSuccess() {
-    ui.toast(this, '已保存到本机', 'success');
+    ui.toast(this, this.data.L.common.saved, 'success');
   },
 
   onToastError() {
-    ui.toast(this, '导出失败：存储空间不足', 'error');
+    ui.toast(this, this.data.L.exportFailed, 'error');
   },
 
   onToastLoading() {
+    const L = this.data.L;
     const toast = this.selectComponent('#dl-toast');
-    toast.show({ text: '正在导出…', type: 'loading' });
-    setTimeout(() => toast.show({ text: '导出完成', type: 'success' }), 1500);
+    toast.show({ text: L.exporting, type: 'loading' });
+    setTimeout(() => toast.show({ text: L.exported, type: 'success' }), 1500);
   },
 
   onConfirm() {
-    ui.confirm(this, {
-      title: '清空全部巡检记录？',
-      content: '清空后无法恢复，建议先导出备份。',
-      confirmText: '清空',
-      danger: true
-    }).then((ok) => ui.toast(this, ok ? '已清空（演示，不会真的删除）' : '已取消', ok ? 'success' : 'info'));
+    const L = this.data.L;
+    ui.confirm(this, { title: L.clearTitle, content: L.clearContent, confirmText: L.clearOk, danger: true }).then(
+      (ok) => ui.toast(this, ok ? L.cleared : L.common.cancelled, ok ? 'success' : 'info')
+    );
   },
 
   onMenu() {
+    const L = this.data.L;
     this.selectComponent('#dl-menu')
       .open({
-        title: '这条待办要怎么处理？',
+        title: L.menuTitle,
         items: [
-          { key: 'done', text: '标记完成', icon: 'check-circle' },
-          { key: 'remind', text: '明天提醒我', icon: 'alarm' },
-          { key: 'share', text: '转给李四', icon: 'share', desc: '对方会收到通知（演示）' },
-          { key: 'delete', text: '删除', icon: 'trash', danger: true }
+          { key: 'done', text: L.menuDone, icon: 'check-circle' },
+          { key: 'remind', text: L.menuRemind, icon: 'alarm' },
+          { key: 'share', text: L.menuShare, icon: 'share', desc: L.menuShareDesc },
+          { key: 'delete', text: L.menuDelete, icon: 'trash', danger: true }
         ]
       })
       .then((key) => {
         if (!key) return;
-        const text = { done: '已标记完成', remind: '明天 09:00 提醒你', share: '已转给李四', delete: '已删除（演示）' }[
-          key
-        ];
+        const text = {
+          done: L.menuDoneToast,
+          remind: L.menuRemindToast,
+          share: L.menuShareToast,
+          delete: L.menuDeleteToast
+        }[key];
         ui.toast(this, text, key === 'delete' ? 'info' : 'success');
       });
   },
@@ -136,15 +143,16 @@ Page({
   onApplyFilter() {
     const label = this.data.filters.find((f) => f.value === this.data.filter).text;
     this.setData({ sheetOpen: false });
-    ui.toast(this, '已筛选：' + label, 'success');
+    ui.toast(this, i18n.fmt(this.data.L.filtered, { label }), 'success');
   },
 
   onOverlay() {
+    const L = this.data.L;
     const loading = this.selectComponent('#dl-loading');
-    loading.open('正在同步…');
+    loading.open(L.syncing);
     setTimeout(() => {
       loading.close();
-      ui.toast(this, '同步完成', 'success');
+      ui.toast(this, L.synced, 'success');
     }, 1600);
   }
 });

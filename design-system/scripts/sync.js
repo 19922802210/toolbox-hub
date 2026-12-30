@@ -39,9 +39,13 @@ function withDeps(names) {
   const all = new Set();
   const visit = (n) => {
     if (all.has(n)) return;
-    if (!COMPONENT_NAME.test(n)) throw new UsageError('组件名只能是 dl- 开头的小写字母、数字和短横线：' + n);
+    if (!COMPONENT_NAME.test(n))
+      throw new UsageError(
+        '组件名只能是 dl- 开头的小写字母、数字和短横线 / component names must be dl- plus lowercase letters, digits or hyphens: ' +
+          n
+      );
     const json = path.join(MP, 'components', n, 'index.json');
-    if (!fs.existsSync(json)) throw new UsageError('没有这个组件：' + n);
+    if (!fs.existsSync(json)) throw new UsageError('没有这个组件 / no such component: ' + n);
     all.add(n);
     const using = JSON.parse(fs.readFileSync(json, 'utf8')).usingComponents || {};
     for (const ref of Object.values(using)) {
@@ -87,13 +91,16 @@ function versionText(files) {
 }
 
 function sync(kind, target, opts) {
-  if (!['web', 'mp'].includes(kind)) throw new UsageError('第一个参数只能是 web 或 mp');
-  if (!target) throw new UsageError('缺少目标目录');
+  if (!['web', 'mp'].includes(kind))
+    throw new UsageError('第一个参数只能是 web 或 mp / the first argument must be web or mp');
+  if (!target) throw new UsageError('缺少目标目录 / missing target directory');
   const root = path.resolve(target);
-  if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) throw new UsageError('目标目录不存在：' + target);
+  if (!fs.existsSync(root) || !fs.statSync(root).isDirectory())
+    throw new UsageError('目标目录不存在 / target directory not found: ' + target);
   if (kind === 'mp' && !fs.existsSync(path.join(root, 'app.json')))
-    throw new UsageError('不是小程序根目录（缺少 app.json）：' + target);
-  if (path.resolve(root) === path.resolve(MP)) throw new UsageError('目标不能是设计系统自己的示例小程序');
+    throw new UsageError('不是小程序根目录（缺少 app.json） / not a mini program root (no app.json): ' + target);
+  if (path.resolve(root) === path.resolve(MP))
+    throw new UsageError('目标不能是设计系统自己的示例小程序 / the target cannot be the design system demo app itself');
   const files = plan(kind, opts);
   const versionFile = kind === 'web' ? 'vendor/dl-ui/VERSION' : 'dl-ui.VERSION';
   const entries = files.map(([src, dest]) => [dest, fs.readFileSync(src)]);
@@ -137,14 +144,21 @@ function parseArgs(argv) {
     else if (a === '--adapter') opts.adapter = true;
     else if (a === '--components') {
       const v = argv[(i += 1)];
-      if (!v) throw new UsageError('--components 后面要跟组件名，用逗号分隔');
+      if (!v)
+        throw new UsageError(
+          '--components 后面要跟组件名，用逗号分隔 / --components needs comma-separated component names'
+        );
       opts.components = v
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean);
-      if (!opts.components.length) throw new UsageError('--components 后面要跟组件名，用逗号分隔');
+      if (!opts.components.length) {
+        throw new UsageError(
+          '--components 后面要跟组件名，用逗号分隔 / --components needs comma-separated component names'
+        );
+      }
     } else if (a === '-h' || a === '--help') opts.help = true;
-    else if (a.startsWith('--')) throw new UsageError('不认识的参数：' + a);
+    else if (a.startsWith('--')) throw new UsageError('不认识的参数 / unknown option: ' + a);
     else pos.push(a);
   }
   return { kind: pos[0], target: pos[1], opts };
@@ -156,7 +170,7 @@ function main(argv) {
     args = parseArgs(argv);
     if (args.opts.help) {
       console.log(
-        '用法：node design-system/scripts/sync.js <web|mp> <目标目录> [--check] [--adapter] [--components a,b] [--theme-json]'
+        '用法 / Usage: node design-system/scripts/sync.js <web|mp> <目标目录 target-dir> [--check] [--adapter] [--components a,b] [--theme-json]'
       );
       return 0;
     }
@@ -169,25 +183,25 @@ function main(argv) {
       if (res.stale.length || res.extra.length) {
         if (res.stale.length) {
           console.error(
-            `✗ ${res.stale.length} 个文件与设计系统不一致：\n  ${res.stale.join('\n  ')}\n运行 node design-system/scripts/sync.js ${args.kind} ${args.target} 更新`
+            `✗ ${res.stale.length} 个文件与设计系统不一致 / file(s) differ from the design system:\n  ${res.stale.join('\n  ')}\n运行 / run: node design-system/scripts/sync.js ${args.kind} ${args.target}`
           );
         }
         if (extraNote) console.error('✗ ' + extraNote);
         return 1;
       }
-      console.log(`✓ ${res.files.length} 个文件与设计系统一致`);
+      console.log(`✓ ${res.files.length} 个文件与设计系统一致 / files match the design system`);
       return 0;
     }
     console.log(
       res.stale.length
-        ? `✓ 更新了 ${res.stale.length} 个文件（共 ${res.files.length} 个）`
-        : `✓ 已是最新（${res.files.length} 个文件）`
+        ? `✓ 更新了 ${res.stale.length} 个文件（共 ${res.files.length} 个） / updated ${res.stale.length} of ${res.files.length} files`
+        : `✓ 已是最新（${res.files.length} 个文件） / already up to date (${res.files.length} files)`
     );
     if (extraNote) console.warn('⚠ ' + extraNote);
     return 0;
   } catch (e) {
     if (e instanceof UsageError) {
-      console.error('参数错误：' + e.message);
+      console.error('参数错误 / Bad arguments: ' + e.message);
       return 2;
     }
     throw e;

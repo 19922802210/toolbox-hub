@@ -17,14 +17,14 @@
   <body>
     <a class="dl-skip" href="#main" data-i18n="skip">跳到正文</a>
     <div class="dl-app dl-app--sidebar">
-      <aside class="dl-sidebar" aria-label="组件目录">
+      <aside class="dl-sidebar" aria-label="组件目录" data-i18n-attr="aria-label=aria.nav">
         <div class="dl-sidebar__brand">
           <a class="dl-brand" href="#top"
             ><span class="dl-brand__mark"><i class="dl-icon i-lightning-fill" aria-hidden="true"></i></span
             ><span data-i18n="brand">丁老板设计系统</span></a
           >
         </div>
-        <nav class="g-nav" aria-label="组件目录">
+        <nav class="g-nav" aria-label="组件目录" data-i18n-attr="aria-label=aria.nav">
           <a class="dl-nav-item" href="#colors"
             ><i class="dl-icon i-palette" aria-hidden="true"></i><span data-i18n="nav.colors">颜色</span></a
           >
@@ -62,7 +62,13 @@
           ><span data-i18n="brand">丁老板设计系统</span></a
         >
         <span class="dl-grow"></span>
-        <button class="dl-btn dl-btn--ghost dl-btn--icon" type="button" id="theme-toggle-top" aria-label="切换深浅色">
+        <button
+          class="dl-btn dl-btn--ghost dl-btn--icon"
+          type="button"
+          id="theme-toggle-top"
+          aria-label="切换深浅色"
+          data-i18n-attr="aria-label=aria.themeToggle"
+        >
           <i class="dl-icon i-moon" aria-hidden="true"></i>
         </button>
       </header>
@@ -78,7 +84,13 @@
             </div>
             <div class="dl-row dl-row--wrap">
               <div id="theme-slot"></div>
-              <div class="dl-segmented" id="lang-seg" role="group" aria-label="语言">
+              <div
+                class="dl-segmented"
+                id="lang-seg"
+                role="group"
+                aria-label="语言"
+                data-i18n-attr="aria-label=aria.lang"
+              >
                 <button type="button" data-value="zh">中文</button>
                 <button type="button" data-value="en">EN</button>
               </div>
@@ -161,7 +173,12 @@
               <button class="dl-btn dl-btn--danger-soft" type="button">
                 <i class="dl-icon i-trash" aria-hidden="true"></i><span data-i18n="btn.danger">删除</span>
               </button>
-              <button class="dl-btn dl-btn--icon" type="button" aria-label="分享">
+              <button
+                class="dl-btn dl-btn--icon"
+                type="button"
+                aria-label="分享"
+                data-i18n-attr="aria-label=aria.share"
+              >
                 <i class="dl-icon i-share" aria-hidden="true"></i>
               </button>
             </div>
@@ -183,7 +200,14 @@
               <label class="dl-label" for="f-name"
                 ><span data-i18n="form.name">值班人</span><span class="dl-label__req">*</span></label
               >
-              <input class="dl-input" id="f-name" name="name" placeholder="例如：张三" autocomplete="off" />
+              <input
+                class="dl-input"
+                id="f-name"
+                name="name"
+                placeholder="例如：张三"
+                data-i18n-attr="placeholder=ph.name"
+                autocomplete="off"
+              />
               <span class="dl-hint" id="f-name-hint" data-i18n="form.nameHint">必填，最多 10 个字</span>
             </div>
             <div class="dl-field">
@@ -196,7 +220,13 @@
             </div>
             <div class="dl-field g-form__wide">
               <label class="dl-label" for="f-note" data-i18n="form.note">备注</label>
-              <textarea class="dl-textarea" id="f-note" name="note" placeholder="交接时需要注意的事情"></textarea>
+              <textarea
+                class="dl-textarea"
+                id="f-note"
+                name="note"
+                placeholder="交接时需要注意的事情"
+                data-i18n-attr="placeholder=ph.note"
+              ></textarea>
             </div>
             <div class="dl-field">
               <span class="dl-label" data-i18n="form.shift">班次</span>
@@ -315,7 +345,13 @@
             </div>
           </div>
           <div class="dl-card g-tabs-card">
-            <div class="dl-tabs" role="tablist" id="demo-tabs" aria-label="排班视图">
+            <div
+              class="dl-tabs"
+              role="tablist"
+              id="demo-tabs"
+              aria-label="排班视图"
+              data-i18n-attr="aria-label=aria.shiftView"
+            >
               <button role="tab" type="button" aria-selected="true" data-value="week" data-i18n="tabs.week">
                 按周
               </button>
@@ -335,7 +371,7 @@
               <span class="dl-tag dl-tag--danger">异常</span>
               <span class="dl-tag dl-tag--info">信息</span>
               <span class="dl-badge">8</span>
-              <span class="dl-badge dl-badge--dot" aria-label="有新消息"></span>
+              <span class="dl-badge dl-badge--dot" aria-label="有新消息" data-i18n-attr="aria-label=aria.newMsg"></span>
               <span class="dl-kbd">⌘</span><span class="dl-kbd">K</span>
             </div>
           </div>
@@ -376,6 +412,7 @@
               id="icon-filter"
               type="search"
               placeholder="搜索图标，例如 chart"
+              data-i18n-attr="placeholder=ph.iconSearch; aria-label=aria.iconSearch"
               aria-label="搜索图标"
             />
           </div>
@@ -383,7 +420,7 @@
         </div>
       </main>
 
-      <nav class="dl-tabbar" aria-label="快速跳转">
+      <nav class="dl-tabbar" aria-label="快速跳转" data-i18n-attr="aria-label=aria.quickNav">
         <a class="dl-tabbar__item" href="#top" data-icon="home" aria-current="page"
           ><i class="dl-icon i-home-fill" aria-hidden="true"></i><span data-i18n="tab.home">首页</span></a
         >
@@ -403,7 +440,13 @@
       <div class="dl-sheet__grip" aria-hidden="true"></div>
       <div class="dl-sheet__head">
         <span class="dl-sheet__title" id="sheet-title" data-i18n="sheet.title">快速新建</span>
-        <button class="dl-btn dl-btn--ghost dl-btn--icon dl-btn--sm" type="button" data-dl-close aria-label="关闭">
+        <button
+          class="dl-btn dl-btn--ghost dl-btn--icon dl-btn--sm"
+          type="button"
+          data-dl-close
+          aria-label="关闭"
+          data-i18n-attr="aria-label=aria.close"
+        >
           <i class="dl-icon i-close" aria-hidden="true"></i>
         </button>
       </div>

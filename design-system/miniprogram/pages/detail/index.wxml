@@ -9,7 +9,7 @@
 </view>
 <view class="dl-page body">
   <view class="dl-card dl-fade-up">
-    <view class="dl-card__title">能做什么</view>
+    <view class="dl-card__title">{{L.features}}</view>
     <view class="features">
       <view wx:for="{{mod.features}}" wx:key="*this" class="feature">
         <view class="tick"><dl-icon name="check" size="14px" /></view>
@@ -18,11 +18,11 @@
     </view>
   </view>
   <view class="dl-card">
-    <view class="dl-card__title">示例说明</view>
-    <view class="dl-sub dl-mt-2">这一页展示「透明导航栏 + 头图」的详情页写法：往上滑，导航栏会变成毛玻璃底并显示标题；底部操作栏避开了 iPhone 的底部横条。</view>
+    <view class="dl-card__title">{{L.example}}</view>
+    <view class="dl-sub dl-mt-2">{{L.exampleText}}</view>
   </view>
 </view>
 <view class="action-bar">
-  <dl-button type="secondary" icon="{{starred ? 'star-fill' : 'star'}}" custom-class="star-btn" bind:tap="onStar">{{starred ? '已收藏' : '收藏'}}</dl-button>
-  <dl-button custom-class="share-btn" open-type="share" icon="share">分享给同事</dl-button>
+  <dl-button type="secondary" icon="{{starred ? 'star-fill' : 'star'}}" custom-class="star-btn" bind:tap="onStar">{{starred ? L.common.starred : L.common.star}}</dl-button>
+  <dl-button custom-class="share-btn" open-type="share" icon="share">{{L.share}}</dl-button>
 </view>

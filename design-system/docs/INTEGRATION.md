@@ -1,6 +1,16 @@
 # 模块接入设计系统
 
+[English](INTEGRATION.en.md)
+
 给各模块的作者（以及界面线自己）用的操作清单。每一步都能单独提交、单独回退。
+
+先体检，看还差哪几步（只读，不改文件；有「✗」时退出码 1，可以放进模块的检查脚本）：
+
+```bash
+node design-system/scripts/doctor.js <模块目录>
+```
+
+小程序检查组件库是否同步且最新、`app.wxss` 是否引入 `dl-tokens.wxss`、`darkmode`、原生导航栏和窗口颜色、自定义 tabBar；网页检查 `vendor/dl-ui/` 是否最新、样式引入顺序、适配层位置、`dl-ui.js` 与 `DlUI.theme.init()`、CSP 的 `img-src` 是否允许 `data:`（图标要用）。写死的颜色、没接主题行为的页面作为提示列出。加 `--lang en` 输出英文，`--json` 同时带中英文。
 
 ## 小程序模块（以 dinglaoban-toolbox 系列为例）
 
@@ -38,7 +48,7 @@
 
 4. **演示模式提示条**：`usingComponents` 里把 `demo-banner` 指向 `/components/dl-demo-banner/index`，页面上加 `url="/pages/setup/index"`（配置说明页）。
 
-5. **语言**：模块切换界面语言时调用一次 `require('/utils/dl-ui').setLocale(lang)`，组件内置的「确定 / 取消 / 重试」等会跟着切。
+5. **语言**：模块切换界面语言时调用一次 `require('/utils/dl-ui').setLocale(lang)`，组件内置的「确定 / 取消 / 重试」等会跟着切。页面文案的写法可以参考示例小程序的 `data/i18n.js`（中英 key 一一对应，有测试检查）。
 
 6. **主题（可选，推荐）**：页面加 `behaviors: [require('../../behaviors/dl-theme')]` 和第一行 `<page-meta page-style="{{dlThemeStyle}}" />`，用户在设置里选的浅色 / 深色就会作用到整页（包括弹层和 tabBar）；`setThemePref()` 写入的偏好所有页面自动同步。
 
@@ -87,7 +97,7 @@
 
 7. **手机底部 tab**：页面主导航在 900px 以下用 `.dl-tabbar`，以上用 `.dl-sidebar`（`.dl-app--sidebar` 布局会自动切换）。
 
-8. **检查**：`node tools/wx-preview/web-shot.js <模块>/index.html --out <模块>/docs/screenshots/<名字>.png --width 390 --height 844 --theme dark`，桌面再截一张 1280 宽。
+8. **检查**：`node tools/wx-preview/web-shot.js <模块>/index.html --out <模块>/docs/screenshots/<名字>.png --width 390 --height 844 --theme dark`，桌面再截一张 1280 宽。页面跟随浏览器语言时，加 `--locale en-US` 截英文版。
 
 ## 分支与 PR（界面线怎么接入主建设的模块）
 
@@ -96,4 +106,4 @@
 1. 模块已经合入 `main`：从 `main` 切出 `ui/<模块文件夹>`（例如 `ui/miniapp-toolbox`），PR 指向 `main`。
 2. 模块还没合入：从对应的 `hub/*` 分支切出，PR 的基线设成那个 `hub/*` 分支，这样 PR 里只显示界面改动；PR 描述写明「不要合进 `hub/*`」，等模块合入 `main` 后把基线改成 `main`。
 3. 界面线不往任何 `hub/*` 分支推送提交，也不改模块的功能代码；需要改功能时在 PR 里列出来，交给主建设处理。
-4. 每个模块的 PR 带上：同步后的 `vendor/dl-ui/`（网页）或 `dl-*` 组件（小程序）、页面样式调整、`docs/screenshots/` 下的浅色 / 深色截图、`docs/ui-audit.md` 巡检报告，以及 README 截图表的更新。
+4. 每个模块的 PR 带上：同步后的 `vendor/dl-ui/`（网页）或 `dl-*` 组件（小程序）、页面样式调整、`docs/screenshots/` 下的浅色 / 深色截图（模块有英文界面时再加一套英文截图给 README.en.md）、`docs/ui-audit.md` 巡检报告，以及 README / README.en 截图表的更新。PR 说明中英双语。

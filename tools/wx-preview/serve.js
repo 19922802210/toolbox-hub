@@ -163,7 +163,9 @@ if (require.main === module) {
   const root = args.find((a) => !a.startsWith('--')) || path.join(__dirname, '../../miniprogram');
   const pi = args.indexOf('--port');
   const port = pi >= 0 ? +args[pi + 1] : 5178;
-  start(root, port).then(() => console.log(`wx-preview: http://127.0.0.1:${port}/  （根目录 ${path.resolve(root)}）`));
+  start(root, port).then(() =>
+    console.log(`wx-preview: http://127.0.0.1:${port}/  （根目录 root: ${path.resolve(root)}）`)
+  );
 }
 
 module.exports = { start, createServer, safeJoin, isLocalHost };

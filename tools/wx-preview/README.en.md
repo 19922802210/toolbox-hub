@@ -50,6 +50,9 @@ It listens on `127.0.0.1` only. Query parameters:
 | `now` | Fixed clock, e.g. `2026-12-30T09:41:00+08:00` |
 | `fresh=1` | Clears the simulated storage |
 | `storage` | Seeds the simulated storage, JSON |
+| `lang` | Simulated WeChat language, `zh_CN` (default) or `en`: sets `wx.getAppBaseInfo().language`, and native dialog buttons, action sheets, the copy toast and so on switch to English too |
+
+The toolbar switches theme, device and 中文 / English.
 
 ### Batch screenshots
 
@@ -58,7 +61,7 @@ node tools/wx-preview/shoot.js --config <config-file>
 node tools/wx-preview/shoot.js --config <config-file> --only home,chat   # only shots whose name contains one of these parts
 ```
 
-If `--only` matches nothing, it exits with code 2 and lists the available names.
+If `--only` matches nothing, it exits with code 2 and lists the available names; if any shot has errors (page exceptions, failed actions) it exits with code 1 and still saves the screenshots. Add `lang: 'en'` to the whole config or to a single shot for English screenshots.
 
 Example config (keep it inside the module, e.g. `miniapp-toolbox/docs/shots.config.js`):
 
@@ -84,7 +87,7 @@ module.exports = {
 node tools/wx-preview/audit.js <mini-program-root> --out <module>/docs/ui-audit.md [--notes notes.md] [--query "pages/detail/index=id=1"]
 ```
 
-Opens every page, finds every element bound to tap / longpress (including inside custom components), reloads the page before each click, clicks one and records whether anything visible happened: `setData`, navigation, toast / modal / menu, clipboard, storage, vibration, open capabilities, page scroll. Results: ✓ had an effect, ⚠ the handler ran but nothing visible happened (check by hand), ✗ missing handler or exception (exit code 1), · not visible so not clicked. Placeholder text such as 「敬请期待」 is flagged too. `--notes` appends a hand-written note to the report so it survives regeneration.
+Opens every page, finds every element bound to tap / longpress (including inside custom components), reloads the page before each click, clicks one and records whether anything visible happened: `setData`, navigation, toast / modal / menu, clipboard, storage, vibration, open capabilities, page scroll. Results: ✓ had an effect, ⚠ the handler ran but nothing visible happened (check by hand), ✗ missing handler or exception (exit code 1), · not visible so not clicked. Placeholder text such as 「敬请期待」 is flagged too. `--notes` appends a hand-written note to the report so it survives regeneration. The report's title, legend, table headers and summary are in Chinese and English.
 
 ### Web module screenshots
 
@@ -92,7 +95,7 @@ Opens every page, finds every element bound to tap / longpress (including inside
 node tools/wx-preview/web-shot.js <module>/index.html --out <module>/docs/screenshots/home-dark.png --width 390 --height 844 --theme dark
 ```
 
-The page opens over `file://`, exactly like double-clicking it. `--theme` sets both the system color scheme and `localStorage['dl-theme']`. `--scroll` takes pixels or a selector (e.g. `--scroll "#lists"` scrolls that element to the top), so the command survives content changes. Reduced motion is emulated by default, so you capture the end state of animations; add `--motion` to see them mid-flight.
+The page opens over `file://`, exactly like double-clicking it. `--theme` sets both the system color scheme and `localStorage['dl-theme']`. `--locale en-US` sets the browser language (pages that follow it show English). `--scroll` takes pixels or a selector (e.g. `--scroll "#lists"` scrolls that element to the top), so the command survives content changes. Reduced motion is emulated by default, so you capture the end state of animations; add `--motion` to see them mid-flight.
 
 ## How it works
 
@@ -113,7 +116,7 @@ Compiled templates use `with` and `new Function`. That is limited to this dev to
 
 | Verified | Simulated | Not verified |
 |---|---|---|
-| `npm test`, 40 tests: WXML parsing and rendering (for / if / template / wxs / events), WXSS transforms (prefixing, @import, @media, import cycles), bundling and running the bundle in an isolated context, local server security regressions (path traversal, bad encoding, directory requests, Host check), the rich-text link and image URL allowlist (20 bypass forms with tabs, newlines and control characters), audit classification and report, the `--only` filter for batch screenshots; rendered the dinglaoban-toolbox mini program template's home, tools and chat pages and checked the screenshots against the page structure; audited 116 tappable elements on the design-system demo app's 6 pages, 0 missing handlers, 0 exceptions | — | Pixel comparison with WeChat DevTools or real devices |
+| `npm test`, 41 tests: WXML parsing and rendering (for / if / template / wxs / events), WXSS transforms (prefixing, @import, @media, import cycles), bundling and running the bundle in an isolated context, local server security regressions (path traversal, bad encoding, directory requests, Host check), the rich-text link and image URL allowlist (20 bypass forms with tabs, newlines and control characters), audit classification and report, the `--only` filter for batch screenshots, the Chinese and English READMEs staying in step; rendered the dinglaoban-toolbox mini program template's home, tools and chat pages and checked the screenshots against the page structure; audited 116 tappable elements on the design-system demo app's 6 pages, 0 missing handlers, 0 exceptions | — | Pixel comparison with WeChat DevTools or real devices |
 
 ## Third-party
 
