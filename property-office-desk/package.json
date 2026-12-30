@@ -1,0 +1,15 @@
+{
+  "name": "property-office-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline web desk for property-management offices: duty roster, attendance, archive box register and night checks, with Excel export and A4 printing.",
+  "license": "MIT",
+  "author": "Xiaoding Studio",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:e2e": "node test/e2e/run.js"
+  }
+}

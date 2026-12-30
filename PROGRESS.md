@@ -9,8 +9,8 @@ Rules: updated after every step. **Verified** = actually run; **simulated** = ru
 |---|---|---|---|---|---|
 | 0 | 仓库开源底座 / Open-source foundation | 根目录 / root | `hub/00-foundation` | #1 | 已合并 / Merged |
 | A1 | 小程序综合工具箱（成熟版）/ All-in-one Toolbox mini program | `miniapp-toolbox/` | `hub/a1-miniapp-toolbox` | #7 | 评审中 / In review |
-| A2 | 开源模板 / CloudBase AI Starter | `cloudbase-miniapp-ai-starter/` | `hub/a2-miniapp-ai-starter` | 见日志 / see log | 评审中 / In review |
-| A3 | 商场物业办公工具台 / Property Office Desk | `property-office-desk/` | `hub/a3-property-office-desk` | — | 开发中 / In progress |
+| A2 | 开源模板 / CloudBase AI Starter | `cloudbase-miniapp-ai-starter/` | `hub/a2-miniapp-ai-starter` | #10 | 评审中 / In review |
+| A3 | 商场物业办公工具台 / Property Office Desk | `property-office-desk/` | `hub/a3-property-office-desk` | 见日志 / see log | 评审中 / In review |
 | B8 | 智能排班求解器 / Shift Scheduler | `shift-scheduler/` | `hub/b08-shift-scheduler` | — | 开发中 / In progress |
 | B10 | 品牌设计生成器 / Brand Studio | `brand-studio/` | `hub/b10-brand-studio` | — | 开发中 / In progress |
 | B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | — | 开发中 / In progress |
@@ -68,3 +68,5 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
   A1: sub-agent features plus regression fixes here; 442 tests and all repository checks pass; README screenshots from `tools/wx-preview`.
 - A2 开源模板 0.2.0：本会话完成的底座改进 + 与工具箱相同的回归修复；341 项单测、check.js 12 条、根目录检查全部通过；README 截图用 `tools/wx-preview` 生成。被限流中断的界面修复子任务改动了一部分文件但没有完成，已整体丢弃，改用干净的 0.2.0 快照重做回归修复。
   A2 starter 0.2.0: core work plus the same regression fixes as the toolbox; 341 tests and all checks pass. Partial edits from an interrupted UI sub-agent were discarded; fixes were redone on the clean 0.2.0 snapshot.
+- A3 办公工具台 v2：子代理完成功能、修复与端到端测试，本会话补完中英 README 与设计 / 需求 / 任务文档、许可证文件命名、清理临时文件；106 项单测、25 步 e2e（四类导出逐格核对 + openpyxl 交叉读取、A4 横向 PDF 检查）通过。两个档案盒小问题写进已知问题。
+  A3 office desk v2: features, fixes and e2e by sub-agents; bilingual docs and cleanup here; 106 unit tests and the 25-step e2e pass. Two small archive-box issues are listed as known issues.
