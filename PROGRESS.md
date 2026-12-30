@@ -11,10 +11,10 @@ Rules: updated after every step. **Verified** = actually run; **simulated** = ru
 | A1 | 小程序综合工具箱（成熟版）/ All-in-one Toolbox mini program | `miniapp-toolbox/` | `hub/a1-miniapp-toolbox` | #7 | 评审中 / In review |
 | A2 | 开源模板 / CloudBase AI Starter | `cloudbase-miniapp-ai-starter/` | `hub/a2-miniapp-ai-starter` | #10 | 评审中 / In review |
 | A3 | 商场物业办公工具台 / Property Office Desk | `property-office-desk/` | `hub/a3-property-office-desk` | #11 | 评审中 / In review |
-| B8 | 智能排班求解器 / Shift Scheduler | `shift-scheduler/` | `hub/b08-shift-scheduler` | 见日志 / see log | 评审中 / In review |
+| B8 | 智能排班求解器 / Shift Scheduler | `shift-scheduler/` | `hub/b08-shift-scheduler` | #13 | 评审中 / In review |
 | B10 | 品牌设计生成器 / Brand Studio | `brand-studio/` | `hub/b10-brand-studio` | — | 开发中 / In progress |
 | B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | #12 | 评审中 / In review |
-| B12 | 物业安全巡检 PWA / Patrol PWA | `patrol-pwa/` | `hub/b12-patrol-pwa` | — | 开发中 / In progress |
+| B12 | 物业安全巡检 PWA / Patrol PWA | `patrol-pwa/` | `hub/b12-patrol-pwa` | 见日志 / see log | 评审中 / In review |
 | B13 | 个人知识库 / Knowledge Base | `knowledge-base/` | `hub/b13-knowledge-base` | — | 开发中 / In progress |
 | B14 | 商场物业经营模拟游戏 / Mall Tycoon | `mall-tycoon/` | `hub/b14-mall-tycoon` | — | 开发中 / In progress |
 | C | 小程序二期方案（设计 + 云函数）/ Mini program phase 2 | `miniapp-toolbox/cloudfunctions/` 等 | `hub/c-miniapp-phase2` | — | 开发中 / In progress |
@@ -75,3 +75,5 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
   B11 workbench: features, fixes and the 31-step e2e by sub-agents; cleanup and lint fixes here; 133 unit tests pass.
 - B8 排班求解器：子代理完成求解器、诊断、界面、命令行与 e2e；本会话补写中英 README（含算法与自测用例表）与中英算法文档，修 ESLint 新规则与一处被格式化打断的测试；122 项单测、56 项 e2e 通过，示例 12 人 31 天约 0.1 秒求解。
   B8 scheduler: solver, diagnosis, UI, CLI and e2e by a sub-agent; bilingual README (algorithm + test cases) and algorithm docs plus lint fixes here; 122 unit tests and 56 e2e checks pass.
+- B12 巡检 PWA：子代理完成功能与测试；本会话修复真实 bug（防抖保存的 flush 丢掉待保存的回调，离开页面时未保存的文字会丢，并导致「一键转工单」卡住），修 e2e 两处（Blob 不能序列化回 Node、无头 Chromium 刷新后重置 navigator.onLine），补中英 README 与设计文档、许可证文件命名；129 项单测、20 步 e2e 通过。
+  B12 patrol PWA: fixed a real debounced-save data-loss bug and two e2e issues; bilingual README and design docs; 129 unit tests and the 20-step e2e pass.

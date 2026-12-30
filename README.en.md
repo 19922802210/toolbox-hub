@@ -24,7 +24,7 @@ Every module ships a Chinese / English interface and bilingual documentation.
 | Shift Scheduler | [`shift-scheduler/`](shift-scheduler/) | Offline web app + CLI | Constraint-based rostering with minimal conflict sets and one-click relaxations when no roster exists; Excel export | In review |
 | Brand Studio | `brand-studio/` | Offline web app | SVG logo editor and brand color cards; export SVG / PNG | Planned |
 | AI Chat Workbench | [`ai-chat-workbench/`](ai-chat-workbench/) | Offline web app | Bring your own endpoint and key (stored locally, optionally session-only), compare 2–4 models side by side, demo mode, Markdown export | In review |
-| Patrol PWA | `patrol-pwa/` | PWA | Offline security patrols, issue-to-work-order flow, statistics charts; data in IndexedDB | Planned |
+| Patrol PWA | [`patrol-pwa/`](patrol-pwa/) | PWA | Offline patrol check-ins (QR / code / list), photo issues to work orders, SVG statistics, QR labels; data in IndexedDB | In review |
 | Knowledge Base | `knowledge-base/` | Offline web app | Markdown notes, `[[wiki links]]` with backlinks, link graph, import / export | Planned |
 | Mall Tycoon | `mall-tycoon/` | Web game | Leasing, pricing, maintenance and security management loop, save slots, documented formulas | Planned |
 

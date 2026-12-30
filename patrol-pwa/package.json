@@ -1,0 +1,18 @@
+{
+  "name": "patrol-pwa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "物业安全巡检 PWA：离线路线打卡、检查项、异常转工单、统计图表，数据只存在本机 IndexedDB。Offline-first patrol PWA for property security teams.",
+  "license": "MIT",
+  "author": "Xiaoding Studio",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "test:e2e": "node scripts/e2e.js",
+    "serve": "node scripts/serve.js",
+    "icons": "node scripts/gen-icons.js",
+    "stamp": "node scripts/stamp-sw.js"
+  }
+}

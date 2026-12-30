@@ -6,6 +6,7 @@
 
 ### 新增 / Added
 
+- 物业安全巡检 PWA `patrol-pwa/`：离线巡检（扫码 / 编码 / 列表打卡、检查项、照片压缩）、异常工单状态机与时间线、8 类 SVG 统计图表、二维码标签、Service Worker 离线与安装、IndexedDB 备份；修复防抖保存在 flush 时丢失待保存文字的 bug；129 项单测 + 20 步端到端测试。/ Patrol PWA with offline check-ins, work-order state machine, SVG statistics, QR labels, offline install, IndexedDB backup; fixed a debounced-save data-loss bug; 129 unit tests and a 20-step e2e.
 - 智能排班求解器 `shift-scheduler/`：约束传播 + 回溯（MRV、Luby 重启）找可行解、模拟退火优化公平性，无解时必要条件检查 + QuickXplain 极小冲突集 + 已验证的最小放宽建议；导出 Excel / CSV / 打印，命令行；122 项单测 + 56 项端到端检查。/ Shift Scheduler: constraint search plus annealing, minimal conflict sets and verified relaxations, Excel / CSV / print, CLI; 122 unit tests and 56 e2e checks.
 - 多模型 AI 聊天工作台 `ai-chat-workbench/`：OpenAI 兼容 / Anthropic / Ollama 接口在设置页填写（Key 只存本机，可选只本次有效，备份默认不含 Key），流式与降级、停止、编辑重发、Markdown 防 XSS，2~4 个模型并排对比与打分，演示模式，导出 Markdown / JSON / HTML；不提供任何代理；133 项单测 + 31 步端到端测试（含本地假 SSE 服务器）。/ AI Chat Workbench: bring-your-own endpoints, streaming, side-by-side comparison, demo mode, Markdown export, no proxy; 133 unit tests and a 31-step e2e.
 - 商场物业办公工具台 `property-office-desk/` v2：排班 / 考勤 / 档案盒 / 夜间抽查，可配置单位与班次、4 套预设、首次向导、轮换填充、借还记录、中英界面；SheetJS 升级到 0.20.3；四类 Excel 导出与 A4 打印在 Chromium 里验证，106 项单测 + 25 步端到端测试。/ Property Office Desk v2 with configurable organization, presets, wizard, rotation fill, borrow history, zh / en UI, SheetJS 0.20.3, exports and printing verified in Chromium.
