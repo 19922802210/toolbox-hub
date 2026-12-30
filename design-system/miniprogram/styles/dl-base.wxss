@@ -260,9 +260,19 @@ navigator {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--sp-3);
 }
+/* 宽屏（iPad、PC 微信）默认 6 列；写了列数的保持不变；dl-grid--8 正好 8 个入口时用，宽屏排成一行 */
 @media (min-width: 560px) {
   .dl-grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .dl-grid--8 {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .dl-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dl-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .dl-grid-item {

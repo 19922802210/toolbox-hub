@@ -122,6 +122,7 @@
 - 点击区域不小于 44×44（`--tap-min`）。
 - 顶栏和 tab 用 `env(safe-area-inset-*)` 避开刘海和底部横条。
 - 小程序在 iPad / PC 上内容限宽 680px 居中；`app.json` 建议开 `"resizable": true`。
+- 小程序宫格 `.dl-grid` 手机 4 列、宽屏（≥560px）6 列；写了 `dl-grid--2` / `dl-grid--3` 的保持列数；正好 8 个入口时加 `dl-grid--8`，宽屏排成一行，不会剩下半行空位。
 
 ## 12. 无假按钮
 

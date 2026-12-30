@@ -216,6 +216,28 @@ test('减少动态效果：组件里每个动画 / 过渡都有 1ms 覆盖，页
   );
 });
 
+test('宽屏媒体查询不会把写了列数的宫格改回 6 列', () => {
+  const rules = cssRules(read('styles/dl-base.wxss'));
+  const columns = (sel, wide) =>
+    rules
+      .filter((r) => r.sel === sel && /min-width/.test(r.media) === wide)
+      .map((r) => (r.body.match(/repeat\((\d+)/) || [])[1])
+      .pop();
+  for (const [sel, phone, wide] of [
+    ['.dl-grid', '4', '6'],
+    ['.dl-grid--2', '2', '2'],
+    ['.dl-grid--3', '3', '3'],
+    ['.dl-grid--8', undefined, '8']
+  ]) {
+    assert.equal(columns(sel, false), phone, sel + ' 手机列数');
+    assert.equal(columns(sel, true), wide, sel + ' 宽屏列数');
+  }
+  // 优先级相同，修饰类要写在 .dl-grid 后面才生效
+  const at = (sel) => rules.findIndex((r) => r.sel === sel && /min-width/.test(r.media));
+  for (const sel of ['.dl-grid--2', '.dl-grid--3', '.dl-grid--8'])
+    assert.ok(at(sel) > at('.dl-grid'), sel + ' 要在后面');
+});
+
 test('所有 JS 语法正确', () => {
   for (const f of files.filter((x) => x.endsWith('.js'))) {
     assert.doesNotThrow(() => new vm.Script(`(function(require,module,exports){${read(f)}\n})`, { filename: f }), f);
