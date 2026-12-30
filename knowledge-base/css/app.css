@@ -1,6 +1,11 @@
 /* 个人知识库 · 样式
  * 设计 token（颜色、圆角、阴影、间距、字号）集中在 :root 与两套主题里；组件只引用 token。
- * CSP 不允许内联 style，所有缩进层级等都用 data-* 属性选择器实现。 */
+ * CSP 不允许内联 style，所有缩进层级等都用 data-* 属性选择器实现。
+ * 色值取自仓库的设计系统 design-system（暖灰底、橙色点缀）。主色按钮用设计系统里白底文字那一档橙色
+ * （primary-text #BA4603，白字 5.3:1），深色主题用浅橙配深色字；语法高亮色和搜索高亮色保持原样。
+ * Colors come from the repository design system (warm grey, orange accents). Primary fills use the design system's
+ * text-safe orange (primary-text #BA4603, 5.3:1 with white); dark mode uses light orange with dark text;
+ * syntax colors and the search highlight are unchanged. */
 
 :root {
   --font-ui:
@@ -35,38 +40,38 @@
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #f5f6f8;
+  --bg: #f6f4f1;
   --surface: #ffffff;
-  --surface-2: #f2f4f7;
-  --surface-3: #e9ecf1;
-  --sidebar-bg: #eef1f5;
-  --border: #e3e7ed;
-  --border-strong: #cdd4de;
-  --text: #1c2330;
-  --text-2: #465264;
-  --muted: #6b7687;
-  --accent: #3767d6;
-  --accent-hover: #2b58c0;
-  --accent-weak: #e7eefc;
-  --accent-text: #2652b0;
+  --surface-2: #f7f5f2;
+  --surface-3: #eae6e1;
+  --sidebar-bg: #f2efeb;
+  --border: #e2ddd6;
+  --border-strong: #cfc8bf;
+  --text: #1e1a16;
+  --text-2: #5a524b;
+  --muted: #6e655d;
+  --accent: #ba4603;
+  --accent-hover: #9c3d08;
+  --accent-weak: #fff1e7;
+  --accent-text: #ba4603;
   --on-accent: #ffffff;
-  --danger: #d23f3f;
-  --danger-weak: #fdeceb;
-  --warning: #a86b0f;
-  --warning-weak: #fdf4e3;
-  --success: #24804f;
-  --success-weak: #e6f5ec;
-  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
-  --shadow-md: 0 6px 18px rgba(16, 24, 40, 0.09);
-  --shadow-lg: 0 22px 56px rgba(16, 24, 40, 0.18);
+  --danger: #bc2328;
+  --danger-weak: #fdecec;
+  --warning: #8c6000;
+  --warning-weak: #fff5d9;
+  --success: #167a46;
+  --success-weak: #e6f6ec;
+  --shadow-sm: 0 1px 3px rgba(48, 30, 14, 0.06), 0 1px 2px rgba(48, 30, 14, 0.04);
+  --shadow-md: 0 6px 16px -4px rgba(48, 30, 14, 0.08), 0 2px 6px -2px rgba(48, 30, 14, 0.05);
+  --shadow-lg: 0 16px 32px -8px rgba(48, 30, 14, 0.12), 0 4px 10px -4px rgba(48, 30, 14, 0.06);
   --mark: #fff0a3;
-  --code-bg: #f3f5f8;
-  --kbd-bg: #f8f9fb;
+  --code-bg: #f2efeb;
+  --kbd-bg: #fbfaf8;
   --graph-bg: #ffffff;
-  --graph-edge: rgba(105, 117, 138, 0.3);
-  --graph-node: #8490a5;
-  --graph-ghost: #a7afbc;
-  --scrim: rgba(15, 23, 42, 0.38);
+  --graph-edge: rgba(133, 124, 115, 0.3);
+  --graph-node: #857c73;
+  --graph-ghost: #aca399;
+  --scrim: rgba(20, 16, 12, 0.45);
   --tk-k: #c2185b;
   --tk-s: #0b6e4f;
   --tk-c: #7b8494;
@@ -77,38 +82,38 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #101317;
-  --surface: #171b21;
-  --surface-2: #1e232a;
-  --surface-3: #272d35;
-  --sidebar-bg: #13171c;
-  --border: #272d36;
-  --border-strong: #38404c;
-  --text: #e5e8ed;
-  --text-2: #b6bfcb;
-  --muted: #8892a2;
-  --accent: #7ea4ff;
-  --accent-hover: #98b6ff;
-  --accent-weak: #1c2741;
-  --accent-text: #a3bfff;
-  --on-accent: #0d1424;
-  --danger: #ff7b7b;
-  --danger-weak: #391d20;
-  --warning: #f1b44c;
-  --warning-weak: #362b17;
-  --success: #5bd396;
-  --success-weak: #15301f;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+  --bg: #121010;
+  --surface: #1c1917;
+  --surface-2: #221e1b;
+  --surface-3: #2a2622;
+  --sidebar-bg: #171412;
+  --border: #36302b;
+  --border-strong: #4a433d;
+  --text: #f3eee8;
+  --text-2: #bbb1a7;
+  --muted: #9a9086;
+  --accent: #ff9c57;
+  --accent-hover: #ffb585;
+  --accent-weak: #33231a;
+  --accent-text: #ff9c57;
+  --on-accent: #1e1a16;
+  --danger: #ff8589;
+  --danger-weak: #3a1d1e;
+  --warning: #f5c462;
+  --warning-weak: #33290f;
+  --success: #5ed898;
+  --success-weak: #17301f;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 6px 16px -4px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 16px 32px -8px rgba(0, 0, 0, 0.6);
   --mark: #5a4a10;
-  --code-bg: #1f242c;
-  --kbd-bg: #232931;
-  --graph-bg: #151920;
-  --graph-edge: rgba(148, 160, 182, 0.22);
-  --graph-node: #8d99ae;
-  --graph-ghost: #5c6675;
-  --scrim: rgba(0, 0, 0, 0.55);
+  --code-bg: #221e1b;
+  --kbd-bg: #25211e;
+  --graph-bg: #171412;
+  --graph-edge: rgba(173, 164, 154, 0.22);
+  --graph-node: #8e847b;
+  --graph-ghost: #625a53;
+  --scrim: rgba(0, 0, 0, 0.62);
   --tk-k: #ff7eb6;
   --tk-s: #7ee2b8;
   --tk-c: #7d8797;
@@ -299,6 +304,9 @@ a {
   background: var(--danger);
   border-color: var(--danger);
   color: #fff;
+}
+[data-theme='dark'] .btn-danger {
+  color: #1e1a16; /* 深色主题的危险色是浅红，配深色字 / dark mode danger is light red, so it takes dark text */
 }
 
 .btn-danger:hover:not(:disabled) {
