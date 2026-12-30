@@ -1,0 +1,6 @@
+:host {
+  display: block;
+}
+.card {
+  color: #333;
+}
