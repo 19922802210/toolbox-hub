@@ -92,7 +92,7 @@ Opens every page, finds every element bound to tap / longpress (including inside
 node tools/wx-preview/web-shot.js <module>/index.html --out <module>/docs/screenshots/home-dark.png --width 390 --height 844 --theme dark
 ```
 
-The page opens over `file://`, exactly like double-clicking it. `--theme` sets both the system color scheme and `localStorage['dl-theme']`.
+The page opens over `file://`, exactly like double-clicking it. `--theme` sets both the system color scheme and `localStorage['dl-theme']`. `--scroll` takes pixels or a selector (e.g. `--scroll "#lists"` scrolls that element to the top), so the command survives content changes. Reduced motion is emulated by default, so you capture the end state of animations; add `--motion` to see them mid-flight.
 
 ## How it works
 

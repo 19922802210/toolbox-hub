@@ -92,7 +92,7 @@ node tools/wx-preview/audit.js <小程序根目录> --out <模块>/docs/ui-audit
 node tools/wx-preview/web-shot.js <模块>/index.html --out <模块>/docs/screenshots/home-dark.png --width 390 --height 844 --theme dark
 ```
 
-用 `file://` 打开，和双击的效果一样；`--theme` 同时设置系统配色和 `localStorage['dl-theme']`。
+用 `file://` 打开，和双击的效果一样；`--theme` 同时设置系统配色和 `localStorage['dl-theme']`。`--scroll` 可以写像素，也可以写选择器（例如 `--scroll "#lists"`，把那个元素滚到顶部），页面变长变短不用改数字。默认模拟「减少动态效果」，截到的是动画结束后的样子；要看动画中间态加 `--motion`。
 
 ## 原理
 

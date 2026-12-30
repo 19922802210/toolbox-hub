@@ -3,7 +3,9 @@
 /**
  * 网页截图（给双击打开的网页模块用）：
  *   node tools/wx-preview/web-shot.js <index.html[#/路由] 或 URL> --out shot.png [--width 390] [--height 844]
- *        [--theme light|dark] [--scale 1] [--full] [--wait 800] [--scroll 像素] [--eval "JS 表达式"] [--click 选择器]
+ *        [--theme light|dark] [--scale 1] [--full] [--wait 800] [--scroll 像素或选择器] [--eval "JS 表达式"] [--click 选择器]
+ *
+ * --scroll 写选择器（例如 "#lists"）时把那个元素滚到顶部（遵守 scroll-margin-top），页面内容变长变短也不用改数字。
  *
  * 本地文件用 file:// 打开，和用户双击的效果一致；--theme 同时设置系统配色并写 localStorage 的 dl-theme。
  * 控制台错误会打印出来，有错误时退出码 2（截图照常保存）。
@@ -59,7 +61,16 @@ async function shoot(target, opts) {
       }
     }
     if (o.scroll) {
-      await page.evaluate((y) => window.scrollTo(0, y), +o.scroll);
+      const found = await page.evaluate((v) => {
+        if (/^\d+$/.test(v)) {
+          window.scrollTo(0, +v);
+          return true;
+        }
+        const el = document.querySelector(v);
+        if (el) el.scrollIntoView({ block: 'start' });
+        return !!el;
+      }, String(o.scroll));
+      if (!found) errors.push('--scroll 找不到元素：' + o.scroll);
       await page.waitForTimeout(300);
     }
     if (o.eval) {
