@@ -29,6 +29,8 @@
 
 截图由无头 Chromium 生成。
 
+界面配色取自仓库的设计系统 [`design-system`](../design-system/README.md)（暖灰底、橙色点缀，深浅两套，色值在 `css/app.css` 开头），图标也换成了设计系统的品牌橙。文字和按钮的对比度都在 4.5:1 以上；代码高亮色和搜索高亮色保持原样。
+
 ## 快速开始
 
 1. 下载仓库，双击 `knowledge-base/index.html`（新版 Chrome、Edge、Firefox、Safari）。
