@@ -50,6 +50,10 @@ test('--check 发现被改过的文件，且不写入', () => {
 
 test('小程序：只选部分组件时自动带上依赖（dl-empty 依赖 dl-icon）', () => {
   assert.deepEqual(withDeps(['dl-empty']), ['dl-empty', 'dl-icon']);
+  // 名字先校验再拼路径（U-12）：越界、绝对路径、大写、不是 dl- 开头的都直接报参数错误
+  for (const bad of ['../dl-icon', '../../etc', '/tmp/dl-x', 'dl-icon/../../x', 'DL-ICON', 'icon', 'dl-']) {
+    assert.throws(() => withDeps([bad]), /组件名只能是/, bad);
+  }
   assert.ok(withDeps(['dl-state']).includes('dl-skeleton'));
   assert.ok(listComponents().length >= 18);
 });
@@ -87,6 +91,14 @@ test('参数写错时退出码 2，不会什么都没做就显示成功', () => 
     assert.equal(main(['web', '/不存在的目录']), 2);
     assert.equal(main(['web', '.', '--nope']), 2);
     assert.equal(main(['mp', os.tmpdir()]), 2);
+    const dir = tmpdir();
+    try {
+      fs.writeFileSync(path.join(dir, 'app.json'), '{"pages":[]}');
+      assert.equal(main(['mp', dir, '--components', 'dl-toast,../dl-icon']), 2);
+      assert.deepEqual(fs.readdirSync(dir), ['app.json'], '参数错误时一个文件都不写');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   } finally {
     console.error = orig;
   }

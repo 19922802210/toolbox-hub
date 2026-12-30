@@ -31,11 +31,15 @@ function listComponents() {
     .sort();
 }
 
+// 组件名先校验再拼路径（审查 U-12）：只认 dl- 开头的小写字母、数字和短横线，../xxx 这类直接报参数错误
+const COMPONENT_NAME = /^dl-[a-z0-9-]+$/;
+
 // 组件之间的依赖（json 里 usingComponents 引用的 ../dl-xxx/index），选部分组件时自动带上依赖
 function withDeps(names) {
   const all = new Set();
   const visit = (n) => {
     if (all.has(n)) return;
+    if (!COMPONENT_NAME.test(n)) throw new UsageError('组件名只能是 dl- 开头的小写字母、数字和短横线：' + n);
     const json = path.join(MP, 'components', n, 'index.json');
     if (!fs.existsSync(json)) throw new UsageError('没有这个组件：' + n);
     all.add(n);
@@ -136,7 +140,7 @@ function main(argv) {
     args = parseArgs(argv);
     if (args.opts.help) {
       console.log(
-        '用法：node design-system/scripts/sync.js <web|mp> <目标目录> [--check] [--components a,b] [--theme-json]'
+        '用法：node design-system/scripts/sync.js <web|mp> <目标目录> [--check] [--adapter] [--components a,b] [--theme-json]'
       );
       return 0;
     }
