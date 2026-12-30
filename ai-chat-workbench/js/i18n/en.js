@@ -565,7 +565,7 @@
   'export.compare.colMeta': 'Parameters: {params} · Rating: {rating}',
   'export.compare.note':
     'First token = time from sending the request to the first token. Usage marked "≈" is estimated. Stats use the latest reply in each column.',
-  'export.footer': 'Exported from AI Chat Workbench (dinglaoban-hub / ai-chat-workbench). Contains no keys.',
+  'export.footer': 'Exported from AI Chat Workbench (Toolbox Hub / ai-chat-workbench). Contains no keys.',
 
   'demo.group': 'Demo models (built-in replies)',
   'demo.model.fast': 'Demo · Fast',

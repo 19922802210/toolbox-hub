@@ -26,6 +26,9 @@ const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_TIMEOUT_SECONDS = 300;
 const SKIP_DIRS = new Set(['node_modules', '.git', '.github', 'docs', 'scripts']);
 
+// 命令行输出中英双语（约定 §0）：中文在前，英文在后，用「 / 」隔开；英文的单复数用 count
+const count = (n, noun) => `${n} ${noun}${n === 1 ? '' : 's'}`;
+
 /** 找出所有子项目，返回相对 ROOT 的路径数组（已排序） */
 function discover(root = ROOT) {
   const found = [];
@@ -69,20 +72,26 @@ function parseArgs(argv, discovered) {
         .split(',')
         .map((s) => s.trim().replace(/\/+$/, ''))
         .filter(Boolean);
-      if (!names.length) throw new Error('--only 后面要跟子项目文件夹名，多个用逗号分隔');
+      if (!names.length) {
+        throw new Error(
+          '--only 后面要跟子项目文件夹名，多个用逗号分隔 / --only needs subproject folder names, separated by commas'
+        );
+      }
       only = (only || []).concat(names);
     } else if (a === '--timeout' || a.startsWith('--timeout=')) {
       const value = a === '--timeout' ? argv[++i] : a.slice('--timeout='.length);
       timeoutSeconds = Number(value);
-      if (!Number.isInteger(timeoutSeconds) || timeoutSeconds <= 0) throw new Error('--timeout 后面要跟正整数（秒）');
-    } else throw new Error(`不认识的参数：${a}`);
+      if (!Number.isInteger(timeoutSeconds) || timeoutSeconds <= 0) {
+        throw new Error('--timeout 后面要跟正整数（秒） / --timeout needs a positive whole number of seconds');
+      }
+    } else throw new Error(`不认识的参数 / unknown argument: ${a}`);
   }
   if (!only) return { list, projects: discovered, timeoutSeconds };
   const unknown = only.filter((p) => !discovered.includes(p));
   if (unknown.length) {
     throw new Error(
-      `--only 里的子项目不存在或没有 scripts.test：${unknown.join(', ')}` +
-        `（现有：${discovered.length ? discovered.join(', ') : '无'}）`
+      `--only 里的子项目不存在或没有 scripts.test / subprojects in --only not found or without scripts.test: ` +
+        `${unknown.join(', ')}（现有 / available: ${discovered.length ? discovered.join(', ') : '无 / none'}）`
     );
   }
   return { list, projects: discovered.filter((p) => only.includes(p)), timeoutSeconds };
@@ -164,7 +173,7 @@ async function main(argv = process.argv.slice(2), io = {}) {
     return 0;
   }
   if (!projects.length) {
-    out('没有发现带测试的子项目。');
+    out('没有发现带测试的子项目。 / no subprojects with tests found.');
     return 0;
   }
 
@@ -188,10 +197,15 @@ async function main(argv = process.argv.slice(2), io = {}) {
         current = c;
       });
       // 超时、npm 没装、被信号杀掉时 status 为 null，要把原因打出来，而不是只显示「失败」
-      if (r.timedOut)
-        err(`${p} 的测试超过 ${args.timeoutSeconds} 秒没有结束，已连同它启动的进程一起终止（--timeout 可调整）`);
-      else if (r.error) err(`无法运行 ${p} 的测试：${r.error.message}`);
-      else if (r.signal) err(`${p} 的测试被信号 ${r.signal} 终止`);
+      if (r.timedOut) {
+        err(
+          `${p} 的测试超过 ${args.timeoutSeconds} 秒没有结束，已连同它启动的进程一起终止（--timeout 可调整） / ` +
+            `the tests of ${p} did not finish within ${count(args.timeoutSeconds, 'second')} and were stopped ` +
+            'together with the processes they started (adjust with --timeout)'
+        );
+      } else if (r.error) err(`无法运行 ${p} 的测试 / cannot run the tests of ${p}: ${r.error.message}`);
+      else if (r.signal)
+        err(`${p} 的测试被信号 ${r.signal} 终止 / the tests of ${p} were stopped by signal ${r.signal}`);
       results.push({
         project: p,
         ok: r.status === 0 && !r.timedOut,
@@ -203,10 +217,14 @@ async function main(argv = process.argv.slice(2), io = {}) {
     process.removeListener('SIGTERM', onSigterm);
   }
 
-  out('\n=== 汇总 ===');
-  for (const r of results) out(`${r.ok ? '通过' : '失败'}  ${r.project}  (${r.seconds}s)`);
+  out('\n=== 汇总 / summary ===');
+  for (const r of results) out(`${r.ok ? '通过 / passed' : '失败 / failed'}  ${r.project}  (${r.seconds}s)`);
   const failed = results.filter((r) => !r.ok);
-  out(failed.length ? `\n${failed.length} 个子项目测试失败。` : `\n全部 ${results.length} 个子项目测试通过。`);
+  out(
+    failed.length
+      ? `\n${failed.length} 个子项目测试失败。 / ${count(failed.length, 'subproject')} failed.`
+      : `\n全部 ${results.length} 个子项目测试通过。 / all ${count(results.length, 'subproject')} passed.`
+  );
   return failed.length ? 1 : 0;
 }
 

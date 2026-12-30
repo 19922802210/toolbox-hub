@@ -563,7 +563,7 @@
     'chk.minOverDemand':
       '每人最少班次合计 {min} 个，但本周期的需求一共只有 {need} 人次（已开启「不超编」，不能多排）。',
     'chk.nightShort':
-      '夜班共需要 {need} 人次，但能上夜班的人按夜班上限合计最多 {cap} 人次（另有 {dayOnly} 人只上白班）。',
+      '夜班共需要 {need} 人次，但能上夜班的人按各自的夜班上限、班次上限、请假和连续上班限制，合计最多只能上 {cap} 人次（另有 {dayOnly} 人只上白班）。',
     'chk.windowShort':
       '{from}~{to} 这 {days} 天共需要 {need} 人次，但在「最多连续上班 {limit} 天」的限制下，所有人这几天合计最多只能上 {cap} 人次。',
     'chk.restGap':
@@ -692,7 +692,7 @@
     'data.lang': '语言 / Language',
     'data.aboutCard': '关于',
     'data.aboutText':
-      '智能排班求解器 0.1.0 · dinglaoban-hub 的一个模块 · MIT 许可证 © 2026 Xiaoding Studio。Excel 导出使用 SheetJS Community Edition 0.20.3（Apache-2.0）。',
+      '智能排班求解器 0.1.0 · 工具箱中枢的一个模块 · MIT 许可证 © 2026 Xiaoding Studio。Excel 导出使用 SheetJS Community Edition 0.20.3（Apache-2.0）。',
     'data.privacy': '本工具完全在本机运行：不联网、不上传、不统计，也不调用任何 AI 接口。',
 
     'csv.name': '姓名',

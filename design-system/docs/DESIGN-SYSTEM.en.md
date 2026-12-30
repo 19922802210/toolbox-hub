@@ -1,4 +1,4 @@
-# Dinglaoban Design · Guidelines
+# Toolbox Hub Design · Guidelines
 
 [中文](DESIGN-SYSTEM.md)
 

@@ -1,5 +1,7 @@
 # 故障复盘 · 2026-12-30 CI 历史扫描失败
 
+简体中文 | [English](incident-2026-12-30-ci.en.md)
+
 ## 现象
 
 从提交 `04fb32b`（运行 52659502893）开始，CI 在 `npm run sanitize -- --history` 这一步失败，用时 12 秒；后面的 gitleaks、模块规范检查、单测都被跳过。随后 `main`（`3d453c6`）和界面线 PR #2（`9e77474`）的 CI 也以同样的原因失败。本地 `npm run check` 全部通过。

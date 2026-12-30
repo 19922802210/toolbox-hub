@@ -30,7 +30,7 @@ test('smoothPath：每段一个三次贝塞尔，控制点在水平中点', () =
 });
 
 test('base64 与 Node 的 Buffer 结果一致（含中文和 emoji）', () => {
-  for (const s of ['', 'a', 'ab', 'abc', '<svg/>', '丁老板', '😀 ok']) {
+  for (const s of ['', 'a', 'ab', 'abc', '<svg/>', '张三', '😀 ok']) {
     assert.equal(chart.base64(s), Buffer.from(s, 'utf8').toString('base64'), s);
   }
 });

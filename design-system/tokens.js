@@ -1,5 +1,5 @@
 /**
- * 丁老板数字中枢 · 设计令牌（唯一来源）
+ * 工具箱中枢 · 设计令牌（唯一来源）
  *
  * 改这里，然后运行 `node design-system/scripts/build.js` 生成网页与小程序两套产物（见该脚本文件头）。
  *
@@ -256,7 +256,7 @@ const layout = {
 };
 
 /**
- * 旧变量别名：兼容 dinglaoban-toolbox / cloudbase-miniapp-ai-starter 的变量名，
+ * 旧变量别名：兼容旧版综合工具箱 / cloudbase-miniapp-ai-starter 的变量名，
  * 主建设分支如果沿用这些名字，换成本设计系统时页面代码不用改。
  */
 const legacyAlias = {
