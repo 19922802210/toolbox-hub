@@ -533,6 +533,40 @@ navigator {
     clip-path: inset(0 0 0 0);
   }
 }
+/*
+ * 系统开了「减少动态效果」：页面上的动画和过渡缩到 1ms、不再循环、去掉错峰延迟（规范 §6）。
+ * 用标签选择器，模块页面自己写的动画也能管到；组件内部的动画由各组件的样式自己处理（样式隔离）。
+ */
+@media (prefers-reduced-motion: reduce) {
+  page,
+  view,
+  text,
+  image,
+  button,
+  navigator,
+  scroll-view,
+  swiper,
+  swiper-item,
+  movable-view,
+  cover-view,
+  cover-image,
+  input,
+  textarea,
+  label,
+  icon,
+  progress,
+  rich-text,
+  view::before,
+  view::after,
+  text::before,
+  text::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
 
 /* ---------- 分隔 ---------- */
 .dl-divider {

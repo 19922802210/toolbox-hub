@@ -122,6 +122,7 @@ Page({
 ## 注意
 
 - 组件样式是隔离的，组件 WXSS 里只用类选择器（微信不支持在组件里用标签选择器）；颜色全部来自页面上的 CSS 变量，所以组件不需要 `theme` 属性（保留只为兼容）。
+- 系统开了「减少动态效果」（iOS 的「减弱动态效果」、安卓的「移除动画」）时，页面和组件的动画、过渡都缩到 1ms。页面上的动画由 `dl-base.wxss` 统一处理；自己写组件时，在组件样式里加一段 `@media (prefers-reduced-motion: reduce)` 覆盖（写法照抄任一 `dl-*` 组件）。
 - `dl-button` 用了 `virtualHost`，宽度、外边距请用 `custom-class` 或 `custom-style` 传入。
 - 用 `utils/dl-ui.js` 的 `toast(page, …)` / `confirm(page, …)` 时，页面里放了 `<dl-toast id="dl-toast" />` / `<dl-dialog id="dl-dialog" />` 就用组件，没放就退回 `wx.showToast` / `wx.showModal`。
 
@@ -129,4 +130,4 @@ Page({
 
 | 已验证 | 模拟验证 | 未验证 |
 |---|---|---|
-| `npm test`：6 个页面与组件文件齐全、`usingComponents` 路径存在、WXML 里每个事件绑定都有对应方法、组件事件都有 `triggerEvent`、组件 WXSS 没有标签选择器、旧组件接口兼容、主题行为按时调用 `onDlThemeChange`、趋势图的坐标 / base64 / 颜色与尺寸过滤 | wx-preview 渲染全部 6 个页面的浅色 / 深色截图；巡检全部可点元素 0 缺方法 0 报错；三态切换、toast、确认框、菜单、底部面板、遮罩加载、tab 切换动画在预览器里手动点过；运行中切换深色后，数据卡片的趋势线和开关颜色跟着换 | 微信开发者工具与真机渲染；`<image>` 显示 SVG data URI（含渐变、`vector-effect`）在真机上的表现；`page-meta` 注入变量在 Skyline 渲染引擎下的表现；`backdrop-filter` 在低版本安卓上的效果 |
+| `npm test`：6 个页面与组件文件齐全、`usingComponents` 路径存在、WXML 里每个事件绑定都有对应方法、组件事件都有 `triggerEvent`、组件 WXSS 没有标签选择器、每个组件动画都有「减少动态效果」覆盖、旧组件接口兼容、主题行为按时调用 `onDlThemeChange`、趋势图的坐标 / base64 / 颜色与尺寸过滤 | wx-preview 渲染全部 6 个页面的浅色 / 深色截图；巡检全部可点元素 0 缺方法 0 报错；三态切换、toast、确认框、菜单、底部面板、遮罩加载、tab 切换动画在预览器里手动点过；运行中切换深色后，数据卡片的趋势线和开关颜色跟着换；模拟「减少动态效果」后，页面错峰进场和组件过渡都缩到 1ms | 微信开发者工具与真机渲染；`<image>` 显示 SVG data URI（含渐变、`vector-effect`）在真机上的表现；`page-meta` 注入变量在 Skyline 渲染引擎下的表现；`backdrop-filter` 在低版本安卓上的效果；真机上 `prefers-reduced-motion` 是否生效 |

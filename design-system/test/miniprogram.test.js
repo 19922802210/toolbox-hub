@@ -150,6 +150,72 @@ test('组件 WXSS 只用类选择器（微信组件样式不支持标签、ID、
   assert.deepEqual(problems, []);
 });
 
+// 顶层规则（跳过 @keyframes，@media 里的规则带上条件）：[{ sel, body, media }]
+function cssRules(css, media = '') {
+  const out = [];
+  const text = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  let depth = 0;
+  let head = 0;
+  let open = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] === '{') {
+      if (depth === 0) open = i;
+      depth += 1;
+    } else if (text[i] === '}') {
+      depth -= 1;
+      if (depth === 0) {
+        const sel = text.slice(head, open).trim();
+        const body = text.slice(open + 1, i);
+        if (sel.startsWith('@media')) out.push(...cssRules(body, sel));
+        else if (!sel.startsWith('@')) out.push({ sel, body, media });
+        head = i + 1;
+      }
+    }
+  }
+  return out;
+}
+// 选择器最后一段里的类名和伪元素，例如 '.leaving .panel' → ['panel']，'.a .b::after' → ['b::after']
+const lastParts = (sel) =>
+  sel
+    .split(',')
+    .map((s) =>
+      s
+        .trim()
+        .split(/[\s>+~]+/)
+        .pop()
+    )
+    .map((last) => {
+      const pseudo = (last.match(/::?[\w-]+$/) || [''])[0];
+      return (last.match(/\.[\w-]+/g) || []).map((c) => c.slice(1) + pseudo);
+    });
+
+test('减少动态效果：组件里每个动画 / 过渡都有 1ms 覆盖，页面靠基础样式的标签选择器兜底', () => {
+  const REDUCE = /prefers-reduced-motion:\s*reduce/;
+  const MOVES = /(^|[;\s])(animation|animation-name|transition|transition-property)\s*:/;
+  const problems = [];
+  const compWxss = files.filter(
+    (f) => /^(components|custom-tab-bar)\//.test(f) && f.endsWith('.wxss') && !f.endsWith('icons.wxss')
+  );
+  for (const f of compWxss) {
+    const rules = cssRules(read(f));
+    const covered = new Set(rules.filter((r) => REDUCE.test(r.media)).flatMap((r) => lastParts(r.sel).flat()));
+    for (const r of rules.filter((x) => !REDUCE.test(x.media) && MOVES.test(x.body))) {
+      for (const classes of lastParts(r.sel)) {
+        if (!classes.some((c) => covered.has(c))) problems.push(`${f}: ${r.sel}`);
+      }
+    }
+  }
+  assert.deepEqual(problems, [], '这些选择器有动画但没有「减少动态效果」覆盖');
+
+  const base = cssRules(read('styles/dl-base.wxss')).filter((r) => REDUCE.test(r.media));
+  const tags = base.flatMap((r) => r.sel.split(',').map((s) => s.trim()));
+  for (const t of ['page', 'view', 'text', 'image', 'view::after']) assert.ok(tags.includes(t), 'dl-base.wxss 缺 ' + t);
+  assert.ok(
+    base.some((r) => /animation-delay:\s*0ms !important/.test(r.body)),
+    '错峰延迟也要去掉'
+  );
+});
+
 test('所有 JS 语法正确', () => {
   for (const f of files.filter((x) => x.endsWith('.js'))) {
     assert.doesNotThrow(() => new vm.Script(`(function(require,module,exports){${read(f)}\n})`, { filename: f }), f);

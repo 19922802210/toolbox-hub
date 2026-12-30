@@ -129,3 +129,10 @@
     transform: translateX(100%);
   }
 }
+
+/* 系统开了「减少动态效果」：关掉流光，只留静态色块（规范 §6） */
+@media (prefers-reduced-motion: reduce) {
+  .animated .b::after {
+    display: none;
+  }
+}

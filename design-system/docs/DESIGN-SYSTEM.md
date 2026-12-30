@@ -70,7 +70,7 @@
 | tabBar 选中 | 240ms | spring | 图标换实心并轻微放大，底色胶囊弹出 |
 | 趋势图出现 | 520ms | out | 用 `clip-path` 从左到右展开，延迟 240ms，等所在卡片先进场 |
 
-`prefers-reduced-motion: reduce` 时，所有动画缩短到 1ms，骨架屏流光关闭。
+`prefers-reduced-motion: reduce` 时，所有动画和过渡缩短到 1ms、不循环、不错峰，骨架屏流光关闭。网页靠 `dl-ui.css` 的通配规则；小程序页面靠 `dl-base.wxss` 里的标签选择器（模块页面自己写的动画也能管到），组件样式是隔离的，每个组件在自己的样式里覆盖，`npm test` 会检查有没有漏掉。
 
 ## 7. 图标
 
