@@ -62,6 +62,11 @@ function assert(cond, zh, en, detail) {
   if (!cond) throw new Error(L('断言失败', 'Assertion failed') + ': ' + L(zh, en) + (detail ? ' → ' + detail : ''));
 }
 
+// 主题按钮是三档循环（跟随系统 → 浅色 → 深色），点到想要的那一档为止 / the theme button cycles three ways; press until the wanted one
+async function themeTo(p, want) {
+  for (let i = 0; i < 3 && (await p.getAttribute('html', 'data-theme')) !== want; i++) await p.click('#theme-btn');
+}
+
 async function main() {
   const pw = loadPlaywright();
   if (!pw) {
@@ -374,13 +379,13 @@ async function main() {
     );
 
     step('深色主题截图', 'dark theme screenshots');
-    await page.click('#theme-btn');
+    await themeTo(page, 'dark');
     assert((await page.getAttribute('html', 'data-theme')) === 'dark', '没有切换到深色', 'dark theme not applied');
     await shot(page, 'desktop-compare-dark.png', { top: true });
     await page.click('[data-action="view-chat"]');
     await page.waitForSelector('.view-chat .msg-assistant');
     await shot(page, 'desktop-chat-dark.png');
-    await page.click('#theme-btn');
+    await themeTo(page, 'light');
 
     step('手机尺寸：侧边栏抽屉、对比标签页', 'phone size: sidebar drawer and comparison tabs');
     const mobile = await context.newPage();
@@ -411,10 +416,10 @@ async function main() {
     );
     await mobile.click('.cmp-tab >> nth=2');
     assert(await mobile.isVisible('.cmp-col.is-tab-active'), '切换标签页无效', 'tab switch failed');
-    await mobile.click('#theme-btn');
+    await themeTo(mobile, 'dark');
     await checkNoFakeButtons(mobile, '手机对比');
     await shot(mobile, 'mobile-compare-dark.png', { top: true });
-    await mobile.click('#theme-btn');
+    await themeTo(mobile, 'light');
     await mobile.close();
     await page.reload();
     await page.waitForSelector('html[data-ready="true"]');
@@ -459,7 +464,7 @@ async function main() {
     await waitIdle(page);
     await page.click('.cmp-col:nth-of-type(1) [data-action="cmp-rate"][data-value="5"]');
     await page.click('.cmp-col >> nth=0 >> [data-action="cmp-best"]');
-    await page.click('#theme-btn');
+    await themeTo(page, 'dark');
     await shot(page, 'desktop-compare-en-dark.png', { top: true });
     await page.click('#demo-badge');
     await page.waitForSelector('.view-settings');
@@ -470,17 +475,17 @@ async function main() {
     await shot(page, 'desktop-settings-en-dark.png');
     await page.click('[data-action="prov-cancel"]');
     await page.waitForSelector('#prov-form', { state: 'detached' });
-    await page.click('#theme-btn');
+    await themeTo(page, 'light');
     const mobileEn = await context.newPage();
     watch(mobileEn, 'mobile-en');
     await mobileEn.setViewportSize({ width: 390, height: 844 });
     await mobileEn.goto(INDEX);
     await mobileEn.waitForSelector('html[data-ready="true"]');
     await mobileEn.waitForSelector('.view-compare .cmp-tab');
-    await mobileEn.click('#theme-btn');
+    await themeTo(mobileEn, 'dark');
     await checkNoFakeButtons(mobileEn, '英文手机对比');
     await shot(mobileEn, 'mobile-compare-en-dark.png', { top: true });
-    await mobileEn.click('#theme-btn');
+    await themeTo(mobileEn, 'light');
     await mobileEn.close();
     await page.click('[data-action="settings-back"]');
     await page.click('#lang-btn');

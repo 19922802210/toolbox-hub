@@ -337,10 +337,12 @@
     if (off) off.hidden = state.online;
     const themeBtn = $('#theme-btn');
     if (themeBtn) {
-      const dark = effectiveDark();
-      themeBtn.innerHTML = icon(dark ? 'sun' : 'moon');
-      themeBtn.setAttribute('aria-label', t(dark ? 'nav.themeLight' : 'nav.themeDark'));
-      themeBtn.setAttribute('title', t(dark ? 'nav.themeLight' : 'nav.themeDark'));
+      const pref = ['light', 'dark'].includes(state.prefs.theme) ? state.prefs.theme : 'system';
+      const names = { system: 'gen.themeSystem', light: 'gen.themeLight', dark: 'gen.themeDark' };
+      themeBtn.innerHTML = icon({ system: 'monitor', light: 'sun', dark: 'moon' }[pref]);
+      const label = t('nav.themeCycle', { name: t(names[pref]) });
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('title', label);
     }
     const langBtn = $('#lang-btn');
     if (langBtn) langBtn.querySelector('span').textContent = t('nav.langSwitch');
@@ -622,7 +624,9 @@
   act('open-provider-settings', () => setView('settings', { tab: 'providers' }));
   act('open-data-settings', () => setView('settings', { tab: 'data' }));
   act('toggle-theme', () => {
-    state.prefs.theme = effectiveDark() ? 'light' : 'dark';
+    // 三档循环：跟随系统 → 浅色 → 深色 → 跟随系统（D-33）/ three-way cycle: system → light → dark → system
+    const order = ['system', 'light', 'dark'];
+    state.prefs.theme = order[(Math.max(0, order.indexOf(state.prefs.theme)) + 1) % order.length];
     savePrefs();
     applyTheme();
     renderHeader();

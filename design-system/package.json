@@ -8,6 +8,7 @@
     "build": "node scripts/build.js",
     "test": "node --test \"test/*.test.js\"",
     "test:e2e": "node scripts/e2e.js",
-    "shots": "node scripts/shots.js"
+    "shots": "node scripts/shots.js",
+    "test:theme": "node scripts/theme-e2e.js"
   }
 }

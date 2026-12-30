@@ -26,3 +26,6 @@ playwright-report/
 # 系统文件
 .DS_Store
 Thumbs.db
+
+# 一键验收生成的报告 / report written by scripts/accept.sh
+/acceptance-report.md

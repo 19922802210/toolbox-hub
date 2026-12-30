@@ -17,6 +17,7 @@
   'nav.chat': 'Chat',
   'nav.compare': 'Compare',
   'nav.settings': 'Settings',
+  'nav.themeCycle': 'Theme: {name} (click to switch)',
   'nav.themeLight': 'Switch to light theme',
   'nav.themeDark': 'Switch to dark theme',
   'nav.langSwitch': '中文',

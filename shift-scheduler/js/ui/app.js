@@ -63,6 +63,13 @@
     return root.matchMedia && root.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
+  // 主题三档循环：跟随系统 → 浅色 → 深色 → 跟随系统（D-33）/ three-way cycle: system → light → dark → system
+  const THEMES = ['system', 'light', 'dark'];
+  const THEME_ICON = { system: 'monitor', light: 'sun', dark: 'moon' };
+  function nextTheme(th) {
+    return THEMES[(Math.max(0, THEMES.indexOf(th)) + 1) % THEMES.length];
+  }
+
   function applyTheme() {
     const th = App.state.prefs.theme;
     if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th;
@@ -763,11 +770,12 @@
     langBtn.setAttribute('aria-label', t('app.switchLang'));
     langBtn.title = t('app.switchLang');
     const themeBtn = document.getElementById('btn-theme');
-    const dark = effectiveTheme() === 'dark';
+    const pref = THEMES.includes(App.state.prefs.theme) ? App.state.prefs.theme : 'system';
     clear(themeBtn);
-    themeBtn.appendChild(icon(dark ? 'sun' : 'moon', 18));
-    themeBtn.setAttribute('aria-label', dark ? t('theme.toLight') : t('theme.toDark'));
-    themeBtn.title = dark ? t('theme.toLight') : t('theme.toDark');
+    themeBtn.appendChild(icon(THEME_ICON[pref], 18));
+    const themeLabel = t('theme.button', { name: t('theme.' + pref) });
+    themeBtn.setAttribute('aria-label', themeLabel);
+    themeBtn.title = themeLabel;
     document.querySelector('.skip-link').textContent = t('app.skip');
     renderNav();
     renderBanners();
@@ -1002,7 +1010,7 @@
       .addEventListener('click', () => App.setLang(App.i18n.lang === 'en' ? 'zh-CN' : 'en'));
     document
       .getElementById('btn-theme')
-      .addEventListener('click', () => App.setTheme(effectiveTheme() === 'dark' ? 'light' : 'dark'));
+      .addEventListener('click', () => App.setTheme(nextTheme(App.state.prefs.theme)));
     root.addEventListener('hashchange', () => {
       const m = /^#\/([a-z]+)$/.exec(location.hash || '');
       if (m && m[1] !== App.state.view) App.go(m[1]);
