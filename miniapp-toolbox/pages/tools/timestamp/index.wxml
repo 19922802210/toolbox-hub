@@ -1,0 +1,39 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="title">{{t.tsTitle}}</view>
+      <view class="hint">{{t.tsHint}}</view>
+      <input class="field" type="text" value="{{tsInput}}" placeholder="{{t.tsPlaceholder}}" placeholder-class="ph" bindinput="onTsInput" />
+      <view class="err" wx:if="{{tsError}}">{{tsError}}</view>
+      <view class="rows" wx:if="{{tsRows.length}}">
+        <view class="kv" wx:for="{{tsRows}}" wx:key="label">
+          <view class="kv-k">{{item.label}}</view>
+          <view class="kv-v">{{item.value}}</view>
+          <view class="kv-act press" wx:if="{{item.copyable}}" data-value="{{item.value}}" bindtap="onCopyRow">{{t.copy}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="title">{{t.dtTitle}}</view>
+      <view class="hint">{{t.dtHint}}</view>
+      <input class="field" type="text" value="{{dtInput}}" placeholder="{{t.dtPlaceholder}}" placeholder-class="ph" bindinput="onDtInput" />
+      <view class="err" wx:if="{{dtError}}">{{dtError}}</view>
+      <view class="rows" wx:if="{{dtRows.length}}">
+        <view class="kv" wx:for="{{dtRows}}" wx:key="label">
+          <view class="kv-k">{{item.label}}</view>
+          <view class="kv-v">{{item.value}}</view>
+          <view class="kv-act press" data-value="{{item.value}}" bindtap="onCopyRow">{{t.copy}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="acts">
+      <button class="btn" bindtap="onNowTs">{{t.now}}</button>
+      <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+    </view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

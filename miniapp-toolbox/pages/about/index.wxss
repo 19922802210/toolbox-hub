@@ -1,0 +1,60 @@
+/* 关于页 */
+.info {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1px solid var(--border);
+}
+.label {
+  width: 220rpx;
+  flex-shrink: 0;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+.value {
+  flex: 1;
+  min-width: 0;
+  font-size: 26rpx;
+}
+.copy {
+  padding: 8rpx;
+}
+.para {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+.para.warn {
+  color: var(--warn);
+}
+.lib {
+  margin-top: 16rpx;
+}
+.lib-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+/* 综合工具箱：品牌卡片 */
+.brand {
+  display: flex;
+  align-items: center;
+}
+.brand-ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104rpx;
+  height: 104rpx;
+  margin-right: 24rpx;
+  border-radius: 28rpx;
+  background: var(--primary-soft);
+  flex-shrink: 0;
+}
+.brand-main {
+  flex: 1;
+  min-width: 0;
+}
+.brand-name {
+  font-size: 36rpx;
+  font-weight: 700;
+}

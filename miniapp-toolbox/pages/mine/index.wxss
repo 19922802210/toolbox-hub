@@ -1,0 +1,68 @@
+/* 我的页 */
+.head {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0 32rpx;
+}
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112rpx;
+  height: 112rpx;
+  margin-right: 24rpx;
+  border-radius: 32rpx;
+  background: var(--primary-soft);
+}
+.head-title {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+.seg {
+  display: flex;
+  margin-top: 20rpx;
+  padding: 6rpx;
+  border-radius: 20rpx;
+  background: var(--bg-2);
+}
+.seg-item {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: var(--text-2);
+}
+.seg-item.on {
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+.list {
+  padding: 8rpx 28rpx;
+}
+.li {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1px solid var(--border);
+}
+.li:last-child {
+  border-bottom: none;
+}
+.li-ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  margin-right: 24rpx;
+  border-radius: 20rpx;
+  background: var(--primary-soft);
+  flex-shrink: 0;
+}
+.li-main {
+  flex: 1;
+  min-width: 0;
+}

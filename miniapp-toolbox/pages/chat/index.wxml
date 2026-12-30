@@ -1,0 +1,121 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner chat-inner">
+    <demo-banner theme="{{theme}}" />
+    <!-- 顶栏：会话抽屉、标题、模型、设置。下面依次为 加载中、读取失败、空会话欢迎页、消息列表 四种内容 -->
+    <view class="top">
+      <view class="top-btn press" bindtap="onOpenDrawer"><dl-icon name="menu" size="40" theme="{{theme}}" /></view>
+      <view class="top-title" bindtap="onOpenDrawer">{{title || t.newTitle}}</view>
+      <view class="model-chip press" bindtap="onOpenModel">
+        <text class="model-name">{{modelName}}</text>
+        <dl-icon name="chevron-down" size="28" color="text-2" theme="{{theme}}" />
+      </view>
+      <view class="top-btn press" bindtap="onOpenSettings"><dl-icon name="settings" size="40" theme="{{theme}}" /></view>
+    </view>
+
+    <view class="body-state" wx:if="{{state === 'loading'}}">
+      <dl-skeleton rows="4" theme="{{theme}}" />
+    </view>
+
+    <view class="body-state" wx:elif="{{state === 'error'}}">
+      <dl-error theme="{{theme}}" title="{{t.loadFailedTitle}}" code="{{errorInfo.code}}" desc="{{errorInfo.message}}" bindretry="onReload" />
+    </view>
+
+    <view class="body-state" wx:elif="{{state === 'empty'}}">
+      <dl-empty theme="{{theme}}" icon="sparkle" title="{{t.emptyTitle}}" desc="{{t.emptyDesc}}" />
+      <view class="chips">
+        <view class="chip press" wx:for="{{chips}}" wx:key="id" data-id="{{item.id}}" bindtap="onChip">{{item.label}}</view>
+      </view>
+    </view>
+
+    <scroll-view class="msgs" scroll-y scroll-top="{{scrollTop}}" wx:else>
+      <view class="msg {{item.role}}" wx:for="{{messages}}" wx:key="id">
+        <view class="bubble {{item.role}}" data-id="{{item.id}}" bindlongpress="onLongPress">
+          <text class="user-text" wx:if="{{item.role === 'user'}}" user-select>{{item.content}}</text>
+          <block wx:else>
+            <dl-markdown wx:if="{{item.content}}" content="{{item.content}}" streaming="{{item.streaming}}" theme="{{theme}}" bindcopycode="onCopyCode" bindtaplink="onTapLink" />
+            <view class="thinking" wx:elif="{{item.streaming}}">{{t.thinking}}</view>
+          </block>
+        </view>
+        <view class="note" wx:if="{{item.degraded}}">{{t.degraded}}</view>
+        <view class="note" wx:if="{{item.trimText}}">{{item.trimText}}</view>
+        <view class="note" wx:if="{{item.stopped}}">{{t.stopped}}{{item.content ? '' : t.stoppedEmpty}}</view>
+        <view class="err" wx:if="{{item.error}}">
+          <text class="err-text">{{item.errText}}</text>
+          <view class="retry press" wx:if="{{item.error && index === messages.length - 1 && !generating}}" data-id="{{item.id}}" bindtap="onRegen">{{t.retry}}</view>
+        </view>
+        <view class="acts" wx:if="{{item.role === 'assistant' && !item.streaming && !item.error}}">
+          <view class="act press" wx:if="{{item.content}}" data-id="{{item.id}}" bindtap="onCopy"><dl-icon name="copy" size="30" color="text-2" theme="{{theme}}" /><text>{{t.copy}}</text></view>
+          <view class="act press" wx:if="{{index === messages.length - 1 && !generating}}" data-id="{{item.id}}" bindtap="onRegen"><dl-icon name="refresh" size="30" color="text-2" theme="{{theme}}" /><text>{{t.regenerate}}</text></view>
+          <view class="act press" wx:if="{{item.content}}" data-id="{{item.id}}" bindtap="onFav"><dl-icon name="{{item.fav ? 'star-fill' : 'star'}}" size="30" color="{{item.fav ? 'primary' : 'text-2'}}" theme="{{theme}}" /><text>{{item.fav ? t.faved : t.fav}}</text></view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 输入栏 -->
+    <view class="input-bar">
+      <textarea class="input" style="height:{{inputH}}rpx" value="{{input}}" placeholder="{{t.placeholder}}" placeholder-class="ph" maxlength="4000" auto-height="{{false}}" show-confirm-bar="{{false}}" cursor-spacing="24" focus="{{focus}}" disable-default-padding bindinput="onInput" bindlinechange="onLineChange" bindblur="onInputBlur" />
+      <view class="send stop press" wx:if="{{generating}}" bindtap="onStop"><dl-icon name="stop" size="40" color="on-primary" theme="{{theme}}" /></view>
+      <view class="send press {{canSend && !locks.send ? '' : 'off'}}" wx:else bindtap="onSend"><dl-icon name="send" size="40" color="on-primary" theme="{{theme}}" /></view>
+    </view>
+  </view>
+
+  <!-- 会话抽屉 -->
+  <session-drawer visible="{{drawer}}" sessions="{{sessions}}" theme="{{theme}}" bindclose="onCloseDrawer" bindcreate="onDrawerCreate" bindselect="onDrawerSelect" bindrename="onDrawerRename" bindremove="onDrawerRemove" binditemmenu="onDrawerItemMenu" />
+
+  <!-- 模型选择器 -->
+  <view class="sheet-mask" wx:if="{{sheet === 'model'}}" bindtap="onCloseSheet" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">{{t.pickModel}}</view>
+      <view class="model-row {{item.selected ? 'picked' : ''}} {{item.disabled ? 'off' : ''}}" wx:for="{{models}}" wx:key="id" data-id="{{item.id}}" data-disabled="{{item.disabled}}" data-note="{{item.note}}" bindtap="onPickModel">
+        <view class="model-main">
+          <view class="model-line">
+            <text class="model-title">{{item.name}}</text>
+            <text class="tag" wx:if="{{item.tag}}">{{item.tag}}</text>
+            <text class="tag warn" wx:if="{{item.note}}">{{item.note}}</text>
+          </view>
+          <view class="hint">{{item.desc}}</view>
+        </view>
+        <dl-icon wx:if="{{item.selected}}" name="check" size="36" color="primary" theme="{{theme}}" />
+      </view>
+      <view class="hint pad">{{t.modelHint}}</view>
+    </view>
+  </view>
+
+  <!-- 对话设置：提示词、轮数、温度 -->
+  <view class="sheet-mask" wx:if="{{sheet === 'settings'}}" bindtap="onCloseSheet" catchtouchmove="noop">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">{{t.settingsTitle}}</view>
+      <scroll-view class="sheet-scroll" scroll-y>
+        <view class="group">{{t.systemPrompt}}</view>
+        <view class="prompt-list">
+          <view class="chip press {{item.selected ? 'active' : ''}}" wx:for="{{prompts}}" wx:key="id" data-id="{{item.id}}" bindtap="onPickPrompt">
+            <text>{{item.name}}</text>
+            <view class="chip-x" wx:if="{{item.custom}}" data-id="{{item.id}}" catchtap="onDeletePrompt"><dl-icon name="close" size="24" color="text-3" theme="{{theme}}" /></view>
+          </view>
+        </view>
+        <view class="hint prompt-preview">{{promptPreview}}</view>
+
+        <view class="group">{{t.customTitle}} ({{customPrompts.length}}/5)</view>
+        <block wx:if="{{!customFull}}">
+          <input class="field" value="{{newPromptName}}" placeholder="{{t.namePlaceholder}}" maxlength="10" bindinput="onPromptName" />
+          <textarea class="field area" value="{{newPromptText}}" placeholder="{{t.textPlaceholder}}" maxlength="2000" auto-height="{{false}}" show-confirm-bar="{{false}}" bindinput="onPromptText" />
+          <view class="hint">{{newPromptText.length}}/2000</view>
+          <button class="btn" disabled="{{locks.save}}" loading="{{locks.save}}" bindtap="onSavePrompt">{{t.saveUse}}</button>
+        </block>
+        <view class="hint" wx:else>{{t.customFull}}</view>
+
+        <view class="group">{{t.roundsPre}}{{rounds}}{{t.roundsPost}}</view>
+        <slider min="1" max="20" step="1" value="{{rounds}}" activeColor="#FF7A1A" block-size="20" bindchanging="onRoundsChanging" bindchange="onRoundsChange" />
+        <view class="hint">{{t.roundsHint}}</view>
+
+        <view class="group">{{t.tempLabel}}{{tempText}}</view>
+        <slider min="0" max="10" step="1" value="{{tempInt}}" activeColor="#FF7A1A" block-size="20" bindchanging="onTempChanging" bindchange="onTempChange" />
+        <view class="hint">{{t.tempHint}}</view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

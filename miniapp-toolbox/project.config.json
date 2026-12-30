@@ -1,0 +1,20 @@
+{
+  "appid": "touristappid",
+  "projectname": "miniapp-toolbox",
+  "compileType": "miniprogram",
+  "libVersion": "3.17.4",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": false
+  },
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "test" },
+      { "type": "folder", "value": "scripts" },
+      { "type": "folder", "value": ".kiro" }
+    ]
+  }
+}

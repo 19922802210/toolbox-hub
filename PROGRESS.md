@@ -7,8 +7,8 @@ Rules: updated after every step. **Verified** = actually run; **simulated** = ru
 
 | 编号 / # | 工作项 / Item | 文件夹 / Folder | 分支 / Branch | PR | 状态 / Status |
 |---|---|---|---|---|---|
-| 0 | 仓库开源底座 / Open-source foundation | 根目录 / root | `hub/00-foundation` | #1 | 评审中 / In review |
-| A1 | 小程序综合工具箱（成熟版）/ All-in-one Toolbox mini program | `miniapp-toolbox/` | `hub/a1-miniapp-toolbox` | — | 开发中 / In progress |
+| 0 | 仓库开源底座 / Open-source foundation | 根目录 / root | `hub/00-foundation` | #1 | 已合并 / Merged |
+| A1 | 小程序综合工具箱（成熟版）/ All-in-one Toolbox mini program | `miniapp-toolbox/` | `hub/a1-miniapp-toolbox` | 见下 / see log | 评审中 / In review |
 | A2 | 开源模板 / CloudBase AI Starter | `cloudbase-miniapp-ai-starter/` | `hub/a2-miniapp-ai-starter` | — | 开发中 / In progress |
 | A3 | 商场物业办公工具台 / Property Office Desk | `property-office-desk/` | `hub/a3-property-office-desk` | — | 开发中 / In progress |
 | B8 | 智能排班求解器 / Shift Scheduler | `shift-scheduler/` | `hub/b08-shift-scheduler` | — | 开发中 / In progress |
@@ -43,7 +43,9 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
 | D-09 | 小程序请求前估算输入 Token，超过 32k 裁剪上下文 / Trim context above an estimated 32k input tokens | 官方单次输入超过 50k 会触发风控 / The platform pauses usage above 50k |
 | D-10 | 大块开发交给子代理在仓库外的工作区并行完成，由本会话审查、集成、自测、提交 / Large pieces are built by sub-agents in isolated workspaces, then reviewed and committed here | 工作量大；集成前统一过 lint、脱敏扫描和测试 / Throughput, with one quality gate |
 | D-11 | 运行环境对并行子代理限流：每批最多 2~3 个，每个子代理随时写进度笔记，中断后由新的子代理接手 / Sub-agent runs are rate-limited: 2–3 per batch, progress notes allow resumption | 第一批 11 个并行全部被限流 / The first batch of 11 was throttled |
-| D-12 | 新增开发工具 `tools/miniapp-preview`：在 Node 里近似渲染小程序页面并用无头 Chromium 截图 / New dev tool that approximately renders mini program pages | 本环境没有微信开发者工具，界面问题需要可见的证据 / No DevTools here; UI work needs visual evidence |
+| D-12 | 自研的小程序预览器只用于内部审查，不提交；截图和界面检查统一用界面线已合并的 `tools/wx-preview` / My previewer stays internal; screenshots use the merged `tools/wx-preview` | 避免两个功能重复的工具 / Avoid duplicate tools |
+| D-13 | 模块接入设计系统由界面线负责（另开 `ui/<模块>` 分支）；本线只修功能性 bug 和明显的布局故障，色板与整体视觉不动 / The UI line integrates the design system; this line fixes functional bugs and broken layout only | 与界面线分工，不重复 / Division of work between lines |
+| D-14 | 12-31 收尾冻结：不再加新功能，只做收尾、双语、测试、脱敏终查、截图、PR；做不完的列为未完成项，不留半成品分支 / Feature freeze on 12-31 | 所有者要求 12-31 完成 / Owner's deadline |
 
 ## 工作日志 / Log
 
@@ -59,3 +61,8 @@ Branches are stacked in the order above and every PR targets `main`. **Merge in 
   Sub-agents finished the preview tool, the toolbox features and the phase-2 design and code.
 - 进行中：界面审查问题修复、办公工具台、B 组各模块（部分完成，等待限流解除后接手）。
   In progress: UI review fixes, the office desk and the B modules (partly done; resuming when throttling clears).
+
+- 12-30 下午：内核质量线（#3~#5）与界面线（#6）已合并；本线 #1 已合并。A1 改为基于最新 `main`，补回 #1 合并后才推送的双语文档提交。
+  Afternoon: the quality line (#3–#5) and UI line (#6) merged; #1 merged. A1 now starts from the latest `main` and re-applies the bilingual-docs commit pushed after #1 was merged.
+- A1 综合工具箱：子代理完成的新功能 + 本会话的回归修复（演示消息 id、按钮宽度、禁用态、首页宫格、check.js、ESLint 新规则），442 项单测、check.js 12 条、根目录 lint / 格式 / 模块规范 / 脱敏全部通过；README 截图用 `tools/wx-preview` 生成。
+  A1: sub-agent features plus regression fixes here; 442 tests and all repository checks pass; README screenshots from `tools/wx-preview`.

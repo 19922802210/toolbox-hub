@@ -1,0 +1,32 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <dl-skeleton wx:if="{{state === 'loading'}}" rows="5" theme="{{theme}}" />
+    <dl-error wx:elif="{{state === 'error'}}" theme="{{theme}}" title="{{t.errorTitle}}" code="{{errorInfo.code}}" desc="{{errorInfo.message}}" bindretry="onRetry" />
+
+    <block wx:else>
+      <view class="card">
+        <view class="title">{{t.exportTitle}}</view>
+        <view class="hint gap">{{t.exportHint}}</view>
+        <view class="cur" wx:for="{{current}}" wx:key="*this">{{item}}</view>
+        <button class="btn gap" disabled="{{locks.export}}" loading="{{locks.export}}" bindtap="onCopyJson">{{t.copyJson}}</button>
+        <button class="btn ghost gap" disabled="{{locks.export}}" bindtap="onShareFile">{{t.shareFile}}</button>
+        <view class="hint">{{t.shareHint}}</view>
+      </view>
+
+      <view class="card">
+        <view class="title">{{t.importTitle}}</view>
+        <view class="hint gap">{{t.importHint}}</view>
+        <textarea class="field box" value="{{importText}}" maxlength="-1" placeholder="{{t.placeholder}}" placeholder-class="ph" bindinput="onImportInput" />
+        <view class="row gap">
+          <button class="btn ghost half" disabled="{{locks.import}}" bindtap="onPickFile">{{t.pickFile}}</button>
+          <button class="btn ghost half" disabled="{{!canImport}}" bindtap="onClearInput">{{t.clearInput}}</button>
+        </view>
+        <button class="btn" disabled="{{!canImport || locks.import}}" loading="{{locks.import}}" bindtap="onImport">{{t.importBtn}}</button>
+        <view class="result {{result.ok ? 'good' : 'bad'}}" wx:if="{{result}}">{{result.text}}</view>
+      </view>
+    </block>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

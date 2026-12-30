@@ -1,0 +1,10 @@
+<view class="mask theme-{{theme}}" wx:if="{{visible}}" bindtap="onClose" catchtouchmove="noop">
+  <view class="panel" catchtap="noop">
+    <view class="title" wx:if="{{title}}">{{title}}</view>
+    <view class="item {{item.danger ? 'danger' : ''}} {{item.disabled ? 'disabled' : ''}}" wx:for="{{items}}" wx:key="key" data-index="{{index}}" hover-class="hover" bindtap="onSelect">
+      <dl-icon wx:if="{{item.icon}}" name="{{item.icon}}" color="{{item.danger ? 'danger' : 'text'}}" theme="{{theme}}" size="36" />
+      <text class="label">{{item.text}}</text>
+    </view>
+    <view class="item cancel" hover-class="hover" bindtap="onClose">{{t.cancel}}</view>
+  </view>
+</view>

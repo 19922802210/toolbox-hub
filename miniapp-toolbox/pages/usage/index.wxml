@@ -1,0 +1,36 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <dl-skeleton wx:if="{{state === 'loading'}}" rows="5" theme="{{theme}}" />
+    <dl-error wx:elif="{{state === 'error'}}" theme="{{theme}}" title="{{t.errorTitle}}" code="{{errorInfo.code}}" desc="{{errorInfo.message}}" bindretry="onRetry" />
+    <dl-empty wx:elif="{{state === 'empty'}}" theme="{{theme}}" icon="inbox" title="{{t.emptyTitle}}" desc="{{t.emptyDesc}}" actionText="{{t.goChat}}" bindaction="onGoChat" />
+
+    <block wx:else>
+      <view class="card">
+        <view class="title">{{t.overview}}</view>
+        <view class="stats">
+          <view class="stat"><view class="num">{{total.calls}}</view><view class="hint">{{t.calls}}</view></view>
+          <view class="stat"><view class="num">{{total.tokens}}</view><view class="hint">{{t.tokens}}</view></view>
+          <view class="stat"><view class="num">{{total.images}}</view><view class="hint">{{t.images}}</view></view>
+        </view>
+        <view class="hint">{{t.sincePre}}{{sinceText}}{{t.sincePost}}</view>
+      </view>
+
+      <view class="sec-title">{{t.byModel}}</view>
+      <view class="card" wx:for="{{rows}}" wx:key="model">
+        <view class="row between">
+          <text class="m-name">{{item.name}}</text>
+          <text class="hint">{{item.callsText}}</text>
+        </view>
+        <view class="detail">
+          <text>{{item.detailText}}</text>
+        </view>
+        <view class="hint">{{item.estimate}}</view>
+      </view>
+
+      <button class="btn danger" disabled="{{locks.clear}}" bindtap="onReset">{{t.resetBtn}}</button>
+    </block>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

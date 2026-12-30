@@ -1,0 +1,72 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="seg">
+        <view class="seg-item press {{method === 'ep' ? 'on' : ''}}" data-key="ep" aria-role="tab" aria-selected="{{method === 'ep'}}" bindtap="onPickMethod">{{t.ep}}</view>
+        <view class="seg-item press {{method === 'epr' ? 'on' : ''}}" data-key="epr" aria-role="tab" aria-selected="{{method === 'epr'}}" bindtap="onPickMethod">{{t.epr}}</view>
+      </view>
+      <view class="hint gap">{{method === 'ep' ? t.epHint : t.eprHint}}</view>
+
+      <view class="lab">{{t.amountLabel}}</view>
+      <view class="row">
+        <input class="field grow" type="digit" value="{{amount}}" maxlength="16" placeholder="{{unit === 'wan' ? t.amountPhWan : t.amountPhYuan}}" placeholder-class="ph" aria-label="{{t.amountLabel}}" bindinput="onAmount" />
+        <view class="chip press unit {{unit === item.key ? 'active' : ''}}" wx:for="{{units}}" wx:key="key" data-key="{{item.key}}" bindtap="onPickUnit">{{item.name}}</view>
+      </view>
+
+      <view class="lab">{{t.monthsLabel}}</view>
+      <input class="field" type="number" value="{{months}}" maxlength="3" placeholder="{{t.monthsPh}}" placeholder-class="ph" aria-label="{{t.monthsLabel}}" bindinput="onMonths" />
+      <view class="opts">
+        <view class="chip press {{months === item.months ? 'active' : ''}}" wx:for="{{terms}}" wx:key="months" data-months="{{item.months}}" bindtap="onPickTerm">{{item.name}}</view>
+      </view>
+
+      <view class="lab">{{t.rateLabel}}</view>
+      <input class="field" type="digit" value="{{rate}}" maxlength="8" placeholder="{{t.ratePh}}" placeholder-class="ph" aria-label="{{t.rateLabel}}" bindinput="onRate" />
+
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+      <view class="hint gap" wx:if="{{!summary.length && !error}}">{{t.autoHint}}</view>
+    </view>
+
+    <view class="card" wx:if="{{summary.length}}">
+      <view class="title">{{method === 'ep' ? t.ep : t.epr}}</view>
+      <view class="kv" wx:for="{{summary}}" wx:key="label">
+        <view class="kv-k">{{item.label}}</view>
+        <view class="kv-v {{item.strong ? 'strong' : ''}}">{{item.value}}</view>
+      </view>
+      <view class="note">{{compare}}</view>
+      <view class="acts">
+        <button class="btn" bindtap="onCopy">{{t.copyResult}}</button>
+        <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{summary.length}}">
+      <view class="title">{{t.scheduleTitle}}</view>
+      <view class="opts">
+        <view class="chip press {{count === item.n ? 'active' : ''}}" wx:for="{{counts}}" wx:key="n" data-n="{{item.n}}" bindtap="onPickCount">{{item.name}}</view>
+      </view>
+      <scroll-view class="table-wrap" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="table">
+          <view class="tr th">
+            <text class="td k">{{t.colK}}</text>
+            <text class="td">{{t.colPay}}</text>
+            <text class="td">{{t.colPrincipal}}</text>
+            <text class="td">{{t.colInterest}}</text>
+            <text class="td wide">{{t.colBalance}}</text>
+          </view>
+          <view class="tr" wx:for="{{schedule}}" wx:key="k">
+            <text class="td k">{{item.k}}</text>
+            <text class="td">{{item.payment}}</text>
+            <text class="td">{{item.principal}}</text>
+            <text class="td">{{item.interest}}</text>
+            <text class="td wide">{{item.balance}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="hint gap">{{scheduleNote}}</view>
+    </view>
+    <view class="hint foot">{{t.foot}}</view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

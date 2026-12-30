@@ -1,0 +1,25 @@
+@import '../../styles/theme.wxss';
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin: 0 0 16rpx;
+  padding: 16rpx 24rpx;
+  border-radius: 20rpx;
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 24rpx;
+  line-height: 1.4;
+}
+.text {
+  flex: 1;
+  color: var(--text-2);
+}
+.action {
+  color: var(--primary-2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hover {
+  opacity: 0.75;
+}

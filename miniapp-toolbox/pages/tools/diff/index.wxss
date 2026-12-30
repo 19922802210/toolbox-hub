@@ -1,0 +1,87 @@
+/* 文本对比 */
+@import '../tools.wxss';
+.area {
+  height: 220rpx;
+}
+.only {
+  margin: 0;
+}
+.stats {
+  display: flex;
+  margin: 16rpx 0 8rpx;
+}
+.stat {
+  flex: 1;
+  min-width: 0;
+}
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+.stat-num.add {
+  color: var(--success);
+}
+.stat-num.del {
+  color: var(--danger);
+}
+.gap {
+  margin-top: 12rpx;
+}
+.lines {
+  margin-top: 12rpx;
+  border-radius: 16rpx;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  font-size: 24rpx;
+}
+.line {
+  display: flex;
+  align-items: flex-start;
+  padding: 6rpx 12rpx;
+  line-height: 1.5;
+}
+.no {
+  flex: 0 0 64rpx;
+  color: var(--text-3);
+  text-align: right;
+  padding-right: 8rpx;
+}
+.mk {
+  flex: 0 0 28rpx;
+  text-align: center;
+  font-weight: 700;
+}
+.tx {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.line.add .mk {
+  color: var(--success);
+}
+.line.del .mk {
+  color: var(--danger);
+}
+.line.del .tx {
+  text-decoration: line-through;
+  color: var(--text-2);
+}
+.line.fold {
+  justify-content: center;
+  color: var(--text-3);
+  background: var(--bg-2);
+}
+/* 新增 / 删除行的底色按主题分别给出，与 --success / --danger 同色系 */
+.theme-light .line.add {
+  background: rgba(46, 163, 107, 0.12);
+}
+.theme-light .line.del {
+  background: rgba(229, 72, 77, 0.1);
+}
+.theme-dark .line.add {
+  background: rgba(76, 195, 138, 0.16);
+}
+.theme-dark .line.del {
+  background: rgba(255, 107, 112, 0.14);
+}

@@ -1,0 +1,76 @@
+/* 文案工坊编辑页 */
+.body-state {
+  padding-top: 48rpx;
+}
+.link {
+  padding: 8rpx 12rpx;
+  font-size: 26rpx;
+  color: var(--primary-2);
+}
+.head-desc {
+  margin: 8rpx 0 8rpx;
+}
+.fld {
+  margin-top: 24rpx;
+}
+.lab {
+  margin-bottom: 12rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.req {
+  color: var(--danger);
+}
+.ph {
+  color: var(--text-3);
+}
+.area {
+  height: 160rpx;
+  box-sizing: border-box;
+  line-height: 44rpx;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+}
+.btns {
+  margin-top: 32rpx;
+}
+.btn.stop {
+  background: var(--danger);
+  color: #fff;
+}
+.result {
+  min-height: 240rpx;
+  margin-top: 16rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+.pad {
+  margin-top: 12rpx;
+}
+.note {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: var(--warn);
+}
+.err {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: var(--danger);
+}
+.acts {
+  margin-top: 16rpx;
+}
+.act {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 28rpx 12rpx 0;
+  font-size: 26rpx;
+  color: var(--text-2);
+}
+.act text {
+  margin-left: 8rpx;
+}

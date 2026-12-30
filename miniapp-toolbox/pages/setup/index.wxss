@@ -1,0 +1,56 @@
+/* 配置说明页 */
+.mode {
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.mode.demo {
+  color: var(--warn);
+}
+.mode.real {
+  color: var(--success);
+}
+.para {
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+.step {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+  align-items: flex-start;
+}
+.no {
+  width: 44rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary-2);
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+.step-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+.copy {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 24rpx;
+  font-size: 26rpx;
+  color: var(--primary-2);
+}
+.clear {
+  text-align: center;
+  color: var(--danger);
+  font-size: 28rpx;
+  padding: 8rpx 0;
+}

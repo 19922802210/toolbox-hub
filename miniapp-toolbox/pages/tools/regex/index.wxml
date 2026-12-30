@@ -1,0 +1,59 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="lab">{{t.patternLabel}}</view>
+      <view class="row">
+        <text class="slash mono">/</text>
+        <input class="field mono grow" value="{{pattern}}" maxlength="500" placeholder="{{t.patternPh}}" placeholder-class="ph" aria-label="{{t.patternLabel}}" bindinput="onPattern" />
+        <text class="slash mono">/{{flags}}</text>
+      </view>
+      <view class="lab">{{t.flagsLabel}}</view>
+      <view class="opts">
+        <view class="chip press {{item.on ? 'active' : ''}}" wx:for="{{flagRows}}" wx:key="key" data-key="{{item.key}}" aria-role="checkbox" aria-checked="{{item.on}}" bindtap="onToggleFlag"><text class="mono flag">{{item.key}}</text>{{item.name}}</view>
+      </view>
+      <view class="lab">{{t.examples}}</view>
+      <view class="opts">
+        <view class="chip press" wx:for="{{examples}}" wx:key="key" data-key="{{item.key}}" bindtap="onExample">{{item.name}}</view>
+      </view>
+      <view class="lab">{{t.textLabel}}</view>
+      <textarea class="field area" value="{{text}}" maxlength="-1" show-confirm-bar="{{false}}" placeholder="{{t.textPh}}" placeholder-class="ph" aria-label="{{t.textLabel}}" bindinput="onText" />
+      <view class="hint">{{lengthText}}</view>
+      <view class="acts">
+        <button class="btn" disabled="{{locks.run}}" bindtap="onRun">{{t.run}}</button>
+        <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+      </view>
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+      <view class="hint gap">{{t.safety}}</view>
+    </view>
+
+    <view class="card" wx:if="{{done}}">
+      <view class="title">{{countText}}</view>
+      <view class="warnbox" wx:if="{{limitNote}}">{{limitNote}}</view>
+      <dl-empty wx:if="{{!matches.length}}" theme="{{theme}}" icon="search" title="{{t.noMatchTitle}}" desc="{{t.noMatchDesc}}" />
+      <block wx:else>
+        <view class="lab gap">{{t.previewLabel}}</view>
+        <view class="preview"><text wx:for="{{segments}}" wx:key="key" class="{{item.hit ? 'hit' : ''}}" user-select>{{item.text}}</text></view>
+        <view class="hint" wx:if="{{cutNote}}">{{cutNote}}</view>
+        <view class="lab gap">{{t.listLabel}}</view>
+        <view class="match" wx:for="{{matches}}" wx:key="no">
+          <view class="row between">
+            <text class="m-no">#{{item.no}}</text>
+            <text class="hint">{{item.range}}</text>
+          </view>
+          <text class="m-text mono" user-select>{{item.text}}</text>
+          <view class="grp" wx:for="{{item.groups}}" wx:for-item="g" wx:key="name">
+            <text class="g-name mono">{{g.name}}</text>
+            <text class="g-val mono" user-select>{{g.value}}</text>
+          </view>
+        </view>
+      </block>
+      <view class="acts">
+        <button class="btn" bindtap="onCopy">{{t.copyMatches}}</button>
+        <button class="btn ghost" bindtap="onCopyPattern">{{t.copyPattern}}</button>
+      </view>
+    </view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

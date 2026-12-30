@@ -1,0 +1,50 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="lab">{{t.aLabel}}</view>
+      <textarea class="field area mono" value="{{a}}" maxlength="-1" show-confirm-bar="{{false}}" placeholder="{{t.aPh}}" placeholder-class="ph" aria-label="{{t.aLabel}}" bindinput="onInputA" />
+      <view class="lab">{{t.bLabel}}</view>
+      <textarea class="field area mono" value="{{b}}" maxlength="-1" show-confirm-bar="{{false}}" placeholder="{{t.bPh}}" placeholder-class="ph" aria-label="{{t.bLabel}}" bindinput="onInputB" />
+      <view class="opts">
+        <view class="chip press {{opts[item.key] ? 'active' : ''}}" wx:for="{{switches}}" wx:key="key" data-key="{{item.key}}" aria-role="checkbox" aria-checked="{{opts[item.key]}}" bindtap="onToggle">{{item.name}}</view>
+      </view>
+      <view class="hint">{{t.hint}}</view>
+      <view class="acts">
+        <button class="btn" disabled="{{locks.run}}" bindtap="onRun">{{t.run}}</button>
+        <button class="btn ghost" bindtap="onSwap">{{t.swap}}</button>
+        <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+      </view>
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+    </view>
+
+    <view class="card" wx:if="{{done}}">
+      <view class="row between">
+        <text class="title">{{t.result}}</text>
+        <view class="chip press only {{onlyChanges ? 'active' : ''}}" aria-role="checkbox" aria-checked="{{onlyChanges}}" bindtap="onToggleOnly">{{t.onlyChanges}}</view>
+      </view>
+      <view class="stats">
+        <view class="stat"><view class="stat-num add">+{{stats.added}}</view><view class="hint">{{t.added}}</view></view>
+        <view class="stat"><view class="stat-num del">-{{stats.removed}}</view><view class="hint">{{t.removed}}</view></view>
+        <view class="stat"><view class="stat-num">{{stats.same}}</view><view class="hint">{{t.same}}</view></view>
+      </view>
+      <view class="note" wx:if="{{identical}}">{{t.identical}}</view>
+      <view class="warnbox" wx:if="{{approx}}">{{t.approx}}</view>
+      <view class="lines mono" wx:if="{{rows.length}}">
+        <view class="line {{item.type}}" wx:for="{{rows}}" wx:key="key">
+          <text class="no">{{item.a}}</text>
+          <text class="no">{{item.b}}</text>
+          <text class="mk">{{item.mark}}</text>
+          <text class="tx" user-select>{{item.text}}</text>
+        </view>
+      </view>
+      <view class="hint gap" wx:if="{{more}}">{{moreText}}</view>
+      <view class="acts">
+        <button class="btn" bindtap="onCopy">{{t.copyResult}}</button>
+        <button class="btn ghost" bindtap="onCopyStats">{{t.copyStats}}</button>
+      </view>
+    </view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

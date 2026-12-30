@@ -1,0 +1,28 @@
+/* 用量页 */
+.stats {
+  display: flex;
+  margin: 24rpx 0 16rpx;
+}
+.stat {
+  flex: 1;
+  min-width: 0;
+}
+.num {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+.sec-title {
+  margin: 16rpx 0 16rpx 8rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.m-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.detail {
+  margin: 8rpx 0;
+  font-size: 26rpx;
+  color: var(--text-2);
+}

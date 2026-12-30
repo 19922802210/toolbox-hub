@@ -1,0 +1,37 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="opts">
+        <view class="chip press {{catId === item.id ? 'active' : ''}}" wx:for="{{cats}}" wx:key="id" data-id="{{item.id}}" bindtap="onPickCat">{{item.name}}</view>
+      </view>
+
+      <view class="lab">{{t.from}}</view>
+      <view class="row">
+        <input class="field num" type="text" value="{{aText}}" placeholder="{{t.inputPlaceholder}}" placeholder-class="ph" bindinput="onInputA" />
+        <picker class="pick" mode="selector" range="{{units}}" range-key="name" value="{{fromIdx}}" bindchange="onPickFrom">
+          <view class="field pick-box">{{units[fromIdx].name}}</view>
+        </picker>
+      </view>
+
+      <view class="swap-row"><view class="chip press swap" bindtap="onSwap">{{t.swap}}</view></view>
+
+      <view class="lab">{{t.to}}</view>
+      <view class="row">
+        <input class="field num" type="text" value="{{bText}}" placeholder="{{t.outputPlaceholder}}" placeholder-class="ph" bindinput="onInputB" />
+        <picker class="pick" mode="selector" range="{{units}}" range-key="name" value="{{toIdx}}" bindchange="onPickTo">
+          <view class="field pick-box">{{units[toIdx].name}}</view>
+        </picker>
+      </view>
+
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+      <view class="hint">{{t.hint}}</view>
+      <view class="acts">
+        <button class="btn" bindtap="onCopy">{{t.copyResult}}</button>
+        <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+      </view>
+    </view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

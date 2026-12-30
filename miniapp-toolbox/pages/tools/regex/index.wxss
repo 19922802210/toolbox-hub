@@ -1,0 +1,71 @@
+/* 正则测试 */
+@import '../tools.wxss';
+.slash {
+  flex-shrink: 0;
+  padding: 0 8rpx;
+  font-size: 32rpx;
+  color: var(--text-3);
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.flag {
+  margin-right: 8rpx;
+  font-weight: 700;
+  color: var(--primary-2);
+}
+.area {
+  height: 240rpx;
+}
+.gap {
+  margin-top: 16rpx;
+}
+.preview {
+  padding: 20rpx 24rpx;
+  border-radius: 20rpx;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  font-size: 28rpx;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.hit {
+  border-radius: 6rpx;
+  background: var(--primary-soft);
+  color: var(--text);
+  box-shadow: inset 0 -4rpx 0 var(--primary);
+}
+.match {
+  padding: 16rpx 0;
+  border-bottom: 1px solid var(--border);
+}
+.match:last-of-type {
+  border-bottom: none;
+}
+.m-no {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--primary-2);
+}
+.m-text {
+  display: block;
+  margin-top: 6rpx;
+  white-space: pre-wrap;
+}
+.grp {
+  display: flex;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+}
+.g-name {
+  flex-shrink: 0;
+  min-width: 96rpx;
+  color: var(--text-2);
+}
+.g-val {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+}

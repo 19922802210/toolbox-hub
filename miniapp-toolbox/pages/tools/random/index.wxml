@@ -1,0 +1,76 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="seg">
+        <view class="seg-item press {{mode === item.key ? 'on' : ''}}" wx:for="{{modes}}" wx:key="key" data-key="{{item.key}}" aria-role="tab" aria-selected="{{mode === item.key}}" bindtap="onPickMode">{{item.name}}</view>
+      </view>
+
+      <block wx:if="{{mode === 'draw'}}">
+        <view class="lab">{{t.namesLabel}}</view>
+        <textarea class="field area" value="{{names}}" maxlength="-1" show-confirm-bar="{{false}}" placeholder="{{t.namesPh}}" placeholder-class="ph" aria-label="{{t.namesLabel}}" bindinput="onNames" />
+        <view class="hint" wx:if="{{namesInfo}}">{{namesInfo}}</view>
+        <view class="opts">
+          <view class="chip press {{dedupe ? 'active' : ''}}" aria-role="checkbox" aria-checked="{{dedupe}}" bindtap="onToggleDedupe">{{t.dedupe}}</view>
+        </view>
+        <view class="lab">{{t.drawCountLabel}}</view>
+        <input class="field" type="number" value="{{drawCount}}" maxlength="4" placeholder="{{t.drawCountPh}}" placeholder-class="ph" aria-label="{{t.drawCountLabel}}" bindinput="onDrawCount" />
+      </block>
+
+      <block wx:elif="{{mode === 'number'}}">
+        <view class="row two">
+          <view class="half">
+            <view class="lab">{{t.minLabel}}</view>
+            <input class="field" type="text" value="{{min}}" maxlength="12" placeholder="{{t.minPh}}" placeholder-class="ph" aria-label="{{t.minLabel}}" bindinput="onMin" />
+          </view>
+          <view class="half">
+            <view class="lab">{{t.maxLabel}}</view>
+            <input class="field" type="text" value="{{max}}" maxlength="12" placeholder="{{t.maxPh}}" placeholder-class="ph" aria-label="{{t.maxLabel}}" bindinput="onMax" />
+          </view>
+        </view>
+        <view class="lab">{{t.numCountLabel}}</view>
+        <input class="field" type="number" value="{{numCount}}" maxlength="3" placeholder="{{t.numCountPh}}" placeholder-class="ph" aria-label="{{t.numCountLabel}}" bindinput="onNumCount" />
+        <view class="opts">
+          <view class="chip press {{unique ? 'active' : ''}}" aria-role="checkbox" aria-checked="{{unique}}" bindtap="onToggleUnique">{{t.unique}}</view>
+          <view class="chip press {{sort ? 'active' : ''}}" aria-role="checkbox" aria-checked="{{sort}}" bindtap="onToggleSort">{{t.sort}}</view>
+        </view>
+      </block>
+
+      <block wx:else>
+        <view class="lab">{{t.diceLabel}}</view>
+        <view class="opts">
+          <view class="chip press {{dice === item ? 'active' : ''}}" wx:for="{{diceCounts}}" wx:key="*this" data-n="{{item}}" bindtap="onPickDice">{{item}}</view>
+        </view>
+        <view class="lab">{{t.sidesLabel}}</view>
+        <view class="opts">
+          <view class="chip press {{sides === item ? 'active' : ''}}" wx:for="{{sidesList}}" wx:key="*this" data-n="{{item}}" bindtap="onPickSides">D{{item}}</view>
+        </view>
+      </block>
+
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+      <view class="acts">
+        <button class="btn" disabled="{{locks.go}}" bindtap="onGo">{{mode === 'draw' ? t.goDraw : mode === 'number' ? t.goNumber : t.goDice}}</button>
+        <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{result.length}}">
+      <view class="title">{{t.resultTitle}}</view>
+      <view class="names" wx:if="{{resultKind === 'draw'}}">
+        <view class="name-row" wx:for="{{result}}" wx:key="index"><text class="name-no">{{index + 1}}</text><text class="name-text" user-select>{{item}}</text></view>
+      </view>
+      <view class="balls" wx:else>
+        <view class="ball {{resultKind === 'dice' ? 'die' : ''}}" wx:for="{{result}}" wx:key="index">{{item}}</view>
+      </view>
+      <view class="note" wx:if="{{totalText}}">{{totalText}}</view>
+      <view class="warnbox" wx:if="{{sourceNote}}">{{sourceNote}}</view>
+      <view class="acts">
+        <button class="btn" bindtap="onCopy">{{t.copyResult}}</button>
+        <button class="btn ghost" disabled="{{locks.go}}" bindtap="onGo">{{t.again}}</button>
+      </view>
+    </view>
+    <view class="hint foot">{{t.foot}}</view>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

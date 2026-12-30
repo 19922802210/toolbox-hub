@@ -33,3 +33,11 @@ English: the scan covers every file that would be committed (tracked files plus 
 
 仓库外的问题（不在文件内容里，需要所有者决定）：仓库首个提交由 GitHub 网页创建，提交作者信息是创建者账号的邮箱；账号用户名本身形似手机号。处理建议见 [repo-settings.md](repo-settings.md) 的「公开前检查清单」。
 Outside the file contents (owner's decision): the first commit, created on the GitHub website, carries the creator account's email in its author metadata, and the account name itself looks like a phone number. See the pre-publication checklist in [repo-settings.en.md](repo-settings.en.md).
+
+### 2026-12-30 · A1 综合工具箱 / All-in-one Toolbox（`hub/a1-miniapp-toolbox`）
+
+| 项 / Item | 结果 / Result |
+|---|---|
+| 规则扫描（`miniapp-toolbox/`）/ Rule scan | 0 命中 / 0 hits |
+| 私有词表 / Private word list | 0 命中 / 0 hits |
+| 说明 / Notes | 测试里的负面样例在运行时拼接；`config.example.js` 只有占位符；`project.config.json` 的 `appid` 为游客模式 `touristappid`。/ Negative samples in tests are built at runtime; only placeholders in `config.example.js`; tourist-mode appid. |

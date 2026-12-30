@@ -1,0 +1,41 @@
+<view class="page {{themeClass}}">
+  <view class="page-inner">
+    <view class="card">
+      <view class="lab">{{t.startLabel}}</view>
+      <view class="row">
+        <picker class="pick" mode="date" value="{{start}}" start="1000-01-01" end="9999-12-31" bindchange="onPickStart">
+          <view class="field pick-box {{start ? '' : 'empty'}}">{{start || t.pickDate}}</view>
+        </picker>
+        <view class="chip press tdy" bindtap="onStartToday">{{t.today}}</view>
+      </view>
+      <view class="lab">{{t.endLabel}}</view>
+      <view class="row">
+        <picker class="pick" mode="date" value="{{end}}" start="1000-01-01" end="9999-12-31" bindchange="onPickEnd">
+          <view class="field pick-box {{end ? '' : 'empty'}}">{{end || t.pickDate}}</view>
+        </picker>
+        <view class="chip press tdy" bindtap="onEndToday">{{t.today}}</view>
+      </view>
+      <view class="opts">
+        <view class="chip press {{includeEnd ? 'active' : ''}}" bindtap="onToggleEnd">{{t.includeEnd}}</view>
+      </view>
+      <view class="warnbox" wx:if="{{reversedNote}}">{{reversedNote}}</view>
+      <view class="err" wx:if="{{error}}">{{error}}</view>
+      <view class="hint" wx:if="{{!rows.length && !error}}">{{t.autoHint}}</view>
+    </view>
+
+    <view class="card" wx:if="{{rows.length}}">
+      <view class="kv" wx:for="{{rows}}" wx:key="label">
+        <view class="kv-k">{{item.label}}</view>
+        <view class="kv-v">{{item.value}}</view>
+      </view>
+      <view class="hint">{{t.hint}}</view>
+      <view class="acts">
+        <button class="btn" bindtap="onCopy">{{t.copyResult}}</button>
+      </view>
+    </view>
+    <button class="btn ghost" bindtap="onClear">{{t.clear}}</button>
+  </view>
+  <dl-toast id="dl-toast" />
+  <dl-menu id="dl-menu" />
+  <dl-loading id="dl-loading" mode="overlay" theme="{{theme}}" />
+</view>

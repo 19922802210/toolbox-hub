@@ -1,0 +1,8 @@
+/* 进制转换 */
+@import '../tools.wxss';
+.gap {
+  margin-top: 12rpx;
+}
+.foot {
+  padding: 0 8rpx;
+}
