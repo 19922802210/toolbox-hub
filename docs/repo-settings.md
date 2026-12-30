@@ -31,6 +31,8 @@ simulation-game, vanilla-javascript, chinese, open-source
 | Actions | 开，权限保持默认只读 | CI 只做 lint、格式、脱敏扫描、单测 |
 | 分支保护 `main` | 要求 PR、要求 CI 通过 | 防止误推 |
 | Automatically delete head branches | 开 | 合并后自动删分支 |
+| Pull Requests → Allow merge commits → Default commit message | 选「Pull request title」 | 默认的「Default message」会把标题写成 `Merge pull request #N from <账号名>/<分支>`，账号名就进了每一个合并提交。账号名形似手机号时，CI 的历史扫描会对此给出警告（不算失败，见 [QUALITY.md](QUALITY.md) 的 Q-15） |
+| 个人设置 → Emails → Keep my email addresses private | 开 | 在网页上点「Merge」时，合并提交的作者邮箱用的是账号邮箱；开启后改用 noreply 地址 |
 
 ## 社交预览图
 
@@ -40,7 +42,7 @@ Settings → Social preview 上传一张 1280×640 的 PNG：左侧放项目名�
 
 - [ ] 所有模块的 PR 已合并，`main` 上 CI 通过。
 - [ ] 在仓库根目录运行 `npm run sanitize -- --deny-file <你的私有词表>`，零命中。私有词表写你的真实环境 ID、小程序原始 ID、AppID、姓名、手机号、邮箱，一行一个，**放在仓库外面**。
-- [ ] 检查 **git 提交历史里的作者信息**：仓库第一个提交由 GitHub 网页创建，作者邮箱是创建者账号的邮箱。如果不希望公开，需要在 GitHub 设置里开启「Keep my email addresses private」，并决定是否重写历史或新建干净仓库后推送（重写历史是不可逆操作，请自己确认后再做）。
+- [ ] 检查 **git 提交历史里的作者信息**：仓库第一个提交和网页上点「Merge」生成的合并提交，作者邮箱都是账号邮箱；合并提交的标题里还有账号名（`npm run sanitize:history` 会列出这两类警告）。如果不希望公开，需要在 GitHub 设置里开启「Keep my email addresses private」，并决定是否重写历史或新建干净仓库后推送（重写历史是不可逆操作，请自己确认后再做）。
 - [ ] 账号用户名本身是否包含不想公开的信息（例如手机号）；如有，考虑转移到组织账号再公开。
 - [ ] 截图里没有真实数据。
 - [ ] README 里的 CI 徽章在公开后能正常显示。

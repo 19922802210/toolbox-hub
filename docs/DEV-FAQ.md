@@ -76,6 +76,19 @@ npm run sanitize:history -- --deny-file ../my-deny.txt   # 工作区 + 全部分
 **CI 警告「作者邮箱不是 noreply 地址」？**
 提交的作者邮箱会随仓库公开。到 GitHub 的 Settings → Emails 勾选 Keep my email addresses private，然后把本机的 `git config user.email` 设成页面上给出的 `<ID>+<用户名>@users.noreply.github.com`。已经推送的提交需要改写历史才能改掉，这一项只警告，不会让 CI 失败。
 
+**CI 的历史扫描失败了，本地却通过？**
+CI 扫描的是「这个 PR 合并进最新 `main` 之后」的历史（`refs/pull/<编号>/merge`），本地默认扫描的是你的分支。`main` 上有新提交（例如别的 PR 刚合并）时两者不同。本地复现 CI：
+
+```bash
+git fetch origin main
+git checkout --detach origin/main && git merge --no-edit <你的分支>
+npm run sanitize -- --history
+git checkout -   # 回到原来的分支
+```
+
+**历史扫描警告「GitHub 合并提交的标题里，账号名会命中……规则」？**
+在 GitHub 网页上点「Merge pull request」时，GitHub 把标题写成 `Merge pull request #N from <账号名>/<分支>`。账号名形似手机号时规则会命中，但它是合并之后才产生的，任何 PR 都改不掉，所以只警告、不让 CI 失败（QUALITY.md 的 Q-15）。标题里的分支名、PR 标题和正文仍然照常扫描。以后避免它：仓库设置里把合并提交的默认说明改成「Pull request title」（见 [repo-settings.md](repo-settings.md)）。
+
 **历史扫描报「浅克隆」？**
 浅克隆看不到完整历史，扫描结果不可信，所以默认报错。运行 `git fetch --unshallow` 后再扫；CI 里给 `actions/checkout` 加 `fetch-depth: 0`。确实只想扫已下载的部分时加 `--allow-shallow`。
 
