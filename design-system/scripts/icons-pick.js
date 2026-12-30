@@ -29,7 +29,7 @@ const PICK = {
   'chat-fill': 'chat-circle-dots-fill',
   briefcase: 'briefcase',
   'briefcase-fill': 'briefcase-fill',
-  // dinglaoban-toolbox 系列小程序的 tab 用 image / toolbox，选中态需要实心
+  // 早期综合工具箱系列小程序的 tab 用 image / toolbox，选中态需要实心
   'image-fill': 'image-fill',
   'toolbox-fill': 'toolbox-fill',
   // 方向与基础操作
@@ -237,7 +237,7 @@ const PICK = {
   'buildings-duo': 'buildings-duotone',
   'truck-duo': 'truck-duotone',
   'coins-duo': 'coins-duotone',
-  // 旧项目图标名别名（dinglaoban-toolbox 系列的 dl-icon 用这些名字），保证替换组件后页面不用改
+  // 旧项目图标名别名（早期综合工具箱系列的 dl-icon 用这些名字），保证替换组件后页面不用改
   sparkle: 'sparkle',
   'sparkle-fill': 'sparkle-fill',
   'image-plus': 'image',

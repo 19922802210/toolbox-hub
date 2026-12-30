@@ -36,7 +36,7 @@
     "pages/personalize/index"
   ],
   "window": {
-    "navigationBarTitleText": "All-in-one Toolbox",
+    "navigationBarTitleText": "All-in-One Toolbox",
     "navigationBarBackgroundColor": "#F6F4F1",
     "navigationBarTextStyle": "black",
     "backgroundColor": "#F6F4F1",

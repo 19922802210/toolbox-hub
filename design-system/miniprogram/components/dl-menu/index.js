@@ -2,7 +2,7 @@
 /**
  * 操作菜单（底部弹出）：页面放 <dl-menu id="dl-menu" />，
  *   const key = await this.selectComponent('#dl-menu').open({ title, items: [{ key, text, icon, danger, disabled, desc }] })
- * 选中返回 key，取消返回 null。接口与 dinglaoban-toolbox 的 dl-menu 一致（open / select / close 事件）。
+ * 选中返回 key，取消返回 null。接口与早期综合工具箱的 dl-menu 一致（open / select / close 事件）。
  */
 const ui = require('../../utils/dl-ui');
 

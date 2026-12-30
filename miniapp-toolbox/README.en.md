@@ -1,12 +1,12 @@
-# All-in-one Toolbox · 综合工具箱
+# All-in-One Toolbox · 综合工具箱
 
 English | [简体中文](README.md)
 
-All-in-one Toolbox is a **ready-to-use native WeChat mini program**: 19 offline tools, 26 copy templates, AI chat and image generation out of the box. Turn on the template packs for your line of work and pin the tools you use most to the home screen.
+All-in-One Toolbox is a **ready-to-use native WeChat mini program**: 19 offline tools, 26 copy templates, AI chat and image generation out of the box. Turn on the template packs for your line of work and pin the tools you use most to the home screen.
 
 It shares its base code (page framework, AI service, dated model list, storage, backup, demo mode, Chinese/English UI) with the open-source template [cloudbase-miniapp-ai-starter](../cloudbase-miniapp-ai-starter/) in the same repository. The differences:
 
-| | All-in-one Toolbox (this module) | CloudBase AI mini program template |
+| | All-in-One Toolbox (this module) | CloudBase AI mini program template |
 |---|---|---|
 | For | People who want to use it: install the trial version and get to work | Developers who want to build their own mini program on top of it |
 | Local tools | 19 (the template's 11 + RMB in words, loan calculator, countdown, text diff, number base, color converter, regex tester, random picker) | 11 |

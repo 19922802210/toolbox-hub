@@ -1,16 +1,16 @@
-# Requirements (All-in-one Toolbox)
+# Requirements (All-in-One Toolbox)
 
 [简体中文](requirements.md) | English
 
 ## Background
 
-All-in-one Toolbox is the end-user mini program ("install and use"). It shares its base with the open-source template `cloudbase-miniapp-ai-starter` (AI chat, image generation, copy studio, 11 local tools, demo mode, Chinese / English UI, dated model list, single-request input guard). This module adds the toolbox-only features; base fixes are kept in sync with the starter.
+All-in-One Toolbox is the end-user mini program ("install and use"). It shares its base with the open-source template `cloudbase-miniapp-ai-starter` (AI chat, image generation, copy studio, 11 local tools, demo mode, Chinese / English UI, dated model list, single-request input guard). This module adds the toolbox-only features; base fixes are kept in sync with the starter.
 
 ## Scope
 
 | # | Requirement | Acceptance |
 |---|---|---|
-| R1 | Branding: display name "综合工具箱 / All-in-one Toolbox" (app.json, language packs, About, Me); `projectname` `miniapp-toolbox`, `appid` `touristappid`; `package.json` name `miniapp-toolbox`, version 0.1.0, no dev dependencies or lint scripts; no split-out open-source files | "Branding" cases in `tb-pages.test.js` |
+| R1 | Branding: display name "综合工具箱 / All-in-One Toolbox" (app.json, language packs, About, Me); `projectname` `miniapp-toolbox`, `appid` `touristappid`; `package.json` name `miniapp-toolbox`, version 0.1.0, no dev dependencies or lint scripts; no split-out open-source files | "Branding" cases in `tb-pages.test.js` |
 | R2 | 8 local tools: rmb, loan, countdown, diff, radix, color, regex, random — each with page files, pure `logic.js`, zh / en copy, registration in `config/tools.js` and `app.json`, unit tests; one-tap copy of results; validated input with clear errors | `tb-<tool>.test.js`, `tb-tool-pages.test.js`, static checks of all tools in the base `c4-pages.test.js` |
 | R2.1 | RMB in words: down to fen, zero rules, "整", negatives, maximum; thousands separators | Official examples and edge cases |
 | R2.2 | Loan: equal installments and equal principal; periods, annual rate, first-N-period schedule, total interest | 0% rate, 1, 360 and 600 periods |

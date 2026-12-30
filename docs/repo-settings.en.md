@@ -36,7 +36,7 @@ simulation-game, vanilla-javascript, chinese, open-source
 
 ## Social preview
 
-Settings → Social preview: upload a 1280×640 PNG with the project name "dinglaoban-hub" and a one-line summary on the left, and a collage of 2–3 module screenshots on the right; light background, text at least 48px. Pick screenshots from the modules' `docs/screenshots/`.
+Settings → Social preview: upload a 1280×640 PNG with the project name "Toolbox Hub · 工具箱中枢" and a one-line summary on the left, and a collage of 2–3 module screenshots on the right; light background, text at least 48px. Pick screenshots from the modules' `docs/screenshots/`.
 
 ## Pre-publication checklist
 

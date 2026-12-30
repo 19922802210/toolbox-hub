@@ -8,9 +8,9 @@ Rules: updated after every step. **Verified** = actually run; **simulated** = ru
 | 编号 / # | 工作项 / Item | 文件夹 / Folder | 分支 / Branch | PR | 状态 / Status |
 |---|---|---|---|---|---|
 | 0 | 仓库开源底座 / Open-source foundation | 根目录 / root | `hub/00-foundation` | #1 | 已合并 / Merged |
-| A1 | 小程序综合工具箱（成熟版）/ All-in-one Toolbox mini program | `miniapp-toolbox/` | `hub/a1-miniapp-toolbox` | #7 | 评审中 / In review |
+| A1 | 小程序综合工具箱（成熟版）/ All-in-One Toolbox mini program | `miniapp-toolbox/` | `hub/a1-miniapp-toolbox` | #7 | 评审中 / In review |
 | A2 | 开源模板 / CloudBase AI Starter | `cloudbase-miniapp-ai-starter/` | `hub/a2-miniapp-ai-starter` | #10 | 评审中 / In review |
-| A3 | 商场物业办公工具台 / Property Office Desk | `property-office-desk/` | `hub/a3-property-office-desk` | #11 | 评审中 / In review |
+| A3 | 物业办公工具台 / Property Office Desk | `property-office-desk/` | `hub/a3-property-office-desk` | #11 | 评审中 / In review |
 | B8 | 智能排班求解器 / Shift Scheduler | `shift-scheduler/` | `hub/b08-shift-scheduler` | #13 | 评审中 / In review |
 | B10 | 品牌设计生成器 / Brand Studio | `brand-studio/` | `hub/b10-brand-studio` | — | 开发中 / In progress |
 | B11 | 多模型 AI 聊天工作台 / AI Chat Workbench | `ai-chat-workbench/` | `hub/b11-ai-chat-workbench` | #12 | 评审中 / In review |

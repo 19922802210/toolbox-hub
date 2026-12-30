@@ -244,7 +244,7 @@ test('所有 JS 语法正确', () => {
   }
 });
 
-test('与 dinglaoban-toolbox 组件接口兼容（属性、方法、事件名）', () => {
+test('与早期综合工具箱组件接口兼容（属性、方法、事件名）', () => {
   const expect = {
     'dl-empty': { props: ['icon', 'title', 'desc', 'actionText', 'theme'], events: ['action'] },
     'dl-error': { props: ['icon', 'title', 'code', 'desc', 'retryText', 'showRetry', 'theme'], events: ['retry'] },

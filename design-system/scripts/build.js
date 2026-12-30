@@ -302,7 +302,7 @@ function buildDoc(report) {
   md += '\n## 布局\n\n| 变量 | 值 |\n|---|---|\n';
   for (const [k, v] of Object.entries(tokens.layout)) md += `| \`--${k}\` | ${px(v)} |\n`;
   md += '| `--tabbar-space`（仅小程序） | tabBar 高 + 上下间距 + 底部安全区 |\n';
-  md += '\n## 旧变量别名（仅小程序）\n\n兼容 dinglaoban-toolbox 系列项目的变量名，旧页面不改代码也能用上新色板。\n\n';
+  md += '\n## 旧变量别名（仅小程序）\n\n兼容早期综合工具箱系列项目的变量名，旧页面不改代码也能用上新色板。\n\n';
   md += '| 旧变量 | 指向 |\n|---|---|\n';
   for (const [k, v] of Object.entries(tokens.legacyAlias)) md += `| \`${k}\` | \`${v}\` |\n`;
   md += '\n## 对比度报告\n\n按 WCAG 2.1 相对亮度公式计算，半透明色先叠到底色上。构建时不达标直接报错。\n\n';
@@ -347,7 +347,7 @@ function buildDocEn(report) {
   for (const [k, v] of Object.entries(tokens.layout)) md += `| \`--${k}\` | ${px(v)} |\n`;
   md += '| `--tabbar-space` (mini program only) | tab bar height + gaps above and below + bottom safe area |\n';
   md +=
-    '\n## Legacy variable aliases (mini program only)\n\nKeep the variable names of the dinglaoban-toolbox projects working, so old pages get the new palette without code changes.\n\n';
+    '\n## Legacy variable aliases (mini program only)\n\nKeep the variable names of the earlier All-in-One Toolbox projects working, so old pages get the new palette without code changes.\n\n';
   md += '| Legacy variable | Points to |\n|---|---|\n';
   for (const [k, v] of Object.entries(tokens.legacyAlias)) md += `| \`${k}\` | \`${v}\` |\n`;
   md +=

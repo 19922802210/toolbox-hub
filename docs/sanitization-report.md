@@ -34,7 +34,7 @@ English: the scan covers every file that would be committed (tracked files plus 
 仓库外的问题（不在文件内容里，需要所有者决定）：仓库首个提交由 GitHub 网页创建，提交作者信息是创建者账号的邮箱；账号用户名本身形似手机号。处理建议见 [repo-settings.md](repo-settings.md) 的「公开前检查清单」。
 Outside the file contents (owner's decision): the first commit, created on the GitHub website, carries the creator account's email in its author metadata, and the account name itself looks like a phone number. See the pre-publication checklist in [repo-settings.en.md](repo-settings.en.md).
 
-### 2026-12-30 · A1 综合工具箱 / All-in-one Toolbox（`hub/a1-miniapp-toolbox`）
+### 2026-12-30 · A1 综合工具箱 / All-in-One Toolbox（`hub/a1-miniapp-toolbox`）
 
 | 项 / Item | 结果 / Result |
 |---|---|

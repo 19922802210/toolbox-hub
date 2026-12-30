@@ -268,8 +268,8 @@ test('品牌：我的页、关于页显示「综合工具箱」，app.json 与 p
   assert.match(read('pages/about/index.wxml'), /\{\{t\.appName\}\}/);
   const i18n = require('../utils/i18n');
   assert.strictEqual(i18n.t('common.appName', null, 'zh'), '综合工具箱');
-  assert.strictEqual(i18n.t('common.appName', null, 'en'), 'All-in-one Toolbox');
-  assert.strictEqual(JSON.parse(read('app.json')).window.navigationBarTitleText, 'All-in-one Toolbox');
+  assert.strictEqual(i18n.t('common.appName', null, 'en'), 'All-in-One Toolbox');
+  assert.strictEqual(JSON.parse(read('app.json')).window.navigationBarTitleText, 'All-in-One Toolbox');
   const cfg = JSON.parse(read('project.config.json'));
   assert.deepStrictEqual([cfg.projectname, cfg.appid], ['miniapp-toolbox', 'touristappid']);
   const pkg = JSON.parse(read('package.json'));

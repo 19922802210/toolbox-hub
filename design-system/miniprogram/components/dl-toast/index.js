@@ -3,7 +3,7 @@
  * 轻提示：页面放 <dl-toast id="dl-toast" />，调用 this.selectComponent('#dl-toast').show({ text, type, duration })
  * 或用 utils/dl-ui.js 的 toast(page, text, type)。
  * type：info / success / error / warning（兼容旧写法 warn）/ loading（不自动消失，hide() 关闭）
- * 接口与 dinglaoban-toolbox 的 dl-toast 一致（show({ text, type, duration, theme }) / hide()）。
+ * 接口与早期综合工具箱的 dl-toast 一致（show({ text, type, duration, theme }) / hide()）。
  */
 const ICON = {
   success: 'check-circle-fill',

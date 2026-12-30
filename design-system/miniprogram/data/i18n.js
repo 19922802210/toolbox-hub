@@ -5,15 +5,15 @@
 const STRINGS = {
   zh: {
     common: {
-      boss: '丁老板',
-      bossInitial: '丁',
+      boss: '张三',
+      bossInitial: '张',
       company: '示例公司',
       current: '（当前）',
       gotIt: '知道了',
       cancelled: '已取消',
       demoTitle: '演示模式',
       demoContent: '这是设计系统的示例小程序：所有数据都是本地示例，不调用云开发，也不会保存到任何服务器。',
-      shareTitle: '丁老板设计系统 · 小程序示例',
+      shareTitle: '工具箱中枢设计系统 · 小程序示例',
       starred: '已收藏',
       unstarred: '已取消收藏',
       star: '收藏',
@@ -197,7 +197,7 @@ const STRINGS = {
       exampleText:
         '这一页展示「透明导航栏 + 头图」的详情页写法：往上滑，导航栏会变成毛玻璃底并显示标题；底部操作栏避开了 iPhone 的底部横条。',
       share: '分享给同事',
-      aboutName: '丁老板设计系统',
+      aboutName: '工具箱中枢设计系统',
       aboutDesc: '一份令牌，网页与小程序两套产物：暖橙主题、深浅双色、4px 间距栅格、统一的三态与动效。',
       aboutFeatures: [
         '设计令牌与对比度自动校验',
@@ -209,8 +209,8 @@ const STRINGS = {
   },
   en: {
     common: {
-      boss: 'Boss Ding',
-      bossInitial: 'D',
+      boss: 'Zhang San',
+      bossInitial: 'Z',
       company: 'Example Co.',
       current: ' (current)',
       gotIt: 'Got it',
@@ -218,7 +218,7 @@ const STRINGS = {
       demoTitle: 'Demo mode',
       demoContent:
         'This is the design system demo app. All data is local sample data: nothing calls CloudBase, and nothing is saved to a server.',
-      shareTitle: 'Dinglaoban Design · Mini program demo',
+      shareTitle: 'Toolbox Hub Design · Mini program demo',
       starred: 'Starred',
       unstarred: 'Removed from starred',
       star: 'Star',
@@ -402,7 +402,7 @@ const STRINGS = {
       exampleText:
         'This page shows the "transparent nav bar + hero" detail layout: scroll up and the nav bar turns frosted and shows the title; the bottom action bar stays clear of the iPhone home indicator.',
       share: 'Share with a colleague',
-      aboutName: 'Dinglaoban Design',
+      aboutName: 'Toolbox Hub Design',
       aboutDesc:
         'One set of tokens, two outputs for web and mini programs: warm orange, light and dark, a 4px spacing grid, shared states and motion.',
       aboutFeatures: [

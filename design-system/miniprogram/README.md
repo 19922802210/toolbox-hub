@@ -64,7 +64,7 @@ theme.json              原生导航栏、窗口、tabBar 的深浅色（构建�
 
    tab 页用 `dl-page--tab` 给浮动 tabBar 留位置，并在 `onShow` 里 `require('../../utils/dl-ui').selectTab(this, 下标)`。
 
-已有页面如果用的是 dinglaoban-toolbox 的变量名（`--bg`、`--card`、`--text`、`--primary` …），`dl-tokens.wxss` 里有别名，不改代码也能用上新色板。
+已有页面如果用的是早期综合工具箱的变量名（`--bg`、`--card`、`--text`、`--primary` …），`dl-tokens.wxss` 里有别名，不改代码也能用上新色板。
 
 ## 组件
 
@@ -89,7 +89,7 @@ theme.json              原生导航栏、窗口、tabBar 的深浅色（构建�
 | `dl-tabbar` | 浮动底部 tab（给 `custom-tab-bar` 用） | `list`、`selected` | `change`、`reselect` |
 | `dl-demo-banner` | 演示模式提示条 | `show`（默认读 `globalData.demo`）、`text`、`url`、`action-text` | `action` |
 
-`dl-empty`、`dl-error`、`dl-loading`、`dl-toast`、`dl-skeleton`、`dl-menu`、`dl-icon` 的属性、方法和事件名与 dinglaoban-toolbox 系列一致，可以直接替换。组件内置文案（确定 / 取消 / 重试 …）用 `require('utils/dl-ui').setLocale('en' | 'zh')` 切换语言。
+`dl-empty`、`dl-error`、`dl-loading`、`dl-toast`、`dl-skeleton`、`dl-menu`、`dl-icon` 的属性、方法和事件名与早期综合工具箱系列一致，可以直接替换。组件内置文案（确定 / 取消 / 重试 …）用 `require('utils/dl-ui').setLocale('en' | 'zh')` 切换语言。
 
 ## 趋势图
 
