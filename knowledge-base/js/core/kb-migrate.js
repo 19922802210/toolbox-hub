@@ -18,7 +18,7 @@
   const STORES = ['notes', 'folders', 'attachments', 'history', 'index', 'meta'];
   const PREFS_KEY = 'dlb-kb:prefs';
   const PREFS_VERSION = 1;
-  const BACKUP_APP = 'dinglaoban-knowledge-base';
+  const BACKUP_APP = 'knowledge-base';
   const BACKUP_KIND = 'backup';
   const BACKUP_VERSION = 1;
 

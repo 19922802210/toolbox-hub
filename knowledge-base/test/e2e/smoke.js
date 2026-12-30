@@ -343,7 +343,7 @@ async function main() {
     const backupPath = path.join(tmp, 'backup.json');
     await jsonDl.saveAs(backupPath);
     const backup = JSON.parse(fs.readFileSync(backupPath, 'utf8'));
-    assert(backup.app === 'dinglaoban-knowledge-base' && backup.version === 1 && backup.notes.length >= 22, '备份结构');
+    assert(backup.app === 'knowledge-base' && backup.version === 1 && backup.notes.length >= 22, '备份结构');
     assert(backup.attachments.length >= 1 && backup.attachments[0].data.length > 100, '附件 base64');
     await page.keyboard.press('Escape');
     pass(backup.notes.length + ' 篇');
@@ -564,7 +564,7 @@ async function main() {
         });
       }
       const big = {
-        app: 'dinglaoban-knowledge-base',
+        app: 'knowledge-base',
         kind: 'backup',
         version: 1,
         exportedAt: new Date().toISOString(),
