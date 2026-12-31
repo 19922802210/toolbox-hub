@@ -31,6 +31,8 @@ bash scripts/accept.sh --no-install          # 缺依赖时只提示怎么装，
 | 小程序（3 个） | 单元测试；`tools/wx-preview` 点一遍每个可点击元素，缺处理函数或报错算失败 |
 | 仓库 | 模块规范、脱敏扫描 |
 
+慢机器上的时序问题可以这样复现：`ACCEPT_CPU_THROTTLE=8 npm --prefix design-system run test:theme`（把页面 CPU 放慢 8 倍；响应式检查同理）。
+
 只想跑某一类：网页工具的端到端是各自目录下的 `npm run test:e2e`；主题检查是 `npm --prefix design-system run test:theme`。
 
 ## 3. 小程序：下载、导入、填 AppID、运行

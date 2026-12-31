@@ -10,6 +10,21 @@ const { resolveFile } = require('../scripts/serve.js');
 const { sendChat, fetchModels, testConnection } = require('../js/core/client.js');
 const S = require('../js/core/storage.js');
 
+// 本机回环地址永远不走代理：开了 NODE_USE_ENV_PROXY（或 --use-env-proxy）的机器上，Node 自带的 fetch 会按 HTTP(S)_PROXY
+// 转发请求，NO_PROXY 里没有 127.0.0.1 时连本机假服务器的请求也被送去代理，测试就失败了（和代码无关）。Node 每次请求都会
+// 重新读 NO_PROXY，所以在这里补上回环地址即可，只影响本测试进程。
+// Loopback never goes through a proxy. With NODE_USE_ENV_PROXY (or --use-env-proxy) Node's fetch follows HTTP(S)_PROXY,
+// and if NO_PROXY lacks 127.0.0.1 even requests to the local fake server are sent to the proxy and fail for reasons that
+// have nothing to do with the code. Node re-reads NO_PROXY per request, so adding loopback here is enough; it only
+// affects this test process.
+for (const k of ['NO_PROXY', 'no_proxy']) {
+  const have = (process.env[k] || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  process.env[k] = [...new Set(have.concat(['127.0.0.1', 'localhost', '::1']))].join(',');
+}
+
 function provider(base, over) {
   return S.normalizeProvider(
     Object.assign({ id: 'p1', name: 'fake', type: 'openai', baseUrl: base + '/v1', models: ['fake-chat'] }, over || {})
