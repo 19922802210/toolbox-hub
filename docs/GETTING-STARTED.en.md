@@ -36,7 +36,7 @@ To run one kind only: a web tool's end-to-end test is `npm run test:e2e` in its 
 ## 3. Import a mini program
 
 1. Open WeChat DevTools → Import project → choose `miniapp-toolbox/` (or `cloudbase-miniapp-ai-starter/`).
-2. Pick the "test account" AppID (`touristappid`) and it runs. **Demo mode is the default**: all data is local sample data and CloudBase is never called.
+2. Enter your own AppID at import, or pick "test account" if you have none yet. **Demo mode is the default**: all data is local sample data and CloudBase is never called.
 3. To connect your own CloudBase: copy `config.example.js` to `config.js` and fill in your environment ID. `config.js` is in `.gitignore` and is never committed.
 4. The modules have no npm dependencies, so "Build npm" is not needed.
 

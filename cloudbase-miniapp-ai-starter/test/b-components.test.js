@@ -174,7 +174,7 @@ test('app.json：darkmode、tabBar custom、5 个 tab、全部页面 4 文件齐
 
 test('project.config.json 为占位 appid，源码不含真实环境 ID', () => {
   const cfg = JSON.parse(read('project.config.json'));
-  assert.strictEqual(cfg.appid, 'touristappid');
+  assert.strictEqual(cfg.appid, ''); // 不写死游客号，导入时填自己的 AppID
   assert.strictEqual(cfg.projectname, 'cloudbase-miniapp-ai-starter');
   assert.strictEqual(cfg.libVersion, '3.17.4');
   assert.ok(!/ENV_ID\s*=/.test(read('app.js')), 'app.js 不应再硬编码环境 ID');

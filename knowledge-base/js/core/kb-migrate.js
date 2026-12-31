@@ -1,7 +1,7 @@
 /**
  * 存储结构的版本与迁移（纯逻辑，IndexedDB 对象由调用方传入，便于在 Node 里用假对象测试）。
  *
- * - IndexedDB：库名 dlb-knowledge-base，当前版本 DB_VERSION。onupgradeneeded 时按版本号逐级执行
+ * - IndexedDB：库名 knowledge-base（12-31 去掉旧前缀；模块尚未发布，没有旧数据要迁移），当前版本 DB_VERSION。onupgradeneeded 时按版本号逐级执行
  *   MIGRATIONS[v]；每一步都先判断仓库是否已存在，重复执行也安全。
  * - 记录级：normalizeNote 把任何来源（旧数据、备份、导入）的笔记补齐字段、修正类型，未知字段原样保留。
  * - 界面偏好（localStorage）：带 v 字段；读到损坏的 JSON 时不覆盖，交给调用方另存一份原值。
@@ -13,10 +13,10 @@
 })(typeof self !== 'undefined' ? self : this, function (U) {
   'use strict';
 
-  const DB_NAME = 'dlb-knowledge-base';
+  const DB_NAME = 'knowledge-base';
   const DB_VERSION = 1;
   const STORES = ['notes', 'folders', 'attachments', 'history', 'index', 'meta'];
-  const PREFS_KEY = 'dlb-kb:prefs';
+  const PREFS_KEY = 'kb:prefs';
   const PREFS_VERSION = 1;
   const BACKUP_APP = 'knowledge-base';
   const BACKUP_KIND = 'backup';

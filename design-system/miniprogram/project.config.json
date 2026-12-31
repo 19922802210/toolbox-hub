@@ -1,6 +1,6 @@
 {
-  "description": "工具箱中枢设计系统 · 小程序组件示例（导入时把 appid 换成自己的，或用测试号 touristappid） / Toolbox Hub Design mini program demo (replace the appid with your own, or use the touristappid test account)",
-  "appid": "touristappid",
+  "description": "工具箱中枢设计系统 · 小程序组件示例（导入时在开发者工具里填自己的 AppID，或选「测试号」） / Toolbox Hub Design mini program demo (replace the appid with your own, or use the touristappid test account)",
+  "appid": "",
   "projectname": "toolbox-hub-design-system",
   "compileType": "miniprogram",
   "libVersion": "3.7.0",

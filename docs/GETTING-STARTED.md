@@ -36,7 +36,7 @@ bash scripts/accept.sh --no-install          # 缺依赖时只提示怎么装，
 ## 3. 导入小程序
 
 1. 打开微信开发者工具 → 导入项目 → 选 `miniapp-toolbox/`（或 `cloudbase-miniapp-ai-starter/`）。
-2. AppID 选「测试号」（`touristappid`）就能跑，**默认是演示模式**：数据都是本机示例，不调用云开发。
+2. 导入时填自己的 AppID，还没有就选「测试号」，**默认是演示模式**：数据都是本机示例，不调用云开发。
 3. 想接自己的云开发：复制 `config.example.js` 为 `config.js`，填自己的环境 ID。`config.js` 已在 `.gitignore` 里，不会被提交。
 4. 模块不依赖 npm 包，不需要「构建 npm」。
 

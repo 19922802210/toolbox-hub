@@ -190,6 +190,25 @@ function plan() {
   rows.forEach((r) => console.log(`  ${r[0].padEnd(34)} ${r[1]}`));
 }
 
+// 端到端测试会重拍各模块 docs/screenshots 里的截图；验收只检查、不改仓库，所以开始前干净的截图在结束后还原
+// e2e runs re-shoot committed screenshots; acceptance must not change the repository, so restore the ones that were clean
+function cleanScreenshots() {
+  const r = spawnSync('git', ['status', '--porcelain', '--', '*/docs/screenshots/*.png'], {
+    cwd: ROOT,
+    encoding: 'utf8'
+  });
+  return r.status === 0 && !r.stdout.trim();
+}
+function restoreScreenshots() {
+  const r = spawnSync('git', ['diff', '--name-only', '--', '*/docs/screenshots/*.png'], {
+    cwd: ROOT,
+    encoding: 'utf8'
+  });
+  const files = r.status === 0 ? r.stdout.split('\n').filter(Boolean) : [];
+  if (files.length) spawnSync('git', ['checkout', '--', ...files], { cwd: ROOT });
+  return files.length;
+}
+
 function main() {
   if (dryRun) {
     console.log('将要执行 / would run:');
@@ -200,6 +219,7 @@ function main() {
     `一键验收 / acceptance — Node ${process.version}, ${os.platform()} ${os.arch()}${quick ? ', quick' : ''}\n`
   );
   const env = preflight();
+  const wasClean = cleanScreenshots();
   const envFull = Object.assign({}, process.env, env);
 
   // 仓库级：规范、脱敏 / repo-level rules and sanitize scan
@@ -249,6 +269,21 @@ function main() {
     );
   }
 
+  if (WEB.some((m) => want(m.dir)) && !quick) {
+    // 新人第一次打开：首屏每个可点元素都有效果、平板和手机无横向溢出（只读，不改仓库）/ first-screen clicks and overflow
+    const sel = WEB.filter((m) => want(m.dir))
+      .map((m) => m.dir)
+      .join(',');
+    step(
+      '网页工具 web tools',
+      '首屏点击与适配 first-screen clicks & layout',
+      'node',
+      ['tools/accept/ux-audit.js', '--only=' + sel],
+      { env: envFull },
+      (o) => String(o.split('\n').filter((l) => /^· .*✓/.test(l)).length) + ' 个工具通过 / tools passed'
+    );
+  }
+
   for (const m of MINI.filter((m) => want(m.dir) || (m.unit && want(m.unit)))) {
     const p = m.dir;
     unitTests(p, m.unit || m.dir);
@@ -271,6 +306,10 @@ function main() {
     }
   }
 
+  if (wasClean) {
+    const n = restoreScreenshots();
+    if (n) console.log(`已还原端到端测试重拍的 ${n} 张截图 / restored ${n} screenshots re-shot by the e2e tests`);
+  }
   report();
 }
 

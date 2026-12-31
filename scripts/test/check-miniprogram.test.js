@@ -10,7 +10,7 @@ const { checkProject, main } = require('../check-miniprogram.js');
 function makeProject(overrides = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mp-check-'));
   const files = {
-    'project.config.json': JSON.stringify({ appid: 'touristappid', compileType: 'miniprogram' }),
+    'project.config.json': JSON.stringify({ appid: '', compileType: 'miniprogram' }),
     'app.json': JSON.stringify({
       pages: ['pages/index/index'],
       tabBar: {
@@ -47,9 +47,14 @@ test('小程序检查：合格的最小项目没有问题 / a valid minimal proj
 
 test('小程序检查：appid、compileType、miniprogramRoot / appid, compileType, miniprogramRoot', () => {
   const cfg = (o) => ({
-    'project.config.json': JSON.stringify({ appid: 'touristappid', compileType: 'miniprogram', ...o })
+    'project.config.json': JSON.stringify({ appid: '', compileType: 'miniprogram', ...o })
   });
   assert.deepEqual(rules(makeProject(cfg({ appid: 'wx123' }))), ['appid']);
+  assert.deepEqual(
+    rules(makeProject(cfg({ appid: 'touristappid' }))),
+    ['appid'],
+    '不写死游客号 / no hard-coded tourist id'
+  );
   assert.deepEqual(rules(makeProject(cfg({ appid: ['wx', '0123456789', 'abcdef'].join('') }))), []);
   assert.deepEqual(rules(makeProject(cfg({ compileType: 'plugin' }))), ['compile-type']);
   assert.deepEqual(rules(makeProject(cfg({ miniprogramRoot: 'nope/' }))), ['miniprogram-root']);
@@ -90,7 +95,7 @@ test('小程序检查：编译警告和包大小 / compile warnings and package 
   const big = makeProject({ 'assets/big.png': 'x'.repeat(2 * 1024 * 1024 + 1) });
   assert.deepEqual(rules(big), ['package-size']);
   const cfg = {
-    appid: 'touristappid',
+    appid: '',
     compileType: 'miniprogram',
     packOptions: {
       ignore: [

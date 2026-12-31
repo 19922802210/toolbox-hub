@@ -54,24 +54,24 @@ cd <repo>/cloudbase-miniapp-ai-starter   # if this template lives in its own rep
 
 Running the mini program needs no `npm install`; you only need it for ESLint during development.
 
-### Step 2: Try the demo in tourist mode (no AppID needed)
+### Step 2: Try the demo first (no AppID needed)
 
 1. Install and sign in to [WeChat DevTools](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html).
-2. Import this folder (it contains `app.json`). `appid` in `project.config.json` defaults to the tourist-mode value `touristappid`; keep it in the import dialog.
+2. Import this folder (it contains `app.json`). The committed `project.config.json` has no AppID (no hard-coded tourist id): enter your own AppID in the import dialog, or click "Test account" if you do not have one yet.
 3. Under Details → Local Settings → Debug base library, pick **3.17.4 or later**.
 4. Compile. A "Demo mode" banner appears at the top: chat returns built-in replies with a typewriter effect, image generation returns local sample images, and the copy workshop and tools all work. Nothing reaches the cloud and no quota is used.
 
 ### Step 3: Connect your own CloudBase environment
 
-Tourist mode cannot use CloudBase. Real AI calls need your own mini program and environment:
+A test account cannot use CloudBase. Real AI calls need your own mini program and environment:
 
 1. Copy `config.example.js` to `config.js` (git-ignored, never committed).
 2. `appid`: WeChat MP console → Development → Development Settings → AppID.
 3. `envId`: CloudBase console → Environment overview → Environment ID. The environment must be active and have AI quota (see the next section).
-4. Change `appid` in `project.config.json` from `touristappid` to your AppID (or edit it under Details → Basic info in DevTools).
+4. Or do steps 1–3 with one command from the repository root: `node scripts/setup-miniprogram.js <this folder> --appid YOUR_APPID --env YOUR_ENV_ID`. It writes the AppID into `project.private.config.json` and generates `config.js` from `config.example.js`; both are git-ignored.
 5. Recompile. When the banner is gone and Me → About shows your environment ID, you are in real mode.
 
-If compilation reports an invalid AppID, check step 4. If chat reports that the environment is not initialized or not authorized, the `envId` is wrong or belongs to a different mini program.
+If compilation reports an invalid AppID, check the AppID entered at import and `appid` in `config.js`. If chat reports that the environment is not initialized or not authorized, the `envId` is wrong or belongs to a different mini program.
 
 ### Step 4: Upload a trial version
 
@@ -105,7 +105,7 @@ Other sources, such as your own server or third-party clients calling with an AP
 |---|---|---|
 | `config.js` (copied from `config.example.js`) | `appid` | Mini program AppID. Optional, shown on the About page |
 | `config.js` | `envId` | CloudBase environment ID. Empty or placeholder (`your-xxx`, `<xxx>`) means demo mode |
-| `project.config.json` | `appid` | Read by DevTools. Defaults to `touristappid` (tourist mode, demo only); change it to your AppID for real calls |
+| `project.private.config.json` | `appid` | Read first by DevTools (git-ignored). The committed `project.config.json` has no AppID; enter it at import or write it with `node scripts/setup-miniprogram.js` |
 | `project.config.json` | `libVersion` | Debug base library, 3.17.4 |
 | `app.json` | `darkmode` | Set to true so "follow system" theme works |
 | Me → Language | UI language | Follow system / 中文 / English |
@@ -169,7 +169,7 @@ Copy `config.example.js` to `config.js`, fill in a real `envId`, and recompile. 
 Me → Language / 语言, choose English. It applies immediately. One-off results already on screen (for example a tool's result line or a generated reply) are not re-translated; the next action uses the new language.
 
 **10. "Tourist mode cannot use CloudBase".**
-`touristappid` does not support CloudBase. Use your own AppID.
+A test account cannot use CloudBase. Use your own AppID (`node scripts/setup-miniprogram.js <folder> --appid … --env …`).
 
 **11. Why is a model greyed out?**
 Models carry official phase dates. Models outside the gifted-quota window (not started yet, ended, or retired) are greyed out with the reason, such as "Available from 2027-1-1" or "No longer covered by the free quota", so your plan is never charged without you knowing. If your selected model becomes unusable, requests switch to a usable model of the same family or `hy4-flash` and you are told once.
