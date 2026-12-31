@@ -86,9 +86,11 @@ test('resolveRelative / commonRoot / isHiddenPath', () => {
 });
 
 test('导出：按文件夹结构、文件名清理与去重、附件相对路径、链接保持 [[ ]]、空文件夹', () => {
+  // 用本地时间构造时间戳，期望值才不随本机时区变化（front matter 按本地时间写，不带时区）
+  const T = new Date(2026, 0, 15, 9, 30).getTime();
   const plan = IO.planExport({
     notes: [
-      { id: '1', title: '根笔记', folder: '', body: '![图](attachment:att_1) [[入职指南]]', created: 0, updated: 0 },
+      { id: '1', title: '根笔记', folder: '', body: '![图](attachment:att_1) [[入职指南]]', created: T, updated: T },
       {
         id: '2',
         title: '入职指南',
@@ -108,7 +110,10 @@ test('导出：按文件夹结构、文件名清理与去重、附件相对路�
   });
   const byId = Object.fromEntries(plan.files.map((f) => [f.noteId, f]));
   assert.equal(byId['1'].path, '根笔记.md');
-  assert.match(byId['1'].text, /^---\ncreated: 1970-01-01T\d\d:00:00\nupdated: /);
+  assert.ok(
+    byId['1'].text.startsWith('---\ncreated: 2026-01-15T09:30:00\nupdated: 2026-01-15T09:30:00\n---\n'),
+    byId['1'].text
+  );
   assert.ok(byId['1'].text.endsWith('![图](attachments/粘贴的图片.png) [[入职指南]]'));
   assert.equal(byId['2'].path, '入职/第一周/入职指南.md');
   assert.equal(byId['2'].text, '---\ntitle: 保留\n---\n![图](../../attachments/粘贴的图片.png) `attachment:att_1`');

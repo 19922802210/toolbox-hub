@@ -63,3 +63,5 @@
 - (EN) Review round 4 fixes (reports in `docs/reviews/`): 25 in the UI line's previewer and design system (#8, #9); 17 in the All-in-One Toolbox and the CloudBase AI Starter, including new chat messages lost after clearing history, gallery corruption from prototype keys in backups and big numbers changed by the JSON tool (#18, #19); 8 in the shift scheduler, including solvable projects reported as infeasible when propagation had already assigned a locked cell (#32).
 - 终审（`docs/reviews/final-audit.md`）：AI 聊天工作台的性能测试改为比较增长倍数，开覆盖率时不再误报；二期云函数共享校验的 UTF-8 字节数在落单代理项上与真实编码一致；更正文档里过时的测试数。
 - (EN) Final audit (`docs/reviews/final-audit.en.md`): the AI Chat Workbench performance test compares growth instead of absolute time, so it no longer fails under coverage; the cloud functions' shared UTF-8 byte counter matches real encoding for lone surrogates; outdated test counts in docs are corrected.
+- 知识库导出测试不再依赖本机时区（原来在洛杉矶等 UTC 以西的时区失败）；CI 增加一遍洛杉矶时区的子项目单测。
+- (EN) The knowledge base export test no longer depends on the machine's time zone (it failed west of UTC, e.g. Los Angeles); CI runs the subproject tests once more in America/Los_Angeles.
