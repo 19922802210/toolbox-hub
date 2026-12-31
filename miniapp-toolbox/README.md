@@ -96,8 +96,8 @@
 ### 第 1 步：下载
 
 ```bash
-git clone https://github.com/<owner>/dinglaoban-hub.git
-cd dinglaoban-hub/miniapp-toolbox
+git clone https://github.com/<owner>/toolbox-hub.git
+cd toolbox-hub/miniapp-toolbox
 ```
 
 或在 GitHub 页面点 **Code → Download ZIP**，解压后找到 `miniapp-toolbox` 文件夹。

@@ -91,8 +91,8 @@ You need [WeChat DevTools](https://developers.weixin.qq.com/miniprogram/dev/devt
 ### Step 1: download
 
 ```bash
-git clone https://github.com/<owner>/dinglaoban-hub.git
-cd dinglaoban-hub/miniapp-toolbox
+git clone https://github.com/<owner>/toolbox-hub.git
+cd toolbox-hub/miniapp-toolbox
 ```
 
 Or use **Code → Download ZIP** on GitHub and unzip it.

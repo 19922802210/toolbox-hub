@@ -96,7 +96,7 @@
 
 | 项 | 现在 | 建议 |
 |---|---|---|
-| 仓库 slug | `dinglaoban-hub` | `toolbox-hub`。GitHub 会把旧地址重定向到新地址；改名时同一个提交里把各 README 的克隆命令和根 `package.json` 的 `name` 一起改，防回退测试里放过的 slug 也一起改 |
+| 仓库地址 | 旧地址带人名 | 已改成 `toolbox-hub`（D-33）。GitHub 会把旧地址重定向到新地址，但本地的 `git remote` 要手动换：`git remote set-url origin <新地址>` |
 | GitHub 仓库简介 | 旧总称 | 「工具箱中枢 / Toolbox Hub：微信小程序 AI 模板与离线办公网页工具」 |
 | 版权署名 | `Xiaoding Studio` | 这是版权人，不是项目展示名，没有改；要换请告诉我新署名 |
 | 代码前缀 | 组件 `dl-`、小程序存储键 `dl:`、知识库的本地数据库名 `dlb-knowledge-base` 与偏好键 `dlb-kb:prefs` | 保留：只是代码里的标识，改名会让已有的本地数据读不到，需要另做迁移 |
