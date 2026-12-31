@@ -56,5 +56,8 @@ jobs:
       # docs/CONVENTIONS.md 里能机器判定的规则：README、package.json、单测、不加载 CDN、CSP 等
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run check:modules
+      # 小程序导入前检查：project.config.json、app.json、页面文件、组件、js 语法、WXML / WXSS 编译、主包大小（不需要开发者工具）
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run check:miniprogram
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
