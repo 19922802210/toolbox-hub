@@ -9,6 +9,7 @@
     "test": "node --test \"test/*.test.js\"",
     "test:e2e": "node scripts/e2e.js",
     "shots": "node scripts/shots.js",
-    "test:theme": "node scripts/theme-e2e.js"
+    "test:theme": "node scripts/theme-e2e.js",
+    "test:responsive": "node scripts/responsive-e2e.js"
   }
 }

@@ -179,7 +179,7 @@ function plan() {
   if (!only) rows.push(['仓库 repo', '模块规范、脱敏扫描 module rules, sanitize scan']);
   for (const m of WEB.filter((m) => want(m.dir))) rows.push([m.dir, quick ? '单元测试' : '单元测试 → 浏览器端到端']);
   if (!quick && WEB.some((m) => want(m.dir)))
-    rows.push(['网页工具 web tools', '主题三档 × 手机 390×844 / 电脑 1280×800']);
+    rows.push(['网页工具 web tools', '主题三档、响应式与触摸目标 × 手机 390×844 / 电脑 1280×800']);
   for (const m of MINI.filter((m) => want(m.dir) || (m.unit && want(m.unit))))
     rows.push([m.dir, quick ? '单元测试' : '单元测试 → 无假按钮巡检']);
   rows.forEach((r) => console.log(`  ${r[0].padEnd(34)} ${r[1]}`));
@@ -240,6 +240,20 @@ function main() {
       r.status === 0,
       r.status === 0 ? `${lines.length}/${lines.length}` : bad.join('; ').slice(0, 300),
       (Date.now() - s) / 1000
+    );
+    const s2 = Date.now();
+    const r2 = run('node', ['design-system/scripts/responsive-e2e.js', '--only', sel], { env: envFull });
+    const lines2 = (r2.stdout || '').split('\n').filter((l) => /^[✓✗] /.test(l));
+    const detail2 = (r2.stdout || '')
+      .split('\n')
+      .filter((l) => /^✗|^\s+\S/.test(l))
+      .join('; ');
+    record(
+      '网页工具 web tools',
+      '手机/电脑响应式 + 触摸目标 responsive & touch',
+      r2.status === 0,
+      r2.status === 0 ? `${lines2.length}/${lines2.length}` : detail2.slice(0, 300),
+      (Date.now() - s2) / 1000
     );
   }
 

@@ -2025,3 +2025,39 @@ details > summary:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- 触摸目标 / Touch targets（D-34）----------
+ * 手机等触摸设备上，按钮、标签、下拉框和列表里的链接至少 36px 高，图标按钮至少 36×36，避免点不中。
+ * On touch devices, buttons, tabs, selects and list links are at least 36px tall and icon buttons at least 36×36. */
+@media (pointer: coarse) {
+  /* !important：各模块原来的按钮规则选择器更具体、高度更小，这里要压过它们 / overrides the modules' own, more specific, smaller sizes */
+  button,
+  select,
+  [role='tab'],
+  .btn,
+  .chip,
+  .seg-btn,
+  .seg button,
+  .tabs button,
+  .tab-strip button,
+  .layer-main,
+  .crumb {
+    min-height: 36px !important;
+  }
+  .icon-btn,
+  .seg-btn,
+  .chip {
+    min-width: 36px !important;
+  }
+  .icon-btn {
+    min-height: 36px !important;
+  }
+  td a,
+  li a,
+  .alert-line a,
+  a.card-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+}
