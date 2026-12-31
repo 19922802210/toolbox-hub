@@ -235,27 +235,57 @@ test('恶意或异常输出不会让渲染退化成平方级（几万个不配�
     tildes: ['~~a ', 15000],
     doubleStars: ['**a ', 15000]
   };
-  // 两次里取较快的一次，减少垃圾回收等抖动
-  const timed = (text) => {
-    let ms = Infinity;
-    let html = '';
-    for (let i = 0; i < 2; i += 1) {
-      const t0 = process.hrtime.bigint();
-      html = render(text);
-      ms = Math.min(ms, Number(process.hrtime.bigint() - t0) / 1e6);
-    }
-    return { ms, html };
+  // 计的是本进程用掉的 CPU 时间（user + system），不是墙上时间：机器忙的时候（别的进程、并行跑的测试文件）
+  // 本进程会被挂起，墙上时间被拉长，但 CPU 时间不会。两种长度交替测 3 轮、各取最快一次，让它们经历同样的机器状态。
+  // 曾经的误报：12 个忙进程占满 8 核时，墙上时间版 6 次里失败 2 次（underscores 43ms → 179ms），算法本身是线性的。
+  // We count this process's CPU time (user + system), not wall-clock time: on a busy machine (other processes, test
+  // files running in parallel) the process gets descheduled and wall-clock time stretches, CPU time does not. The two
+  // sizes are measured alternately for 3 rounds, fastest of each, so both see the same machine state. The wall-clock
+  // version failed 2 of 6 runs with 12 busy processes on 8 cores (underscores 43 ms → 179 ms) although rendering is linear.
+  const cpuMs = (fn) => {
+    const t0 = process.cpuUsage();
+    fn();
+    const d = process.cpuUsage(t0);
+    return (d.user + d.system) / 1000;
   };
+  const growth = (fn, small, large) => {
+    let a = Infinity;
+    let b = Infinity;
+    for (let i = 0; i < 3; i += 1) {
+      a = Math.min(
+        a,
+        cpuMs(() => fn(small))
+      );
+      b = Math.min(
+        b,
+        cpuMs(() => fn(large))
+      );
+    }
+    return { half: a, full: b };
+  };
+  // 先确认这种测法认得出平方级：一个故意写成平方级的函数，输入翻倍后必须涨到 3 倍以上
+  // First make sure this way of measuring does catch quadratic growth: a deliberately quadratic function must exceed 3x
+  const quadratic = (s) => {
+    let k = 0;
+    for (let i = 0; i < s.length; i += 1) for (let j = i; j < s.length; j += 1) k += s.charCodeAt(j) & 1;
+    return k;
+  };
+  const q = growth(quadratic, 'ab'.repeat(1000), 'ab'.repeat(2000));
+  assert.ok(
+    q.full >= 3 * q.half,
+    `测法失效：平方级函数只涨了 ${(q.full / q.half).toFixed(1)} 倍 / the measurement no longer detects quadratic growth`
+  );
   for (const [name, [unit, n]] of Object.entries(cases)) {
     // 看输入翻倍后耗时涨了几倍，不看绝对毫秒数：线性约 2 倍，平方级约 4 倍（改进前 brackets 5 万个要 3.8 秒）。
     // 绝对阈值在慢机器和覆盖率插桩（慢十几倍）下会误报（终审 FA-01）
-    const half = timed(unit.repeat(n / 2)).ms;
-    const full = timed(unit.repeat(n));
+    const small = unit.repeat(n / 2);
+    const large = unit.repeat(n);
+    const { half, full } = growth(render, small, large);
     assert.ok(
-      full.ms < 3 * half + 30,
-      `${name} 输入翻倍后 ${half.toFixed(0)}ms → ${full.ms.toFixed(0)}ms，增长超过线性 / grows faster than linear`
+      full < 3 * half + 30,
+      `${name} 输入翻倍后 ${half.toFixed(0)}ms → ${full.toFixed(0)}ms，增长超过线性 / grows faster than linear`
     );
-    assertSafe(full.html);
+    assertSafe(render(large));
   }
 });
 
