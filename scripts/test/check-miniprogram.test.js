@@ -77,6 +77,10 @@ test('小程序检查：json、组件、js 语法、require / json, components, 
   );
   assert.deepEqual(rules(makeProject({ 'components/c/index.json': '{}' })), ['component']);
   assert.deepEqual(rules(makeProject({ 'utils/u.js': 'const = ;' })), ['js-syntax']);
+  assert.deepEqual(
+    rules(makeProject({ 'utils/u.js': "const demo = wx.getAccountInfoSync().miniProgram.appId === 'touristappid';" })),
+    ['tourist-appid']
+  );
   assert.deepEqual(rules(makeProject({ 'utils/u.js': "require('./gone');" })), ['require']);
   assert.deepEqual(
     rules(makeProject({ 'utils/u.js': "require('./v'); module.exports = {};", 'utils/v/index.js': '' })),
