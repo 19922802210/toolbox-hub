@@ -16,8 +16,9 @@
     "sanitize": "node scripts/sanitize-scan.js",
     "sanitize:history": "node scripts/sanitize-scan.js --history --all-refs",
     "check:modules": "node scripts/check-modules.js",
+    "check:miniprogram": "node scripts/check-miniprogram.js",
     "test": "node --test --experimental-test-coverage --test-coverage-include=\"scripts/*.js\" --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=85 \"scripts/test/*.test.js\" && node scripts/run-tests.js",
-    "check": "npm run lint && npm run format:check && npm run sanitize && npm run check:modules && npm test",
+    "check": "npm run lint && npm run format:check && npm run sanitize && npm run check:modules && npm run check:miniprogram && npm test",
     "accept": "node scripts/acceptance.js",
     "preview": "node scripts/preview.js"
   },

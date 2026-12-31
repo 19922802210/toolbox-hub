@@ -120,7 +120,12 @@ function preflight() {
   if (needBrowser) {
     const found = findChromium(pwPath);
     if (found.executable) env.WXP_CHROMIUM = found.executable;
-    else if (!found.ok && noInstall) {
+    // 各模块的端到端脚本直接 chromium.launch()，不认 WXP_CHROMIUM：预加载 shim 补上 executablePath，
+    // 否则机器上只有现成的 Chromium（或版本与 playwright-core 不一致）时全部报「Executable doesn't exist」
+    if (env.WXP_CHROMIUM) {
+      const shim = path.join(__dirname, 'lib', 'browser-shim.js');
+      env.NODE_OPTIONS = ['--require', JSON.stringify(shim), process.env.NODE_OPTIONS || ''].join(' ').trim();
+    } else if (!found.ok && noInstall) {
       console.error(
         '缺少 Chromium：node tools/wx-preview/node_modules/playwright-core/cli.js install chromium，或设置 WXP_CHROMIUM / missing Chromium: install it or set WXP_CHROMIUM'
       );
@@ -200,6 +205,7 @@ function main() {
   // 仓库级：规范、脱敏 / repo-level rules and sanitize scan
   if (!only) {
     step('仓库 repo', '模块规范 module rules', 'node', ['scripts/check-modules.js'], { env: envFull });
+    step('仓库 repo', '小程序导入前检查 pre-import check', 'node', ['scripts/check-miniprogram.js'], { env: envFull });
     step(
       '仓库 repo',
       '脱敏扫描 sanitize scan',
