@@ -80,7 +80,7 @@ Mini program phase 2 is not deployed, neither mini program was checked in DevToo
 
 ## 9. Addendum 2026-12-31: nine areas and one-click acceptance
 
-One-click acceptance `bash scripts/accept.sh`, run from scratch on Linux without a preinstalled browser: **all 25 steps pass (22.5 min)**. A new "first-screen clicks and layout" step (`tools/accept/ux-audit.js`): the 7 web tools open at desktop 1280, tablet 768 and phone 390 with no errors and no horizontal overflow, and each of the 126 first-screen clickables has a visible effect when clicked in a fresh browser context. After the run, screenshots re-shot by the e2e tests are restored, so acceptance does not change the repository.
+One-click acceptance `bash scripts/accept.sh`, run from scratch on Linux without a preinstalled browser: **all 26 steps pass (22.8 min, including the responsive and touch check from #44)**. A new "first-screen clicks and layout" step (`tools/accept/ux-audit.js`): the 7 web tools open at desktop 1280, tablet 768 and phone 390 with no errors and no horizontal overflow, and each of the 126 first-screen clickables has a visible effect when clicked in a fresh browser context. After the run, screenshots re-shot by the e2e tests are restored, so acceptance does not change the repository.
 
 | Area | Projects and pages | How | Result |
 |---|---|---|---|
