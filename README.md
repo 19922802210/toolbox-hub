@@ -10,7 +10,7 @@
 
 > **English summary.** Toolbox Hub is a collection of ready-to-use open-source tools by Xiaoding Studio: two WeChat Mini Programs that call Tencent CloudBase AI the officially supported way, and a set of offline-first web tools for property-management offices and everyday work (rostering, attendance, archive boxes, night checks, a shift-scheduling solver, a patrol PWA, a personal knowledge base, a brand kit designer, a multi-model AI chat workbench and a mall-management simulation game). Nothing needs a server and the repository contains no keys. Every module has a demo mode, so you can see all pages before configuring anything. Full English docs: [README.en.md](README.en.md).
 
-一组「下载就能用」的开源小工具：两个按官方方式接入腾讯云开发 AI 的微信小程序，以及一批纯本地运行的网页工具（物业办公工具台、排班求解、安全巡检、知识库、品牌设计、AI 聊天工作台、经营模拟游戏）。
+一组「下载就能用」的开源小工具：两个按官方方式接入腾讯云开发 AI 的微信小程序，以及一批纯本地运行的网页工具（排班求解、安全巡检、知识库、品牌设计、AI 聊天工作台、经营模拟游戏）。
 
 - **不需要服务器**：网页工具双击 `index.html` 就能用，数据存在你自己的浏览器里；小程序只调用你自己的云开发环境。
 - **仓库里没有任何密钥**：配置一律走 `config.example.*` 示例文件或页面里的设置项，真实配置只留在本机。
@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | 综合工具箱 | [`miniapp-toolbox/`](miniapp-toolbox/) | 微信小程序 | AI 对话、生图、文案工坊，19 个纯本地小工具，可选的行业模板包，首页个性化；二期云同步（实验，默认关闭，云函数需你确认后手动部署） | 可用 |
 | CloudBase AI 小程序模板 | [`cloudbase-miniapp-ai-starter/`](cloudbase-miniapp-ai-starter/) | 微信小程序模板 | 给领了成长计划额度的开发者：克隆、填环境 ID，就有一个能用的 AI 小程序；可单独拆成仓库 | 可用 |
-| 物业办公工具台 | [`property-office-desk/`](property-office-desk/) | 本地网页 | 排班、考勤、档案盒台账、夜间抽查，导出 Excel、A4 横向打印，4 套场景预设，中英界面 | 可用 |
+| 物业办公工具台 | — | — | 已迁至私有仓库，不再在本仓库公开 | — |
 | 智能排班求解器 | [`shift-scheduler/`](shift-scheduler/) | 本地网页 + 命令行 | 按约束自动排班，排不出来时给出极小冲突集和可一键应用的放宽建议，导出 Excel | 可用 |
 | 品牌设计生成器 | [`brand-studio/`](brand-studio/) | 本地网页 | Logo SVG 编辑器（60 个自绘图标、10 个模板、一键生成 6 个方案）、品牌色卡（5 种配色方案、50~900 梯度、WCAG 对比度与最近合格色）、导出 SVG / PNG / 图标 ZIP / 品牌包 | 可用 |
 | 多模型 AI 聊天工作台 | [`ai-chat-workbench/`](ai-chat-workbench/) | 本地网页 | 自己填接口和 Key（只存本机，可选只本次有效），2~4 个模型并排对比，演示模式，导出 Markdown | 可用 |

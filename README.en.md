@@ -22,7 +22,7 @@ Every module ships a Chinese / English interface and bilingual documentation.
 |---|---|---|---|---|
 | All-in-One Toolbox | [`miniapp-toolbox/`](miniapp-toolbox/) | WeChat Mini Program | AI chat, image generation and copywriting, 19 local tools, optional industry template packs, home personalization; phase-2 cloud sync (experimental, off by default, cloud functions deployed by hand after you confirm) | Available |
 | CloudBase AI Mini Program Starter | [`cloudbase-miniapp-ai-starter/`](cloudbase-miniapp-ai-starter/) | Mini Program template | Clone it, fill in your CloudBase environment ID, and you have a working AI mini program; ready to split into its own repository | Available |
-| Property Office Desk | [`property-office-desk/`](property-office-desk/) | Offline web app | Rosters, attendance, archive-box ledger and night checks, Excel export, A4 landscape printing, 4 presets, zh / en UI | Available |
+| Property Office Desk | — | — | Moved to a private repository; no longer published here | — |
 | Shift Scheduler | [`shift-scheduler/`](shift-scheduler/) | Offline web app + CLI | Constraint-based rostering with minimal conflict sets and one-click relaxations when no roster exists; Excel export | Available |
 | Brand Studio | [`brand-studio/`](brand-studio/) | Offline web app | Logo SVG editor (60 icons, 10 templates, 6 generated designs), brand palette (5 schemes, 50–900 shades, WCAG contrast with nearest passing color), SVG / PNG / icon ZIP / brand kit export | Available |
 | AI Chat Workbench | [`ai-chat-workbench/`](ai-chat-workbench/) | Offline web app | Bring your own endpoint and key (stored locally, optionally session-only), compare 2–4 models side by side, demo mode, Markdown export | Available |

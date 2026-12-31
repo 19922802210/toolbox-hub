@@ -64,28 +64,6 @@ const visible = (sel) => async (page) => {
 
 /** 各模块怎么进到主界面、主题控件在哪 / how to reach each module's main UI and where its theme control is */
 const MODULES = [
-  {
-    dir: 'property-office-desk',
-    cycle: '.theme-btn',
-    prepare: async (page) => {
-      await page.waitForSelector('.modal-wizard', { timeout: 5000 }).catch(() => {});
-      if (
-        !(await page
-          .locator('.modal-wizard')
-          .isVisible()
-          .catch(() => false))
-      )
-        return;
-      await page.click('[data-preset="mall-security"]');
-      await page.click('[data-role="next"]');
-      await page.fill('input[name="orgName"]', '示例广场');
-      await page.fill('input[name="deptName"]', '安全部');
-      for (let i = 0; i < 6 && !(await page.locator('[data-role="finish"]').isVisible()); i++)
-        await page.click('[data-role="next"]');
-      await page.click('[data-role="finish"]');
-      await page.waitForSelector('.modal-wizard', { state: 'detached' });
-    }
-  },
   { dir: 'ai-chat-workbench', cycle: '#theme-btn' },
   { dir: 'shift-scheduler', cycle: '#btn-theme' },
   {
