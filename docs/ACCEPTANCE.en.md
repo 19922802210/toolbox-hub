@@ -96,7 +96,7 @@ No half-finished branch is left: every branch belongs to a self-tested PR.
 
 | Item | Now | Suggestion |
 |---|---|---|
-| Repository slug | `dinglaoban-hub` | `toolbox-hub`. GitHub redirects the old URL; in the same commit, update the clone commands in the READMEs, the root `package.json` `name`, and the slug allowed by the regression test |
+| Repository address | the old address had a personal name | Now `toolbox-hub` (D-33). GitHub redirects the old address, but local clones must switch by hand: `git remote set-url origin <new address>` |
 | GitHub description | the old hub name | "工具箱中枢 / Toolbox Hub: WeChat mini program AI templates and offline office web tools" |
 | Copyright holder | `Xiaoding Studio` | A copyright holder, not a display name, so unchanged; tell me if it should change |
 | Code prefixes | component prefix `dl-`, mini program storage prefix `dl:`, the knowledge base's local database `dlb-knowledge-base` and preference key `dlb-kb:prefs` | Keep: they are code identifiers, and renaming them would orphan existing local data unless a migration is written |
