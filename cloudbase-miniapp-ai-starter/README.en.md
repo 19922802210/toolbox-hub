@@ -68,7 +68,7 @@ A test account cannot use CloudBase. Real AI calls need your own mini program an
 1. Copy `config.example.js` to `config.js` (git-ignored, never committed).
 2. `appid`: WeChat MP console → Development → Development Settings → AppID.
 3. `envId`: CloudBase console → Environment overview → Environment ID. The environment must be active and have AI quota (see the next section).
-4. Or do steps 1–3 with one command from the repository root: `node scripts/setup-miniprogram.js <this folder> --appid YOUR_APPID --env YOUR_ENV_ID`. It writes the AppID into `project.private.config.json` and generates `config.js` from `config.example.js`; both are git-ignored.
+4. Or write the AppID with one command from the repository root: `node scripts/set-appid.js YOUR_APPID <this folder>`. It edits only your local `project.config.json` and tells git to ignore the change, so your AppID is not committed; `node scripts/set-appid.js --reset` empties it again.
 5. Recompile. When the banner is gone and Me → About shows your environment ID, you are in real mode.
 
 If compilation reports an invalid AppID, check the AppID entered at import and `appid` in `config.js`. If chat reports that the environment is not initialized or not authorized, the `envId` is wrong or belongs to a different mini program.
@@ -105,7 +105,7 @@ Other sources, such as your own server or third-party clients calling with an AP
 |---|---|---|
 | `config.js` (copied from `config.example.js`) | `appid` | Mini program AppID. Optional, shown on the About page |
 | `config.js` | `envId` | CloudBase environment ID. Empty or placeholder (`your-xxx`, `<xxx>`) means demo mode |
-| `project.private.config.json` | `appid` | Read first by DevTools (git-ignored). The committed `project.config.json` has no AppID; enter it at import or write it with `node scripts/setup-miniprogram.js` |
+| `project.config.json` | `appid` | Empty in the repository (no hard-coded guest id). Enter it in DevTools at import, or write it locally with `node scripts/set-appid.js YOUR_APPID` (git will not commit it) |
 | `project.config.json` | `libVersion` | Debug base library, 3.17.4 |
 | `app.json` | `darkmode` | Set to true so "follow system" theme works |
 | Me → Language | UI language | Follow system / 中文 / English |
@@ -169,7 +169,7 @@ Copy `config.example.js` to `config.js`, fill in a real `envId`, and recompile. 
 Me → Language / 语言, choose English. It applies immediately. One-off results already on screen (for example a tool's result line or a generated reply) are not re-translated; the next action uses the new language.
 
 **10. "Tourist mode cannot use CloudBase".**
-A test account cannot use CloudBase. Use your own AppID (`node scripts/setup-miniprogram.js <folder> --appid … --env …`).
+A test account cannot use CloudBase. Use your own AppID (`node scripts/set-appid.js YOUR_APPID`).
 
 **11. Why is a model greyed out?**
 Models carry official phase dates. Models outside the gifted-quota window (not started yet, ended, or retired) are greyed out with the reason, such as "Available from 2027-1-1" or "No longer covered by the free quota", so your plan is never charged without you knowing. If your selected model becomes unusable, requests switch to a usable model of the same family or `hy4-flash` and you are told once.

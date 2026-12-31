@@ -96,4 +96,4 @@
 
 小程序一共 633 个可点元素，缺方法 0、报错 0；「没有可见效果」的 16 个（例如点已选中的选项）在各自的 `docs/ui-audit-notes.md` 里有人工确认。设计系统示例里 32 个没点到的是弹层里的元素，说明同在那份文件里。
 
-**新人四步**（下载 → 导入 → 填自己的 AppID → 运行）：仓库里的 `project.config.json` 不再写死游客号 `touristappid`，导入时在开发者工具里填自己的 AppID（还没有就选「测试号」）；接入真实环境用 `node scripts/setup-miniprogram.js <文件夹> --appid … --env …` 一条命令，写进被忽略的私有配置。导入前检查 `scripts/check-miniprogram.js` 现在会拒绝写死的游客号。
+**新人四步**（下载 → 导入 → 填自己的 AppID → 运行）：仓库里的 `project.config.json` 不再写死游客号 `touristappid`，导入时在开发者工具里填自己的 AppID（还没有就选「测试号」）；填自己的 AppID 用 `node scripts/set-appid.js <AppID>`（只改本机，git 不提交），环境 ID 写进被忽略的 `config.js`。导入前检查 `scripts/check-miniprogram.js` 现在会拒绝写死的游客号。

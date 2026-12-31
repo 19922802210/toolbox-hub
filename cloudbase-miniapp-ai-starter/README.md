@@ -73,7 +73,7 @@ cd <repo>/cloudbase-miniapp-ai-starter   # 如果本模板单独成仓，直接�
 1. 复制 `config.example.js` 为 `config.js`（已被 `.gitignore` 忽略，不会提交）。
 2. 填 `appid`：微信公众平台 → 开发管理 → 开发设置 → AppID(小程序ID)。
 3. 填 `envId`：云开发控制台 → 环境概览 → 环境 ID。环境需要已开通，并且领取了 AI 额度（见下一节）。
-4. 也可以用一条命令完成第 1~3 步：在仓库根目录运行 `node scripts/setup-miniprogram.js <本文件夹> --appid 你的AppID --env 你的环境ID`。它把 AppID 写进 `project.private.config.json`、从 `config.example.js` 生成 `config.js`，两个文件都被 `.gitignore` 忽略。
+4. AppID 也可以用一条命令写入：在仓库根目录运行 `node scripts/set-appid.js 你的AppID <本文件夹>`。它只改本机的 `project.config.json`，并让 git 忽略这个改动，不会把你的 AppID 提交出去；`node scripts/set-appid.js --reset` 改回空。
 5. 重新编译。提示条消失、「我的 → 关于」里显示了环境 ID，就是真实模式。
 
 常见问题：编译报「AppID 不合法」——检查导入时填的 AppID 和 `config.js` 的 `appid`；对话报「环境未初始化 / 未授权」——`envId` 填错或该环境不属于这个小程序。
@@ -110,7 +110,7 @@ cd <repo>/cloudbase-miniapp-ai-starter   # 如果本模板单独成仓，直接�
 |---|---|---|
 | `config.js`（由 `config.example.js` 复制） | `appid` | 小程序 AppID，可选，用于关于页展示 |
 | `config.js` | `envId` | 云开发环境 ID。空值或占位符（`your-xxx`、`<xxx>`）即演示模式 |
-| `project.private.config.json` | `appid` | 开发者工具优先读取（已被 `.gitignore` 忽略）。仓库里的 `project.config.json` 不写 AppID；导入时填写，或用 `node scripts/setup-miniprogram.js` 写入 |
+| `project.config.json` | `appid` | 仓库里留空（不写死游客号）。导入时在开发者工具里填，或用 `node scripts/set-appid.js 你的AppID` 写入本机（git 不会提交） |
 | `project.config.json` | `libVersion` | 调试基础库，3.17.4 |
 | `app.json` | `darkmode` | 已设为 true，「跟随系统」主题才有效 |
 | 我的 → 语言 | 界面语言 | 跟随系统 / 中文 / English |
@@ -174,7 +174,7 @@ cd <repo>/cloudbase-miniapp-ai-starter   # 如果本模板单独成仓，直接�
 「我的 → 语言 / Language」选 English，立即生效。已经显示在页面上的一次性结果（例如工具算出的结果行、已生成的回复）不会重译，下次操作时用新语言。
 
 **10. 提示「游客模式不能用云开发」？**
-测试号不支持云开发。换成自己的 AppID（`node scripts/setup-miniprogram.js <文件夹> --appid … --env …`）。
+测试号不支持云开发。换成自己的 AppID（`node scripts/set-appid.js 你的AppID`）。
 
 **11. 为什么某个模型变灰了？**
 模型清单按官方期次带了日期：不在赠送额度可抵扣区间的模型（还没开始、已经结束或已下线）会置灰，并写明原因，例如「2027年1月1日 起可用」「已不在赠送额度内」。这样不会在你不知情时从套餐扣费。之前选中的模型变灰后，发请求时会自动换成同系列可用的模型或 `hy4-flash`，并提示一次。

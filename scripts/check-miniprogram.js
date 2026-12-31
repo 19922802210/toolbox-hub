@@ -6,10 +6,10 @@
  *   --json                                          输出 JSON
  *
  * 检查内容（都是开发者工具导入、编译时会卡住的问题）：
- *   1. project.config.json：JSON 合法、appid 留空（导入时填自己的，见 scripts/setup-miniprogram.js）或 wx + 16 位十六进制；不写死游客号 touristappid、compileType、miniprogramRoot 目录存在
+ *   1. project.config.json：JSON 合法、appid 留空（导入时填自己的，见 scripts/set-appid.js）或 wx + 16 位十六进制；不写死游客号 touristappid、compileType、miniprogramRoot 目录存在
  *   2. app.json：pages 里的页面文件齐全（js + wxml）、tabBar 2~5 项且页面在 pages 里、图标和 sitemap 文件存在
  *   3. 全部 json 合法；usingComponents 指向的组件存在，且 json 里写了 component: true
- *   4. 全部 js 语法正确；相对路径的 require 能找到文件
+ *   4. 全部 js 语法正确；相对路径的 require 能找到文件；代码里不写死游客号 touristappid
  *   5. WXML / WXSS 用 tools/wx-preview 的编译器编译，有警告就算问题
  *   6. 主包大小不超过 2MB（按 packOptions.ignore 排除后的上限估算）
  * 它不能代替开发者工具：不检查基础库 API 的真实行为、云开发和真机渲染。
@@ -81,7 +81,7 @@ function checkProject(projectDir, io = {}) {
   if (!APPID_RE.test(String(cfg.appid || ''))) {
     add(
       'appid',
-      'appid 留空（导入时在开发者工具里填自己的，或运行 node scripts/setup-miniprogram.js），或写 wx 开头加 16 位十六进制；不要写死游客号 / leave appid empty (fill it in at import or with scripts/setup-miniprogram.js) or use wx plus 16 hex digits; do not hard-code the tourist id'
+      'appid 留空（导入时在开发者工具里填自己的，或运行 node scripts/set-appid.js 你的AppID），或写 wx 开头加 16 位十六进制；不要写死游客号 / leave appid empty (fill it in at import or with scripts/set-appid.js) or use wx plus 16 hex digits; do not hard-code the tourist id'
     );
   }
   if (cfg.compileType !== 'miniprogram')
@@ -150,6 +150,9 @@ function checkProject(projectDir, io = {}) {
       }
     } else if (ext === '.js') {
       const code = read(f);
+      // 游客号只能是 project.config.json 里的默认值，代码里不能按它判断（换成自己的 AppID 后行为会变）
+      if (/\btouristappid\b/.test(code) && !ignored(f, packRules))
+        add('tourist-appid', `${f}: 代码里写死了游客号 touristappid / hard-coded tourist AppID in code`);
       try {
         new vm.Script('(function (require, module, exports) {\n' + code + '\n})', { filename: f });
       } catch (e) {

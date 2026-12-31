@@ -33,12 +33,23 @@ The first run installs `playwright-core`, downloads Chromium (about 150 MB) if t
 
 To run one kind only: a web tool's end-to-end test is `npm run test:e2e` in its own folder; the theme check is `npm --prefix design-system run test:theme`.
 
-## 3. Import a mini program
+## 3. Mini programs: download, import, your AppID, run
 
-1. Open WeChat DevTools → Import project → choose `miniapp-toolbox/` (or `cloudbase-miniapp-ai-starter/`).
-2. Enter your own AppID at import, or pick "test account" if you have none yet. **Demo mode is the default**: all data is local sample data and CloudBase is never called.
-3. To connect your own CloudBase: copy `config.example.js` to `config.js` and fill in your environment ID. `config.js` is in `.gitignore` and is never committed.
-4. The modules have no npm dependencies, so "Build npm" is not needed.
+1. **Download**: step 1 already cloned the repository; the mini programs are in `miniapp-toolbox/` and `cloudbase-miniapp-ai-starter/`. No `npm install` and no "Build npm" needed.
+2. **Import**: WeChat DevTools → Import project → choose one of the folders (the one with `app.json`). The committed `project.config.json` has no AppID (no hard-coded guest id): enter your own in the import dialog, or pick "test account" to see the whole demo without one.
+3. **Use your own AppID**: copy it from the WeChat MP console (Development → Development settings), then
+
+   ```bash
+   node scripts/set-appid.js <your AppID>            # use your own; changes all three mini programs
+   node scripts/set-appid.js --reset                       # back to the empty repository default
+   ```
+
+   This edits only your local `project.config.json` and tells git to ignore the change, so your AppID is not committed. Reopen the project in DevTools afterwards.
+4. **Run**: click "Compile". **Demo mode is the default**: all data is local sample data and CloudBase is never called. To use your own CloudBase, copy `config.example.js` to `config.js` and fill in your environment ID (`config.js` is in `.gitignore` and never committed). A test account does not support CloudBase, so this needs your own AppID.
+
+## Phones and touch
+
+Every web tool was checked on a phone (390×844) and a desktop (1280×800): the page never sways sideways, tab bars and navigation that do not fit can be swiped horizontally, and on phones buttons, tabs, selects and icon buttons have a tap area of at least 36 px. Run it with `npm --prefix design-system run test:responsive`; it is also part of `bash scripts/accept.sh`.
 
 ## Theme
 

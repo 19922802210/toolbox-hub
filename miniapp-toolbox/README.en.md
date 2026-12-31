@@ -111,7 +111,7 @@ A test account cannot use CloudBase. You need your own mini program AppID and a 
 1. Copy `config.example.js` to `config.js` (ignored by `.gitignore`, never committed).
 2. `appid`: WeChat MP console → Development → Development settings → AppID.
 3. `envId`: CloudBase console → Environment overview → Environment ID. The environment must be active and have the Growth Plan quota.
-4. Or do steps 1–3 with one command from the repository root: `node scripts/setup-miniprogram.js <this folder> --appid YOUR_APPID --env YOUR_ENV_ID`. It writes the AppID into `project.private.config.json` and generates `config.js` from `config.example.js`; both are git-ignored.
+4. Or write the AppID with one command from the repository root: `node scripts/set-appid.js YOUR_APPID <this folder>`. It edits only your local `project.config.json` and tells git to ignore the change, so your AppID is not committed; `node scripts/set-appid.js --reset` empties it again.
 5. Compile again. When the banner is gone and "Me → About" shows the environment ID, you are in real mode.
 
 ### Step 4: upload a trial version
@@ -127,7 +127,7 @@ A test account cannot use CloudBase. You need your own mini program AppID and a 
 |---|---|---|
 | `config.js` (copied from `config.example.js`) | `appid` | Mini program AppID, optional, shown on the About page |
 | `config.js` | `envId` | CloudBase environment ID. Empty or a placeholder (`your-xxx`, `<xxx>`) means demo mode |
-| `project.private.config.json` | `appid` | Read first by DevTools (git-ignored). The committed `project.config.json` has no AppID; enter it at import or write it with `node scripts/setup-miniprogram.js` |
+| `project.config.json` | `appid` | Empty in the repository (no hard-coded guest id). Enter it in DevTools at import, or write it locally with `node scripts/set-appid.js YOUR_APPID` (git will not commit it) |
 | `project.config.json` | `libVersion` | Debug base library 3.17.4 |
 | Me → Settings | Theme, language, default model, chat parameters | Same as the template |
 | Me → Settings → Personalize → Template packs | Property & security, E-commerce, Creators | Only General office is on by default |

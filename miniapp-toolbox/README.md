@@ -116,7 +116,7 @@ cd toolbox-hub/miniapp-toolbox
 1. 复制 `config.example.js` 为 `config.js`（已被 `.gitignore` 忽略，不会被提交）。
 2. 填 `appid`：微信公众平台 → 开发管理 → 开发设置 → AppID(小程序ID)。
 3. 填 `envId`：云开发控制台 → 环境概览 → 环境 ID。环境需要已开通，并且领取了成长计划额度。
-4. 也可以用一条命令完成第 1~3 步：在仓库根目录运行 `node scripts/setup-miniprogram.js <本文件夹> --appid 你的AppID --env 你的环境ID`。它把 AppID 写进 `project.private.config.json`、从 `config.example.js` 生成 `config.js`，两个文件都被 `.gitignore` 忽略。
+4. AppID 也可以用一条命令写入：在仓库根目录运行 `node scripts/set-appid.js 你的AppID <本文件夹>`。它只改本机的 `project.config.json`，并让 git 忽略这个改动，不会把你的 AppID 提交出去；`node scripts/set-appid.js --reset` 改回空。
 5. 重新编译。提示条消失、「我的 → 关于」里显示了环境 ID，就是真实模式。
 
 ### 第 4 步：上传体验版
@@ -132,7 +132,7 @@ cd toolbox-hub/miniapp-toolbox
 |---|---|---|
 | `config.js`（由 `config.example.js` 复制） | `appid` | 小程序 AppID，可选，用于关于页展示 |
 | `config.js` | `envId` | 云开发环境 ID。空值或占位符（`your-xxx`、`<xxx>`）即演示模式 |
-| `project.private.config.json` | `appid` | 开发者工具优先读取（已被 `.gitignore` 忽略）。仓库里的 `project.config.json` 不写 AppID；导入时填写，或用 `node scripts/setup-miniprogram.js` 写入 |
+| `project.config.json` | `appid` | 仓库里留空（不写死游客号）。导入时在开发者工具里填，或用 `node scripts/set-appid.js 你的AppID` 写入本机（git 不会提交） |
 | `project.config.json` | `libVersion` | 调试基础库 3.17.4 |
 | 我的 → 设置 | 主题、语言、默认模型、对话参数 | 与模板相同 |
 | 我的 → 设置 → 个性化 → 模板包 | 物业安保、电商运营、自媒体包开关 | 默认只开通用办公包 |
