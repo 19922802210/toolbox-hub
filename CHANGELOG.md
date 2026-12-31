@@ -41,6 +41,11 @@
 - 内核质量线的文档全部中英两份（`docs/QUALITY.en.md`、`docs/DEV-FAQ.en.md`、`docs/reviews/*.en.md`）；脱敏扫描、模块规范检查、测试汇总的命令行输出中英双语；根目录 `npm run lint` 始终用根配置，模块自带的 ESLint 配置不再放宽检查。
 - (EN) Core-quality docs now come in Chinese and English (`docs/QUALITY.en.md`, `docs/DEV-FAQ.en.md`, `docs/reviews/*.en.md`); the sanitization scan, module conventions check and test runner print bilingual output; the root `npm run lint` always uses the root config, so a module's own ESLint config can no longer relax the rules.
 
+### 移除 / Removed
+
+- 物业办公工具台 `property-office-desk/` 已迁至私有仓库，本仓库不再包含；README 项目地图只留一行说明，Issue 模板、一键验收、网页预览、首屏点击检查和主题检查里的对应项一并删除，发布说明草稿的模块数和测试数随之更新（单测 1916 项、浏览器端到端 7 套，本次实测）。
+- (EN) Property Office Desk `property-office-desk/` moved to a private repository and is no longer part of this one. The README module map keeps a one-line note; its entries in the issue templates, acceptance, web preview, first-screen click check and theme check are removed, and the release-notes draft now counts six web tools, 1916 unit tests and 7 browser e2e suites (measured on this change).
+
 ### 修复 / Fixed
 
 - 脱敏扫描：参数拼错、`--deny-file` 漏写路径、放过清单写错时不再「什么都没查就显示通过」，改为报错退出（退出码 2）；`**/` 不再匹配半个目录名；`+86` 前缀和带分隔符的手机号、带符号的密码不再漏报；私有词表命中不再露出词的头尾字符。
@@ -63,5 +68,5 @@
 - (EN) Review round 4 fixes (reports in `docs/reviews/`): 25 in the UI line's previewer and design system (#8, #9); 17 in the All-in-One Toolbox and the CloudBase AI Starter, including new chat messages lost after clearing history, gallery corruption from prototype keys in backups and big numbers changed by the JSON tool (#18, #19); 8 in the shift scheduler, including solvable projects reported as infeasible when propagation had already assigned a locked cell (#32).
 - 终审（`docs/reviews/final-audit.md`）：AI 聊天工作台的性能测试改为比较增长倍数，开覆盖率时不再误报；二期云函数共享校验的 UTF-8 字节数在落单代理项上与真实编码一致；更正文档里过时的测试数。
 - (EN) Final audit (`docs/reviews/final-audit.en.md`): the AI Chat Workbench performance test compares growth instead of absolute time, so it no longer fails under coverage; the cloud functions' shared UTF-8 byte counter matches real encoding for lone surrogates; outdated test counts in docs are corrected.
-- 知识库导出测试不再依赖本机时区（原来在洛杉矶等 UTC 以西的时区失败）；CI 增加一遍洛杉矶时区的子项目单测。
-- (EN) The knowledge base export test no longer depends on the machine's time zone (it failed west of UTC, e.g. Los Angeles); CI runs the subproject tests once more in America/Los_Angeles.
+- 知识库导出测试不再依赖本机时区（原来在洛杉矶等 UTC 以西的时区失败）；断言改成写死的本地时间（比按实现现算期望值更严）。CI 换时区再跑子项目单测由 #46 完成（洛杉矶 UTC−8、基里巴斯 UTC+14）。
+- (EN) The knowledge base export test no longer depends on the machine's time zone (it failed west of UTC, e.g. Los Angeles); the assertion is now a literal local time, stricter than computing the expectation with the implementation. CI re-running the subproject tests in other zones came with #46 (Los Angeles UTC−8, Kiritimati UTC+14).

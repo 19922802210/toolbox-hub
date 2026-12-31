@@ -110,9 +110,21 @@ test('导出：按文件夹结构、文件名清理与去重、附件相对路�
   });
   const byId = Object.fromEntries(plan.files.map((f) => [f.noteId, f]));
   assert.equal(byId['1'].path, '根笔记.md');
+  // 期望值是写死的本地时间：时间戳用本地时间构造，所以任何时区都应该得到同一行（比按实现现算期望值更严）
+  // The expected text is a literal local time: the timestamp is built in local time, so every time zone must produce it
   assert.ok(
     byId['1'].text.startsWith('---\ncreated: 2026-01-15T09:30:00\nupdated: 2026-01-15T09:30:00\n---\n'),
     byId['1'].text
+  );
+  // 本地时间的格式本身也查一下，包括 UTC 以西时区里早于 1970 的时刻（洛杉矶下 0 是 1969-12-31T16:00:00）
+  // Also check the local-time format itself, including a moment before 1970 west of UTC (0 is 1969-12-31T16:00:00 in Los Angeles)
+  const local = U.localIso(0);
+  assert.match(local, /^\d{4}-\d\d-\d\dT\d\d:\d\d:00$/);
+  const d0 = new Date(0);
+  const pad = (n) => String(n).padStart(2, '0');
+  assert.equal(
+    local,
+    `${d0.getFullYear()}-${pad(d0.getMonth() + 1)}-${pad(d0.getDate())}T${pad(d0.getHours())}:${pad(d0.getMinutes())}:00`
   );
   assert.ok(byId['1'].text.endsWith('![图](attachments/粘贴的图片.png) [[入职指南]]'));
   assert.equal(byId['2'].path, '入职/第一周/入职指南.md');

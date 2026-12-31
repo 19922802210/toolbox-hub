@@ -27,9 +27,11 @@ The first run installs `playwright-core`, downloads Chromium (about 150 MB) if t
 
 | Project type | What is checked |
 |---|---|
-| Web tools (7) | Unit tests; browser end-to-end (opens, operates, imports and exports, every button has a click handler); light / dark / system theme at 390×844 phone and 1280×800 desktop, and the choice survives a reload |
+| Web tools (6) | Unit tests; browser end-to-end (opens, operates, imports and exports, every button has a click handler); light / dark / system theme at 390×844 phone and 1280×800 desktop, and the choice survives a reload |
 | Mini programs (3) | Unit tests; every tappable element is clicked in `tools/wx-preview`, and a missing handler or error fails |
 | Repository | Module rules, sanitize scan |
+
+Timing problems that only show up on slow machines can be reproduced with `ACCEPT_CPU_THROTTLE=8 npm --prefix design-system run test:theme` (slows the page CPU 8x; the responsive check takes it too).
 
 To run one kind only: a web tool's end-to-end test is `npm run test:e2e` in its own folder; the theme check is `npm --prefix design-system run test:theme`.
 

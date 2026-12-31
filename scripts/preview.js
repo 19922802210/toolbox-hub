@@ -24,13 +24,6 @@ const PORT = argPort > 0 ? Number(process.argv[argPort + 1]) : 8080;
 
 const WEB = [
   [
-    'property-office-desk',
-    '物业办公工具台',
-    'Property Office Desk',
-    '排班、考勤、档案盒、夜间抽查，导出 Excel / A4 打印',
-    'Rosters, attendance, archive boxes, night checks; Excel and A4 print'
-  ],
-  [
     'ai-chat-workbench',
     'AI 聊天工作台',
     'AI Chat Workbench',

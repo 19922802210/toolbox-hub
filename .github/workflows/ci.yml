@@ -61,10 +61,8 @@ jobs:
         run: npm run check:miniprogram
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
-      # 再用非 UTC 时区跑一遍子项目单测：GitHub 的机器是 UTC，Muse 云电脑是洛杉矶时区，
-      # 测试不能依赖本机时区（QUALITY T3、Q-37）
-      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        name: 子项目单测（洛杉矶时区）/ subproject tests (America/Los_Angeles)
-        run: node scripts/run-tests.js
-        env:
-          TZ: America/Los_Angeles
+      - name: 单测换时区再跑（UTC−8 与 UTC+14，日期相关的断言不能依赖本机时区）/ unit tests in other time zones
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          TZ=America/Los_Angeles node scripts/run-tests.js
+          TZ=Pacific/Kiritimati node scripts/run-tests.js

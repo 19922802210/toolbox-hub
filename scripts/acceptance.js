@@ -28,10 +28,21 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
+
+// 本机回环地址永远不走代理：机器上开了 NODE_USE_ENV_PROXY / --use-env-proxy 并设了 HTTP(S)_PROXY 时，各模块单测里
+// 连 127.0.0.1 假服务器的请求和浏览器测试打开的本机页面都会被送去代理。子进程都继承这里的设置。
+// Loopback never goes through a proxy: with NODE_USE_ENV_PROXY / --use-env-proxy and HTTP(S)_PROXY set, requests to the
+// local fake servers in unit tests and the local pages opened by browser tests would be sent to the proxy. Children inherit this.
+for (const k of ['NO_PROXY', 'no_proxy']) {
+  const have = (process.env[k] || '')
+    .split(',')
+    .map((x) => x.trim())
+    .filter(Boolean);
+  process.env[k] = [...new Set(have.concat(['127.0.0.1', 'localhost', '::1']))].join(',');
+}
 const WXP = path.join(ROOT, 'tools', 'wx-preview');
 
 const WEB = [
-  { dir: 'property-office-desk', name: '物业办公工具台 / Property Office Desk' },
   { dir: 'ai-chat-workbench', name: 'AI 聊天工作台 / AI Chat Workbench' },
   { dir: 'shift-scheduler', name: '智能排班求解器 / Shift Scheduler' },
   { dir: 'patrol-pwa', name: '物业安全巡检 / Patrol PWA' },
@@ -199,6 +210,9 @@ function cleanScreenshots() {
   });
   return r.status === 0 && !r.stdout.trim();
 }
+// 标记文件：验收开始时截图是干净的就写下它，正常结束时删掉。上次被强制结束（例如 kill -9、云电脑断线）时它还在，
+// 这次开始前先把上次留下的截图改动还原。/ Marker so the next run restores screenshots left by a killed run.
+const MARKER = path.join(ROOT, '.cache', 'accept', 'screenshots-in-use');
 function restoreScreenshots() {
   const r = spawnSync('git', ['diff', '--name-only', '--', '*/docs/screenshots/*.png'], {
     cwd: ROOT,
@@ -219,7 +233,30 @@ function main() {
     `一键验收 / acceptance — Node ${process.version}, ${os.platform()} ${os.arch()}${quick ? ', quick' : ''}\n`
   );
   const env = preflight();
+  if (fs.existsSync(MARKER)) {
+    const n = restoreScreenshots();
+    if (n)
+      console.log(
+        `上次验收中途被结束，已还原它留下的 ${n} 张截图 / restored ${n} screenshots left by an interrupted run`
+      );
+    fs.rmSync(MARKER, { force: true });
+  }
   const wasClean = cleanScreenshots();
+  if (wasClean) {
+    fs.mkdirSync(path.dirname(MARKER), { recursive: true });
+    fs.writeFileSync(MARKER, new Date().toISOString() + '\n');
+  }
+  if (wasClean) {
+    // 中途按 Ctrl+C 或被结束时也还原截图，仓库不留改动 / restore screenshots on interrupt too
+    for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+      process.once(sig, () => {
+        fs.rmSync(MARKER, { force: true });
+        const n = restoreScreenshots();
+        if (n) console.log(`\n已还原 ${n} 张截图 / restored ${n} screenshots`);
+        process.exit(130);
+      });
+    }
+  }
   const envFull = Object.assign({}, process.env, env);
 
   // 仓库级：规范、脱敏 / repo-level rules and sanitize scan
@@ -321,6 +358,7 @@ function main() {
   }
 
   if (wasClean) {
+    fs.rmSync(MARKER, { force: true });
     const n = restoreScreenshots();
     if (n) console.log(`已还原端到端测试重拍的 ${n} 张截图 / restored ${n} screenshots re-shot by the e2e tests`);
   }
