@@ -97,21 +97,21 @@ cd toolbox-hub/miniapp-toolbox
 
 Or use **Code → Download ZIP** on GitHub and unzip it.
 
-### Step 2: watch the demo in tourist mode (no AppID needed)
+### Step 2: watch the demo first (no AppID needed)
 
-1. In WeChat DevTools choose "Import project" and select `miniapp-toolbox` (the folder with `app.json`). `project.config.json` already uses the tourist value `touristappid`; keep it.
+1. In WeChat DevTools choose "Import project" and select `miniapp-toolbox` (the folder with `app.json`). The committed `project.config.json` has no AppID: enter your own in the import dialog, or click "Test account" if you do not have one yet.
 2. Set "Details → Local settings → Debug base library" to **3.17.4 or later**.
 3. Compile. A demo-mode banner shows at the top: chat and copy return canned samples, images return local placeholders, all 19 tools work, nothing goes to the cloud and no quota is used.
 4. Try it: turn on the Property & security pack in **Me → Settings → Personalize → Template packs**, then look at Home and Copy Studio.
 
 ### Step 3: configure real AI calls
 
-Tourist mode cannot use CloudBase. You need your own mini program AppID and a CloudBase environment:
+A test account cannot use CloudBase. You need your own mini program AppID and a CloudBase environment:
 
 1. Copy `config.example.js` to `config.js` (ignored by `.gitignore`, never committed).
 2. `appid`: WeChat MP console → Development → Development settings → AppID.
 3. `envId`: CloudBase console → Environment overview → Environment ID. The environment must be active and have the Growth Plan quota.
-4. Change `appid` in `project.config.json` from `touristappid` to your AppID (or in DevTools "Details → Basic info").
+4. Or write the AppID with one command from the repository root: `node scripts/set-appid.js YOUR_APPID <this folder>`. It edits only your local `project.config.json` and tells git to ignore the change, so your AppID is not committed; `node scripts/set-appid.js --reset` empties it again.
 5. Compile again. When the banner is gone and "Me → About" shows the environment ID, you are in real mode.
 
 ### Step 4: upload a trial version
@@ -127,7 +127,7 @@ Tourist mode cannot use CloudBase. You need your own mini program AppID and a Cl
 |---|---|---|
 | `config.js` (copied from `config.example.js`) | `appid` | Mini program AppID, optional, shown on the About page |
 | `config.js` | `envId` | CloudBase environment ID. Empty or a placeholder (`your-xxx`, `<xxx>`) means demo mode |
-| `project.config.json` | `appid` | Read by DevTools. Defaults to `touristappid` (demo only); use your own AppID for real calls |
+| `project.config.json` | `appid` | Empty in the repository (no hard-coded guest id). Enter it in DevTools at import, or write it locally with `node scripts/set-appid.js YOUR_APPID` (git will not commit it) |
 | `project.config.json` | `libVersion` | Debug base library 3.17.4 |
 | Me → Settings | Theme, language, default model, chat parameters | Same as the template |
 | Me → Settings → Personalize → Template packs | Property & security, E-commerce, Creators | Only General office is on by default |

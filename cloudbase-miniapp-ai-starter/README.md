@@ -59,10 +59,10 @@ cd <repo>/cloudbase-miniapp-ai-starter   # 如果本模板单独成仓，直接�
 
 运行小程序不需要 `npm install`，只有开发时跑 ESLint 才需要。
 
-### 第 2 步：用游客模式先看演示（不需要 AppID）
+### 第 2 步：先看演示（没有 AppID 也行）
 
 1. 安装并登录[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)。
-2. 「导入项目」，目录选本文件夹（里面有 `app.json`）。`project.config.json` 里的 `appid` 默认是游客模式取值 `touristappid`，导入对话框里保持即可。
+2. 「导入项目」，目录选本文件夹（里面有 `app.json`）。仓库里的 `project.config.json` 没有写 AppID（不写死游客号）。导入对话框里填你自己的 AppID，还没有就点「测试号」。
 3. 「详情 → 本地设置 → 调试基础库」选 **3.17.4 或更高**。
 4. 编译。页面顶部有「演示模式」提示条：对话返回预置回复（带打字机效果），生图返回本地示例图，文案工坊和工具箱都能用，不访问云端、不消耗额度。
 
@@ -73,10 +73,10 @@ cd <repo>/cloudbase-miniapp-ai-starter   # 如果本模板单独成仓，直接�
 1. 复制 `config.example.js` 为 `config.js`（已被 `.gitignore` 忽略，不会提交）。
 2. 填 `appid`：微信公众平台 → 开发管理 → 开发设置 → AppID(小程序ID)。
 3. 填 `envId`：云开发控制台 → 环境概览 → 环境 ID。环境需要已开通，并且领取了 AI 额度（见下一节）。
-4. 把 `project.config.json` 的 `appid` 从 `touristappid` 改成你的 AppID（或在开发者工具「详情 → 基本信息」里修改）。
+4. AppID 也可以用一条命令写入：在仓库根目录运行 `node scripts/set-appid.js 你的AppID <本文件夹>`。它只改本机的 `project.config.json`，并让 git 忽略这个改动，不会把你的 AppID 提交出去；`node scripts/set-appid.js --reset` 改回空。
 5. 重新编译。提示条消失、「我的 → 关于」里显示了环境 ID，就是真实模式。
 
-常见问题：编译报「AppID 不合法」——检查第 4 步；对话报「环境未初始化 / 未授权」——`envId` 填错或该环境不属于这个小程序。
+常见问题：编译报「AppID 不合法」——检查导入时填的 AppID 和 `config.js` 的 `appid`；对话报「环境未初始化 / 未授权」——`envId` 填错或该环境不属于这个小程序。
 
 ### 第 4 步：上传体验版
 
@@ -110,7 +110,7 @@ cd <repo>/cloudbase-miniapp-ai-starter   # 如果本模板单独成仓，直接�
 |---|---|---|
 | `config.js`（由 `config.example.js` 复制） | `appid` | 小程序 AppID，可选，用于关于页展示 |
 | `config.js` | `envId` | 云开发环境 ID。空值或占位符（`your-xxx`、`<xxx>`）即演示模式 |
-| `project.config.json` | `appid` | 开发者工具读取。默认 `touristappid`（游客模式，只能看演示），真实调用时改成自己的 AppID |
+| `project.config.json` | `appid` | 仓库里留空（不写死游客号）。导入时在开发者工具里填，或用 `node scripts/set-appid.js 你的AppID` 写入本机（git 不会提交） |
 | `project.config.json` | `libVersion` | 调试基础库，3.17.4 |
 | `app.json` | `darkmode` | 已设为 true，「跟随系统」主题才有效 |
 | 我的 → 语言 | 界面语言 | 跟随系统 / 中文 / English |
@@ -174,7 +174,7 @@ cd <repo>/cloudbase-miniapp-ai-starter   # 如果本模板单独成仓，直接�
 「我的 → 语言 / Language」选 English，立即生效。已经显示在页面上的一次性结果（例如工具算出的结果行、已生成的回复）不会重译，下次操作时用新语言。
 
 **10. 提示「游客模式不能用云开发」？**
-`touristappid` 不支持云开发。换成自己的 AppID。
+测试号不支持云开发。换成自己的 AppID（`node scripts/set-appid.js 你的AppID`）。
 
 **11. 为什么某个模型变灰了？**
 模型清单按官方期次带了日期：不在赠送额度可抵扣区间的模型（还没开始、已经结束或已下线）会置灰，并写明原因，例如「2027年1月1日 起可用」「已不在赠送额度内」。这样不会在你不知情时从套餐扣费。之前选中的模型变灰后，发请求时会自动换成同系列可用的模型或 `hy4-flash`，并提示一次。

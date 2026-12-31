@@ -6,7 +6,7 @@
  *   --json                                          输出 JSON
  *
  * 检查内容（都是开发者工具导入、编译时会卡住的问题）：
- *   1. project.config.json：JSON 合法、appid 是测试号 touristappid 或 wx + 16 位十六进制、compileType、miniprogramRoot 目录存在
+ *   1. project.config.json：JSON 合法、appid 留空（导入时填自己的，见 scripts/set-appid.js）或 wx + 16 位十六进制；不写死游客号 touristappid、compileType、miniprogramRoot 目录存在
  *   2. app.json：pages 里的页面文件齐全（js + wxml）、tabBar 2~5 项且页面在 pages 里、图标和 sitemap 文件存在
  *   3. 全部 json 合法；usingComponents 指向的组件存在，且 json 里写了 component: true
  *   4. 全部 js 语法正确；相对路径的 require 能找到文件；代码里不写死游客号 touristappid
@@ -39,7 +39,7 @@ const PACK_EXT = new Set([
   '.woff2'
 ]);
 const MAIN_PACKAGE_LIMIT = 2 * 1024 * 1024;
-const APPID_RE = /^(touristappid|wx[0-9a-f]{16})$/;
+const APPID_RE = /^(|wx[0-9a-f]{16})$/;
 
 const exists = (p) => fs.existsSync(p);
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -81,7 +81,7 @@ function checkProject(projectDir, io = {}) {
   if (!APPID_RE.test(String(cfg.appid || ''))) {
     add(
       'appid',
-      'appid 要写测试号 touristappid，或 wx 开头加 16 位十六进制 / appid must be touristappid or wx plus 16 hex digits'
+      'appid 留空（导入时在开发者工具里填自己的，或运行 node scripts/set-appid.js 你的AppID），或写 wx 开头加 16 位十六进制；不要写死游客号 / leave appid empty (fill it in at import or with scripts/set-appid.js) or use wx plus 16 hex digits; do not hard-code the tourist id'
     );
   }
   if (cfg.compileType !== 'miniprogram')

@@ -36,16 +36,16 @@ bash scripts/accept.sh --no-install          # 缺依赖时只提示怎么装，
 ## 3. 小程序：下载、导入、填 AppID、运行
 
 1. **下载**：第 1 步里已经克隆了仓库，小程序就在 `miniapp-toolbox/` 和 `cloudbase-miniapp-ai-starter/` 里，不需要 `npm install`，也不需要「构建 npm」。
-2. **导入**：微信开发者工具 → 导入项目 → 选其中一个目录（里面有 `app.json`）。仓库默认是游客模式，没有 AppID 也能导入并看到全部演示。
+2. **导入**：微信开发者工具 → 导入项目 → 选其中一个目录（里面有 `app.json`）。仓库里的 `project.config.json` 不写 AppID（不写死游客号）：导入对话框里填你自己的 AppID；还没有就选「测试号」，也能看到全部演示。
 3. **填自己的 AppID**：在微信公众平台「开发管理 → 开发设置」里复制你的 AppID，然后
 
    ```bash
    node scripts/set-appid.js <你的 AppID>            # 换成你自己的；三个小程序都会改
-   node scripts/set-appid.js --reset                       # 想改回游客模式时
+   node scripts/set-appid.js --reset                       # 想改回仓库默认的空 appid 时
    ```
 
    这个命令只改你本机的 `project.config.json`，并让 git 忽略这个改动，不会把你的 AppID 提交出去。改完在开发者工具里重新打开项目。
-4. **运行**：点「编译」。**默认是演示模式**：数据都是本机示例，不调用云开发。想接自己的云开发：复制 `config.example.js` 为 `config.js`，填自己的环境 ID（`config.js` 已在 `.gitignore`，不会被提交）。游客模式不支持云开发，这一步必须用自己的 AppID。
+4. **运行**：点「编译」。**默认是演示模式**：数据都是本机示例，不调用云开发。想接自己的云开发：复制 `config.example.js` 为 `config.js`，填自己的环境 ID（`config.js` 已在 `.gitignore`，不会被提交）。测试号不支持云开发，这一步必须用自己的 AppID。
 
 ## 手机和触摸
 

@@ -29,3 +29,6 @@ Thumbs.db
 
 # 一键验收生成的报告 / report written by scripts/accept.sh
 /acceptance-report.md
+
+# 验收截图与报告 / acceptance screenshots and reports
+.cache/

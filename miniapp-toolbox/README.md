@@ -102,21 +102,21 @@ cd toolbox-hub/miniapp-toolbox
 
 或在 GitHub 页面点 **Code → Download ZIP**，解压后找到 `miniapp-toolbox` 文件夹。
 
-### 第 2 步：游客模式先看演示（不需要 AppID）
+### 第 2 步：先看演示（没有 AppID 也行）
 
-1. 打开微信开发者工具 →「导入项目」，目录选 `miniapp-toolbox`（里面有 `app.json`）。`project.config.json` 的 `appid` 是游客模式取值 `touristappid`，导入时保持即可。
+1. 打开微信开发者工具 →「导入项目」，目录选 `miniapp-toolbox`（里面有 `app.json`）。仓库里的 `project.config.json` 没有写 AppID：导入对话框里填你自己的 AppID；还没有 AppID 就点「测试号」，先看演示。
 2. 「详情 → 本地设置 → 调试基础库」选 **3.17.4 或更高**。
 3. 编译。页面顶部有「演示模式」提示条：对话和文案返回预置示例，生图返回本地示例图，19 个工具都能直接用，不访问云端、不消耗额度。
 4. 试试：「我的 → 设置 → 个性化 → 模板包」打开物业安保包，回首页看功能入口和文案工坊的变化。
 
 ### 第 3 步：填配置，真实调用 AI
 
-游客模式不能用云开发。需要自己的小程序 AppID 和已开通的云开发环境：
+测试号不能用云开发。需要自己的小程序 AppID 和已开通的云开发环境：
 
 1. 复制 `config.example.js` 为 `config.js`（已被 `.gitignore` 忽略，不会被提交）。
 2. 填 `appid`：微信公众平台 → 开发管理 → 开发设置 → AppID(小程序ID)。
 3. 填 `envId`：云开发控制台 → 环境概览 → 环境 ID。环境需要已开通，并且领取了成长计划额度。
-4. 把 `project.config.json` 的 `appid` 从 `touristappid` 改成你的 AppID（或在开发者工具「详情 → 基本信息」里改）。
+4. AppID 也可以用一条命令写入：在仓库根目录运行 `node scripts/set-appid.js 你的AppID <本文件夹>`。它只改本机的 `project.config.json`，并让 git 忽略这个改动，不会把你的 AppID 提交出去；`node scripts/set-appid.js --reset` 改回空。
 5. 重新编译。提示条消失、「我的 → 关于」里显示了环境 ID，就是真实模式。
 
 ### 第 4 步：上传体验版
@@ -132,7 +132,7 @@ cd toolbox-hub/miniapp-toolbox
 |---|---|---|
 | `config.js`（由 `config.example.js` 复制） | `appid` | 小程序 AppID，可选，用于关于页展示 |
 | `config.js` | `envId` | 云开发环境 ID。空值或占位符（`your-xxx`、`<xxx>`）即演示模式 |
-| `project.config.json` | `appid` | 开发者工具读取。默认 `touristappid`（游客模式，只能看演示），真实调用时改成自己的 AppID |
+| `project.config.json` | `appid` | 仓库里留空（不写死游客号）。导入时在开发者工具里填，或用 `node scripts/set-appid.js 你的AppID` 写入本机（git 不会提交） |
 | `project.config.json` | `libVersion` | 调试基础库 3.17.4 |
 | 我的 → 设置 | 主题、语言、默认模型、对话参数 | 与模板相同 |
 | 我的 → 设置 → 个性化 → 模板包 | 物业安保、电商运营、自媒体包开关 | 默认只开通用办公包 |

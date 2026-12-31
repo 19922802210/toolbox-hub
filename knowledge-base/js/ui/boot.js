@@ -6,7 +6,7 @@
   'use strict';
   let prefs;
   try {
-    prefs = JSON.parse(localStorage.getItem('dlb-kb:prefs') || '{}') || {};
+    prefs = JSON.parse(localStorage.getItem('kb:prefs') || '{}') || {};
   } catch (e) {
     prefs = {};
   }

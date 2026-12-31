@@ -1,5 +1,5 @@
 {
-  "appid": "touristappid",
+  "appid": "",
   "projectname": "miniapp-toolbox",
   "compileType": "miniprogram",
   "cloudfunctionRoot": "cloudfunctions/",

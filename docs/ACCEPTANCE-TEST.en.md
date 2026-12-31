@@ -77,3 +77,23 @@ Environment: Linux, Node 24.24.0, headless Chromium 151 (playwright-core). No We
 ## 8. Items that still need a real environment (unchanged)
 
 Mini program phase 2 is not deployed, neither mini program was checked in DevTools or on a device, the phase-3 image model needs checking, and the web modules were tested in Chromium only. See sections 4 and 5 of [ACCEPTANCE.en.md](ACCEPTANCE.en.md).
+
+## 9. Addendum 2026-12-31: nine areas and one-click acceptance
+
+One-click acceptance `bash scripts/accept.sh`, run from scratch on Linux without a preinstalled browser: **all 26 steps pass (22.8 min, including the responsive and touch check from #44)**. A new "first-screen clicks and layout" step (`tools/accept/ux-audit.js`): the 7 web tools open at desktop 1280, tablet 768 and phone 390 with no errors and no horizontal overflow, and each of the 126 first-screen clickables has a visible effect when clicked in a fresh browser context. After the run, screenshots re-shot by the e2e tests are restored, so acceptance does not change the repository.
+
+| Area | Projects and pages | How | Result |
+|---|---|---|---|
+| Dashboard | Toolbox home (greeting, quota, pinned tools, countdowns); Property Office Desk home | Mini program tap audit; web first-screen clicks + e2e | Pass |
+| AI workbench | Mini program chat / images; AI Chat Workbench | Same; 31-step e2e with a local fake server | Pass |
+| Copy Studio | Copy Studio and template packs in both mini programs | Tap audit + page-flow unit tests | Pass |
+| Office center | Property Office Desk (rosters, attendance, night checks), Shift Scheduler, Patrol PWA | e2e 25 + 56 + 20 steps, first-screen clicks, three themes | Pass |
+| Asset ledger | Archive-box ledger and borrow history; patrol points and QR labels | e2e (Excel checked cell by cell, QR labels) | Pass |
+| Design and orders | Brand Studio (logo, palette, brand kit); design-system demo | 32-step e2e (ZIPs verified three ways); design-system tap audit | Pass |
+| Knowledge base | Knowledge Base | 31-check e2e, first-screen clicks | Pass |
+| Local tools | 19 tools in the toolbox, 11 in the starter | Tap audit on every tool page | Pass |
+| Settings and backup | Settings, backup and restore in both mini programs; JSON import / export in the web tools | Tap audit + backup round-trip tests; e2e import / export steps | Pass |
+
+The mini programs have 633 tappable elements with 0 missing handlers and 0 errors; the 16 "no visible effect" items (for example tapping an option that is already selected) are confirmed by hand in each `docs/ui-audit-notes.md`. The 32 design-system elements not clicked sit inside popups and are explained in the same file.
+
+**Four newcomer steps** (download → import → enter your AppID → run): the committed `project.config.json` no longer hard-codes the tourist id `touristappid`; enter your own AppID in DevTools at import (or pick "test account"). Set your own AppID with `node scripts/set-appid.js <AppID>` (local only, never committed) and put the environment ID in the git-ignored `config.js`. The pre-import check `scripts/check-miniprogram.js` now rejects a hard-coded tourist id.

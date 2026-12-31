@@ -36,16 +36,16 @@ To run one kind only: a web tool's end-to-end test is `npm run test:e2e` in its 
 ## 3. Mini programs: download, import, your AppID, run
 
 1. **Download**: step 1 already cloned the repository; the mini programs are in `miniapp-toolbox/` and `cloudbase-miniapp-ai-starter/`. No `npm install` and no "Build npm" needed.
-2. **Import**: WeChat DevTools → Import project → choose one of the folders (the one with `app.json`). The repository defaults to guest mode, so it imports and shows the whole demo without an AppID.
+2. **Import**: WeChat DevTools → Import project → choose one of the folders (the one with `app.json`). The committed `project.config.json` has no AppID (no hard-coded guest id): enter your own in the import dialog, or pick "test account" to see the whole demo without one.
 3. **Use your own AppID**: copy it from the WeChat MP console (Development → Development settings), then
 
    ```bash
    node scripts/set-appid.js <your AppID>            # use your own; changes all three mini programs
-   node scripts/set-appid.js --reset                       # to go back to guest mode
+   node scripts/set-appid.js --reset                       # back to the empty repository default
    ```
 
    This edits only your local `project.config.json` and tells git to ignore the change, so your AppID is not committed. Reopen the project in DevTools afterwards.
-4. **Run**: click "Compile". **Demo mode is the default**: all data is local sample data and CloudBase is never called. To use your own CloudBase, copy `config.example.js` to `config.js` and fill in your environment ID (`config.js` is in `.gitignore` and never committed). Guest mode does not support CloudBase, so this needs your own AppID.
+4. **Run**: click "Compile". **Demo mode is the default**: all data is local sample data and CloudBase is never called. To use your own CloudBase, copy `config.example.js` to `config.js` and fill in your environment ID (`config.js` is in `.gitignore` and never committed). A test account does not support CloudBase, so this needs your own AppID.
 
 ## Phones and touch
 
