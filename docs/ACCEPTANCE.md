@@ -2,6 +2,8 @@
 
 简体中文 | [English](ACCEPTANCE.en.md)
 
+> 终审验收测试（2026-12-31，全部 PR 合并之后）的结果见 [ACCEPTANCE-TEST.md](ACCEPTANCE-TEST.md)。
+
 日期：2026-12-30（北京时间晚上）。范围：本会话负责的 A1~A3、B8、B10~B14、C、D；任务 3~7 由另一个会话负责，任务 9 没有分配给本会话。仓库保持私有，没有发布 Release，没有部署任何东西。
 
 ## 1. 完成清单
@@ -94,7 +96,7 @@
 
 | 项 | 现在 | 建议 |
 |---|---|---|
-| 仓库 slug | `dinglaoban-hub` | `toolbox-hub`。GitHub 会把旧地址重定向到新地址；改名时同一个提交里把各 README 的克隆命令和根 `package.json` 的 `name` 一起改，防回退测试里放过的 slug 也一起改 |
+| 仓库地址 | 旧地址带人名 | 已改成 `toolbox-hub`（D-33）。GitHub 会把旧地址重定向到新地址，但本地的 `git remote` 要手动换：`git remote set-url origin <新地址>` |
 | GitHub 仓库简介 | 旧总称 | 「工具箱中枢 / Toolbox Hub：微信小程序 AI 模板与离线办公网页工具」 |
 | 版权署名 | `Xiaoding Studio` | 这是版权人，不是项目展示名，没有改；要换请告诉我新署名 |
 | 代码前缀 | 组件 `dl-`、小程序存储键 `dl:`、知识库的本地数据库名 `dlb-knowledge-base` 与偏好键 `dlb-kb:prefs` | 保留：只是代码里的标识，改名会让已有的本地数据读不到，需要另做迁移 |

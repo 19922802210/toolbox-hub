@@ -1,4 +1,8 @@
-/* 商场物业经营模拟 · 样式。颜色、圆角、阴影、间距、字号都集中在 :root 的 CSS 变量里，深色主题只覆盖变量。 */
+/* 商场物业经营模拟 · 样式。颜色、圆角、阴影、间距、字号都集中在 :root 的 CSS 变量里，深色主题只覆盖变量。  * 色值取自仓库的设计系统 design-system（暖灰底、橙色点缀）。主色按钮用设计系统里白底文字那一档橙色（primary-text #BA4603，白字 5.3:1），
+ * 深色主题用浅橙配深色字（决策 D-29、D-30）。
+ * Colors come from the repository design system (warm grey, orange accents). Primary fills use the text-safe orange (primary-text #BA4603,
+ * 5.3:1 with white); dark mode uses light orange with dark text (decisions D-29, D-30).
+ */
 
 :root {
   --font:
@@ -21,34 +25,34 @@
   --r-md: 10px;
   --r-lg: 14px;
   --r-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.22);
+  --shadow-sm: 0 1px 3px rgba(48, 30, 14, 0.06), 0 1px 2px rgba(48, 30, 14, 0.04);
+  --shadow-md: 0 6px 16px -4px rgba(48, 30, 14, 0.08), 0 2px 6px -2px rgba(48, 30, 14, 0.05);
+  --shadow-lg: 0 16px 32px -8px rgba(48, 30, 14, 0.12), 0 4px 10px -4px rgba(48, 30, 14, 0.06);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  --bg: #f3f5fa;
+  --bg: #f6f4f1;
   --surface: #ffffff;
-  --surface-2: #f7f8fc;
-  --surface-3: #eef1f7;
-  --border: #e3e7ef;
-  --border-strong: #cfd6e3;
-  --text: #172033;
-  --text-2: #3d4a63;
-  --muted: #6a7790;
-  --primary: #4f46e5;
-  --primary-2: #4338ca;
-  --primary-soft: #eceafd;
+  --surface-2: #fbfaf8;
+  --surface-3: #f2efeb;
+  --border: #e2ddd6;
+  --border-strong: #cfc8bf;
+  --text: #1e1a16;
+  --text-2: #5a524b;
+  --muted: #776e66;
+  --primary: #ba4603;
+  --primary-2: #9c3d08;
+  --primary-soft: #fff1e7;
   --on-primary: #ffffff;
-  --good: #0f8a5f;
-  --good-soft: #e3f5ed;
-  --bad: #d23f3f;
-  --bad-soft: #fde8e8;
-  --warn: #b7700b;
-  --warn-soft: #fdf1dc;
-  --info: #1f6fb8;
-  --info-soft: #e5f0fb;
-  --focus: #6366f1;
-  --backdrop: rgba(15, 23, 42, 0.45);
+  --good: #167a46;
+  --good-soft: #e6f6ec;
+  --bad: #bc2328;
+  --bad-soft: #fdecec;
+  --warn: #8c6000;
+  --warn-soft: #fff5d9;
+  --info: #1e5fcb;
+  --info-soft: #eaf2ff;
+  --focus: #f2620d;
+  --backdrop: rgba(20, 16, 12, 0.45);
 
   --f-anchor: #7c4ddb;
   --f-dining: #e06a2a;
@@ -56,8 +60,8 @@
   --f-entertainment: #d6427f;
   --f-service: #138f86;
   --f-popup: #c2950a;
-  --f-vacant: #cdd4e1;
-  --c1: #4f46e5;
+  --f-vacant: #cfc8bf;
+  --c1: #3370f5;
   --c2: #e06a2a;
   --c3: #0f8a5f;
   --c4: #d6427f;
@@ -66,40 +70,40 @@
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0f1420;
-  --surface: #171e2d;
-  --surface-2: #1c2436;
-  --surface-3: #232d42;
-  --border: #2a344b;
-  --border-strong: #3a4560;
-  --text: #e6ebf5;
-  --text-2: #c1cadb;
-  --muted: #8f9bb3;
-  --primary: #8b84ff;
-  --primary-2: #a39dff;
-  --primary-soft: #262a4d;
-  --on-primary: #10132a;
-  --good: #45c48f;
-  --good-soft: #15342a;
-  --bad: #f2716f;
-  --bad-soft: #3d1d22;
-  --warn: #e8ad4a;
-  --warn-soft: #3a2d15;
-  --info: #6cb3f2;
-  --info-soft: #17304a;
-  --focus: #a5b4fc;
-  --backdrop: rgba(2, 6, 15, 0.66);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --bg: #121010;
+  --surface: #1c1917;
+  --surface-2: #221e1b;
+  --surface-3: #2a2622;
+  --border: #36302b;
+  --border-strong: #4a433d;
+  --text: #f3eee8;
+  --text-2: #bbb1a7;
+  --muted: #8e847b;
+  --primary: #ff9c57;
+  --primary-2: #ffb585;
+  --primary-soft: #33231a;
+  --on-primary: #1e1a16;
+  --good: #5ed898;
+  --good-soft: #17301f;
+  --bad: #ff8589;
+  --bad-soft: #3a1d1e;
+  --warn: #f5c462;
+  --warn-soft: #33290f;
+  --info: #86b5ff;
+  --info-soft: #18253d;
+  --focus: #ff8a3d;
+  --backdrop: rgba(0, 0, 0, 0.62);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 6px 16px -4px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 16px 32px -8px rgba(0, 0, 0, 0.6);
   --f-anchor: #a585f2;
   --f-dining: #f08a52;
   --f-retail: #6c9cf5;
   --f-entertainment: #ec74a5;
   --f-service: #3cc2b6;
   --f-popup: #e2bb36;
-  --f-vacant: #3a4560;
-  --c1: #8b84ff;
+  --f-vacant: #4a433d;
+  --c1: #6b9bff;
   --c2: #f08a52;
   --c3: #45c48f;
   --c4: #ec74a5;
@@ -1980,6 +1984,12 @@ kbd {
 .toast-warn {
   background: var(--warn);
   color: #fff;
+}
+[data-theme='dark'] .btn-danger,
+[data-theme='dark'] .toast-good,
+[data-theme='dark'] .toast-bad,
+[data-theme='dark'] .toast-warn {
+  color: #1e1a16; /* 深色主题这几种底色是浅色，配深色字 / these fills are light in dark mode, so they take dark text */
 }
 
 .toast.is-leaving {

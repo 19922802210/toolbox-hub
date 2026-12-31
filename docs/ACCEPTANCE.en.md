@@ -2,6 +2,8 @@
 
 [简体中文](ACCEPTANCE.md) | English
 
+> The final acceptance test (2026-12-31, after every PR was merged) is reported in [ACCEPTANCE-TEST.en.md](ACCEPTANCE-TEST.en.md).
+
 Date: 2026-12-30 (evening, UTC+8). Scope: A1–A3, B8, B10–B14, C and D, which this session owns. Tasks 3–7 belong to another session and task 9 was not assigned here. The repository stays private, no Release was published and nothing was deployed.
 
 ## 1. What is done
@@ -94,7 +96,7 @@ No half-finished branch is left: every branch belongs to a self-tested PR.
 
 | Item | Now | Suggestion |
 |---|---|---|
-| Repository slug | `dinglaoban-hub` | `toolbox-hub`. GitHub redirects the old URL; in the same commit, update the clone commands in the READMEs, the root `package.json` `name`, and the slug allowed by the regression test |
+| Repository address | the old address had a personal name | Now `toolbox-hub` (D-33). GitHub redirects the old address, but local clones must switch by hand: `git remote set-url origin <new address>` |
 | GitHub description | the old hub name | "工具箱中枢 / Toolbox Hub: WeChat mini program AI templates and offline office web tools" |
 | Copyright holder | `Xiaoding Studio` | A copyright holder, not a display name, so unchanged; tell me if it should change |
 | Code prefixes | component prefix `dl-`, mini program storage prefix `dl:`, the knowledge base's local database `dlb-knowledge-base` and preference key `dlb-kb:prefs` | Keep: they are code identifiers, and renaming them would orphan existing local data unless a migration is written |

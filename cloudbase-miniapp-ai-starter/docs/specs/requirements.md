@@ -23,5 +23,8 @@ English summary of the scope: (1) sanitized sources, copy and tests; (2) one con
 - 没有 `config.js` 时 `isDemo()` 为 true（占位符、空串、异常三种情形有单测）。
 - 真机与 WXML 渲染没有微信开发者工具可验证，一律写「未验证」。
 
+English: `node --test`, `node scripts/check.js` and `npx eslint .` all pass; no personal names, real environment IDs or key-like strings anywhere; without `config.js`, `isDemo()` is true (placeholder, empty and error cases have unit tests); real-device and WXML rendering cannot be checked without DevTools and are marked "not verified".
+
 ## 非目标 / Non-goals
 不部署云函数、不建数据库、不引入付费服务、不引入来历不明的第三方库。
+English: no cloud functions to deploy, no database, no paid services and no third-party libraries of unknown origin.

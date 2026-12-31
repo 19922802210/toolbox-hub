@@ -229,19 +229,33 @@ test('长文本渲染性能（100KB 以内应在 1 秒内完成）', () => {
 
 test('恶意或异常输出不会让渲染退化成平方级（几万个不配对的 [ 或 *、_、~~）', () => {
   const cases = {
-    brackets: '['.repeat(50000),
-    stars: '*a '.repeat(20000),
-    underscores: '_a '.repeat(20000),
-    tildes: '~~a '.repeat(15000),
-    doubleStars: '**a '.repeat(15000)
+    brackets: ['[', 50000],
+    stars: ['*a ', 20000],
+    underscores: ['_a ', 20000],
+    tildes: ['~~a ', 15000],
+    doubleStars: ['**a ', 15000]
   };
-  for (const [name, text] of Object.entries(cases)) {
-    const t0 = Date.now();
-    const html = render(text);
-    const ms = Date.now() - t0;
-    // 改进前分别需要约 3.8 秒、0.6 秒；改进后几十到一百多毫秒，这里留足余量
-    assert.ok(ms < 1000, name + ' 渲染太慢：' + ms + 'ms');
-    assertSafe(html);
+  // 两次里取较快的一次，减少垃圾回收等抖动
+  const timed = (text) => {
+    let ms = Infinity;
+    let html = '';
+    for (let i = 0; i < 2; i += 1) {
+      const t0 = process.hrtime.bigint();
+      html = render(text);
+      ms = Math.min(ms, Number(process.hrtime.bigint() - t0) / 1e6);
+    }
+    return { ms, html };
+  };
+  for (const [name, [unit, n]] of Object.entries(cases)) {
+    // 看输入翻倍后耗时涨了几倍，不看绝对毫秒数：线性约 2 倍，平方级约 4 倍（改进前 brackets 5 万个要 3.8 秒）。
+    // 绝对阈值在慢机器和覆盖率插桩（慢十几倍）下会误报（终审 FA-01）
+    const half = timed(unit.repeat(n / 2)).ms;
+    const full = timed(unit.repeat(n));
+    assert.ok(
+      full.ms < 3 * half + 30,
+      `${name} 输入翻倍后 ${half.toFixed(0)}ms → ${full.ms.toFixed(0)}ms，增长超过线性 / grows faster than linear`
+    );
+    assertSafe(full.html);
   }
 });
 

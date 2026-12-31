@@ -156,6 +156,8 @@ Tested on 2026-12-30.
 cd brand-studio
 npm test                 # unit tests, no dependencies
 npm run test:e2e         # browser smoke test; also regenerates docs/screenshots/
+
+The colors come from the repository design system, [`design-system`](../design-system/README.en.md) (warm grey background with orange accents, light and dark; values at the top of `css/app.css`), and the icon uses the design system's brand orange. Text and buttons all have at least 4.5:1 contrast.
 ```
 
 `test:e2e` needs Chromium and Playwright (for testing only, not a dependency). It looks for `PLAYWRIGHT_CORE_PATH`, then `playwright-core`, then `playwright`, and prints install instructions and skips when none is found (`npm install --no-save playwright-core && npx playwright-core install chromium`). `E2E_HEADFUL=1` shows the browser window and `E2E_NO_SCREENSHOTS=1` skips writing screenshots. Downloads go to the system temp folder and are deleted afterwards; when `python3` and `unzip` are available they cross-check the ZIPs.
