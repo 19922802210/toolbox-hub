@@ -57,6 +57,29 @@ function serve() {
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
+/**
+ * 首次打开时弹出的引导、欢迎框：等它出现（最多 appear 毫秒），点掉，再等它消失。
+ * 很多模块是启动后延时弹出的（品牌设计在启动结束后 300ms），慢机器上启动本身就要一两秒，
+ * 只看“此刻有没有”会错过它，之后它弹出来挡住主题按钮，点击超时（Muse 上品牌设计桌面主题失败的原因）。
+ * First-run onboarding: wait up to `appear` ms for it, dismiss it, then wait until it is gone. Several modules open it
+ * after a delay (Brand Studio 300 ms after boot), and on a slow machine boot itself takes a second or two, so checking
+ * only "is it there right now" misses it; it then pops up over the theme button and the click times out.
+ */
+const dismissLater =
+  (button, dialog, appear = 5000) =>
+  async (page) => {
+    const btn = page.locator(button).first();
+    if (
+      !(await btn.waitFor({ state: 'visible', timeout: appear }).then(
+        () => true,
+        () => false
+      ))
+    )
+      return;
+    await btn.click();
+    if (dialog) await page.waitForSelector(dialog, { state: 'detached', timeout: 5000 }).catch(() => {});
+  };
+
 const visible = (sel) => async (page) => {
   const el = page.locator(sel).first();
   if (await el.isVisible().catch(() => false)) await el.click();
@@ -98,12 +121,21 @@ const MODULES = [
     // 首次打开是欢迎页；手机上主题按钮在侧栏抽屉里 / first run shows a welcome view; on phones the button is in the drawer
     prepare: async (page) => {
       if (page.viewportSize().width >= 760) return; // 桌面上侧栏一直在 / the sidebar is always there on desktop
+      // 慢机器上首页渲染得晚：先等欢迎页或笔记页出现 / on slow machines the first view renders late: wait for either
+      await page
+        .waitForSelector('#welcomeView [data-action="load-demo"]:visible, #noteView:not([hidden])', { timeout: 8000 })
+        .catch(() => {});
       await visible('#welcomeView [data-action="load-demo"]')(page);
       await page.waitForSelector('#noteView:not([hidden])', { timeout: 8000 }).catch(() => {});
     },
     reveal: ['#noteView [data-action="back-to-list"]', '#listPane [data-action="open-drawer"]']
   }, // 手机上主题按钮在侧栏抽屉里 / on phones it lives in the drawer
-  { dir: 'brand-studio', cycle: '#themeBtn', prepare: visible('[data-action="welcome-skip"]') },
+  {
+    dir: 'brand-studio',
+    cycle: '#themeBtn',
+    // 引导在启动结束后 300ms 才弹出，和模块自己的端到端测试一样等它 / the tour opens 300 ms after boot; wait for it like the module's own e2e
+    prepare: dismissLater('[data-dialog="welcome"] [data-action="welcome-skip"]', '[data-dialog="welcome"]')
+  },
   {
     dir: 'mall-tycoon',
     cycle: '#themeBtn',
@@ -163,9 +195,14 @@ async function mode(page) {
   return 'inverted';
 }
 
+// ACCEPT_CPU_THROTTLE=8：把页面的 CPU 放慢 8 倍，模拟慢机器，用来复现和防回退时序问题（Chromium 的 CDP 节流）
+// ACCEPT_CPU_THROTTLE=8 slows the page's CPU 8x to simulate a slow machine, for reproducing timing races (Chromium CDP throttling)
+const THROTTLE = Number(process.env.ACCEPT_CPU_THROTTLE || 0);
+
 async function openFresh(browser, base, mod, vp) {
   const ctx = await browser.newContext({ ...vp, colorScheme: 'dark', locale: 'zh-CN' });
   const page = await ctx.newPage();
+  if (THROTTLE > 1) await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: THROTTLE });
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e.message || e)));
   await page.goto(`${base}/${mod.dir}/index.html`);

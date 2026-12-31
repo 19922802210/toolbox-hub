@@ -28,6 +28,18 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
+
+// 本机回环地址永远不走代理：机器上开了 NODE_USE_ENV_PROXY / --use-env-proxy 并设了 HTTP(S)_PROXY 时，各模块单测里
+// 连 127.0.0.1 假服务器的请求和浏览器测试打开的本机页面都会被送去代理。子进程都继承这里的设置。
+// Loopback never goes through a proxy: with NODE_USE_ENV_PROXY / --use-env-proxy and HTTP(S)_PROXY set, requests to the
+// local fake servers in unit tests and the local pages opened by browser tests would be sent to the proxy. Children inherit this.
+for (const k of ['NO_PROXY', 'no_proxy']) {
+  const have = (process.env[k] || '')
+    .split(',')
+    .map((x) => x.trim())
+    .filter(Boolean);
+  process.env[k] = [...new Set(have.concat(['127.0.0.1', 'localhost', '::1']))].join(',');
+}
 const WXP = path.join(ROOT, 'tools', 'wx-preview');
 
 const WEB = [
