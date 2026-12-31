@@ -17,6 +17,7 @@
   'nav.chat': '聊天',
   'nav.compare': '并排对比',
   'nav.settings': '设置',
+  'nav.themeCycle': '主题：{name}（点按切换）',
   'nav.themeLight': '切换到浅色主题',
   'nav.themeDark': '切换到深色主题',
   'nav.langSwitch': 'EN',

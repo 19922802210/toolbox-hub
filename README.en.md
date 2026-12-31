@@ -2,6 +2,8 @@
 
 English | [简体中文](README.md)
 
+> **First time here?** See [Getting started and acceptance](docs/GETTING-STARTED.en.md): `bash scripts/preview.sh` to look around, `bash scripts/accept.sh` to run every check.
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)

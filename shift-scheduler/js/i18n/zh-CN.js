@@ -61,6 +61,7 @@
 
     'theme.toDark': '切换到深色主题',
     'theme.toLight': '切换到浅色主题',
+    'theme.button': '主题：{name}（点按切换）',
     'theme.system': '跟随系统',
     'theme.light': '浅色',
     'theme.dark': '深色',

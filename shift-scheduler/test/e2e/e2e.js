@@ -65,6 +65,11 @@ function watch(page, label, errors) {
   page.on('pageerror', (e) => errors.push(label + ' pageerror: ' + e.message));
 }
 
+// 主题按钮是三档循环（跟随系统 → 浅色 → 深色），点到想要的那一档为止 / the theme button cycles three ways; press until the wanted one
+async function themeTo(p, want) {
+  for (let i = 0; i < 3 && (await p.getAttribute('html', 'data-theme')) !== want; i++) await p.click('#btn-theme');
+}
+
 async function clearToasts(page) {
   await page.evaluate(() => {
     const r = document.getElementById('toast-root');
@@ -243,7 +248,7 @@ async function solve(page) {
     // 深色主题
     await loadSample(page, 'security-12', true);
     await solve(page);
-    await page.click('#btn-theme');
+    await themeTo(page, 'dark');
     check((await page.getAttribute('html', 'data-theme')) === 'dark', '切换深色主题');
     await scrollToCard(page, '.card-result');
     await shot(page, 'desktop-results-dark.png');
@@ -257,7 +262,7 @@ async function solve(page) {
     await page.goto(fileUrlOf(page) + '#/rules');
     await page.waitForSelector('.rule-card');
     await shot(page, 'desktop-rules-dark-en.png');
-    await page.click('#btn-theme');
+    await themeTo(page, 'light');
     await page.goto(fileUrlOf(page) + '#/demand');
     await page.waitForSelector('.demand-grid');
     await shot(page, 'desktop-demand-light-en.png');
@@ -306,7 +311,7 @@ async function solve(page) {
     await shot(m, 'mobile-results-light.png');
     const overflow = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     check(overflow <= 1, '手机上页面没有横向溢出（表格自己横向滚动）');
-    await m.click('#btn-theme');
+    await themeTo(m, 'dark');
     await scrollToCard(m, '.matrix-wrap');
     await shot(m, 'mobile-results-dark.png');
     await m.goto(fileUrlOf(m) + '#/people');

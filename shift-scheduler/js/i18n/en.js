@@ -61,6 +61,7 @@
 
     'theme.toDark': 'Switch to dark theme',
     'theme.toLight': 'Switch to light theme',
+    'theme.button': 'Theme: {name} (click to switch)',
     'theme.system': 'Follow system',
     'theme.light': 'Light',
     'theme.dark': 'Dark',
