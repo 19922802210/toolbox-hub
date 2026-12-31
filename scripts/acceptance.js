@@ -43,7 +43,6 @@ for (const k of ['NO_PROXY', 'no_proxy']) {
 const WXP = path.join(ROOT, 'tools', 'wx-preview');
 
 const WEB = [
-  { dir: 'property-office-desk', name: '物业办公工具台 / Property Office Desk' },
   { dir: 'ai-chat-workbench', name: 'AI 聊天工作台 / AI Chat Workbench' },
   { dir: 'shift-scheduler', name: '智能排班求解器 / Shift Scheduler' },
   { dir: 'patrol-pwa', name: '物业安全巡检 / Patrol PWA' },

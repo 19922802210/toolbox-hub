@@ -4,13 +4,12 @@
 
 ## 亮点
 
-工具箱中枢的第一个版本：两个按官方方式接入腾讯云开发 AI 的微信小程序，七个纯本地运行的网页工具，全部中英双语、自带演示模式，仓库里没有任何密钥。
+工具箱中枢的第一个版本：两个按官方方式接入腾讯云开发 AI 的微信小程序，六个纯本地运行的网页工具，全部中英双语、自带演示模式，仓库里没有任何密钥。
 
 | 模块 | 一句话 |
 |---|---|
 | 综合工具箱 `miniapp-toolbox/` | AI 对话、生图、文案工坊，19 个本地小工具，行业模板包，首页个性化；附带二期云同步实验版（默认关闭，云函数需手动部署） |
 | CloudBase AI 小程序模板 `cloudbase-miniapp-ai-starter/` 0.2.0 | 克隆、填环境 ID 就有一个能用的 AI 小程序；模型清单按成长计划期次带日期，单次输入长度保护 |
-| 物业办公工具台 `property-office-desk/` | 排班、考勤、档案盒台账、夜间抽查，导出 Excel、A4 横向打印 |
 | 智能排班求解器 `shift-scheduler/` | 按约束自动排班，排不出来时给出极小冲突集和放宽建议 |
 | 品牌设计生成器 `brand-studio/` | Logo SVG 编辑器、品牌色卡与 WCAG 对比度检查，导出图标 ZIP 和品牌包 |
 | 多模型 AI 聊天工作台 `ai-chat-workbench/` | 自己填接口和 Key，2~4 个模型并排对比，不做任何代理 |
@@ -18,7 +17,7 @@
 | 个人知识库 `knowledge-base/` | Markdown、双向链接、关系图谱、全文搜索，兼容 Obsidian 的导入导出 |
 | 商场物业经营模拟 `mall-tycoon/` | 36 个月经营小游戏，27 种随机事件，所有公式公开 |
 
-配套：工具箱中枢设计系统 `design-system/`、小程序预览器 `tools/wx-preview/`；统一的 ESLint / Prettier、脱敏扫描（含 git 历史）、模块规范检查和 CI。共 2015 项单测，8 套浏览器端到端测试。
+配套：工具箱中枢设计系统 `design-system/`、小程序预览器 `tools/wx-preview/`；统一的 ESLint / Prettier、脱敏扫描（含 git 历史）、模块规范检查和 CI。共 1916 项单测，7 套浏览器端到端测试。
 
 ## 安装与运行
 
@@ -46,13 +45,12 @@
 
 ## Highlights
 
-The first release of Toolbox Hub: two WeChat Mini Programs that call Tencent CloudBase AI the officially supported way and seven offline web tools, all bilingual (Chinese / English) with demo modes, and no keys anywhere in the repository.
+The first release of Toolbox Hub: two WeChat Mini Programs that call Tencent CloudBase AI the officially supported way and six offline web tools, all bilingual (Chinese / English) with demo modes, and no keys anywhere in the repository.
 
 | Module | In one line |
 |---|---|
 | All-in-One Toolbox `miniapp-toolbox/` | AI chat, images and Copy Studio, 19 local tools, industry template packs, home personalization; ships an experimental phase-2 cloud sync (off by default, cloud functions deployed by hand) |
 | CloudBase AI Starter `cloudbase-miniapp-ai-starter/` 0.2.0 | Clone it, fill in an environment ID and you have a working AI mini program; dated model list per Growth Plan phase, input-length guard |
-| Property Office Desk `property-office-desk/` | Rosters, attendance, archive-box ledger and night checks, Excel export, A4 landscape printing |
 | Shift Scheduler `shift-scheduler/` | Constraint-based rostering with minimal conflict sets and relaxations when no roster exists |
 | Brand Studio `brand-studio/` | Logo SVG editor, brand palette with WCAG contrast checks, icon ZIP and brand kit export |
 | AI Chat Workbench `ai-chat-workbench/` | Bring your own endpoint and key, compare 2–4 models side by side, no proxy of any kind |
@@ -60,7 +58,7 @@ The first release of Toolbox Hub: two WeChat Mini Programs that call Tencent Clo
 | Knowledge Base `knowledge-base/` | Markdown, wiki links, graph view, full-text search, Obsidian-compatible import / export |
 | Mall Tycoon `mall-tycoon/` | A 36-month mall management game with 27 random events and all formulas public |
 
-Supporting pieces: the Toolbox Hub Design System `design-system/`, the mini program previewer `tools/wx-preview/`, shared ESLint / Prettier, a sanitization scan (including git history), module checks and CI. 2015 unit tests and 8 browser e2e suites.
+Supporting pieces: the Toolbox Hub Design System `design-system/`, the mini program previewer `tools/wx-preview/`, shared ESLint / Prettier, a sanitization scan (including git history), module checks and CI. 1916 unit tests and 7 browser e2e suites.
 
 ## Install and run
 

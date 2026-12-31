@@ -4,7 +4,7 @@
  * 首屏点击与适配检查 / First-screen click and layout check
  *   node tools/accept/ux-audit.js [--only=a,b]      （一键验收 scripts/accept.sh 会自动调用 / run by scripts/accept.sh）
  *
- * 从「新人第一次打开」的角度检查 7 个网页工具，只读、不改仓库里的任何文件：
+ * 从「新人第一次打开」的角度检查 6 个网页工具，只读、不改仓库里的任何文件：
  *   - 桌面 1280×800、平板 768×1024、手机 390×844 各打开一次：没有页面报错和控制台错误；平板和手机没有横向溢出
  *   - 首屏每个能点到的按钮、链接、标签页，各在一个全新的浏览器环境里点一次，必须有可见效果
  *     （DOM 变化、跳转、弹窗、下载、选文件）；指向当前页面的导航项除外
@@ -18,15 +18,7 @@ const http = require('http');
 const ROOT = path.resolve(__dirname, '..', '..');
 const CACHE = path.join(ROOT, '.cache', 'accept');
 const SHOTS = path.join(CACHE, 'shots');
-const WEB = [
-  'property-office-desk',
-  'shift-scheduler',
-  'brand-studio',
-  'ai-chat-workbench',
-  'patrol-pwa',
-  'knowledge-base',
-  'mall-tycoon'
-];
+const WEB = ['shift-scheduler', 'brand-studio', 'ai-chat-workbench', 'patrol-pwa', 'knowledge-base', 'mall-tycoon'];
 // 断点参考常见的交付检查清单：手机 390、平板 768、桌面 1280 / breakpoints: phone, tablet, desktop
 const VIEWPORTS = {
   desktop: { width: 1280, height: 800 },

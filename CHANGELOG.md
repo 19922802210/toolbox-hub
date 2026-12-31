@@ -41,6 +41,11 @@
 - 内核质量线的文档全部中英两份（`docs/QUALITY.en.md`、`docs/DEV-FAQ.en.md`、`docs/reviews/*.en.md`）；脱敏扫描、模块规范检查、测试汇总的命令行输出中英双语；根目录 `npm run lint` 始终用根配置，模块自带的 ESLint 配置不再放宽检查。
 - (EN) Core-quality docs now come in Chinese and English (`docs/QUALITY.en.md`, `docs/DEV-FAQ.en.md`, `docs/reviews/*.en.md`); the sanitization scan, module conventions check and test runner print bilingual output; the root `npm run lint` always uses the root config, so a module's own ESLint config can no longer relax the rules.
 
+### 移除 / Removed
+
+- 物业办公工具台 `property-office-desk/` 已迁至私有仓库，本仓库不再包含；README 项目地图只留一行说明，Issue 模板、一键验收、网页预览、首屏点击检查和主题检查里的对应项一并删除，发布说明草稿的模块数和测试数随之更新（单测 1916 项、浏览器端到端 7 套，本次实测）。
+- (EN) Property Office Desk `property-office-desk/` moved to a private repository and is no longer part of this one. The README module map keeps a one-line note; its entries in the issue templates, acceptance, web preview, first-screen click check and theme check are removed, and the release-notes draft now counts six web tools, 1916 unit tests and 7 browser e2e suites (measured on this change).
+
 ### 修复 / Fixed
 
 - 脱敏扫描：参数拼错、`--deny-file` 漏写路径、放过清单写错时不再「什么都没查就显示通过」，改为报错退出（退出码 2）；`**/` 不再匹配半个目录名；`+86` 前缀和带分隔符的手机号、带符号的密码不再漏报；私有词表命中不再露出词的头尾字符。
