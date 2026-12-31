@@ -108,7 +108,11 @@ test('导出：按文件夹结构、文件名清理与去重、附件相对路�
   });
   const byId = Object.fromEntries(plan.files.map((f) => [f.noteId, f]));
   assert.equal(byId['1'].path, '根笔记.md');
-  assert.match(byId['1'].text, /^---\ncreated: 1970-01-01T\d\d:00:00\nupdated: /);
+  // created / updated 写的是本机时区的本地时间（与 Obsidian 一致）；期望值按运行环境的时区现算，不依赖本机在哪个时区
+  // Front matter uses local time; compute the expectation in the runner's time zone so any TZ passes (e.g. America/Los_Angeles)
+  const local = U.localIso(0);
+  assert.match(local, /^\d{4}-\d\d-\d\dT\d\d:\d\d:00$/);
+  assert.ok(byId['1'].text.startsWith(`---\ncreated: ${local}\nupdated: ${local}\n---\n`), byId['1'].text.slice(0, 80));
   assert.ok(byId['1'].text.endsWith('![图](attachments/粘贴的图片.png) [[入职指南]]'));
   assert.equal(byId['2'].path, '入职/第一周/入职指南.md');
   assert.equal(byId['2'].text, '---\ntitle: 保留\n---\n![图](../../attachments/粘贴的图片.png) `attachment:att_1`');

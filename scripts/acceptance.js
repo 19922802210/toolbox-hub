@@ -199,6 +199,9 @@ function cleanScreenshots() {
   });
   return r.status === 0 && !r.stdout.trim();
 }
+// 标记文件：验收开始时截图是干净的就写下它，正常结束时删掉。上次被强制结束（例如 kill -9、云电脑断线）时它还在，
+// 这次开始前先把上次留下的截图改动还原。/ Marker so the next run restores screenshots left by a killed run.
+const MARKER = path.join(ROOT, '.cache', 'accept', 'screenshots-in-use');
 function restoreScreenshots() {
   const r = spawnSync('git', ['diff', '--name-only', '--', '*/docs/screenshots/*.png'], {
     cwd: ROOT,
@@ -219,7 +222,30 @@ function main() {
     `一键验收 / acceptance — Node ${process.version}, ${os.platform()} ${os.arch()}${quick ? ', quick' : ''}\n`
   );
   const env = preflight();
+  if (fs.existsSync(MARKER)) {
+    const n = restoreScreenshots();
+    if (n)
+      console.log(
+        `上次验收中途被结束，已还原它留下的 ${n} 张截图 / restored ${n} screenshots left by an interrupted run`
+      );
+    fs.rmSync(MARKER, { force: true });
+  }
   const wasClean = cleanScreenshots();
+  if (wasClean) {
+    fs.mkdirSync(path.dirname(MARKER), { recursive: true });
+    fs.writeFileSync(MARKER, new Date().toISOString() + '\n');
+  }
+  if (wasClean) {
+    // 中途按 Ctrl+C 或被结束时也还原截图，仓库不留改动 / restore screenshots on interrupt too
+    for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+      process.once(sig, () => {
+        fs.rmSync(MARKER, { force: true });
+        const n = restoreScreenshots();
+        if (n) console.log(`\n已还原 ${n} 张截图 / restored ${n} screenshots`);
+        process.exit(130);
+      });
+    }
+  }
   const envFull = Object.assign({}, process.env, env);
 
   // 仓库级：规范、脱敏 / repo-level rules and sanitize scan
@@ -321,6 +347,7 @@ function main() {
   }
 
   if (wasClean) {
+    fs.rmSync(MARKER, { force: true });
     const n = restoreScreenshots();
     if (n) console.log(`已还原端到端测试重拍的 ${n} 张截图 / restored ${n} screenshots re-shot by the e2e tests`);
   }

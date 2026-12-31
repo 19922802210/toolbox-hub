@@ -61,3 +61,8 @@ jobs:
         run: npm run check:miniprogram
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
+      - name: 单测换时区再跑（UTC−8 与 UTC+14，日期相关的断言不能依赖本机时区）/ unit tests in other time zones
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          TZ=America/Los_Angeles node scripts/run-tests.js
+          TZ=Pacific/Kiritimati node scripts/run-tests.js
